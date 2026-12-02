@@ -3,8 +3,7 @@ import {GAME_TERMS} from '@/lib/game/glossary';
 import {LIVING_STORIES} from '@/lib/game/story-content';
 import {BookOpen,CalendarDays,Gamepad2,Swords} from 'lucide-react';
 import {AUTHORED_JOURNEY,isAuthoredRevision} from '@/lib/game/authored-journey';
-import {weeklyStatus,WEEKLY_TARGET} from '@/lib/game/weekly-reward';
-import {Chip,Meter} from '../ui/GameUI';
+import {Chip} from '../ui/GameUI';
 import {streak,type Progress} from '@/lib/game/progress';
 import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
 import {istanbulDay} from '@/lib/game/engine';
@@ -26,7 +25,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onArena
  const play=(item:typeof chapters[number])=>{if(!item.unlocked)return;onPlay({themeId:item.chapter.themeId,level:0,journey:item.chapter.id,campaign:true,...(item.complete?{practice:true}:{})});};
  const earned=goal?.state.earned??Array.from({length:6},()=>!current);
  const pieces=earned.filter(Boolean).length;
- const today=istanbulDay(),run=streak(progress.days,today),week=weeklyStatus(progress.weekly,today);
+ const today=istanbulDay(),run=streak(progress.days,today);
  const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined;
  const shortcuts=[
   {label:'Günlük',name:'Günlük bulmaca',icon:CalendarDays,action:onDaily,fresh:!progress.days.includes(istanbulDay())},
@@ -53,6 +52,5 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onArena
      </button>
     :<><p>{state.total} bölüm tamamlandı</p><button className="stage-play" onClick={onDetails}>Bölümleri aç</button></>}
   </div>
-  {week.week&&<div className="kt-postcard"><BookOpen aria-hidden="true"/><b>Haftanın kartpostalı</b><Meter label="Haftalık kartpostal" value={week.count} total={WEEKLY_TARGET}/><span>{week.count}/{WEEKLY_TARGET}</span></div>}
  </section>;
 }

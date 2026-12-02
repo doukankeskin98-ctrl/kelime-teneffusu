@@ -102,10 +102,7 @@ dialog.kt-small{margin:auto}
 .kt-guide-copy h3{margin:12px}
 .kt-guide-copy p,.guide-window p{font:var(--t-body);color:var(--ink-2)}
 .kt-guide-actions{grid-template-columns:1fr 1.6fr}
-.kt-postcard,.kt-world-progress{position:absolute;color:white;background:var(--plate);border-radius:14px;display:flex;align-items:center;gap:8px;pointer-events:none;box-sizing:border-box;font:var(--t-caption)}
-.kt-postcard{--line:#100c248c;bottom:3.5%;left:6%;right:6%;padding:9px 12px;display:grid;grid-template-columns:auto 1fr auto}
-.kt-postcard svg{grid-row:span 2;color:var(--gold)}
-.kt-postcard progress{grid-column:2 / -1}
+.kt-world-progress{position:absolute;color:white;background:var(--plate);border-radius:14px;display:flex;align-items:center;gap:8px;pointer-events:none;box-sizing:border-box;font:var(--t-caption)}
 .kt-day-count{position:absolute;top:-7px;right:-10px;border-radius:14px;background:var(--gold);color:var(--gold-ink);padding:3px 6px;font:var(--t-caption)}
 .kt-world-progress {left:50%;transform:translateX(-50%);height:26px;padding:2px 8px;max-width:calc(100% - 20px);white-space:nowrap;
   & .scene-art{position:static;width:22px;height:22px;border-radius:5px;object-fit:cover}
@@ -210,10 +207,6 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
   & .berrak-shortcut:nth-child(3), & .berrak-shortcut:nth-child(5){top:43.43svh}
   & .berrak-shortcut:nth-last-child(-n+2){right:2.54vw;left:auto}
 }
- .berrak-landing {
-  & .kt-postcard{position:fixed;inset:90.14svh 6.11vw auto;height:clamp(39px,12.72vw,52px);border-radius:18px;display:flex;align-items:center;padding:0 10px}
-  & .kt-postcard .kt-meter{width:24.4vw;margin-left:auto}
-}
  .game-app .scenic-play[data-design-layout] {
   & .play-controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5.6vw,24px)}
   & .play-controls:has(.journey-skip-reward){display:grid;grid-template-columns:repeat(2,var(--tool-size))}
@@ -257,12 +250,6 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 .kt-guide-actions button:last-child{flex:1.6}
 .kt-tile,.kt-row,.kt-btn{box-sizing:border-box}
 @media(orientation:portrait) and (max-width:759px){
- .berrak-landing {
-  & .kt-postcard{padding-inline:clamp(10px,4vw,16px);gap:clamp(6px,2.54vw,10px)}
-  & .kt-postcard b{flex:1;text-align:start;white-space:nowrap;font:700 14px var(--font)}
-  & .kt-postcard svg{width:20px;flex:none}
-  & .kt-postcard .kt-meter{margin:0;flex:0 1 24.4vw;min-width:22px}
-}
  .berrak-places .berrak-shortcut{gap:8px}
  .game-app .scenic-play[data-design-layout] {
   & .kt-world-progress{padding:0 8px 0 18px;gap:6px;border-radius:26px}
