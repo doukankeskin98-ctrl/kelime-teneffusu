@@ -262,6 +262,7 @@
  },
  {
   "ad": "Arena › Meydan okuma",
+  "challengeForm": true,
   "yol": [
    "^Arena$",
    "^Meydan okuma$"
