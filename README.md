@@ -395,3 +395,5 @@ Canlı durum tarayıcıya SSE ile iletilir. Kalıcı durum D1 üzerinde izlenir;
 ## İlk fotoğrafın korunması
 
 `lib/game/legacy.ts`, fotoğraftaki 20 Hababam ismini, dört turu, deterministik yerleşimi ve `hababam-kelime-v1` kayıt biçimini korur. Eski tohumlar aynı tahtaları üretir. Klasik oyun ana sayfadan açılır. Farklı bir alan adındaki eski tarayıcı kayıtları otomatik taşınamaz.
+
+[iOS Release arşivi ve TestFlight yükleme komutları](mobile/README.md#ios-release-arşivi-ve-testflight)

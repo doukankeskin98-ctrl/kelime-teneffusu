@@ -43,8 +43,7 @@ import {requestDaily} from './daily-transport';
 import {emptyProgress,loadProgress,mergeProgress,PROGRESS_KEY,collectionStats,type Progress} from '@/lib/game/progress';
 import {SAVE_KEY,validateSave} from '@/lib/game/legacy';
 import type {DailyView} from '@/lib/game/server';
-import {Arena} from './Arena';
-import {Challenges} from './Challenges';
+import {Arena} from './OptionalGameScreens';
 import {Platform} from './Platform';
 import {useCloudProgress} from './useCloudProgress';
 import {ProgressAccountNotice} from './ProgressAccountNotice';
@@ -63,6 +62,7 @@ type Nav='kesfet'|'arsiv'|'arena'|'gunluk'|'profil';
 type ArenaTab='live'|'challenge'|'friends';
 
 const Sprint=deferredGameScreen('Sprint',async()=>({default:(await import('./Sprint')).Sprint}));
+const Challenges=deferredGameScreen('Challenges',async()=>({default:(await import('./Challenges')).Challenges}));
 const Friends=deferredGameScreen('Friends',async()=>({default:(await import('./Friends')).Friends}));
 const Mystery=deferredGameScreen('Mystery',async()=>({default:(await import('./Mystery')).Mystery}));
 const BonusRound=deferredGameScreen('BonusRound',async()=>({default:(await import('./BonusRound')).BonusRound}));

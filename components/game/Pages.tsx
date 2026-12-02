@@ -15,13 +15,12 @@ import {ACTIVE_THEMES as THEMES,findTheme,LEVEL_NAMES,type Theme} from '@/lib/ga
 import {JOURNEYS,MYSTERIES} from '@/lib/game/content';
 import {dailySpec,istanbulDay} from '@/lib/game/engine';
 import {collectionStats,foundWordCount,streak,type Progress} from '@/lib/game/progress';
-import {Rankings} from './Arena';
+import {Rankings,StoryCollection} from './OptionalGameScreens';
 import {ProgressCloudStatus} from './ProgressCloudStatus';
 import {api,Modal} from './common';
 import {WorldArt} from './WorldArt';
 import {SceneArt} from './SceneArt';
 import {JourneyHome} from './JourneyHome';
-import {StoryCollection} from './StoryExperience';
 import {RiddleShelf} from './RiddleShelf';
 import {DiscoveryMap,DiscoveryAlbums} from './Discovery';
 import type {SoloConfig} from './Solo';

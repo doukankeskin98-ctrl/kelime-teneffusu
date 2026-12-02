@@ -18,7 +18,7 @@ import {useResultPresentation} from './useResultPresentation';
 import {gameIsActive} from '@/lib/platform/runtime';
 import {observeGameActivity} from '@/lib/platform/activity';
 import {LIVING_STORIES,livingStory,storyStage} from '@/lib/game/story-content';
-import {StoryHud,StoryResult} from './StoryExperience';
+import {StoryHud,StoryResult} from './OptionalGameScreens';
 import {RIDDLE_CHAPTERS,isRiddleChapter} from '@/lib/game/riddle-content';
 import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type ReactNode} from 'react';
 import {Clock,Compass,Flag,Grid3X3,RefreshCw,Star,Trophy} from 'lucide-react';

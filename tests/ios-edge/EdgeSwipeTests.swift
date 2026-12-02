@@ -65,11 +65,11 @@ final class ReleaseFlowTests: XCTestCase {
         let game = XCTAttachment(screenshot: app.screenshot()); game.name = "release-first-chapter"; game.lifetime = .keepAlways; add(game)
         let rect = board.frame
         func cell(_ row: CGFloat, _ column: CGFloat) -> XCUICoordinate {
-            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: rect.minX + (column + 0.5) * rect.width / 6, dy: rect.minY + (row + 0.5) * rect.height / 6))
+            app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: rect.minX + (column + 0.5) * rect.width / 7, dy: rect.minY + (row + 0.5) * rect.height / 8))
         }
-        let paths: [(CGFloat,CGFloat,CGFloat)] = [(5,1,5),(3,1,5),(1,1,4),(4,0,5)]
-        for (row, start, end) in paths {
-            cell(row,start).press(forDuration: 0.08, thenDragTo: cell(row,end), withVelocity: .slow, thenHoldForDuration: 0.05)
+        let paths: [(CGFloat,CGFloat,CGFloat,CGFloat)] = [(0,3,4,3),(0,2,5,2),(0,6,4,6),(7,1,7,5),(5,4,5,6),(6,2,6,5)]
+        for (row, column, endRow, endColumn) in paths {
+            cell(row,column).press(forDuration: 0.08, thenDragTo: cell(endRow,endColumn), withVelocity: .slow, thenHoldForDuration: 0.05)
         }
         let resultTitle = app.staticTexts["Tebrikler!"].firstMatch
         let next = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sonraki bölüm")).firstMatch
@@ -107,7 +107,7 @@ final class FirstSessionTests: XCTestCase {
         func draw(_ row: CGFloat, _ start: CGFloat, _ end: CGFloat) {
             let rect = board.frame
             func cell(_ column: CGFloat) -> XCUICoordinate {
-                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: rect.minX + (column + 0.5) * rect.width / 6, dy: rect.minY + (row + 0.5) * rect.height / 6))
+                app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: rect.minX + (column + 0.5) * rect.width / 7, dy: rect.minY + (row + 0.5) * rect.height / 8))
             }
             cell(start).press(forDuration: 0.08, thenDragTo: cell(end), withVelocity: .slow, thenHoldForDuration: 0.05)
         }

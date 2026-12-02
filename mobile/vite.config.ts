@@ -9,7 +9,7 @@ export default defineConfig(({mode})=>{
  const pilot=mode==='journey-pilot';
  return {
   root:root+'mobile',publicDir:root+'public',resolve:{alias:{'@':root}},
-  define:{__KT_LOCAL_JOURNEY_PILOT__:JSON.stringify(pilot)},
+  define:{__KT_LOCAL_JOURNEY_PILOT__:JSON.stringify(pilot),__KT_RELEASED_WEB_JOURNEY__:JSON.stringify(!pilot)},
   plugins:[react(),...(pilot?[{
    name:'journey-pilot-version',
    transformIndexHtml:(html:string)=>html.replace(/<title>.*?<\/title>/,'<title>Kelime Teneffüsü · Yerel pilot</title>'),
