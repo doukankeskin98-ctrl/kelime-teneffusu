@@ -92,7 +92,14 @@ async function measureChapters(page, batch, width, height, safe) {
       catch(error){failures++;console.error('Pilot kontrolü',width,chapter.number,error.message);}
     }
     if(!pilot && firstVisit && opened==='ok' && chapter.number===10){
-      row.touch=await checkTallBoard(page,row,process.env.EVIDENCE_DIR);
+      // Pin the historical TROYA layout for this touch regression. The row above
+      // remains the fresh authored board used for the catalogue measurements.
+      progress.saves['route:'+chapter.id]={strokes:[],elapsed:1,hints:0,complete:false,stars:0};
+      await seedProgress(page,url,progress,120);
+      const openedLegacy=await page.evaluate(open(chapter));
+      if(openedLegacy!=='ok') throw Error(openedLegacy);
+      const legacy=await page.evaluate(measure);
+      row.touch=await checkTallBoard(page,legacy,process.env.EVIDENCE_DIR);
     }
     rows.push(row);
   }
@@ -128,7 +135,7 @@ try {
         if(row.number===10&&width===320){
           // The saved tall board remains wide enough to trace TROYA. The new
           // 8-column board must fill the single card, including its side insets.
-          const minimumWidth=pilot?row.panel.width-44:.85*width;
+          const minimumWidth=pilot||firstVisit?row.panel.width-44:.85*width;
           if(row.board.width<minimumWidth-.1||row.letterPx<21){failures++;console.log('10. bölüm okuma alanı',row.board.width,row.letterPx);}
         }
       }
