@@ -80,6 +80,18 @@ it('integrity tools reject vacuous runs and malformed inputs before opening Chro
   writeFileSync(join(dir,'same.json'),JSON.stringify(taller));assert.equal(compareCard().status,0);
   taller.oyun.tahta[1]+=5;writeFileSync(join(dir,'same.json'),JSON.stringify(taller));assert.equal(compareCard().status,1);
   taller.oyun.tahta[1]-=5;taller.oyun.tahta[0]+=5;writeFileSync(join(dir,'same.json'),JSON.stringify(taller));assert.equal(compareCard().status,1);
+  const header=structuredClone(baseline);
+  header.sonuc.anasayfa=[...header.oyun.ayarlar];
+  header.oyun.yildiz=[10,25,88,38];header.sonuc.yildiz=[12,27,88,38];
+  const compareHeader=()=>{
+   writeFileSync(join(dir,'same.json'),JSON.stringify(header));
+   return tool('aliskanlik-olcumu',['karsilastir',join(dir,'base.json'),join(dir,'same.json'),'--h4']).status;
+  };
+  assert.equal(compareHeader(),0,'H4 permits up to two CSS pixels on each axis');
+  header.sonuc.anasayfa[0]+=2.1;assert.equal(compareHeader(),1);
+  header.sonuc.anasayfa[0]-=2.1;header.sonuc.yildiz[1]+=.1;assert.equal(compareHeader(),1);
+  header.sonuc.yildiz[1]-=.1;header.sonuc.tekrar[0]+=5;assert.equal(compareHeader(),1,'Other result controls keep their absolute targets');
+  header.sonuc.tekrar[0]-=5;delete header.oyun.yildiz;assert.equal(compareHeader(),1,'Both counter measurements are required');
   writeFileSync(join(dir,'same.json'),'{}');assert.notEqual(tool('aliskanlik-olcumu',['karsilastir',join(dir,'base.json'),join(dir,'same.json')]).status,0);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
