@@ -98,6 +98,16 @@ for(const v of VIEWS)for(const s of SCREENS){
    const r=await page.evaluate(`(()=>{const e=document.querySelector('[data-kapi-odak]');const c=getComputedStyle(e);const v=(c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0)||/0px 0px 0px [1-9]/.test(c.boxShadow);return v?e.tagName+' '+e.textContent.trim().slice(0,20):''})()`);
    await page.send('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]});await page.evaluate(`document.querySelector('[data-kapi-odak]')?.removeAttribute('data-kapi-odak')`);return r||null;}catch(err){return 'ölçülemedi: '+String(err).slice(0,60)}})();
  const a=await page.evaluate(AUDIT);
+ if(s.challengeForm){
+  a.challengeForm=await page.evaluate(`(()=>{
+   const card=document.querySelector('.challenge-create-card');
+   const art=card?.querySelector(':scope > .scene-art');
+   const topic=card?.querySelector('#challenge-theme')?.getBoundingClientRect();
+   return {artHeight:art?.getBoundingClientRect().height??0,artLoaded:!!art?.naturalWidth,
+    topicVisible:!!topic&&topic.width>0&&topic.height>0&&topic.top>=0&&topic.bottom<=innerHeight,
+    topicBottom:topic?.bottom??null,viewportHeight:innerHeight};
+  })()`);
+ }
  if(s.heading && (!a.dialog||a.heads[0]?.t!==s.heading))errors.push(tag+': beklenen başlık açılmadı ('+s.heading+')');
  const file=`${v.name}-${s.ad.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,60)}.png`;await page.screenshot(path.join(out,file));
  // Her anahtar: ters çevir, ölç, geri çevir.
@@ -115,6 +125,11 @@ for(const v of VIEWS)for(const s of SCREENS){
  const kb=await page.evaluate(`(()=>{const a=document.activeElement;if(!a||a===document.body)return {none:true};const c=getComputedStyle(a);return {vis:a.matches(':focus-visible')&&(c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0||c.boxShadow!=='none'),tag:a.tagName}})()`);
  const row={view:v.name,ad:s.ad,file,safariRing,...a,toggles:[...a.toggles,...flipped],keyboard:kb};rows.push(row);
  const e=[];
+ if(a.challengeForm){
+  const {artHeight,artLoaded,topicVisible}=a.challengeForm;
+  if(!artLoaded || Math.abs(artHeight-88)>1)e.push(`meydan okuma görseli yüklenmeli ve 88 px olmalı (ölçülen ${artHeight} px)`);
+  if(!topicVisible)e.push('meydan okuma konu seçimi açılışta kaydırmadan görünmeli');
+ }
  if(a.rings.length)e.push(`dokunmayla açılışta görünen odak halkası: ${a.rings.join(', ')}`);
  if(safariRing)e.push(`Safari'de başlıkta odak halkası: ${safariRing}`);
  if(kb.none)e.push('Tab ile odaklanacak öğe yok');else if(!kb.vis)e.push(`Tab odağı görünmüyor (${kb.tag})`);
