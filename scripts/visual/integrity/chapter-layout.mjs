@@ -28,7 +28,7 @@ try{
    await until("!!document.querySelector('.journey-map-all')");
    assert.equal(await page.evaluate("document.querySelector('.journey-map-heading>span').textContent"),f.count+'/312 bölüm');
    await click('.journey-map-all');
-   const worlds=f.count===312?52:2;
+   const worlds=f.count===0||f.count===312?52:2;
    for(let world=1;world<=worlds;world++){
     const selector=`.journey-map-world[aria-label^="Dünya ${world}:"]`;await until(`!!document.querySelector(${JSON.stringify(selector)})`);await click(selector);await until("document.querySelectorAll('.chapter-picker-grid button').length===6");await page.evaluate('document.fonts.ready.then(()=>true)');
     const rows=await page.evaluate(`(()=>{return [...document.querySelectorAll('.chapter-picker-grid button')].map(b=>{
@@ -43,5 +43,5 @@ try{
    }
   }
  }
- assert.deepEqual(page.errors,[]);writeFileSync(path.join(out,'chapters.json'),JSON.stringify(report,null,2));console.log('312 titles × 2 widths; 0/1/3/5/6/120 saves × 2 worlds × 2 widths: passed');
+ assert.deepEqual(page.errors,[]);writeFileSync(path.join(out,'chapters.json'),JSON.stringify(report,null,2));console.log('312 authored and 312 legacy titles × 2 widths; 1/3/5/6/120 saves × 2 worlds × 2 widths: passed');
 }finally{await page?.close();await server.close();rmSync(build,{recursive:true,force:true});}

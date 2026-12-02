@@ -16,11 +16,11 @@ try{
  if(only!=='persistence')await run('aliskanlik-olcumu',['olc',path.join(out,'controls.json'),String(width),String(height)]);
  if(only!=='persistence'){
   // Owner-approved screen targets. Home shortcuts use the union of the icon and caption.
-  // Result controls retain their 0.57.6 reference centers.
+  // H4 aligns the result header with the in-game header on each viewport.
   const designs=JSON.parse(readFileSync(new URL('./controls-design-0582.json',import.meta.url),'utf8'));
   const baseline=path.join(out,'design-reference.json');
   writeFileSync(baseline,JSON.stringify(designs[width]));
-  await run('aliskanlik-olcumu',['karsilastir',baseline,path.join(out,'controls.json'),'--tahta-ustu']);
+  await run('aliskanlik-olcumu',['karsilastir',baseline,path.join(out,'controls.json'),'--tahta-ustu','--h4']);
  }
  if(width===393&&only!=='controls')await run('kayit-kaliciligi',[path.join(out,'persistence.json'),'2','1000','duzgun','--kapi','duzgun']);
  console.log(`Integrity ${width}: passed`);

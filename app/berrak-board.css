@@ -201,12 +201,15 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
   border:1px solid #d6cdeb;font:700 16px/1.25 var(--sans);
 }
 @media (orientation:portrait) and (max-width:759px) {
+  .game-app {
+    --journey-heading-top:calc(max(env(safe-area-inset-top),8px) + 6px);
+    --journey-heading-height:46px;
+  }
   .game-app .scenic-play {
   &.quiet-play[data-journey-frame] {
     --fixed-journey-frame:1;
     --tool-size:clamp(44px,15.27vw,64px);
-    --header-top:calc(max(env(safe-area-inset-top),8px) + 6px);
-    --head-h:46px;--head-gap:12px;
+    --head-gap:12px;
     --panel-height:clamp(104px,calc(4px + 26.5vw),124px);
     --column-w:94.91vw;
     --paper-padding:10px;--paper-gap:8px;
@@ -214,13 +217,13 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
     --bottom-reserve:calc(max(env(safe-area-inset-bottom),10px) + var(--progress-h) + 8px);
     --frame-topic:clamp(24px,7.5vw,32px);--frame-list:calc(var(--panel-height) - var(--frame-topic));
     height:var(--play-height,100dvh);min-height:0;display:grid;
-    grid-template-rows:calc(var(--header-top) - var(--layout-origin,0px) + var(--head-h) + var(--head-gap))
+    grid-template-rows:calc(var(--journey-heading-top) - var(--layout-origin,0px) + var(--journey-heading-height) + var(--head-gap))
       var(--panel-height) minmax(0,1fr) var(--tool-size) var(--bottom-reserve);
     align-content:stretch;gap:0;padding:0;
   }
   &[data-journey-frame]>.play-heading {
-    grid-row:1;position:relative;align-self:start;height:var(--head-h);min-height:0;
-    margin:0;padding:0;translate:0 calc(var(--header-top) - var(--layout-origin,0px));
+    grid-row:1;position:relative;align-self:start;height:var(--journey-heading-height);min-height:0;
+    margin:0;padding:0;translate:0 calc(var(--journey-heading-top) - var(--layout-origin,0px));
   }
   &[data-journey-frame] :is(.play-columns,.board-panel) {display:contents}
   &[data-journey-frame]>.play-hud {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -333,7 +336,8 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
  .game-app .scenic-play.quiet-play[data-journey-frame]{--bottom-reserve:14px}
 }
 @media (orientation:portrait) and (max-height:619px) and (max-width:759px){
- .game-app .scenic-play.quiet-play[data-journey-frame]{--head-h:40px;--head-gap:10px;--tool-size:44px;--paper-padding:8px;--paper-gap:6px}
+ .game-app{--journey-heading-height:40px}
+ .game-app .scenic-play.quiet-play[data-journey-frame]{--head-gap:10px;--tool-size:44px;--paper-padding:8px;--paper-gap:6px}
 }
 @media (orientation:portrait) and (max-width:340px){
  .game-app .scenic-play.quiet-play[data-journey-frame]:has([data-authored-rack][data-target-count="12"]){--column-w:calc(100vw - 10px)}

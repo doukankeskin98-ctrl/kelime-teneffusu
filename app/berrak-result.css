@@ -138,9 +138,9 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
 .berrak-result .reward-light{position:fixed;pointer-events:none;z-index:3;overflow:visible}
 @media(orientation:portrait) and (max-width:759px){
  .modal.journey-outcome .result-stars-total,.modal.journey-outcome>.modal-head>.icon-button{position:fixed}
- .modal.journey-outcome .result-stars-total{top:calc(max(env(safe-area-inset-top),8px) + 10px);left:max(3.56vw,env(safe-area-inset-left));width:88px;height:38px;min-height:38px}
+ .modal.journey-outcome .result-stars-total{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 38px) / 2);left:max(3.56vw,env(safe-area-inset-left));width:88px;height:38px;min-height:38px}
  .modal.journey-outcome .result-stars-total::before{inset:0}
- .modal.journey-outcome>.modal-head>.icon-button{top:calc(max(env(safe-area-inset-top),8px) + 7px);right:max(3.56vw,env(safe-area-inset-right))}
+ .modal.journey-outcome>.modal-head>.icon-button{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 44px) / 2);right:max(3.56vw,env(safe-area-inset-right))}
 }
 .berrak-result .result-shortcuts button{position:relative}
 .berrak-result .result-shortcuts button>small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:13px;line-height:18px;white-space:nowrap;color:white;pointer-events:auto}
