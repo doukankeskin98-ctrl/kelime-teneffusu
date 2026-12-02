@@ -195,17 +195,6 @@
   .game-app .scenic-play .letter-grid span.letter-selected {transform:none}
 }
 html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-selected {transform:none}
-@media(prefers-reduced-motion:no-preference) {
-  html:not([data-reduce-motion=true]) .chapter-play[data-finishing] .finish-letter {
-    animation:finish-letter-wave 240ms var(--wave-delay,0ms) ease-out both;
-  }
-  html:not([data-reduce-motion=true]) .chapter-play[data-finishing] .board-ink>g[data-last-stroke] .found-stroke {
-    animation:finish-ink 265ms ease-out both;
-  }
-  html:not([data-reduce-motion=true]) .chapter-play[data-finishing] .target-topic h1 {opacity:0}
-  @keyframes finish-letter-wave {0%,100%{transform:translateY(0)}45%{transform:translateY(-3px) scale(1.09)}}
-  @keyframes finish-ink {0%,100%{stroke-width:.84}40%{stroke-width:1}}
-}
 .hint-picker .hint-choices {display:grid;gap:8px}
 .hint-picker .hint-choices button {
   min-height:44px;padding:8px 14px;
@@ -260,7 +249,7 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
     background:transparent;border-radius:0;padding:calc(var(--paper-gap) + var(--paper-padding)) 0 0;box-sizing:border-box;
   }
   }
-  .scenic-play[data-journey-frame]:not([data-result-phase=exit]) .board-stage::before {
+  .scenic-play[data-journey-frame] .board-stage::before {
     content:'';position:absolute;left:50%;top:var(--paper-gap);transform:translateX(-50%);
     width:var(--column-w);height:calc(var(--journey-paper-height,0px) + 2 * var(--paper-padding));
     border-radius:20px;background:var(--board-paper,#fff);pointer-events:none;

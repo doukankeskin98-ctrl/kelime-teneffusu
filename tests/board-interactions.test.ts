@@ -1,3 +1,4 @@
+import * as colors from '../lib/game/stroke-color.ts';
 import * as projection from '../lib/game/board-projection.ts';
 import * as viewport from '../lib/game/viewport.ts';
 import * as legacyUI from '../lib/game/legacy-ui.ts';
@@ -42,6 +43,8 @@ function harness(options:{legacy?:boolean;zoom?:boolean;pan?:boolean;paused?:boo
  Object.assign(windowTarget,{...(options.legacy?{}:{PointerEvent:class{}}),innerWidth:900,innerHeight:900,Event,ResizeObserver:class{constructor(fn:()=>void){resize=fn;}observe(){}disconnect(){}},requestAnimationFrame:(fn:()=>void)=>{const id=++frameId;frames.set(id,fn);return id;},cancelAnimationFrame:(id:number)=>frames.delete(id)});
  vm.runInNewContext(compiled,{exports,require:(name:string)=>{
   if(name==='@/lib/game/board-projection')return {...projection,surfaceLine:(...args:Parameters<typeof projection.surfaceLine>)=>{pathBuilds++;return projection.surfaceLine(...args);}};
+  if(name==='react-dom')return {flushSync:(commit:()=>void)=>commit()};
+  if(name==='@/lib/game/stroke-color')return colors;
   if(name==='./DrawGuide')return {DrawGuide:'DrawGuide'};
   if(name==='@/lib/platform/runtime')return {gameIsActive:()=>true};
   if(name==='@/lib/game/input-gesture')return gestures;if(name==='@/lib/game/browser-compat')return {};if(name==='@/lib/game/viewport')return viewport;if(name==='@/lib/game/legacy-ui')return legacyUI;

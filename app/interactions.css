@@ -6,15 +6,23 @@
 .selection-bubble .selection-loupe{display:grid;place-items:center;width:26px;height:26px;background:white;color:#244c3e;border-radius:50%;font:700 20px/1 var(--sans)}
 .selection-bubble [hidden]{display:none}
 .quiet-play:not(.is-zoomed) .selection-preview{display:none}
-.word-flight-letters,.word-flight-glyph{position:absolute;left:0;top:0;pointer-events:none}
-.word-flight-letters{z-index:15;width:0;height:0}
-.word-flight-glyph{font:800 1em/1 var(--sans);will-change:transform,opacity}
-.board-entering .letter-grid span{animation:board-letters-in 180ms var(--game-ease) var(--letter-enter-delay,0ms) both}
+.word-flight-tile{position:absolute;left:0;top:0;z-index:15;pointer-events:none;white-space:nowrap;color:#201939;padding:4px 10px;border-radius:10px;font:800 18px/1.1 var(--sans);box-shadow:0 2px 4px #20193950}
+.board-entering{animation:board-fade-in 280ms var(--game-ease) both}
+@media(prefers-reduced-motion:no-preference){html:not([data-reduce-motion=true]) .chapter-play .board-stage:has(.board-entering)::before{animation:board-card-in 280ms var(--game-ease) both}}
+.board-entering .letter-grid span{animation:board-letters-in 210ms var(--game-ease) var(--letter-enter-delay,0ms) both}
+@keyframes board-card-in{from{transform:translate(-50%,9px);opacity:.6}to{transform:translate(-50%,0);opacity:1}}
+@keyframes board-fade-in{from{opacity:.6}to{opacity:1}}
+.chapter-play[data-finishing] .letter-grid span{animation:board-letter-out 580ms calc(420ms + var(--letter-enter-delay)) ease-in both}
+@keyframes board-letter-out{to{opacity:0}}
+.chapter-play[data-finishing] .board-ink{animation:board-ink-settle 480ms 440ms ease-out both}
+@keyframes board-ink-settle{to{opacity:.42}}
 .board-turning{animation:board-turn var(--motion-turn) var(--game-ease) both}
 .board-turning .letter-grid span{animation:board-counter-turn var(--motion-turn) var(--game-ease) both}
-@media(prefers-reduced-motion:reduce){.word-flight-letters{display:none}.board-turning,.board-turning .letter-grid span,.board-entering .letter-grid span{animation:none}}
-html[data-reduce-motion=true] .word-flight-letters{display:none}
+@media(prefers-reduced-motion:reduce){.word-flight-tile{display:none}.board-turning,.board-turning .letter-grid span,.board-entering .letter-grid span{animation:none}}
+html[data-reduce-motion=true] .word-flight-tile{display:none}
 html[data-reduce-motion=true] :is(.board-turning,.board-turning .letter-grid span,.board-entering .letter-grid span){animation:none}
+@media(prefers-reduced-motion:reduce){.board-entering{animation:board-fade-in 140ms ease-out both}}
+html[data-reduce-motion=true] .board-entering{animation:board-fade-in 140ms ease-out both}
 .draw-guide{position:absolute;inset:0;z-index:5;pointer-events:none;--guide-loop:2600ms}
 .draw-guide[hidden],.letter-board[data-selecting=true] .draw-guide{display:none}
 .draw-guide-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}

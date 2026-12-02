@@ -2,21 +2,18 @@
 import {DrawGuide} from './DrawGuide';
 import {gameIsActive} from '@/lib/platform/runtime';
 import '@/lib/game/browser-compat';
-import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type ReactNode,type KeyboardEvent} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type KeyboardEvent} from 'react';
 import {attachBoardSize,setBoardDrawing} from '@/lib/game/viewport';
 import {attachLegacyTouch,type BoardPointer} from '@/lib/game/legacy-ui';
 import {type Cell,type Puzzle,type Stroke,type Target} from '@/lib/game/engine';
 import {advanceGesture,earlyWordEnd,gestureTip,touchReleaseWord} from '@/lib/game/input-gesture';
 import {gridShape,surfaceLine} from '@/lib/game/board-projection';
 import {track} from '@/lib/game/telemetry';
-/** Existing numeric groups retain their color. Bonus paths use the stable target order. */
-export function strokeColor(id:string,index?:number){
- const group=Number(id.split('.')[0]);
- const fallback=index!==undefined&&index>=0?index:Array.from(id).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
- return `var(--word-${Math.abs(Number.isFinite(group)?group:fallback)%8})`;
-}
+import {flushSync} from 'react-dom';
+import {strokeColor} from '@/lib/game/stroke-color';
+export {strokeColor};
 type Drag={cells:Cell[];id:number;source:'pointer'|'touch';type:string;start:Cell;downContact:Cell;current:Cell;axis:Cell|null;moved:boolean;tapOnly:boolean;x:number;y:number;pan:boolean;rect:DOMRect};
-export function Board({overlay,board,strokes,earlyTargets,paused=false,readOnly=false,blocked=false,busy=false,pan=false,statusText='Sunucu onayı bekleniyor.',zoom=false,hint,hintEnd,demonstration,onCommit,onPreview,onSelectStart,onSelectLetter,onSelectEnd,onResume}:{overlay?:ReactNode;board:Pick<Puzzle,'grid'|'size'>;strokes:Stroke[];earlyTargets?:Target[];paused?:boolean;readOnly?:boolean;blocked?:boolean;busy?:boolean;pan?:boolean;statusText?:string;zoom?:boolean;hint?:Cell|null;hintEnd?:Cell|null;demonstration?:{a:Cell;b:Cell}|null;onCommit:(a:Cell,b:Cell)=>void;onPreview?:(text:string)=>void;onSelectStart?:()=>void;onSelectLetter?:(depth:number)=>void;onSelectEnd?:()=>void;onResume?:()=>void}){
+export function Board({board,strokes,earlyTargets,paused=false,readOnly=false,blocked=false,busy=false,pan=false,statusText='Sunucu onayı bekleniyor.',zoom=false,hint,hintEnd,demonstration,onCommit,onPreview,onSelectStart,onSelectLetter,onSelectEnd,onResume}:{board:Pick<Puzzle,'grid'|'size'>;strokes:Stroke[];earlyTargets?:Target[];paused?:boolean;readOnly?:boolean;blocked?:boolean;busy?:boolean;pan?:boolean;statusText?:string;zoom?:boolean;hint?:Cell|null;hintEnd?:Cell|null;demonstration?:{a:Cell;b:Cell}|null;onCommit:(a:Cell,b:Cell)=>void;onPreview?:(text:string)=>void;onSelectStart?:()=>void;onSelectLetter?:(depth:number)=>void;onSelectEnd?:()=>void;onResume?:()=>void}){
  const rejected=useRef<SVGGElement|null>(null),rejectTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  const clearRejection=()=>{clearTimeout(rejectTimer.current);rejected.current?.remove();rejected.current=null;};
  useEffect(()=>()=>{clearTimeout(rejectTimer.current);rejected.current?.remove();},[]);
@@ -25,7 +22,7 @@ export function Board({overlay,board,strokes,earlyTargets,paused=false,readOnly=
  const initialFound=useRef(new Set(strokes.map(s=>s.id)));
  const confirmedFound=useRef(new Set(strokes.map(s=>s.id)));
  const ref=useRef<HTMLDivElement>(null),drag=useRef<Drag|null>(null),frame=useRef(0),pending=useRef<{cells:Cell[];tip?:Cell}|null>(null),contact=useRef(false),previewText=useRef('');
- useLayoutEffect(()=>{const element=ref.current;if(!element)return;element.classList.add('board-entering');const timer=setTimeout(()=>element.classList.remove('board-entering'),240);return()=>{clearTimeout(timer);element.classList.remove('board-entering');};},[]);
+ useLayoutEffect(()=>{const element=ref.current;if(!element)return;element.classList.add('board-entering');const timer=setTimeout(()=>element.classList.remove('board-entering'),400);return()=>{clearTimeout(timer);element.classList.remove('board-entering');};},[]);
  const inkRef=useRef<SVGGElement>(null),lineRef=useRef<SVGLineElement>(null),outlineRef=useRef<SVGLineElement>(null),letters=useRef<(HTMLSpanElement|null)[]>([]),selected=useRef<Cell[]>([]);
  const [anchor,setAnchor]=useState<Cell|null>(null),[cursor,setCursor]=useState<Cell>([0,0]),[focused,setFocused]=useState(false);
  const {rows,columns}=gridShape(board.grid),shape={rows,columns},disabled=useRef(paused||readOnly||blocked);disabled.current=paused||readOnly||blocked;
@@ -70,7 +67,15 @@ export function Board({overlay,board,strokes,earlyTargets,paused=false,readOnly=
   if(!disabled.current&&!same(a,b)){
    const cells=surfaceLine(a,b,shape);notifyLetters(cells);
    const word=cells.map(([r,c])=>board.grid[r]![c]).join(''),back=[...word].reverse().join('');
-   if(earlyTargets?.length&&!earlyTargets.some(t=>t.text===word||t.text===back)){
+   const target=earlyTargets?.find(t=>t.text===word||t.text===back);
+   if(target&&!strokes.some(s=>s.id===target.id)){
+    // A move can accept the word before pointerup. Install the caller's own
+    // confirmed or pending stroke in the same paint as releasing our live ink.
+    paint(cells);
+    flushSync(()=>onCommit(a,b));
+    clear();return;
+   }
+   if(earlyTargets?.length&&!target){
     clearRejection();paint(cells);const clone=inkRef.current?.cloneNode(true) as SVGGElement|undefined;
     if(clone){clone.removeAttribute('data-active');clone.setAttribute('class','rejected-selection');inkRef.current?.parentNode?.appendChild(clone);rejected.current=clone;rejectTimer.current=setTimeout(clearRejection,240);}
    }
@@ -133,9 +138,9 @@ export function Board({overlay,board,strokes,earlyTargets,paused=false,readOnly=
  const line=(a:Cell,b:Cell)=>({x1:a[1]+.5,y1:a[0]+.5,x2:b[1]+.5,y2:b[0]+.5});
  const canResume=paused&&!readOnly&&!blocked&&!!onResume;
  const resume=()=>{if(canResume&&!document.hidden&&gameIsActive()){clear();onResume?.();}};
- const grid=useMemo(()=>board.grid.flatMap((row,r)=>row.map((ch,c)=><span data-cell={`${r},${c}`} style={{'--letter-enter-delay':Math.min(60,(r+c)*6)+'ms'} as CSSProperties} ref={element=>{letters.current[r*columns+c]=element;}} key={`${r},${c}`}>{paused?'·':ch}</span>)),[board.grid,paused,columns]);
+ const grid=useMemo(()=>board.grid.flatMap((row,r)=>row.map((ch,c)=><span data-cell={`${r},${c}`} style={{'--letter-enter-delay':Math.round(150*(r+c)/Math.max(1,rows+columns-2))+'ms'} as CSSProperties} ref={element=>{letters.current[r*columns+c]=element;}} key={`${r},${c}`}>{paused?'·':ch}</span>)),[board.grid,paused,rows,columns]);
  return <div className={'board-scroll'+(zoom?' zoomed':'')}><div ref={ref} className={"letter-board"+(strokes.length?" has-found":"")} role="application" aria-busy={busy||undefined} aria-label={paused?'Kelime tahtası duraklatıldı. Hazır olduğunda devam et.':`${readOnly?'Bölüm tamamlandı. İnceleme tahtası. Klavyede oklarla harfleri incele.':blocked?'Kelime tahtası. '+statusText:'Kelime tahtası. Kaydır veya ilk ve son harfe dokun. Klavyede oklar ve Enter ile seç.'} ${focused?`${cursor[0]+1}. satır, ${cursor[1]+1}. sütun: ${board.grid[cursor[0]]?.[cursor[1]]??''}.`:''}`} tabIndex={paused?-1:0} onFocus={()=>setFocused(true)} onBlur={()=>{setFocused(false);clear();}} onKeyDown={key} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onLostPointerCapture={cancel} onContextMenu={e=>e.preventDefault()} style={{'--n':columns,'--board-rows':rows,width:'100%',background:'var(--board-paper,var(--berrak-surface,#fff))',touchAction:zoom&&pan||readOnly||blocked?'pan-x pan-y':'none'} as CSSProperties}>
   <svg viewBox={`0 0 ${columns} ${rows}`} className="board-ink" aria-hidden="true">{!paused&&strokes.map(s=><g key={s.id} data-last-stroke={s===strokes.at(-1)||undefined}><line className={'stroke-outline'+(busy&&!confirmedFound.current.has(s.id)?' is-pending':'')} {...line(s.a,s.b)} strokeWidth=".94" strokeLinecap="round"/><line className={'found-stroke'+(busy&&!confirmedFound.current.has(s.id)?' is-pending':!initialFound.current.has(s.id)?' is-new':'')} onAnimationEnd={()=>initialFound.current.add(s.id)} {...line(s.a,s.b)} stroke={strokeColor(s.id,earlyTargets?.findIndex(t=>t.id===s.id))} strokeWidth=".84" strokeLinecap="round"/>{!busy&&!initialFound.current.has(s.id)&&<circle className="word-end-flash" cx={s.b[1]+.5} cy={s.b[0]+.5} r=".38" fill="none" stroke={strokeColor(s.id,earlyTargets?.findIndex(t=>t.id===s.id))} strokeWidth=".09"/>}</g>)}<g ref={inkRef} className="active-selection" data-active="false"><line ref={outlineRef} className="active-stroke-outline" x1=".5" y1=".5" x2=".5" y2=".5" strokeWidth="1" strokeLinecap="round"/><line ref={lineRef} x1=".5" y1=".5" x2=".5" y2=".5" stroke="var(--selection)" strokeWidth=".83" strokeLinecap="round"/></g>{hint&&hintEnd&&!paused&&!readOnly&&!blocked&&<line className="hint-guide" {...line(hint,hintEnd)} fill="none" strokeWidth=".16" strokeDasharray=".15 .14" strokeLinecap="round"/>}{hint&&!paused&&!readOnly&&!blocked&&<circle className="hint-ring" cx={hint[1]+.5} cy={hint[0]+.5} r=".42" fill="none" strokeWidth=".075"/>}{focused&&!paused&&<rect className="keyboard-cursor" x={cursor[1]+.07} y={cursor[0]+.07} width=".86" height=".86" rx=".2" fill="none" strokeWidth=".065"/>}</svg>
-  <div className="letter-grid" aria-hidden="true">{grid}</div>{overlay}{demonstration&&!paused&&!readOnly&&!blocked&&!busy&&!pan&&<DrawGuide key={demonstration.a.join(',')+':'+demonstration.b.join(',')} size={shape} a={demonstration.a} b={demonstration.b}/>}{paused&&!canResume&&<div className="board-paused"><span>Duraklatıldı</span><small>Hazır olduğunda devam et.</small></div>}
+  <div className="letter-grid" aria-hidden="true">{grid}</div>{demonstration&&!paused&&!readOnly&&!blocked&&!busy&&!pan&&<DrawGuide key={demonstration.a.join(',')+':'+demonstration.b.join(',')} size={shape} a={demonstration.a} b={demonstration.b}/>}{paused&&!canResume&&<div className="board-paused"><span>Duraklatıldı</span><small>Hazır olduğunda devam et.</small></div>}
  </div>{canResume&&<button type="button" className="board-paused absolute inset-0 z-10 grid size-full content-center justify-items-center rounded-[inherit] bg-white/95 text-slate-900" onClick={resume} aria-label="Oyuna devam et"><span>Duraklatıldı</span><small>Devam etmek için tahtaya dokun</small></button>}</div>;
 }

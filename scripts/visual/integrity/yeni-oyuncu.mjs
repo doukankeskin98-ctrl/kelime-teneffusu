@@ -30,7 +30,7 @@ try{
   const r=await solve(page,{delay:600});const miss=(r.done||[]).filter(d=>d.bulunamadi).map(d=>d.w);
   if(r.err||miss.length)fail('Y2',`bölüm ${lv}: çözülemeyen kelime ${r.err||miss.join(',')}`);
   await sleep(2700);const sonuc=await snap('bolum'+lv+'-sonuc');
-  if(!/TEBRİKLER|DÜNYA TAMAM/i.test(sonuc)){fail('Y3',`bölüm ${lv}: sonuç ekranı gelmedi`);break;}
+  if(!await page.eval("!!document.querySelector('dialog[open].journey-outcome .result-continue')")){fail('Y3',`bölüm ${lv}: sonuç ekranı gelmedi`);break;}
   const sayac=await counter();if(sayac!==String(lv*YILDIZ))fail('M4',`bölüm ${lv} sonucunda sayaç "${sayac}", beklenen toplam ${lv*YILDIZ}`);
   if(!new RegExp(`(^| / )${lv}/${DUNYA}( / |$)`).test(sonuc))fail('Y4',`bölüm ${lv}: parça sayacı ${lv}/${DUNYA} değil`);
   if(/açıldı\./i.test(sonuc.split(' / ').slice(0,4).join(' / ')))fail('M14',`bölüm ${lv}: alt başlık "… açıldı." albüm ilerlemesinin yerini alıyor`);

@@ -113,28 +113,6 @@ dialog.kt-small{margin:auto}
   & i{width:6px;height:6px}
   & i[data-earned=true]{background:var(--gold)}
 }
-.kt-board-finish{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.78);border-radius:inherit;pointer-events:none;z-index:8;animation:kt-board-win 800ms both}
-.kt-finish-medals {text-align:center;transform:rotate(-4deg);
-  & b{display:block;font:900 52px/1 var(--font);letter-spacing:.02em;color:white;-webkit-text-stroke:3px #4a22c8;paint-order:stroke fill;text-shadow:0 6px var(--ui-deep),0 12px 30px rgba(42,27,110,.5)}
-  &>span{display:flex;justify-content:center;gap:8px;margin-top:12px}
-  & i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);box-shadow:0 0 0 3px white,0 6px 14px rgba(0,0,0,.3)}
-  & i:nth-child(2){width:52px;height:52px;position:relative;top:-6px}
-  & i svg{position:static;width:22px;height:22px;stroke:currentColor;fill:none}
-  & i:nth-child(2) svg{width:28px;height:28px}
-  & i[data-earned=true]{background:linear-gradient(#ffdd73,var(--gold-dark));color:white;animation:kt-star-appear 200ms backwards}
-  & i[data-earned=true] svg{fill:currentColor}
-  & i:nth-child(2){animation-delay:120ms}
-  & i:nth-child(3){animation-delay:240ms}
-}
-@keyframes kt-board-win{
-0%{opacity:0}
-15%,85%{opacity:1}
-100%{opacity:0}}
-@keyframes kt-star-appear{
-from{opacity:0;transform:scale(.78)}}
-@media(prefers-reduced-motion:reduce){
-.kt-board-finish,.kt-finish-medals i[data-earned=true]{animation:none}}
-[data-reduce-motion=true] .kt-board-finish,[data-reduce-motion=true] .kt-finish-medals i[data-earned=true]{animation:none}
 .kt-gold-total{display:flex;align-items:center;justify-content:center;margin:6px 0 20px;font:var(--t-display);color:var(--gold-ink)}
 .kt-gold-total svg{color:var(--gold);width:44px;height:44px;stroke:var(--gold-dark)}
 .kt-danger-zone{padding:14px;border:2px solid #e4adba;border-radius:var(--r-m);background:var(--danger-tint);margin-top:16px}

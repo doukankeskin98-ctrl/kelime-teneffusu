@@ -22,7 +22,9 @@ test('chapter 5 removes twenty filler cells; saves, reverse finds, turns and fli
   assert.equal(match(displayed,a,b)?.id,target.id);
   assert.deepEqual({id:target.id,a:p.fromView(viewCell(a,p.shape,turned)),b:p.fromView(viewCell(b,p.shape,turned))},original);
   const flight=wordFlightPlan(p.board,stroke,target,turned,{left:0,top:0,width:320,height:400},{left:0,top:0},{left:0,top:0,width:100,height:44})!;
-  assert.equal(flight.letters.map(l=>displayed.grid.flat()[l.viewIndex]).join(''),target.text);
+  assert.equal(flight.text,target.text);
+  assert.equal(flight.x,(a[1]+b[1]+1)*320/(2*p.shape.columns));
+  assert.equal(flight.y,(a[0]+b[0]+1)*400/(2*p.shape.rows));
  }
  assert.equal(JSON.stringify(source),before);
 });

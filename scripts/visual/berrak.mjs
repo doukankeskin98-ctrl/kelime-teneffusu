@@ -147,7 +147,7 @@ async function recordPlayMoments(width){
  await record('02-iki-kelime',async()=>{
   for(let i=1;i<=2;i++){
    await draw(fixture.words[i],async step=>{
-    if(step===0&&i===2&&!baseline)assert(await page.evaluate("!!document.querySelector('.word-flight-glyph')"),'previous flight still visible');
+    if(step===0&&i===2&&!baseline)assert(await page.evaluate("!!document.querySelector('.word-flight-tile')"),'previous flight still visible');
     if(step===5){
      const colors=await page.evaluate(`(()=>{
       const cell=document.querySelector('.letter-selected'),line=document.querySelector('.active-selection line:last-child');
@@ -185,7 +185,7 @@ async function recordPlayMoments(width){
    if(!baseline){
     assert.equal(result.lights>0,!reduced,'light reaches a newly earned piece');
     assert.equal(result.confetti,number===6&&!reduced,'special celebration for world finale');
-    assert.equal(result.stars,reduced?undefined:'+3');
+    assert.equal(result.stars,undefined,'the increment stays inside the counter');
     assert.equal(Number(result.total),Object.values(f.seed.saves).reduce((sum,save)=>sum+save.stars,3));
     assert(result.dialogMs>=0&&result.dialogMs<=2600,JSON.stringify(result));
    }
@@ -239,7 +239,7 @@ async function verifyChapterTransitions(width){
    assert.match(welcome,/Anadolu Patikası/i);if(!baseline)assert.match(welcome,/Yeni dünya!/iu);
    await shot(width,'chapter-7-arrival');
   }else{
-   if(!baseline)assert.equal(await page.evaluate("document.querySelector('dialog[open] h2').textContent"),'Tebrikler!');
+   if(!baseline)assert.ok(await page.evaluate("!!document.querySelector('dialog[open].journey-outcome .result-continue')"));
    assert.match(await page.evaluate("document.querySelector('.result-unlock-notice').textContent"),/açıldı/);
    assert.equal(await page.evaluate("document.querySelector('.result-continue').textContent"),'Bölüm '+(number+1));
   }

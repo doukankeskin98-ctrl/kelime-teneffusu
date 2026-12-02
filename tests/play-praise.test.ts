@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {it} from 'node:test';
-import {playPraiseLedger,PRAISE_WINDOW_MS} from '../lib/game/play-praise.ts';
+import {chapterPraise,playPraiseLedger,PRAISE_WINDOW_MS} from '../lib/game/play-praise.ts';
 import type {Stroke} from '../lib/game/engine.ts';
 const stroke=(i:number):Stroke=>({id:String(i),a:[i,0],b:[i,3]});
 function round(){const l=playPraiseLedger(),strokes:Stroke[]=[];return {l,strokes,accept(i:number,time:number){const s=stroke(i);l.attempt(s.a,s.b,time,true);strokes.push(s);return l.confirm(strokes,time,12);}};}
@@ -33,4 +33,10 @@ it('hint, wrong selection and terminal acceptance leave score/progress untouched
  const r=round();r.accept(0,0);r.l.assist([1,0]);assert.equal(r.accept(1,1000),null);assert.equal(r.accept(2,2000),null);assert.equal(r.accept(3,3000),'Çok iyi!');
  const wrong=round();wrong.accept(0,0);wrong.l.attempt([0,0],[1,2],1000,false);assert.equal(wrong.accept(1,2000),null);
  const end=round();end.accept(0,0);const b=stroke(1);end.l.attempt(b.a,b.b,100,true);const saved=[stroke(0),b],before=JSON.stringify(saved);assert.equal(end.l.confirm(saved,100,12,true,true),null);assert.equal(JSON.stringify(saved),before);
+});
+
+it('selects five existing chapter praises by saved stars and seconds per target',()=>{
+ const labels=[chapterPraise(3,60,6),chapterPraise(3,61,6),chapterPraise(2,40,4),chapterPraise(2,41,4),chapterPraise(1,2,4)];
+ assert.deepEqual(labels,['Müthiş!','Harika!','Çok iyi!','Tebrikler!','Keşfi tamamladın']);
+ assert.equal(chapterPraise(1,90,4),labels[4]);
 });

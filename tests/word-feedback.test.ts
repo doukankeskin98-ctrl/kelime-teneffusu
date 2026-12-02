@@ -5,7 +5,7 @@ const {wordFeedbackLedger,wordFlightPlan,WORD_FLIGHT_MS,WORD_RESULT_DELAY_MS}=fe
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {viewCell} from '../lib/game/board-view.ts';
+import * as colors from '../lib/game/stroke-color.ts';
 
 describe('confirmed word feedback ledger',()=>{
  it('starts a local match immediately, silently reconciles ACK and allows retry after withdrawal',()=>{
@@ -48,11 +48,11 @@ function harness(initial:string[]=[],measured=false,labelText='KALE',bonus=false
  const win=Object.assign(new EventTarget(),{matchMedia:()=>motion});
  const hooks={useLayoutEffect:(fn:()=>any,deps:any[])=>hooks.useEffect(fn,deps),useRef(value:any){return slots[cursor++]??={current:value};},useEffect(fn:()=>any,deps:any[]){const i=cursor++,slot=slots[i];if(!slot||deps.some((d,j)=>!Object.is(d,slot.deps[j]))){slots[i]={deps,cleanup:slot?.cleanup};effects.push(()=>{slots[i].cleanup?.();slots[i].cleanup=fn();});}}};
  const exports:any={};
- vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordFeedback.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>name==='react'?hooks:name==='@/lib/game/word-feedback'?feedback:name==='@/lib/game/board-view'?{viewCell}:name==='@/lib/platform/runtime'?{gameIsActive:()=>active}:name==='@/lib/game/haptics'?{playHaptic:(cue:string,enabled:boolean)=>{if(enabled)haptics.push(cue);}}:name==='./PlayPreferences'?{usePlayHapticsEnabled:()=>hapticsEnabled}:{},window:win,document:doc,getComputedStyle:(el:any)=>({fontSize:el===label?'14px':'38px',fontFamily:'Nunito Sans',fontWeight:'800',color:'#173e36'}),setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
+ vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordFeedback.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>name==='react'?hooks:name==='@/lib/game/word-feedback'?feedback:name==='@/lib/game/stroke-color'?colors:name==='@/lib/platform/runtime'?{gameIsActive:()=>active}:name==='@/lib/game/haptics'?{playHaptic:(cue:string,enabled:boolean)=>{if(enabled)haptics.push(cue);}}:name==='./PlayPreferences'?{usePlayHapticsEnabled:()=>hapticsEnabled}:{},window:win,document:doc,getComputedStyle:(el:any)=>({fontSize:el===label?'14px':'38px',fontFamily:'Nunito Sans',fontWeight:'800',color:'#173e36'}),setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
  const stroke=(id:string)=>({id,a:[0,0],b:[0,3]});
  const props:any={root:{current:screen},scope:'A',board:{size:6,grid:Array.from({length:6},()=>[...'KALEXX']),targets:Array.from({length:8},(_,i)=>({id:String(i),group:0,text:'KALE',label:'KALE'}))},confirmed:initial.map(stroke),turned:false,paused:false};
  const render=(changes:any={})=>{Object.assign(props,changes);cursor=0;wrote=false;exports.WordFeedback(props);while(effects.length)effects.shift()!();};render();
- return {render,destination,sink,haptics,setHaptics(enabled:boolean){hapticsEnabled=enabled;render();},get glyphs(){return [...sparks].flatMap(s=>s.children);},get reads(){return reads;},get readsAfterWrite(){return readsAfterWrite;},confirm:(ids:string[])=>render({confirmed:ids.map(stroke)}),get sparks(){return sparks.size;},get labels(){return [...sparks].map(s=>s.textContent);},get timers(){return timers.size;},animations,props,reduced(value:boolean){reduced=value;motion.dispatchEvent(new Event('change'));},hide(){doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));},show(){doc.hidden=false;},blur(){win.dispatchEvent(new Event('blur'));},pause(){active=false;render({paused:true});},expire(){for(const fn of [...timers.values()])fn();},close(){for(const slot of slots)slot.cleanup?.();}};
+ return {render,destination,sink,haptics,setHaptics(enabled:boolean){hapticsEnabled=enabled;render();},get tiles(){return [...sparks];},get reads(){return reads;},get readsAfterWrite(){return readsAfterWrite;},confirm:(ids:string[])=>render({confirmed:ids.map(stroke)}),get sparks(){return sparks.size;},get labels(){return [...sparks].map(s=>s.textContent);},get timers(){return timers.size;},animations,props,reduced(value:boolean){reduced=value;motion.dispatchEvent(new Event('change'));},hide(){doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));},show(){doc.hidden=false;},blur(){win.dispatchEvent(new Event('blur'));},pause(){active=false;render({paused:true});},expire(){for(const fn of [...timers.values()])fn();},close(){for(const slot of slots)slot.cleanup?.();}};
 }
 describe('actual decorative effect lifecycle',()=>{
  it('flies a local match while authoritative state is empty and keeps the same flight on ACK',()=>{
@@ -81,50 +81,44 @@ it('does no geometry work for repeated confirmed state and batches all fresh geo
  const h=harness(['0']);try{assert.equal(h.reads,0);h.confirm(['0']);assert.equal(h.reads,0);h.confirm(['0','1','2','3']);assert.equal(h.sparks,3);assert.equal(h.reads,3);assert.equal(h.readsAfterWrite,0);const reads=h.reads;for(let i=0;i<50;i++)h.confirm(['0','1','2','3']);assert.equal(h.reads,reads);}finally{h.close();}
 });
 
-describe('letter flight geometry',()=>{
+describe('word tile geometry',()=>{
  const rect={left:20,top:200,width:300,height:300},root={left:10,top:20},dest={left:80,top:80,width:100,height:32};
  const target={id:'0',group:0,text:'KALE',label:'KALE'};
- it('starts each glyph at its own cell, including reverse and turned selections',()=>{
+ it('starts at the stroke midpoint, including reverse and turned selections',()=>{
   const board={size:6,grid:[[...'KALEXX'],...Array.from({length:5},()=>[...'XXXXXX'])]};
   for(const turned of [false,true])for(const reverse of [false,true]){
    const a:[number,number]=reverse?[0,3]:[0,0],b:[number,number]=reverse?[0,0]:[0,3];
    const plan=wordFlightPlan(board,{id:'0',a,b},target,turned,rect,root,dest)!;
-   assert.equal(plan.letters.map(l=>l.text).join(''),'KALE');
-   assert.deepEqual(plan.letters.map(l=>[l.x,l.y]),turned?[[285,455],[235,455],[185,455],[135,455]]:[[35,205],[85,205],[135,205],[185,205]]);
-   assert(plan.letters.every(l=>l.ty===76));assert(plan.letters.every(l=>l.tx>=70&&l.tx<=170));
+   assert.deepEqual(plan,{text:'KALE',x:turned?210:110,y:turned?455:205,tx:120,ty:76});
   }
  });
- it('keeps diagonal sources diagonal and never invents letters for a mismatching path',()=>{
+ it('rejects mismatching paths and locates diagonal strokes',()=>{
   const grid=Array.from({length:6},()=>[...'XXXXXX']);[...'KALE'].forEach((c,i)=>grid[i]![i]=c);
   const plan=wordFlightPlan({size:6,grid},{id:'0',a:[0,0],b:[3,3]},target,false,rect,root,dest)!;
-  assert.deepEqual(plan.letters.map(l=>[l.x,l.y]),[[35,205],[85,255],[135,305],[185,355]]);
+  assert.deepEqual([plan.x,plan.y],[110,280]);
   assert.equal(wordFlightPlan({size:6,grid},{id:'0',a:[0,0],b:[0,3]},target,false,rect,root,dest),null);
  });
- it('animates glyphs together and reaches the target before cleanup',()=>{
-  const h=harness();try{h.confirm(['0']);assert.equal(h.animations.length,5);
-   const letters=h.animations.slice(0,4);assert.deepEqual(letters.map(a=>a.options.delay),[0,12,24,36]);
-   for(const a of letters){assert.equal(a.options.duration,WORD_FLIGHT_MS);assert.equal(a.frames.at(-2).opacity,1);assert.equal(a.frames.at(-1).opacity,0);assert(a.options.duration+a.options.delay<WORD_RESULT_DELAY_MS);}
-   assert.equal(h.readsAfterWrite,0);h.expire();assert(h.animations.every(a=>a.cancelled));assert.equal(h.sparks,0);
+ it('animates one colored tile followed by one landing, without per-letter nodes',()=>{
+  const h=harness();try{
+   h.confirm(['0']);assert.equal(h.animations.length,2);
+   const tile=h.tiles[0],flight=h.animations[0];
+   assert.equal(tile.textContent,'KALE');assert.equal(tile.children.length,0);
+   assert.equal(tile.style.backgroundColor,'var(--word-0)');assert.equal(flight.options.duration,WORD_FLIGHT_MS);
+   assert.equal(flight.frames.at(-1).opacity,0);assert(flight.options.duration<WORD_RESULT_DELAY_MS);
+   assert.equal(h.animations[1].options.delay,WORD_FLIGHT_MS);assert.equal(h.readsAfterWrite,0);
+   h.expire();assert(h.animations.every(a=>a.cancelled));assert.equal(h.sparks,0);
   }finally{h.close();}
  });
 });
 
 it('holds target decoration until arrival and releases every overlapping owner on interruption',()=>{
- const h=harness();try{h.confirm(['0']);assert.equal(h.destination.dataset['wordArriving'],'true');h.confirm(['0','1']);h.animations[3].onfinish();assert.equal(h.destination.dataset['wordArriving'],'true');h.animations[8].onfinish();assert.equal(h.destination.dataset['wordArriving'],undefined);h.confirm(['0','1','2']);assert.equal(h.destination.dataset['wordArriving'],'true');h.hide();assert.equal(h.destination.dataset['wordArriving'],undefined);h.animations[13].onfinish();assert.equal(h.destination.dataset['wordArriving'],undefined);}finally{h.close();}
+ const h=harness();try{h.confirm(['0']);assert.equal(h.destination.dataset['wordArriving'],'true');h.confirm(['0','1']);h.animations[0].onfinish();assert.equal(h.destination.dataset['wordArriving'],'true');h.animations[2].onfinish();assert.equal(h.destination.dataset['wordArriving'],undefined);h.confirm(['0','1','2']);assert.equal(h.destination.dataset['wordArriving'],'true');h.hide();assert.equal(h.destination.dataset['wordArriving'],undefined);h.animations[4].onfinish();assert.equal(h.destination.dataset['wordArriving'],undefined);}finally{h.close();}
 });
-it('uses actual source font and measured unequal target glyph widths rather than a guessed midpoint',()=>{
- const h=harness([],true);try{h.confirm(['0']);assert.equal(h.glyphs[0].style.fontSize,'38px');assert.equal(h.glyphs[0].style.fontFamily,'Nunito Sans');assert.match(h.animations[0].frames.at(-1).transform,/translate\(26px,87px\)/);assert.match(h.animations[1].frames.at(-1).transform,/translate\(35.5px,87px\)/);assert.match(h.animations[0].frames[1].transform,/translate\(25px,161px\).*scale\(1.12\)/);assert.equal(h.animations[0].options.easing,'linear');assert.equal(h.readsAfterWrite,0);}finally{h.close();}
-});
-
-it('lands each glyph on a spaced display label while ignoring the non-grid space',()=>{
- const h=harness([],true,'KA LE');try{h.confirm(['0']);assert.equal(h.glyphs.length,4);assert.match(h.animations[2].frames.at(-1).transform,/translate\(54px,87px\)/);assert.match(h.animations[3].frames.at(-1).transform,/translate\(66.5px,87px\)/);assert.equal(h.readsAfterWrite,0);}finally{h.close();}
-});
-
 it('emits one landing haptic only when the final glyph arrives, not on cleanup or ACK',()=>{
- const h=harness();try{const p={id:'0',a:[0,0],b:[0,3]};h.render({preview:p});assert.deepEqual(h.haptics,[]);h.animations[3].onfinish();h.animations[3].onfinish();assert.deepEqual(h.haptics,['landing']);h.render({confirmed:[p],preview:null});h.expire();assert.deepEqual(h.haptics,['landing']);}finally{h.close();}
+ const h=harness();try{const p={id:'0',a:[0,0],b:[0,3]};h.render({preview:p});assert.deepEqual(h.haptics,[]);h.animations[0].onfinish();h.animations[0].onfinish();assert.deepEqual(h.haptics,['landing']);h.render({confirmed:[p],preview:null});h.expire();assert.deepEqual(h.haptics,['landing']);}finally{h.close();}
 });
 it('late or cancelled landings stay silent after settings, background, rotation, reduced motion or unmount',()=>{
- for(const cancel of ['disabled','hide','turn','reduced','expire','close'] as const){const h=harness();try{h.confirm(['0']);const finish=h.animations[3].onfinish;if(cancel==='disabled')h.setHaptics(false);if(cancel==='hide')h.hide();if(cancel==='turn')h.render({turned:true});if(cancel==='reduced')h.reduced(true);if(cancel==='expire')h.expire();if(cancel==='close')h.close();finish();assert.deepEqual(h.haptics,[],cancel);}finally{h.close();}}
+ for(const cancel of ['disabled','hide','turn','reduced','expire','close'] as const){const h=harness();try{h.confirm(['0']);const finish=h.animations[0].onfinish;if(cancel==='disabled')h.setHaptics(false);if(cancel==='hide')h.hide();if(cancel==='turn')h.render({turned:true});if(cancel==='reduced')h.reduced(true);if(cancel==='expire')h.expire();if(cancel==='close')h.close();finish();assert.deepEqual(h.haptics,[],cancel);}finally{h.close();}}
 });
 
 it('immediately cancels an in-flight confirmation when OS reduced motion changes, without replay or late haptics',()=>{
@@ -134,9 +128,8 @@ it('immediately cancels an in-flight confirmation when OS reduced motion changes
 it('bonus discoveries land in the separate sink, leaving the repeated target readable',()=>{
  const h=harness([],true,'KALE',true);try{
   h.confirm(['0']);assert.equal(h.sink.dataset['wordArriving'],'true');assert.equal(h.destination.dataset['wordArriving'],undefined);
-  const final=h.animations.slice(0,4).map(a=>a.frames.at(-1).transform);
-  assert(final.every(t=>/translate\(2\d\d(?:\.\d+)?px,87px\)/.test(t)),JSON.stringify(final));
-  h.confirm(['0','1']);h.animations[3].onfinish();assert.equal(h.sink.dataset['wordArriving'],'true');
-  h.hide();assert.equal(h.sink.dataset['wordArriving'],undefined);h.animations[8].onfinish();assert.deepEqual(h.haptics,['landing']);
+  assert.match(h.animations[0].frames.at(-1).transform,/translate\(221px,87px\)/);
+  h.confirm(['0','1']);h.animations[0].onfinish();assert.equal(h.sink.dataset['wordArriving'],'true');
+  h.hide();assert.equal(h.sink.dataset['wordArriving'],undefined);h.animations[2].onfinish();assert.deepEqual(h.haptics,['landing']);
  }finally{h.close();}
 });

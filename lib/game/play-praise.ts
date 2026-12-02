@@ -38,3 +38,11 @@ export function playPraiseLedger(initial:readonly Stroke[]=[]){
   },
  };
 }
+
+/** Presentation only. The saved star award depends on hints, never on speed. */
+export function chapterPraise(stars:number,seconds:number,targets:number){
+ const quick=seconds<=10*Math.max(1,targets);
+ if(stars>=3)return quick?words[2]:words[1];
+ if(stars===2)return quick?words[0]:'Tebrikler!';
+ return 'Keşfi tamamladın';
+}

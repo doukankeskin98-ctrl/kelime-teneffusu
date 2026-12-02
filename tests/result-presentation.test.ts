@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {it} from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
-import {WORD_RESULT_DELAY_MS,RESULT_EXIT_MS,WORD_FLIGHT_MS,WORD_LANDING_MS,wordLetterDelay} from '../lib/game/word-feedback.ts';
+import {WORD_RESULT_DELAY_MS,RESULT_EXIT_MS,WORD_FLIGHT_MS,WORD_LANDING_MS} from '../lib/game/word-feedback.ts';
 function harness(){
  let index=0,dirty=true,done=false,scope='one',active=true,now=0,id=0;
  type Result={ready:boolean;departing:boolean;isPending:()=>boolean;wasPrepared:()=>boolean;prepare:(flight?:boolean)=>void;skip:()=>void};
@@ -22,8 +22,8 @@ function harness(){
  const paint=()=>{for(let n=0;dirty&&n<20;n++){dirty=false;index=0;result=exports.useResultPresentation(done,scope);while(effects.length)effects.shift()!();}return result;};paint();
  return{get result(){return result;},set(d:boolean,s=scope){done=d;scope=s;dirty=true;paint();},prepare(flight=true){result.prepare(flight);paint();},skip(){result.skip();paint();},advance(ms:number){const until=now+ms;while(true){const next=[...timers].filter(([,t])=>t.at<=until).sort((a,b)=>a[1].at-b[1].at)[0];if(!next)break;now=next[1].at;timers.delete(next[0]);next[1].fn();paint();}now=until;},nativeHide(){active=false;document.dispatchEvent(new Event('visibilitychange'));paint();},pageHide(){window.dispatchEvent(new Event('pagehide'));paint();},reduce(){motion.matches=true;motion.dispatchEvent(new Event('change'));paint();},close(){for(const s of slots)s.clean?.();},timers};
 }
-it('last glyph and landing finish before withdrawal; durable completion does not depend on presentation',()=>{
- assert(WORD_RESULT_DELAY_MS>=WORD_FLIGHT_MS+wordLetterDelay(15)+WORD_LANDING_MS);
+it('word tile and landing finish before withdrawal; durable completion does not depend on presentation',()=>{
+ assert(WORD_RESULT_DELAY_MS>=WORD_FLIGHT_MS+WORD_LANDING_MS);
  const h=harness();h.prepare();h.set(true);assert(!h.result.ready);assert(!h.result.departing);
  h.advance(WORD_RESULT_DELAY_MS-1);assert(!h.result.departing);h.advance(1);assert(h.result.departing);assert(!h.result.ready);
  h.advance(RESULT_EXIT_MS);assert(h.result.ready);assert(!h.result.departing);assert.equal(h.timers.size,0);h.close();
