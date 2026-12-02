@@ -22,13 +22,13 @@ export function SupportReport({onBack}:{onBack?:()=>void}){
  };
  return <div className="support-report grid min-w-0 gap-3">{onBack&&<button className="text-button text-start" onClick={onBack}><ArrowLeft size={18}/>Ayarlara dön</button>}
   <p>Hangi bölümde, ne yaparken sorun yaşadığını yazabilirsin.</p>
-  <p className="text-sm">Sorun raporunu kopyalayıp paylaşabilirsin.</p>
+  <p>Sorun raporunu kopyalayıp paylaşabilirsin.</p>
   <fieldset className="support-kinds"><legend>Sorun türü</legend>{ISSUE_KINDS.map((item,i)=><button type="button" key={item} ref={i===0?category:undefined} aria-pressed={kind===item} onClick={()=>{setKind(item);setStatus('');}}>{item}</button>)}</fieldset>
   <label htmlFor="support-detail">Ne oldu?</label><textarea className="w-full" id="support-detail" value={detail} maxLength={1200} rows={4} placeholder="Örneğin: 15. bölümde çapraz kelimenin son harfine geldiğimde seçim tamamlanmadı." onChange={e=>{setDetail(e.target.value);setStatus('');}} aria-describedby="support-detail-note"/>
   <small id="support-detail-note">En az 10 karakter. Parola veya kişisel bilgi yazma.</small>
   <Group><Toggle icon={<Info/>} title="Sürüm ve platform bilgisini ekle" note={version+' · '+platform} checked={technical} onChange={value=>{setTechnical(value);setStatus('');}}/></Group>
   <button className="button primary full" disabled={busy||detail.trim().length<10} onClick={()=>void copy()}><Copy size={19}/>{busy?'Kopyalanıyor…':'Raporu kopyala'}</button>
-  <p className="min-h-5 text-sm" role="status">{status}</p>
+  <p className="min-h-5" role="status">{status}</p>
   <button className="text-button support-preview-toggle" aria-expanded={showPreview} aria-controls="support-preview-panel" onClick={()=>setShowPreview(!showPreview)}>Rapor metnini {showPreview?'gizle':'gör'}</button><div id="support-preview-panel" hidden={!showPreview}><label htmlFor="support-preview" className="sr-only">Rapor metni</label><textarea className="w-full" ref={preview} id="support-preview" value={draft} readOnly rows={7}/></div>
  </div>;
 }
