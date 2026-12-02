@@ -43,7 +43,9 @@ jobs:
             pid=$!
             trap 'kill "$pid" 2>/dev/null || true' EXIT
             curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5385/ -o /dev/null
-            URL=http://127.0.0.1:5385/ OUT="captures/$state/windows/$VIEWS" node scripts/visual/butunluk-kapisi.mjs
+            # Each revision must pass its own screen assertions. The before
+            # revision can exhibit the defect that the candidate now rejects.
+            URL=http://127.0.0.1:5385/ OUT="captures/$state/windows/$VIEWS" node "$src/scripts/visual/butunluk-kapisi.mjs"
             kill "$pid"; wait "$pid" || true; trap - EXIT
             node scripts/visual/outcome-catalogue.mjs "$src" "captures/$state/outcomes"
           done
