@@ -1,4 +1,3 @@
-/* Screen bodies share the window kit's gutters, contrast and controls. */
 .daily-studio-copy,.challenge-create-copy {display:grid;gap:12px;padding:16px}
 .challenge-create-card>.scene-art {display:block;width:100%;height:88px;object-fit:cover;object-position:center 42%}
 .account-settings,.quest-collection,.release-stamp,.quick-entry,.privacy-copy,.riddle-shelf {padding:14px}
@@ -8,12 +7,13 @@
 .chapter-lock-note,.search-box,.friend-code-form,.arena-ready-buttons,.sprint-footer,.sprint-best,.weekly-pips,
 .standings-personal,.victory-stars,.victory-record,.story-result-stars,.story-result-stats,.release-stamp {display:flex;align-items:center;gap:8px}
 .world-welcome {min-height:100dvh;padding-block:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
+.world-welcome,.arena-result {--btn-h:44px}
+.world-welcome small,.arena-result small,.countdown-overlay small {color:inherit}
 .world-welcome-art {position:fixed;inset:0;z-index:-1;background:#261e3e}
 .world-welcome-art img,.story-result-art img {width:100%;height:100%;object-fit:cover}
 .world-welcome-art>div {position:absolute;inset:0;background:linear-gradient(#1d163c99,transparent 45%,#19172bcc)}
 .world-welcome-copy {padding-top:8svh;text-shadow:0 2px 4px #17132c}
 .world-welcome-dock {margin-top:24px}
-.world-welcome-dock .text-button {color:white}
 .atlas-adventure {position:relative;height:clamp(320px,62svh,490px);isolation:isolate;overflow:hidden}
 .achievement-modal .modal-content,.celebration-outcome .modal-content {overscroll-behavior:contain}
 .arena-result .modal-content,.victory-keepsake,.victory-mastery,.victory-stats,.story-result,.challenge-code {text-align:center}
