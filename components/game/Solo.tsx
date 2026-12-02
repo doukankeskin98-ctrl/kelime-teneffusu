@@ -1,4 +1,5 @@
 'use client';
+import {Button} from '../ui/GameUI';
 import {RULES_COPY} from '@/lib/game/rules-copy';
 import {DailyRankingJoin} from './DailyRankingJoin';
 import {DailyReminder} from './DailyReminder';
@@ -287,8 +288,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   })}</div>
  </Modal>}
  {mechanic&&<MechanicGuide kind={mechanic} onClose={closeMechanic}/>}
- {help&&(story?<Modal className="game-library-sheet help-sheet" title="Kelimelerle bir hikâye" onClose={()=>setHelp(false)}><p>Her adımda tek bir kelime arıyorsun. İpucunu çöz, cevabın ilk harfinden son harfine kaydır veya iki ucuna dokun. Yatay, dikey, çapraz ve ters yönleri dene.</p><p>Bulduğun kelime sahneyi değiştirir ve sıradaki ipucunu açar. Yanlış seçim ceza getirmez. İpucu ilk harfi gösterir; en fazla üç kez kullanabilirsin. İlerlemen kaydedilir, dilediğinde ara verebilirsin.</p><p>İpuçsuz 3, bir ipucuyla 2, iki veya üç ipucuyla 1 yıldız kazanırsın. Süre yıldızları etkilemez.</p><button className="button primary full" onClick={()=>setHelp(false)}>Hikâyeye dön</button></Modal>:journey?.clues?<Modal className="game-library-sheet help-sheet" title="İpucu avı" onClose={()=>setHelp(false)}><p>Her kısa tanım bir kelimeyi anlatır. Yanındaki sayı harf sayısını gösterir. Cevabı tahtada yatay, dikey, çapraz veya tersten bul.</p><p>Bulduğunda tanımın yerinde kelimen görünür. Zorlanırsan İpucu düğmesi ilk harfi gösterir. Süre baskısı yok.</p><button className="button primary full" onClick={()=>setHelp(false)}>Oyuna dön</button></Modal>:<><Help daily={!!daily} onClose={()=>setHelp(false)}/></>)}
- {exit&&<Modal className="game-library-sheet help-sheet" title="Oyundan çıkılsın mı?" onClose={()=>setExit(false)}><p>Günlük yarış süren ara verdiğinde de devam eder. Bu sekmede bekleyen bir işlemin varsa yeniden açılışta önce kontrol edilir.</p><div className="button-row"><button className="button secondary" onClick={()=>setExit(false)}>Oyuna dön</button><button className="button primary" onClick={onHome??onBack}>Ana sayfaya dön</button></div></Modal>}
+ {help&&(story?<Modal className="game-library-sheet text-start" title="Kelimelerle bir hikâye" onClose={()=>setHelp(false)}><p>Her adımda tek bir kelime arıyorsun. İpucunu çöz, cevabın ilk harfinden son harfine kaydır veya iki ucuna dokun. Yatay, dikey, çapraz ve ters yönleri dene.</p><p>Bulduğun kelime sahneyi değiştirir ve sıradaki ipucunu açar. Yanlış seçim ceza getirmez. İpucu ilk harfi gösterir; en fazla üç kez kullanabilirsin. İlerlemen kaydedilir, dilediğinde ara verebilirsin.</p><p>İpuçsuz 3, bir ipucuyla 2, iki veya üç ipucuyla 1 yıldız kazanırsın. Süre yıldızları etkilemez.</p><button className="button primary full" onClick={()=>setHelp(false)}>Hikâyeye dön</button></Modal>:journey?.clues?<Modal className="game-library-sheet text-start" title="İpucu avı" onClose={()=>setHelp(false)}><p>Her kısa tanım bir kelimeyi anlatır. Yanındaki sayı harf sayısını gösterir. Cevabı tahtada yatay, dikey, çapraz veya tersten bul.</p><p>Bulduğunda tanımın yerinde kelimen görünür. Zorlanırsan İpucu düğmesi ilk harfi gösterir. Süre baskısı yok.</p><button className="button primary full" onClick={()=>setHelp(false)}>Oyuna dön</button></Modal>:<><Help daily={!!daily} onClose={()=>setHelp(false)}/></>)}
+ {exit&&<Modal className="game-library-sheet text-start" title="Oyundan çıkılsın mı?" onClose={()=>setExit(false)}><p>Günlük yarış süren ara verdiğinde de devam eder. Bu sekmede bekleyen bir işlemin varsa yeniden açılışta önce kontrol edilir.</p><div className="button-row"><button className="button secondary" onClick={()=>setExit(false)}>Oyuna dön</button><button className="button primary" onClick={onHome??onBack}>Ana sayfaya dön</button></div></Modal>}
  {completed&&resultReady&&!review&&!help&&!exit&&<Modal
   scene={story?.scene??sceneForJourney(journey?.id,config.themeId)}
   className={'achievement-modal celebration-outcome scene-result berrak-result'+(reviewMilestone&&result.animateReward?' milestone-outcome':' ordinary-outcome')+(main?' journey-outcome':story?' story-outcome':'')+(bonusWorld?' has-bonus-choice':'')}
@@ -298,7 +299,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   onClose={onHome??(main?onBack:()=>setReview(true))}
   footer={<>
    <button className="button primary full result-continue" aria-label={!bonusWorld&&nextNumber&&nextJourney?`${continueLabel} · ${worldChapter(nextJourney.id,nextJourney.revision)?.topic??nextJourney.title}`:undefined} onClick={bonusWorld?startBonus:daily?onBack:next}>{continueLabel}</button>
-   {bonusWorld&&<button className="text-button result-bonus" onClick={next}>Bonusu geç, {nextJourney?'yolculuğa devam et':'yolculuğa dön'}</button>}
+   {bonusWorld&&<Button kind="secondary" className="result-bonus" onClick={next}>Bonusu geç, {nextJourney?'yolculuğa devam et':'yolculuğa dön'}</Button>}
    <div className="result-shortcuts">
     {!daily&&!config.tutorial&&<button type="button" aria-label="Bir daha oyna" onClick={()=>onNext({...config,arrivalWorld:undefined,practice:true})}><RefreshCw aria-hidden="true"/><small>Tekrar</small></button>}
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
@@ -308,7 +309,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 
-  {story?null:main?(nextJourney?null:<p className="journey-next-note">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar Günlük, Arena ve arşiv açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
+  {story?null:main?(nextJourney?null:<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar Günlük, Arena ve arşiv açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
   {journey&&!story&&!main&&!riddle&&nextJourney&&<button className="text-button full" onClick={onMap}>Haritayı ve ödülleri gör <Compass size={15}/></button>}</Modal>}
  </>;
 }

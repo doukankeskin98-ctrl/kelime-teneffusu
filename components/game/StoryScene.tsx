@@ -4,7 +4,7 @@ import {paint} from '../ui/art-palette';
 import {useId,type ReactNode} from 'react';
 import type {StorySceneKind} from '@/lib/game/story-content';
 
-function Detail({show,children}:{show:boolean;children:ReactNode}){return <g className={'story-detail '+(show?'is-revealed':'is-waiting')}>{children}</g>;}
+function Detail({show,children}:{show:boolean;children:ReactNode}){return <g className={'motion-safe:transition-opacity '+(show?'opacity-100':'opacity-0')}>{children}</g>;}
 /** Original vector scenes: no image download and no independent reward state. */
 export function StoryScene({kind,stage=0,preview=false}:{kind:StorySceneKind;stage?:number;preview?:boolean}){
  const id=useId().replace(/:/g,''),n=preview?5:stage,night=kind==='observatory',warm=kind==='bakery'||kind==='courtyard';

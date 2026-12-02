@@ -1,4 +1,5 @@
 'use client';
+import {Button} from '../ui/GameUI';
 import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {Grid3X3,Play,RefreshCw,Settings,Sparkles} from 'lucide-react';
 import {presentationBoard} from '@/lib/game/journey-presentation';
@@ -59,7 +60,7 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
     <button className="button primary stage-play" onClick={resume}>
      <Play aria-hidden="true" size={20}/>{save.elapsed>0?'Bonusa devam et':'Bonusu başlat'}
     </button>
-    <button className="text-button" onClick={onContinue}>Bonusu geç, yolculuğa devam et</button>
+    <Button kind="secondary" onClick={onContinue}>Bonusu geç, yolculuğa devam et</Button>
    </div>
   </div>
  );

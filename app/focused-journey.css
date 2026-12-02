@@ -28,12 +28,8 @@
   &>.target-space{width:.35em}
   &>.masked-letter{font-size:1em;font-weight:800}
   &>[data-target-letter]{position:relative}
-  &>[data-target-letter]::after{content:'';position:absolute;left:0;right:0;top:55%;height:2px;background:currentColor;opacity:0;pointer-events:none}
 }
-.word-tag.found:has(.target-letters),.word-tag.found:has(.target-letters)>div,.word-tag .part-found:has(.target-letters),.clue-slot.found>button{text-decoration:none}
 .word-tag.found [data-word-label],.word-tag .part-found{color:var(--berrak-ink-done,#68717e)}
-.word-tag.found [data-target-letter]::after,.part-found [data-target-letter]::after{opacity:1}
-.word-tag[data-word-arriving=true] [data-target-letter]::after{opacity:0}
 .word-tag[data-word-arriving=true] [data-word-label]{color:var(--berrak-ink,#14233a)}
 .scenic-play {
   & .target-rack [data-word-label]{line-height:21px}
@@ -41,7 +37,7 @@
   & .clue-slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px}
   & .clue-slot>button{min-height:44px;padding:3px 1px}
   & .clue-slot>button>.clue-word{display:block;height:auto;font-size:17px;line-height:22px;font-weight:800;max-width:100%}
-  & .clue-slot.found>button{text-decoration:line-through;text-decoration-thickness:2px}
+  & .clue-slot.found>button{opacity:.82}
   & .active-clue{height:56px;padding:6px 3px}
   & .active-clue>strong{font-size:15px;line-height:21px;font-weight:600}
 }

@@ -39,7 +39,7 @@ export function AppearanceSettings({progress,onChange,comfort,onComfort}:Appeara
    <div className="palette-options">{palettes.map(p=>{
     const unlocked=p.id==='classic'||(p.id==='ocean'?completed>=3:progress.mysteries.length>=2);
     return <button type="button" key={p.id} disabled={!unlocked} aria-pressed={progress.palette===p.id} onClick={()=>onChange({palette:p.id})}>
-     <span className="palette-swatches" data-palette-choice={p.id} aria-hidden="true"><i/><i/><i/></span>
+     <span className="palette-swatches flex items-center justify-center gap-1 [&>i]:size-2 [&>i]:rounded-full" data-palette-choice={p.id} aria-hidden="true"><i/><i/><i/></span>
      <b>{p.name}</b><small>{unlocked?(progress.palette===p.id&&<Check size={18} aria-hidden="true"/>):<><LockKeyhole size={12}/>{p.note}</>}</small>
     </button>;
    })}</div>

@@ -103,7 +103,7 @@ dialog.kt-small{margin:auto}
 .kt-guide-copy p,.guide-window p{font:var(--t-body);color:var(--ink-2)}
 .kt-guide-actions{grid-template-columns:1fr 1.6fr}
 .kt-postcard,.kt-world-progress{position:absolute;color:white;background:var(--plate);border-radius:14px;display:flex;align-items:center;gap:8px;pointer-events:none;box-sizing:border-box;font:var(--t-caption)}
-.kt-postcard{bottom:3.5%;left:6%;right:6%;padding:9px 12px;display:grid;grid-template-columns:auto 1fr auto}
+.kt-postcard{--line:#100c248c;bottom:3.5%;left:6%;right:6%;padding:9px 12px;display:grid;grid-template-columns:auto 1fr auto}
 .kt-postcard svg{grid-row:span 2;color:var(--gold)}
 .kt-postcard progress{grid-column:2 / -1}
 .kt-day-count{position:absolute;top:-7px;right:-10px;border-radius:14px;background:var(--gold);color:var(--gold-ink);padding:3px 6px;font:var(--t-caption)}

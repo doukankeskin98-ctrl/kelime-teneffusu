@@ -196,13 +196,6 @@
 }
 html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-selected {transform:none}
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-reduce-motion=true]) .word-tag[data-word-landing=true] [data-target-letter]::after {
-    animation:word-line-settle 190ms ease-out both;
-  }
-  @keyframes word-line-settle {
-    from {background:#7445ee;transform:scaleY(1.65)}
-    to {background:currentColor;transform:scaleY(1)}
-  }
   html:not([data-reduce-motion=true]) .chapter-play[data-finishing] .finish-letter {
     animation:finish-letter-wave 240ms var(--wave-delay,0ms) ease-out both;
   }

@@ -29,14 +29,14 @@ export function JourneyResult({before,after,rewards,save,best,reward,animateRewa
      <svg className="result-world-pieces" viewBox="0 0 200 200" aria-hidden="true">{after.state.earned.map((earned,i)=><circle key={i} cx="100" cy="100" r="93" pathLength="360" strokeDasharray="51 309" transform={`rotate(${i*60-86} 100 100)`} className={'world-piece'+(earned?' earned':'')+(newPiece&&i===after.position?' just-earned':'')}/>)}</svg>
      <span className="result-world-count" aria-hidden="true">{after.state.pieces}/6</span>
     </span>
-    <span className="result-world-caption"><b>{after.piece}</b>{newPiece&&<small>Albümüne eklendi</small>}{openedWorld&&<small className="result-unlock-notice">Yeni dünya açıldı: {openedWorld.title} · Yolculuğum’da</small>}</span>
+    <span className="result-world-caption"><b>{after.piece}</b>{newPiece&&<small>Albümüne eklendi</small>}{openedWorld&&<small className="result-unlock-notice">Sıradaki dünyanın yolu açıldı</small>}</span>
    </summary>
    <div className="result-record">
     {chapter&&<p>Bölüm {chapter.number} tamamlandı</p>}
     {!newPiece&&<p>Albümündeki parça · {after.piece}</p>}
     <p>{timeLabel(save.elapsed)} · {save.hints} ipucu</p>
     <p>Albüm: {before?.state.pieces??after.state.pieces}/6 → {after.state.pieces}/6 parça</p>
-    {unlocks.map(r=><p key={r.id}>{r.kind==='world'?'Yeni dünya':r.kind==='bonus'?'Final bölümü açıldı':'Albüm'} · {r.title}</p>)}
+    {unlocks.map(r=><p key={r.id}>{r.kind==='world'?'Sıradaki dünya':r.kind==='bonus'?'Final bölümü açıldı':'Albüm'} · {r.title}</p>)}
     {reward}<p>{mastery.label}. {mastery.rule}</p>
     {best?.complete&&<p>Önceki en iyi turun · {best.stars} yıldız · {timeLabel(best.elapsed)}</p>}
    </div>

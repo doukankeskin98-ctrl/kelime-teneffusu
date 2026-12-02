@@ -42,7 +42,7 @@ try{
    assert.equal(await page.evaluate(`document.querySelector('.selection-bubble').getClientRects().length`),0,'completed word clears the preview');
   }
   if(!before&&width===375){
-   await seed(f.newWorld);for(const p of f.chapters[2].placements)await draw(f.chapters[2],p);await sleep(2300);const opened=await capture('new-world-result',width);assert.match(await page.evaluate(`document.querySelector('.result-unlock-notice')?.textContent`),/Anadolu Patikası açıldı/);assert.equal(opened.overflow,false);
+   await seed(f.newWorld);for(const p of f.chapters[2].placements)await draw(f.chapters[2],p);await sleep(2300);const opened=await capture('new-world-result',width);assert.match(await page.evaluate(`document.querySelector('.result-unlock-notice')?.textContent`),/^Sıradaki dünyanın yolu açıldı$/);assert.equal(opened.overflow,false);
    await click('Bir daha oyna');await sleep(500);for(const p of f.chapters[2].placements)await draw(f.chapters[2],p);await sleep(2300);const replay=await capture('replayed-result',width);assert(!await page.evaluate(`!!document.querySelector('.result-unlock-notice')`));assert.match(replay.text,/Yeniden keşfettin/);assert.equal(await page.evaluate(`document.querySelectorAll('.world-piece.just-earned').length`),0);
   }
   await seed(f.worlds);const sixth=await capture('sixth',width);assert.match(sixth.text,/Bölüm\s+6\b/iu);

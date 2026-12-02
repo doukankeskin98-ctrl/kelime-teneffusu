@@ -57,9 +57,7 @@
   & .berrak-orbit small {color:inherit}
   & .berrak-orbit circle:not(.earned) {stroke:var(--control-line)}
   & .kt-hero :is(b,small,i), & .stage-play :is(b,strong,span) {color:inherit}
-  & .berrak-profile {
-  isolation:isolate;
-}
+  & .berrak-profile {isolation:isolate}
   & .berrak-profile::before {
   content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
   background:conic-gradient(var(--berrak-gold) 0 var(--album-fill),#c6bba3 var(--album-fill) 100%);

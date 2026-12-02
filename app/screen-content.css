@@ -1,0 +1,67 @@
+/* Screen bodies share the window kit's gutters, contrast and controls. */
+.daily-studio-copy,.challenge-create-copy {display:grid;gap:12px;padding:16px}
+.account-settings,.quest-collection,.release-stamp,.quick-entry,.privacy-copy,.riddle-shelf {padding:14px}
+.bonus-library,.riddle-chapter-list,.friends-page,.clue-copy,.victory-mastery,.victory-stats,.story-result {display:grid;gap:10px}
+.event-menu,.arena-room-content,.journey-map-all,.install-setting,.auth-submit {margin-top:12px}
+.journey-map .journey-map-back,.support-preview-toggle {justify-self:start}
+.chapter-lock-note,.search-box,.friend-code-form,.arena-ready-buttons,.sprint-footer,.sprint-best,.weekly-pips,
+.standings-personal,.victory-stars,.victory-record,.story-result-stars,.story-result-stats,.release-stamp {display:flex;align-items:center;gap:8px}
+.world-welcome {min-height:100dvh;padding-block:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
+.world-welcome-art {position:fixed;inset:0;z-index:-1;background:#261e3e}
+.world-welcome-art img,.story-result-art img {width:100%;height:100%;object-fit:cover}
+.world-welcome-art>div {position:absolute;inset:0;background:linear-gradient(#1d163c99,transparent 45%,#19172bcc)}
+.world-welcome-copy {padding-top:8svh;text-shadow:0 2px 4px #17132c}
+.world-welcome-dock {margin-top:24px}
+.world-welcome-dock .text-button {color:white}
+.atlas-adventure {position:relative;height:clamp(320px,62svh,490px);isolation:isolate;overflow:hidden}
+.achievement-modal .modal-content,.celebration-outcome .modal-content {overscroll-behavior:contain}
+.arena-result .modal-content,.victory-keepsake,.victory-mastery,.victory-stats,.story-result,.challenge-code {text-align:center}
+.arena-series ol,.arena-roster ol,.rankings ol {display:grid;gap:4px;list-style:none;padding:0}
+.arena-roster li,.arena-series li,.rankings li {display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:12px}
+.arena-roster li strong,.arena-series li strong,.rankings li strong {flex:1;min-width:7ch;overflow-wrap:anywhere}
+.arena-series li small,.victory-stats span,.block-note,.clue-question small {display:block}
+.arena-series h2,.rankings .section-title,.riddle-shelf summary {display:flex;align-items:center;gap:8px}
+.arena-series .is-you,.arena-roster .is-you {box-shadow:inset 3px 0 var(--gold)}
+.arena-series,.standings-personal {color:var(--ink);background:var(--paper);border-radius:12px}
+.standings-personal,.sprint-footer {justify-content:space-between;padding:8px}
+.countdown-overlay,.sprint-countdown {position:fixed;inset:0;z-index:60;display:grid;align-content:center;justify-items:center;background:#24193deb;color:white}
+.countdown-overlay b,.sprint-countdown b,.sprint-intro-art>span {font-size:clamp(48px,14vw,80px);line-height:1.1}
+.sprint-intro-art>span {padding:10px 18px;background:var(--berrak-ui);border-radius:22px;transform:rotate(-8deg)}
+.sprint-intro-art i {position:absolute;top:6%;left:8%;padding:2px 9px;background:white;border-radius:6px;font-weight:bold;transform:rotate(-9deg)}
+.sprint-intro-art i:nth-child(3) {right:6%;left:auto;transform:rotate(8deg)}
+.sprint-intro-art i:last-child {top:auto;bottom:6%;left:auto;right:8%}
+.sprint-clock {position:relative;width:50px;height:50px;display:grid;place-items:center}
+.sprint-clock svg {position:absolute;inset:0;fill:none;stroke:var(--line);stroke-width:5;transform:rotate(-90deg)}
+.sprint-clock circle+circle {stroke:var(--berrak-ui);stroke-dasharray:163.4}
+.result-details {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.result-details small {display:block;color:inherit}
+.chain-meter,.word-trail-meter,.weekly-pips i {height:7px;overflow:hidden;border-radius:8px;background:#60587770}
+.chain-meter i,.word-trail-meter i,.weekly-pips .earned {display:block;height:100%;background:var(--gold)}
+.weekly-pips i {flex:1}
+.sprint-best,.victory-record,.victory-stars,.story-result-stars,.story-result-stats {justify-content:center;flex-wrap:wrap}
+.victory-stars,.story-result-stars {color:#f6c646}
+.victory-medal,.auth-mail-icon {display:grid;place-items:center}
+.victory-scene {width:min(85%,250px)}
+.story-result-stats>span,.week-dots>span {display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.week-dots>span {aspect-ratio:1;max-height:36px;background:var(--berrak-wash);border-radius:50%}
+.week-dots .today {outline:2px solid var(--berrak-ui)}
+.play-screen,.board-word-access,.search-box input,.friend-code-form input {min-width:0}
+.clue-face {grid-area:1/1;min-width:0;overflow-wrap:anywhere}
+.stroke-outline {stroke:var(--board-rim,transparent)}
+.word-flight {pointer-events:none}
+.game-message {min-height:1.3em;text-align:center}
+.clue-copy {gap:0}
+.search-box {width:100%}
+.search-box input {flex:1}
+.kt-body .free-theme-list {display:block}
+.free-theme-list .kt-icon {overflow:hidden}
+#kelime-oyunu .free-theme-list .kt-icon svg {width:100%;height:100%}
+.kt-body :is(.board-color-options,.palette-options) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-body .palette-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-body :is(.board-color-options,.palette-options) button {display:grid;justify-items:center;align-content:start;gap:4px;padding:8px;min-width:0}
+.kt-body .chapter-source-switch [aria-pressed=true] {background:var(--ui);color:white}
+.settings-window .board-color-preview {padding:2px 4px}
+.section-heading,.mechanic-guide .kt-body,.room-entry-sheet .kt-body {overflow-wrap:break-word}
+.bonus-controls,.riddle-chapter-list button {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.riddle-chapter-list button {min-height:44px;text-align:left}
+.first-play-guide [role=status] b {display:block}

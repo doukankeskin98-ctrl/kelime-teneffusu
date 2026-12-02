@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -23,6 +25,7 @@ jobs:
         run: git diff --exit-code -- drizzle
       - run: pnpm content:check
       - run: pnpm styles:check
+      - run: node scripts/kayip-stil-kontrolu.mjs 460fee1
       - run: pnpm lint:guard
       - run: pnpm typecheck
       - run: pnpm test

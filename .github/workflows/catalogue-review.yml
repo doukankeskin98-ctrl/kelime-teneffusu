@@ -1,0 +1,81 @@
+name: Compare game screens
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: Last owner-reviewed source commit
+        required: true
+        default: e7057fe
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        view: [320, 393-uygulama, 430-safari]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Recreate the approved and proposed screens on the same runner
+        env:
+          APPROVED: ${{ inputs.approved }}
+          VIEWS: ${{ matrix.view }}
+        run: |
+          ref=$(git rev-parse --verify --end-of-options "$APPROVED^{commit}")
+          echo "$ref" > "$RUNNER_TEMP/approved-sha"
+          git worktree add --detach "$RUNNER_TEMP/approved" "$ref"
+          pnpm --dir "$RUNNER_TEMP/approved" install --frozen-lockfile --prefer-offline
+          for state in before after; do
+            src=$PWD
+            if [ "$state" = before ]; then src="$RUNNER_TEMP/approved"; fi
+            pnpm --dir "$src" mobile:build
+            node --experimental-transform-types scripts/visual/menu-fixture-server.mjs "$src/dist-mobile" 5385 &
+            pid=$!
+            trap 'kill "$pid" 2>/dev/null || true' EXIT
+            curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5385/ -o /dev/null
+            URL=http://127.0.0.1:5385/ OUT="captures/$state/windows/$VIEWS" node scripts/visual/butunluk-kapisi.mjs
+            kill "$pid"; wait "$pid" || true; trap - EXIT
+            node scripts/visual/outcome-catalogue.mjs "$src" "captures/$state/outcomes"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-${{ matrix.view }}
+          path: captures
+          retention-days: 7
+  review:
+    needs: capture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: captures-*
+          merge-multiple: true
+          path: captures
+      - name: Build catalogue for owner review
+        env:
+          APPROVED: ${{ inputs.approved }}
+        run: |
+          python scripts/visual/catalogue-diff.py captures/before/windows captures/after/windows captures/report \
+            --before-outcomes captures/before/outcomes --after-outcomes captures/after/outcomes \
+            --before-label "$APPROVED" --after-label "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owner-review-catalogue
+          path: captures
+          retention-days: 7

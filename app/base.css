@@ -1,4 +1,7 @@
-@import 'tailwindcss';
+@import 'tailwindcss' theme(inline) source(none);
+@source '.';
+@source '../components';
+@source '../mobile/main.tsx';
 :root {
   --sans: 'Teneffus', system-ui, sans-serif; --serif: var(--sans);
   --ink:#14233a; --muted:#566177; --accent:#6941d3; --green:#155c3a; --green-dark:#113e30;
@@ -49,7 +52,7 @@ svg{flex-shrink:0}html,body{overscroll-behavior:none}
 .viewport-targets{min-width:0;overflow:hidden;border-radius:16px;color:#14233a;background:white}
 .word-list{display:flex;align-items:center;justify-content:center;gap:8px 12px;flex-wrap:wrap;padding:8px}
 .word-tag{display:inline-flex;position:relative;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.05}
-.word-tag.found{color:#677282}.word-tag.found [data-word-label]{text-decoration:line-through}
+.word-tag.found{color:#677282}.word-tag.found [data-word-label]{opacity:.82}
 .target-focus-button{position:absolute;inset:0}.word-tag.golden em{color:#805800;font-size:13px}
 .board-stage{position:relative;display:grid;place-items:center;min-width:0}
 .board-scroll{width:min(var(--fitted-board,90vw),100%);max-width:100%}

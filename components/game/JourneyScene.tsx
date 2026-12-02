@@ -6,7 +6,7 @@ import {useId} from 'react';
 export function JourneyScene({theme='uzay',className=''}:{theme?:string;className?:string}){
  const id=useId().replace(/:/g,''),space=theme==='uzay',warm=['turkiye','lezzetler','tarcin'].some(t=>theme.includes(t));
  const sky=space?[paint.sky18,paint.sky43]:warm?[paint.leaf67,paint.ochre78]:[paint.teal36,paint.leaf76];
- return <svg className={'journey-scene '+className} viewBox="0 0 640 340" aria-hidden="true" focusable="false">
+ return <svg className={'block size-full object-cover '+className} viewBox="0 0 640 340" aria-hidden="true" focusable="false">
   <defs><linearGradient id={id+'sky'} x2="0" y2="1"><stop stopColor={sky[0]}/><stop offset="1" stopColor={sky[1]}/></linearGradient><linearGradient id={id+'hill'} x2="0" y2="1"><stop stopColor={paint.leaf60}/><stop offset="1" stopColor={paint.teal38}/></linearGradient><linearGradient id={id+'tile'} x2="0" y2="1"><stop stopColor={paint.stone97b}/><stop offset="1" stopColor={paint.ochre81a}/></linearGradient><radialGradient id={id+'glow'}><stop stopColor={paint.ochre85a} stopOpacity=".45"/><stop offset="1" stopColor={paint.ochre85a} stopOpacity="0"/></radialGradient></defs>
   <path fill={'url(#'+id+'sky)'} d="M0 0h640v340H0z"/><circle fill={'url(#'+id+'glow)'} cx="452" cy="85" r="150"/><circle fill={paint.ochre87b} cx="452" cy="74" r="31"/>
   {space&&<><ellipse cx="452" cy="74" rx="55" ry="10" fill="none" stroke={paint.ochre78a} strokeWidth="5" transform="rotate(-23 452 74)"/><g fill={paint.ochre86a}>{[[76,34],[167,75],[270,27],[332,90],[563,40],[595,116],[220,126]].map(([x,y],i)=><path key={i} d={`M${x} ${y!-4}l1.5 3 3 1-3 1.5-1.5 3-1-3-3-1.5 3-1z`}/>)}</g></>}

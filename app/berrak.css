@@ -1,5 +1,5 @@
 :root {
- --berrak-ui:#7445ee; --berrak-ui-dark:#4e2cb4; --berrak-tool:var(--berrak-ui);
+ --berrak-ui:#7445ee; --berrak-ui-dark:#4e2cb4;
  --berrak-ink:#14233a; --berrak-muted:#566177; --berrak-ink-done:#68717e;
  --berrak-gold:#ffc83d; --berrak-surface:#fff; --berrak-hud:rgba(255,255,255,.96);
  --berrak-wash:#f3efff; --berrak-line:#d9d2ec; --berrak-deep:#231d40;
@@ -24,7 +24,7 @@
  box-shadow:0 3px 0 #14152b3b;font:800 16px/1 var(--berrak-font);
 }
 .berrak-round{width:44px;height:44px;padding:0}
-.berrak-profile{width:48px;height:48px;padding:4px;background:conic-gradient(var(--berrak-gold) 0 var(--album-fill),#d9bd7c var(--album-fill) 100%);box-shadow:0 0 0 1px #40331a85,0 3px 0 #14152b3b}
+.berrak-profile{width:48px;height:48px;padding:4px;box-shadow:0 0 0 1px #40331a85,0 3px 0 #14152b3b}
 .berrak-profile>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--berrak-ui);color:white;font-size:18px;overflow:hidden}
 .berrak-stars{position:relative;min-width:60px;min-height:44px;gap:5px;padding:0 12px 0 6px;background:transparent;box-shadow:none;isolation:isolate}
 .berrak-stars::before{content:'';position:absolute;z-index:-1;inset:4px 0;background:var(--berrak-hud);border-radius:100px;box-shadow:0 3px 0 #14152b3b}
@@ -75,21 +75,20 @@ html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dial
 .native-shell.native-profil,.auth-action-page{background:#f3f1fa;color:var(--berrak-ink)}
 .scene-subpage .subpage-scenery>div{background:linear-gradient(#19182e77,#211e3866 42%,#1d1833ef)}
 .native-shell .subpage-heading h1{color:white}
-:is(.native-shell,.game-app,.auth-action-page) .button.primary{border:0;border-radius:26px;background:var(--berrak-cta);color:white;box-shadow:0 3px 0 #095529;font-weight:800}
-:is(.native-shell,.game-app,.auth-action-page) :is(.button.secondary,.button.gold){border:0;border-radius:24px;background:var(--berrak-ui);box-shadow:0 3px 0 var(--berrak-ui-dark);color:white;font-weight:750}
+.auth-action-page .button.primary{border:0;border-radius:26px;background:var(--berrak-cta);color:white;box-shadow:0 3px 0 #095529;font-weight:800}
+.auth-action-page :is(.button.secondary,.button.gold){border:0;border-radius:24px;background:var(--berrak-ui);box-shadow:0 3px 0 var(--berrak-ui-dark);color:white;font-weight:750}
 .native-shell :is(.subpage-heading,.arena-room-heading)>p{color:#f8f5ff}
 :is(.native-shell,.game-app,.auth-action-page){
  --ink:var(--berrak-ink);--muted:var(--berrak-muted);--green:var(--berrak-ui);--green-dark:var(--berrak-ui-dark);
  --paper:#f7f6fb;--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold);
 }
-.app-shell.native-shell :is(.daily-studio-card,.daily-week,.friend-card,.challenge-create-card,.team-panel,.league-card,.settings-card,.invitation-card,.recent-challenge,.rankings,.social-mode-grid>button,.stat-cards>div,.auth-account,.profile-header,.empty-state,.match-history,.collection-settings-link),
+.app-shell :is(.daily-studio-card,.daily-week,.friend-card,.challenge-create-card,.team-panel,.settings-card,.invitation-card,.recent-challenge,.rankings,.social-mode-grid>button,.auth-account,.empty-state,.match-history,.collection-settings-link),
 .auth-action-page .auth-action-card{
- background:var(--berrak-surface);color:var(--berrak-ink);border:1px solid var(--berrak-line);border-radius:var(--berrak-radius);box-shadow:0 3px 0 #201d4818;
+ background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--berrak-radius);box-shadow:0 3px 0 #201d4818;
+ & p {color:var(--muted)}
 }
 .native-shell {
-& :is(.daily-studio-copy,.daily-week,.friend-card,.challenge-create-copy,.invitation-card,.team-panel,.league-card,.rankings,.match-history,.profile-header,.auth-account,.recent-challenge) :is(h2,h3,h4,b,strong,label){color:var(--berrak-ink)}
-& :is(.daily-studio-copy,.daily-week,.friend-card,.challenge-create-copy,.invitation-card,.team-panel,.league-card,.rankings,.match-history,.recent-challenge) :is(p,small){color:var(--berrak-muted)}
-& :is(.daily-rules,.week-dots,.friend-card,.invite-ticket,.daily-week,.profile-header,.social-toolbar,.rival-rank) svg{color:var(--berrak-ui)}
+& :is(.daily-rules,.week-dots,.friend-card,.invite-ticket,.daily-week,.social-toolbar) svg{color:var(--berrak-ui)}
 & .week-dots .done, & .social-tabs button.active{background:var(--berrak-ui);color:white}
 & .week-dots .done svg{color:white}
 & .arena-room-lobby{background:var(--berrak-deep);color:white;border-color:var(--berrak-line)}
