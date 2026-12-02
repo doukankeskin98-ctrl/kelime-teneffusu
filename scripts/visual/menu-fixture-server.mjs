@@ -1,13 +1,22 @@
 // Local, deterministic guest and catalogue responses for the 53-window visual suite.
-// Usage: node --experimental-strip-types scripts/visual/menu-fixture-server.mjs <web assets> <port>
+// Usage: node --experimental-transform-types scripts/visual/menu-fixture-server.mjs <web assets> <port>
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {resolve, sep, extname} from 'node:path';
 import {releaseCatalogue} from '../../lib/studio/releases.ts';
+import {challengeCatalogue} from '../../lib/game/challenge-content.ts';
+import {fixture} from '../../tests/fixtures.ts';
 
 const directory = resolve(process.argv[2] || 'dist-mobile');
 const port = Number(process.argv[3] || 5385);
+const database = fixture(Date.parse('2026-11-06T12:00:00Z'));
+let challengeChapters;
+try {
+  challengeChapters = await challengeCatalogue(database.db, database.clock());
+} finally {
+  database.sqlite.close();
+}
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css',
   '.svg':'image/svg+xml','.json':'application/json','.webmanifest':'application/manifest+json',
   '.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.jpeg':'image/jpeg','.mp3':'audio/mpeg'};
@@ -25,6 +34,9 @@ createServer(async (request, response) => {
     }
     if (request.method === 'GET' && url.pathname === '/api/chapters' && url.searchParams.get('collection') === 'releases') {
       return json(response, 200, releaseCatalogue(Number(url.searchParams.get('offset')), undefined, url.searchParams.get('theme') || undefined));
+    }
+    if (request.method === 'GET' && url.pathname === '/api/social' && url.searchParams.get('action') === 'catalogue') {
+      return json(response, 200, {chapters:challengeChapters});
     }
     // The original scenarios explicitly include retrying the daily ranking list.
     return json(response, 503, {error:'Yerel testte hizmete ulaşılamadı.'});

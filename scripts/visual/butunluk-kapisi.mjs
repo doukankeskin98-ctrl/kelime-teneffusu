@@ -90,6 +90,10 @@ for(const v of VIEWS)for(const s of SCREENS){
  for(const re of s.yol){if(!await tap(re)){ok=false;break;}}
  if(!ok){errors.push(`${tag}: AÇILAMADI`);console.log('✗',tag,'açılamadı');continue;}
  await sleep(300);
+ if(s.challengeForm){
+  const settled="!!document.querySelector('.challenge-create-card #challenge-chapter:enabled,.challenge-create-card [role=alert]')";
+  for(let attempt=0;attempt<30&&!await page.evaluate(settled);attempt++)await sleep(100);
+ }
  // Safari, dokunmayla açılan pencerede kodla odaklanan başlığın halkasını gösterir; Chrome göstermez.
  // Bu yüzden odaktaki başlığa :focus ve :focus-visible zorlanır ve halka çizilip çizilmediği ölçülür.
  const safariRing=await (async()=>{const marked=await page.evaluate(`(()=>{const a=document.activeElement;if(!a||a===document.body)return false;if(a.matches('button,a,input,select,textarea,[role=button],[role=tab],[role=switch]'))return false;a.setAttribute('data-kapi-odak','1');return true})()`);
@@ -103,9 +107,14 @@ for(const v of VIEWS)for(const s of SCREENS){
    const card=document.querySelector('.challenge-create-card');
    const art=card?.querySelector(':scope > .scene-art');
    const topic=card?.querySelector('#challenge-theme')?.getBoundingClientRect();
+   const chapter=card?.querySelector('#challenge-chapter');
+   const chapterCount=Number(card?.querySelector('#challenge-chapter-label')?.textContent.match(/[0-9]+/)?.[0]??0);
+   const selectedChapter=card?.querySelector('#challenge-chapter-value')?.textContent.trim()??'';
+   const play=card?.querySelector('.challenge-create-copy button.primary');
    return {artHeight:art?.getBoundingClientRect().height??0,artLoaded:!!art?.naturalWidth,
     topicVisible:!!topic&&topic.width>0&&topic.height>0&&topic.top>=0&&topic.bottom<=innerHeight,
-    topicBottom:topic?.bottom??null,viewportHeight:innerHeight};
+    topicBottom:topic?.bottom??null,viewportHeight:innerHeight,chapterCount,selectedChapter,
+    playable:!!chapter&&!chapter.disabled&&!!play&&!play.disabled&&play.getBoundingClientRect().width>0};
   })()`);
  }
  if(s.heading && (!a.dialog||a.heads[0]?.t!==s.heading))errors.push(tag+': beklenen başlık açılmadı ('+s.heading+')');
@@ -129,6 +138,9 @@ for(const v of VIEWS)for(const s of SCREENS){
   const {artHeight,artLoaded,topicVisible}=a.challengeForm;
   if(!artLoaded || Math.abs(artHeight-88)>1)e.push(`meydan okuma görseli yüklenmeli ve 88 px olmalı (ölçülen ${artHeight} px)`);
   if(!topicVisible)e.push('meydan okuma konu seçimi açılışta kaydırmadan görünmeli');
+  if(!(a.challengeForm.chapterCount>0&&a.challengeForm.selectedChapter&&a.challengeForm.playable)){
+   e.push('meydan okuma bölüm kataloğu yüklenmeli ve seçili bölümün oyna düğmesi etkin olmalı');
+  }
  }
  if(a.rings.length)e.push(`dokunmayla açılışta görünen odak halkası: ${a.rings.join(', ')}`);
  if(safariRing)e.push(`Safari'de başlıkta odak halkası: ${safariRing}`);
