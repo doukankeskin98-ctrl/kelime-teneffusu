@@ -31,7 +31,7 @@ function readFirstSession(){
  });
  return {text:document.body.innerText,guide:guide?.innerText??null,guideTarget:guide?.querySelector('b')?.textContent,
   guidance:rect(guide?.querySelector('[role=status]')),badge:rect(dock?.querySelector('.hint-button>span')),
-  board:rect(board),stage:rect(stage),cardTop,cornerCells:[rect(cells[0]),rect(cells[cells.length-1])],
+  board:rect(board),stage:rect(stage),cardTop,cellCount:cells.length,cornerCells:[rect(cells[0]),rect(cells[cells.length-1])],
   panel:rect(document.querySelector('.viewport-targets')),dock:rect(dock),
   controls,overflow:document.documentElement.scrollWidth>innerWidth,dockBottom:rect(dock)?.bottom,
   headingOutline:heading?getComputedStyle(heading).outlineStyle:null,viewport:innerHeight};
@@ -98,7 +98,13 @@ try{
    const sideLimit=width===320?22:16;
    assert.ok(sideRoom>=6&&bottomRoom>=10,'First chapter keeps its inside margin and tool clearance');
    assert.ok(sideRoom<=sideLimit||bottomRoom<=2*sideLimit,'First chapter fills its limiting axis');
-   assert.ok(Math.abs(start.board.height-side)<=1,'First chapter keeps square cells');
+   const {rows,columns}=chapter.shape;
+   assert.equal(start.cellCount,rows*columns,'Every authored cell is present');
+   assert.ok(Math.abs(start.board.height-side*rows/columns)<=1,'First chapter uses the authored board aspect ratio');
+   for(const cell of start.cornerCells){
+    assert.ok(Math.abs(cell.width-cell.height)<=1,'First chapter keeps square cells');
+    assert.ok(Math.abs(cell.width-side/columns)<=1,'First chapter cells fill their columns');
+   }
    assert.ok(Math.abs(start.board.x-(start.panel.x+sideRoom))<=1,'First chapter is horizontally centred');
    assert.equal(finish.headingOutline,'none','Programmatic heading focus must not draw a frame');
    await page.key('Tab');

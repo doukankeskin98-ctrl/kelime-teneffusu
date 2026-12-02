@@ -125,7 +125,7 @@
   & .has-first-play-guide>.play-controls{grid-area:1 / 1;justify-self:center;width:auto}
   & .has-first-play-guide>.first-play-guide{display:contents}
   & .has-first-play-guide>.first-play-guide>[role=status]{
-    grid-area:1 / 2;display:block;margin:0;min-height:0;padding:4px 7px;border-radius:8px;
+    grid-area:1 / 2;display:block;margin:0;min-height:0;padding:4px 7px;border-radius:8px;line-height:1.25;
   }
   & .has-first-play-guide>.first-play-guide>.text-button{grid-area:1 / 3}
   }
