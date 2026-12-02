@@ -3,7 +3,11 @@ import WebKit
 
 // Keep the launch artwork visible while WebKit creates its first composited frame.
 private final class LaunchCover: UIView, WKScriptMessageHandler {
-    init(webView: WKWebView) {
+    private weak var messages: WKUserContentController?
+    private let restoreStatusBar: () -> Void
+
+    init(webView: WKWebView, restoreStatusBar: @escaping () -> Void) {
+        self.restoreStatusBar = restoreStatusBar
         super.init(frame: webView.bounds)
         autoresizingMask = [.flexibleWidth, .flexibleHeight]
         backgroundColor = UIColor(red: 35/255, green: 29/255, blue: 64/255, alpha: 1)
@@ -20,17 +24,27 @@ private final class LaunchCover: UIView, WKScriptMessageHandler {
             mark.heightAnchor.constraint(equalToConstant: 64)
         ])
         webView.addSubview(self)
-        webView.configuration.userContentController.add(self, name: "ktBootPainted")
-        // Allow the HTML retry prompt to show if the page cannot send its ready message.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.dismiss() }
+        let messages = webView.configuration.userContentController
+        self.messages = messages
+        messages.add(self, name: "ktBootPainted")
+        let notifyReady = "window.addEventListener('kt-game-ready',()=>window.webkit?.messageHandlers?.ktBootPainted?.postMessage('ready'),{once:true})"
+        messages.addUserScript(WKUserScript(source: notifyReady, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // Leave the HTML retry UI accessible if boot is interrupted.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.removeFromSuperview() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 16) { [weak self] in self?.finish() }
     }
     required init?(coder: NSCoder) { nil }
-    private func dismiss() {
-        (superview as? WKWebView)?.configuration.userContentController.removeScriptMessageHandler(forName: "ktBootPainted")
+    private func finish() {
+        guard let messages else { return }
+        self.messages = nil
+        messages.removeScriptMessageHandler(forName: "ktBootPainted")
         removeFromSuperview()
+        restoreStatusBar()
     }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        if message.frameInfo.isMainFrame { dismiss() }
+        guard message.frameInfo.isMainFrame else { return }
+        if message.body as? String == "ready" { finish() }
+        else { removeFromSuperview() }
     }
 }
 
@@ -38,7 +52,9 @@ class GameBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         if let webView {
             webView.isOpaque = false
-            _ = LaunchCover(webView: webView)
+            _ = LaunchCover(webView: webView) { [weak self] in
+                self?.setStatusBarStyle(.default)
+            }
         }
         bridge?.registerPluginInstance(GameHapticsPlugin())
         bridge?.registerPluginInstance(GameSharingPlugin())
