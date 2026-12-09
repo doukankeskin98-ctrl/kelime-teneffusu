@@ -164,7 +164,7 @@ describe('actual Arena invitation sharing',()=>{
   setNativeTransport(async()=>{throw Error('No real network');});
   const h=harness(room('waiting',null,null),undefined,undefined,false,async()=>result);
   try{await h.settle();h.click(/Arkadaşlarını davet et/);await h.settle();
-   assert.equal(h.shares[0]!.url,'https://kelime-teneffusu.healica.chatgpt.site/?oda=ABCDEFGH');
+   assert.equal(h.shares[0]!.url,'https://kelime-teneffusu.kaya-klima-stok.workers.dev/?oda=ABCDEFGH');
    assert.equal(h.events.filter(e=>e==='invite_share').length,sharing.shareSucceeded(result)?1:0);
    if(result==='cancelled')assert(!h.copy().includes('Davet paylaşıldı.')&&!h.copy().includes('Davet bağlantısı kopyalandı.'));
    else assert(h.copy().includes(sharing.shareMessage(result)));

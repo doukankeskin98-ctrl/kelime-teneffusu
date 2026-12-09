@@ -95,7 +95,7 @@ describe('real home and victory markup',()=>{
  });
  it('announces a personal best only when the real caller confirms it and explains stars for standard play',()=>{
   const props={goal:null,rewards:[],stars:2,hints:1,seconds:25,total:4};const unknown=render(loop['VictorySummary'],props),known=render(loop['VictorySummary'],{...props,improved:true});
-  assert.doesNotMatch(unknown,/yeni kişisel en iyin|En iyi sonucun|parça|albümüne/);assert.match(unknown,/Bir ipucuyla keşif/);assert.match(unknown,/Süre yıldızı etkilemez/);assert.match(known,/Bu bölümde yeni kişisel en iyin/);
+  assert.doesNotMatch(unknown,/yeni kişisel en iyin|En iyi sonucun|parça|albümüne/);assert.match(unknown,/Bir ipucuyla bitirdin/);assert.match(unknown,/Süre yıldızı etkilemez/);assert.match(known,/Bu bölümde yeni kişisel en iyin/);
  });
  it('shows the actual next journey and returns no misleading goal when the route is exhausted',()=>{
   const p=first(1),next=nextJourneyAfter(p,'uzay-1')!,goal=achievement.journeyGoal(p,next.id)!;

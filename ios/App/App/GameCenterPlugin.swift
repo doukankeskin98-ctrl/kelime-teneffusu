@@ -2,7 +2,8 @@ import UIKit
 import GameKit
 import Capacitor
 
-/// Game Center is optional platform identity, never our Arena/cloud-save account.
+/// Game Center is an optional, silent sign-in. The server verifies Apple's signature and maps the
+/// team-scoped player id to our own player id; Game Center never becomes the player id itself.
 @objc(GameCenterPlugin)
 public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "GameCenterPlugin"
@@ -10,7 +11,8 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "authenticate", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openDashboard", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openDashboard", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "identityProof", returnType: CAPPluginReturnPromise)
     ]
     private var pending: CAPPluginCall?
     private var timeout: DispatchWorkItem?
@@ -35,7 +37,8 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
             guard self.configured else { call.resolve(self.result("notConfigured")); return }
             guard !GKLocalPlayer.local.isAuthenticated else { call.resolve(self.result("authenticated")); return }
             guard self.pending == nil else { call.resolve(self.result("busy")); return }
-            guard !self.attempted || call.getBool("interactive") == true else { call.resolve(self.result("signedOut")); return }
+            let interactive = call.getBool("interactive") == true
+            guard !self.attempted || interactive else { call.resolve(self.result("signedOut")); return }
             guard UIApplication.shared.applicationState == .active, let presenter = self.bridge?.viewController,
                   presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { call.resolve(self.result("busy")); return }
             self.attempted = true
@@ -51,7 +54,8 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
                     if let error = error as NSError? {
                         self.finish(error.domain == GKErrorDomain && error.code == GKError.Code.cancelled.rawValue ? "cancelled" : "unavailable", token: token); return
                     }
-                    guard let controller = controller else { self.finish("signedOut", token: token); return }
+                    // Launch-time sign-in stays silent: Apple's sheet only opens when the player taps Game Center.
+                    guard let controller = controller, interactive else { self.finish("signedOut", token: token); return }
                     guard UIApplication.shared.applicationState == .active, let presenter = self.bridge?.viewController,
                           presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { self.finish("busy", token: token); return }
                     presenter.present(controller, animated: true)
@@ -76,6 +80,31 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
             // Keep the floating access point off the board. This completion means opened, not dismissed.
             GKAccessPoint.shared.isActive = false
             GKAccessPoint.shared.trigger { self.finish("opened", token: token) }
+        }
+    }
+    /// Apple-signed identity proof, verified on our server. Contains no e-mail, name or contacts.
+    @objc func identityProof(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.configured else { call.reject("notConfigured"); return }
+            let player = GKLocalPlayer.local
+            guard player.isAuthenticated else { call.reject("signedOut"); return }
+            guard let bundleId = Bundle.main.bundleIdentifier else { call.reject("unavailable"); return }
+            player.fetchItems(forIdentityVerificationSignature: { url, signature, salt, timestamp, error in
+                DispatchQueue.main.async {
+                    guard error == nil, let url = url, let signature = signature, let salt = salt, GKLocalPlayer.local.isAuthenticated else {
+                        call.reject("unavailable"); return
+                    }
+                    call.resolve([
+                        "publicKeyUrl": url.absoluteString,
+                        "signature": signature.base64EncodedString(),
+                        "salt": salt.base64EncodedString(),
+                        "timestamp": String(timestamp),
+                        "teamPlayerID": GKLocalPlayer.local.teamPlayerID,
+                        "gamePlayerID": GKLocalPlayer.local.gamePlayerID,
+                        "bundleId": bundleId
+                    ])
+                }
+            })
         }
     }
 }

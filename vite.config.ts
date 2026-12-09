@@ -52,7 +52,12 @@ export default defineConfig(async ({ command }) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
-    define: { __KT_RELEASED_WEB_JOURNEY__: "true" },
+    define: {
+      __KT_RELEASED_WEB_JOURNEY__: "true",
+      // KT_HOST=cloudflare: own Cloudflare account, no ChatGPT Sites gateway.
+      // Identity headers are then untrusted and ChatGPT sign-in does not exist.
+      __KT_SITES_IDENTITY__: JSON.stringify(process.env["KT_HOST"] !== "cloudflare"),
+    },
     environments: { client: { build: { target: "safari12", cssTarget: "safari12" } } },
     server: {
       ...(managedLinux

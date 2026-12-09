@@ -39,10 +39,18 @@ export function playPraiseLedger(initial:readonly Stroke[]=[]){
  };
 }
 
-/** Presentation only. The saved star award depends on hints, never on speed. */
-export function chapterPraise(stars:number,seconds:number,targets:number){
+/** Presentation only. The saved star award depends on hints, never on speed.
+ * Pools are disjoint and picked by chapter number, so two chapters in a row never share a title
+ * and nothing new is written to the save. */
+const CHAPTER_PRAISE={
+ quick3:['Müthiş!','Şahane!','Kusursuz!','Mükemmel!'],
+ three:['Harika!','Bravo!','Çok güzel!'],
+ two:['Çok iyi!','Tebrikler!','Güzel iş!'],
+ one:['Bölümü tamamladın'],
+} as const;
+export function chapterPraise(stars:number,seconds:number,targets:number,chapterNumber=1){
  const quick=seconds<=10*Math.max(1,targets);
- if(stars>=3)return quick?words[2]:words[1];
- if(stars===2)return quick?words[0]:'Tebrikler!';
- return 'Keşfi tamamladın';
+ const pool=stars>=3?(quick?CHAPTER_PRAISE.quick3:CHAPTER_PRAISE.three):stars===2?CHAPTER_PRAISE.two:CHAPTER_PRAISE.one;
+ const n=Number.isSafeInteger(chapterNumber)&&chapterNumber>0?chapterNumber:1;
+ return pool[(n-1)%pool.length]!;
 }

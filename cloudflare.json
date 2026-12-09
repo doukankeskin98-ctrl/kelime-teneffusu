@@ -1,0 +1,6 @@
+{
+  "comment": "Own Cloudflare hosting (replaces ChatGPT Sites). Ids are not secrets.",
+  "worker": "kelime-teneffusu",
+  "d1": { "binding": "DB", "name": "kelime-oyun", "id": "5ebb9f26-be67-452c-93ad-bfbe4d6586a6" },
+  "migrationsDir": "drizzle"
+}

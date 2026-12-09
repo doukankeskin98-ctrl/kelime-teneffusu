@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#231d40"><title>Kelime Teneffüsü</title>
 <style>
-html,body{margin:0;background:#231d40}#native-boot{position:fixed;inset:0;z-index:9999;min-height:100vh;min-height:100dvh;box-sizing:border-box;display:grid;place-content:center;gap:20px;padding:32px;text-align:center;background:#231d40;color:#fff8e7;font:600 18px/1.5 system-ui,-apple-system,sans-serif}#native-boot h1{font-size:30px;line-height:1.15;margin:0}#native-boot p{max-width:28ch;margin:0 auto;color:#e3e9e5}#native-boot .boot-mark{width:64px;height:64px;margin:auto}#native-boot:not(.failed) :is(h1,p){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#native-boot.leaving{opacity:0;transition:opacity 180ms ease-out;pointer-events:none}@media(prefers-reduced-motion:reduce){#native-boot.leaving{transition:none}}#native-boot button{min-height:48px;border:0;border-radius:16px;padding:12px 24px;background:#ffce50;color:#231d40;font:700 18px system-ui;cursor:pointer}#native-boot button:focus-visible{outline:3px solid white;outline-offset:4px}#native-boot [hidden]{display:none}
+html,body{margin:0;background:#231d40}#native-boot{position:fixed;inset:0;z-index:9999;min-height:100vh;min-height:100dvh;box-sizing:border-box;display:grid;place-content:center;gap:20px;padding:32px;text-align:center;background:#231d40;color:#fff8e7;font:600 18px/1.5 system-ui,-apple-system,sans-serif}#native-boot h1{font-size:30px;line-height:1.15;margin:0}#native-boot p{max-width:28ch;margin:0 auto;color:#e3e9e5}#native-boot .boot-mark{width:64px;height:64px;margin:auto}#native-boot:not(.failed) :is(h1,p){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#native-boot.leaving{opacity:0;transition:opacity 260ms ease-out;pointer-events:none}@media(prefers-reduced-motion:reduce){#native-boot.leaving{transition:none}}#native-boot button{min-height:48px;border:0;border-radius:16px;padding:12px 24px;background:#ffce50;color:#231d40;font:700 18px system-ui;cursor:pointer}#native-boot button:focus-visible{outline:3px solid white;outline-offset:4px}#native-boot [hidden]{display:none}
 </style></head><body>
 <div id="root"></div><div id="native-boot" aria-live="polite"><img class="boot-mark" src="./boot-mark.svg?no-inline" width="64" height="64" alt=""><h1>Kelime Teneffüsü</h1><p data-boot-status>Oyun hazırlanıyor…</p><button data-boot-retry hidden>Yeniden dene</button><noscript>Oyunu açmak için JavaScript etkin olmalı.</noscript></div>
 <script>
@@ -21,7 +21,7 @@ html,body{margin:0;background:#231d40}#native-boot{position:fixed;inset:0;z-inde
   boot.classList.add('leaving');
   const dismiss=()=>{if(!hasFailed)boot.remove();};
   boot.addEventListener('transitionend',dismiss,{once:true});
-  setTimeout(dismiss,250);
+  setTimeout(dismiss,340);
  },{once:true});
  const failed=(force=false)=>{
   if(!force&&finished)return;

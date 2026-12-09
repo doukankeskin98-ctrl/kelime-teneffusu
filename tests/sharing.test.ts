@@ -13,7 +13,7 @@ afterEach(()=>{setNativeTransport(null);setNativeSharing(null);for(const [key,de
 describe('public invitations',()=>{
  for(const [kind,code] of [['oda','ABCDEFGH'],['arkadas','ABCDEFGH23'],['meydan','23456789AB']] as const){
   it(`keeps the ${kind} invitation and auth return intact across native and web origins`,()=>{
-   for(const origin of ['capacitor://localhost','http://localhost','https://kelime-teneffusu.healica.chatgpt.site']){
+   for(const origin of ['capacitor://localhost','http://localhost','https://kelime-teneffusu.kaya-klima-stok.workers.dev']){
     location(origin);setNativeTransport(async()=>new Response());
     const url=new URL(inviteLink(kind,code));assert.equal(url.origin,GAME_ORIGIN);assert.equal(url.pathname,'/');assert.equal(url.search,`?${kind}=${code}`);
     const returned=new URL(safeReturnTo(url.pathname+url.search),GAME_ORIGIN);assert.equal(returned.searchParams.get(kind),code);assert.equal(returned.searchParams.get('sekme'),'arena');assert.equal(returned.searchParams.has('token'),false);

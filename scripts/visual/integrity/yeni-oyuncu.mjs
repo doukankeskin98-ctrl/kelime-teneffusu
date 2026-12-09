@@ -14,7 +14,7 @@ const txt=()=>page.eval(`document.body.innerText.replace(/\\n+/g,' / ')`);
 const counter=()=>page.eval(`(()=>{const vis=e=>{if(!e)return false;const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const pick=[...document.querySelectorAll('[data-star-total]')].filter(vis).at(-1)||[...document.querySelectorAll('.result-stars-total')].filter(vis)[0]||[...document.querySelectorAll('.board-stars')].filter(vis)[0]||document.querySelector('[aria-label$="yıldız. Başarı bilgisi"]');if(!pick)return null;const value=(pick.querySelector('[data-star-value]')||pick).textContent.trim();return pick.hasAttribute('data-star-total')&&value!==pick.getAttribute('data-star-total')?'SAYAÇ UYUŞMAZLIĞI':value})()`);
 let k=0;const snap=async tag=>{k++;const f=`${String(k).padStart(2,'0')}-${tag}.png`;await page.shot(O+'/'+f);const t=await txt();log.push({f,t});return t;};
 try{
- await page.send('Network.enable');await page.send('Network.setBlockedURLs',{urls:['*chatgpt.site*','*google*']});
+ await page.send('Network.enable');await page.send('Network.setBlockedURLs',{urls:['*chatgpt.site*','*workers.dev*','*google*']});
  await page.viewport(W,H,2);await page.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:H>700?59:20,bottom:H>700?34:0,left:0,right:0}});
  await page.goto(URL,3000);const ana=await snap('ana');
  if(!/DÜNYA 01/i.test(ana))fail('Y0','ilk açılış 1. dünyayı göstermiyor');

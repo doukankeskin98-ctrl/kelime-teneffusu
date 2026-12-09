@@ -131,8 +131,8 @@ dialog.kt-small{margin:auto}
   &>svg{width:44px;height:44px}
 }
 .kt-guide-copy{margin-top:22px}
-.kt-tile-art{position:relative}
-.kt-tile-art em{position:absolute;left:8px;top:8px;border-radius:20px;background:white;color:var(--play-dark);font:var(--t-caption);padding:4px 9px}
+.kt-tile{position:relative}
+.kt-tile-art em{position:absolute;right:10px;top:22px;white-space:nowrap;border-radius:20px;background:white;color:var(--play-dark);font:var(--t-caption);padding:4px 7px}
 .arena-offline-window .kt-empty{margin:56px 12px 0;gap:0}
 .arena-offline-window .kt-empty h3{font:var(--t-title);margin:22px 0 10px}
 .kt-world-progress {bottom:auto;top:var(--world-strip-y);visibility:hidden;

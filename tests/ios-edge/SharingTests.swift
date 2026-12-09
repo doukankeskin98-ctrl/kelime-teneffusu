@@ -16,7 +16,7 @@ final class SharingTests: XCTestCase {
             add(proof)
             copy.tap()
             XCTAssertTrue(app.staticTexts["copied · Davet bağlantısı kopyalandı."].waitForExistence(timeout: 8), app.debugDescription)
-            XCTAssertTrue(app.staticTexts["https://kelime-teneffusu.healica.chatgpt.site/?" + kind + "=" + code].exists)
+            XCTAssertTrue(app.staticTexts["https://kelime-teneffusu.kaya-klima-stok.workers.dev/?" + kind + "=" + code].exists)
         }
         app.buttons["oda paylaş"].tap()
         let close = app.otherElements["PopoverDismissRegion"]
@@ -36,7 +36,7 @@ final class SharingTests: XCTestCase {
         XCTAssertTrue(paste.waitForExistence(timeout: 5), app.debugDescription)
         paste.tap()
         let pasted = field.value as? String ?? ""
-        XCTAssertTrue(pasted.contains("https://kelime-teneffusu.healica.chatgpt.site/?oda=ABCDEFGH"), pasted)
+        XCTAssertTrue(pasted.contains("https://kelime-teneffusu.kaya-klima-stok.workers.dev/?oda=ABCDEFGH"), pasted)
         XCTAssertFalse(pasted.contains("localhost"), pasted)
         XCTAssertFalse(pasted.contains("token="), pasted)
         let pastedProof = XCTAttachment(screenshot: app.screenshot())

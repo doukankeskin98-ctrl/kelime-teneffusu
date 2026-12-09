@@ -5,6 +5,7 @@
   --control-focus: #402296;
   --control-line: #dcd5f0;
   --control-soft: #f1edfc;
+  --control-selected: #e4dcfb;
   --control-play: linear-gradient(#167b47, #0e6841);
   --control-danger: #b32740;
   & :where(button,a.button,[role=button]) {
@@ -22,8 +23,9 @@
   color: var(--control-ink);
 }
   & :is([aria-pressed=true],[aria-selected=true],:where(.journey-map-world.is-current)) {
-  background:var(--control-soft);color:var(--control-ink);box-shadow:inset 3px 0 var(--control-ui);
+  background:var(--control-selected);color:var(--control-ui);border:2px solid var(--control-ui);
 }
+  & .kt-segments [aria-selected=true] {background:white;color:var(--control-ui);border:0;font-weight:800}
   & :is(.kt-primary,:where(.button.primary,.button.gold)) {
   background: var(--control-ui);
   color: white;
@@ -89,7 +91,8 @@
 
 .kt-body :is(.palette-options,.board-color-options,.support-kinds,.free-theme-list) button,
 .kt-body :is(input[type=range],.game-disclosure-trigger) {min-height:44px;min-width:44px}
-.kt-body :is(.palette-options,.board-color-options,.support-kinds,.free-theme-list) {display:flex;gap:6px;flex-wrap:wrap}
+.kt-body :is(.palette-options,.board-color-options,.support-kinds,.free-theme-list) {display:flex;gap:8px;flex-wrap:wrap}
+.kt-body .support-kinds button {padding:0 16px;font-weight:600}
 #kelime-oyunu {
   & .settings-window .palette-options b {color:var(--control-ink)}
   & :is(.first-play-guide .text-button,.arena-back.text-button) {background:white;color:var(--control-ui);border-radius:18px}

@@ -1,11 +1,12 @@
 import {launchBackground} from '@/components/ui/theme-colors';
+import { GAME_ORIGIN } from "@/lib/platform/runtime";
 import type { Metadata } from "next";
 import "./game-styles.css";
 
 export const viewport={width:'device-width',initialScale:1,viewportFit:'cover',themeColor:launchBackground};
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kelime-teneffusu.healica.chatgpt.site"),
+  metadataBase: new URL(GAME_ORIGIN),
   title: "Kelime Teneffüsü | Keşfet, bul, kapış",
   description: "52 dünya, günlük bulmacalar, Gizli tema ve arkadaşlarınla gerçek kelime düelloları. Merakına bir teneffüs.",
   alternates: {canonical:"/"},

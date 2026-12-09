@@ -71,7 +71,7 @@ final class ReleaseFlowTests: XCTestCase {
         for (row, column, endRow, endColumn) in paths {
             cell(row,column).press(forDuration: 0.08, thenDragTo: cell(endRow,endColumn), withVelocity: .slow, thenHoldForDuration: 0.05)
         }
-        let resultTitle = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Tebrikler!", "Çok iyi!", "Harika!", "Müthiş!", "Keşfi tamamladın"])).firstMatch
+        let resultTitle = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Müthiş!", "Şahane!", "Kusursuz!", "Mükemmel!", "Harika!", "Bravo!", "Çok güzel!", "Çok iyi!", "Tebrikler!", "Güzel iş!", "Bölümü tamamladın"])).firstMatch
         let next = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sonraki bölüm")).firstMatch
         XCTAssertTrue(resultTitle.waitForExistence(timeout: 8), app.debugDescription)
         let visibleResult = NSPredicate { _, _ in
@@ -124,7 +124,7 @@ final class FirstSessionTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Tahtayı")).firstMatch.exists, app.debugDescription)
         proof("first-session-success")
         draw(3,1,5); draw(1,1,4); draw(4,0,5)
-        let heading = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Tebrikler!", "Çok iyi!", "Harika!", "Müthiş!", "Keşfi tamamladın"])).firstMatch
+        let heading = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Müthiş!", "Şahane!", "Kusursuz!", "Mükemmel!", "Harika!", "Bravo!", "Çok güzel!", "Çok iyi!", "Tebrikler!", "Güzel iş!", "Bölümü tamamladın"])).firstMatch
         let next = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sonraki bölüm")).firstMatch
         XCTAssertTrue(heading.waitForExistence(timeout: 8), app.debugDescription)
         expectation(for: NSPredicate { _, _ in heading.isHittable && next.isHittable }, evaluatedWith: nil)

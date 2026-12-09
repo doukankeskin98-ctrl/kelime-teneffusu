@@ -1,6 +1,6 @@
 import type {Database} from '../game/server.ts';
 import {istanbulDay} from '../game/engine.ts';
-export const HEALTH_AREAS=['game','social','progress','chapters','admin'] as const;
+export const HEALTH_AREAS=['game','social','progress','chapters','admin','account'] as const;
 export type HealthArea=typeof HEALTH_AREAS[number];
 /** Operational counters contain no request text, paths, identities, tokens or raw exception messages. */
 export async function recordOperationalFault(db:Database|undefined,area:HealthArea,now=Date.now()){

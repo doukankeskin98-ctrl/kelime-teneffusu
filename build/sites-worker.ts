@@ -1,6 +1,11 @@
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
+import { withoutSitesIdentity } from "../lib/platform/sites-identity";
+
+declare const __KT_SITES_IDENTITY__: boolean | undefined;
+// Only a build made explicitly for ChatGPT Sites trusts its identity headers; anything else strips them.
+const trustSitesIdentity = typeof __KT_SITES_IDENTITY__ !== "undefined" && __KT_SITES_IDENTITY__ === true;
 
 export default {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
@@ -22,6 +27,11 @@ export default {
           return preview.invoke(connectorId, actionName, args);
         },
       };
+    }
+    if (!trustSitesIdentity) {
+      const safe = withoutSitesIdentity(request);
+      if (safe instanceof Response) return safe;
+      request = safe;
     }
     return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
   },

@@ -56,7 +56,7 @@ const rects=async (map,starSelector)=>page.eval(`(()=>{const M=${JSON.stringify(
  for(const [k,p] of Object.entries(M)){let e=null;if(p==='__BOARD__'){const c=document.querySelector('[data-cell]');e=c&&c.parentElement;}else if(p==='__LIST__')e=document.querySelector('.word-list');else{const re=new RegExp(p,'i');e=[...document.querySelectorAll('button,a,[role=button]')].find(x=>{const b=x.getBoundingClientRect();return b.width>0&&(re.test(x.getAttribute('aria-label')||'')||re.test((x.innerText||'').trim()))});}
   if(e)o[k]=starSelector&&(k==='ayarlar'||k==='anasayfa')?R(e):R(e).map(Math.round);}return o})()`);
 try{
- await page.send('Network.enable');await page.send('Network.setBlockedURLs',{urls:['*chatgpt.site*','*google*']});
+ await page.send('Network.enable');await page.send('Network.setBlockedURLs',{urls:['*chatgpt.site*','*workers.dev*','*google*']});
  await page.viewport(W,H,2);await page.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:H>700?59:20,bottom:H>700?34:0,left:0,right:0}});
  await page.goto(URL,2800);out.ana=await rects(KONTROL.ana);
  await page.clickText('^BÖLÜM 1');await sleep(2400);await page.clickText('^Atla$');await sleep(500);out.oyun=await rects(KONTROL.oyun,stars.oyun);

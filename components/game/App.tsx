@@ -1,5 +1,7 @@
 'use client';
 import {appFetch} from '@/lib/platform/runtime';
+import {BrandMark} from '@/components/ui/BrandMark';
+import {takeGameCenterAdopt,setGameCenterBusy,releaseGameCenterRefresh,gameCenterSettled} from '@/lib/platform/game-center';
 import {Button,Window,Row,RowGroup,EmptyState} from '../ui/GameUI';
 
 import {completedWorldCount} from '@/lib/game/discovery';
@@ -125,6 +127,8 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   })();
   return()=>{cancelled=true;profileEpoch.current++;window.removeEventListener('kt-progress-storage-error',warning);window.removeEventListener('kt-progress-flush',flush);progressBackup().retire();};
  },[]);
+ // A Game Center account switch never pulls the player out of an open level; it waits until play ends.
+ useEffect(()=>{const busy=!!(solo||daily||mystery||extra||sprint||playing);setGameCenterBusy(()=>busy);if(!busy)releaseGameCenterRefresh();},[solo,daily,mystery,extra,sprint,playing]);
  useEffect(()=>{if(!ready||!document.getElementById?.('native-boot'))return;let second=0;const first=requestAnimationFrame(()=>{second=requestAnimationFrame(()=>window.dispatchEvent(new Event('kt-game-ready')));});return()=>{cancelAnimationFrame(first);cancelAnimationFrame(second);};},[ready]);
  useEffect(()=>{if(!ready||authenticated||deleting)return;try{writeStoredProgress(localStorage,bootOwner.current,progress);}catch{setStorageError(true);}},[progress,ready,authenticated,deleting]);
  useEffect(()=>{
@@ -132,7 +136,9 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   const epoch=profileEpoch.current,c=new AbortController();getApi<Account>('',c.signal).then(async next=>{
    if(c.signal.aborted||tearingDown.current||epoch!==profileEpoch.current)return;
    if(next.profile?.id&&bootOwner.current!==next.profile.id){
-    const deviceProgress=!bootOwner.current?latestProgress.current:null;
+    // A fresh device, or Game Center says this device's unlinked guest is the same person: keep its progress.
+    const adopt=takeGameCenterAdopt(next.profile.id);// always consumed, so a stale note can never apply later
+    const deviceProgress=!bootOwner.current||adopt?latestProgress.current:null;
     cancelDailyLaunch();setSolo(null);setMystery(null);setDaily(null);setSprint(false);setExtra(null);setPlaying(false);
     let restored:Progress;try{restored=await progressBackup().open(next.profile.id,()=>!c.signal.aborted&&!tearingDown.current&&epoch===profileEpoch.current);}catch(error){if(!(error instanceof Error)||error.name!=='AbortError')setStorageError(true);return;}
     if(tearingDown.current||epoch!==profileEpoch.current)return;
@@ -181,6 +187,8 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
      let next=await getApi<Account>('',launch.controller.signal);
      if(next.needsVerification||next.needsUsername)throw new Error('Hesap bilgilerini oyuncu profilinden tamamla.');
      if(!next.authenticated){
+      await gameCenterSettled();// the launch-time Game Center link may already be issuing this device's session
+      next=await getApi<Account>('',launch.controller.signal);if(next.authenticated)return next;
       createdGuest=true;const response=await appFetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({}),signal:launch.controller.signal});
       if(!response.ok)throw new Error('Oyun sunucusuna şu an ulaşılamıyor. Yeniden dene.');
       next=await getApi<Account>('',launch.controller.signal);
@@ -233,7 +241,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
  else if(solo&&ready)screen=<div id="kelime-oyunu" className={'game-app'+(solo.campaign||livingStory(solo.journey)?' journey-session':'')+(livingStory(solo.journey)?' story-session':'')+wrap} data-palette={progress.palette} data-board-color={progress.boardColor??'white'}><Platform consent={progress.analytics} playing/>{saveWarning}<Solo definitionOwnerId={account.profile?.id??localOwner} onHome={goHome} key={`${account.profile?.id??'device'}.${solo.run}.${solo.themeId}.${solo.level}.${daily?.id??''}`} config={solo} ownerId={account.profile?.id} progress={progress} onProgress={update=>{if(liveAccountOwner.current===account.profile?.id)setProgress(update);}} onBack={solo.campaign||isRiddleChapter(solo.journey)||livingStory(solo.journey)?back:solo.journey?returnToMap:back} onMap={solo.campaign||isRiddleChapter(solo.journey)||livingStory(solo.journey)?back:returnToMap} onNext={openSolo} onBonus={openBonus} daily={daily??undefined} dailyNamed={!!account.profile?.nickname} onDailyNamed={(nickname,ownerId)=>setAccount(current=>current.profile?.id===ownerId?{...current,profile:{...current.profile,nickname}}:current)}/></div>;
  else if(mystery&&ready)screen=<div id="kelime-oyunu" className={'game-app'+wrap} data-palette={progress.palette} data-board-color={progress.boardColor??'white'}><Platform consent={progress.analytics} playing/>{saveWarning}<Mystery key={(account.profile?.id??'device')+':'+mystery} id={mystery} progress={progress} onProgress={setProgress} onBack={back} onNext={openMystery}/></div>;
  else screen=<div id="kelime-oyunu" className={'app-shell native-shell native-'+nav+(!playing?' native-scene':'')+(!playing&&(nav==='arsiv'||nav==='gunluk'||nav==='arena'&&arenaTab!=='live')?' scene-subpage':'')+(playing?' arena-session':'')+(settings?' settings-open':'')+wrap} data-palette={progress.palette} data-board-color={progress.boardColor??'white'} data-ready={ready}>
-  {!ready&&<div className="game-boot" role="status" aria-label="Oyun hazırlanıyor"><span>Kt.</span><b>kelime teneffüsü</b></div>}
+  {!ready&&<div className="game-boot" role="status" aria-label="Oyun hazırlanıyor"><BrandMark size={64}/><b>Kelime Teneffüsü</b></div>}
   <Platform consent={progress.analytics} playing={playing} installTarget={installTarget}/>
   {!playing&&(nav==='arsiv'||nav==='gunluk'||nav==='arena'&&arenaTab!=='live')&&<div className="subpage-scenery" aria-hidden="true"><SceneArt theme={nav==='arena'?'futbol':progress.last?.themeId??'uzay'} journeyId={nav==='arena'?undefined:progress.last?.journey} eager/><div/></div>}
   <div className="main-area" inert={!ready}>{!playing&&<header className="native-topbar">

@@ -18,5 +18,5 @@ export function journeyGoal(progress:Pick<Progress,'saves'>,journeyId?:string){
 
 export function masteryCopy(hints:number){
  const stars=3-Math.min(2,Math.max(0,hints));
- return {stars,label:stars===3?'İpuçsuz keşif':stars===2?'Bir ipucuyla keşif':'Keşfi tamamladın',rule:'0 ipucu: 3 yıldız · 1 ipucu: 2 yıldız · 2–3 ipucu: 1 yıldız. Süre yıldızı etkilemez.'};
+ return {stars,label:stars===3?'İpucusuz bitirdin':stars===2?'Bir ipucuyla bitirdin':'Bölümü tamamladın',rule:'0 ipucu: 3 yıldız · 1 ipucu: 2 yıldız · 2–3 ipucu: 1 yıldız. Süre yıldızı etkilemez.'};
 }

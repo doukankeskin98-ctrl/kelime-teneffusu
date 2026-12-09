@@ -35,8 +35,17 @@ it('hint, wrong selection and terminal acceptance leave score/progress untouched
  const end=round();end.accept(0,0);const b=stroke(1);end.l.attempt(b.a,b.b,100,true);const saved=[stroke(0),b],before=JSON.stringify(saved);assert.equal(end.l.confirm(saved,100,12,true,true),null);assert.equal(JSON.stringify(saved),before);
 });
 
-it('selects five existing chapter praises by saved stars and seconds per target',()=>{
+it('selects chapter praise by saved stars and seconds per target',()=>{
  const labels=[chapterPraise(3,60,6),chapterPraise(3,61,6),chapterPraise(2,40,4),chapterPraise(2,41,4),chapterPraise(1,2,4)];
- assert.deepEqual(labels,['Müthiş!','Harika!','Çok iyi!','Tebrikler!','Keşfi tamamladın']);
+ assert.deepEqual(labels,['Müthiş!','Harika!','Çok iyi!','Çok iyi!','Bölümü tamamladın']);
  assert.equal(chapterPraise(1,90,4),labels[4]);
+});
+it('never shows the same praise on two chapters in a row, whatever the stars',()=>{
+ const cases:[number,number,number][]=[[3,10,6],[3,600,6],[2,10,4],[2,600,4],[1,5,4]];
+ for(let n=1;n<=312;n++)for(const a of cases)for(const b of cases){
+  const x=chapterPraise(...a,n),y=chapterPraise(...b,n+1);
+  if(x!=='Bölümü tamamladın')assert.notEqual(x,y,`${n}: ${a} → ${b}`);
+ }
+ assert.ok(!['Müthiş!','Şahane!','Kusursuz!','Mükemmel!','Harika!','Bravo!','Çok güzel!','Çok iyi!','Tebrikler!','Güzel iş!','Bölümü tamamladın'].some(t=>/keşif/i.test(t)));
+ assert.equal(chapterPraise(3,5,6,0),chapterPraise(3,5,6,1),'invalid numbers fall back safely');
 });

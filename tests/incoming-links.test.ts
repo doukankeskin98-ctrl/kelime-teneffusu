@@ -6,7 +6,7 @@ const room=GAME_ORIGIN+'/?oda=ABCDEFGH',friend=GAME_ORIGIN+'/?arkadas=ABCDEFGH23
 it('only trusted single invitations become local routes',()=>{
  assert.equal(invitationRoute(room),'/?sekme=arena&oda=ABCDEFGH');
  assert.equal(invitationRoute(friend),'/?sekme=arena&arkadas=ABCDEFGH23');
- for(const url of [room.replace('https:','http:'),room.replace('.site','.site.evil.test'),GAME_ORIGIN+'/api/?oda=ABCDEFGH',room+'&oda=BCDEFGHJ',room+'&meydan=ABCDEFGH23',room.replace('ABCDEFGH','INVALID'),room.replace('https://','https://name@'),'javascript:alert(1)'])assert.equal(invitationRoute(url),null,url);
+ for(const url of [room.replace('https:','http:'),room.replace(new URL(GAME_ORIGIN).host,new URL(GAME_ORIGIN).host+'.evil.test'),GAME_ORIGIN+'/api/?oda=ABCDEFGH',room+'&oda=BCDEFGHJ',room+'&meydan=ABCDEFGH23',room.replace('ABCDEFGH','INVALID'),room.replace('https://','https://name@'),'javascript:alert(1)'])assert.equal(invitationRoute(url),null,url);
  assert.equal(invitationRoute(room+'&redirect=https://evil.test'),'/?sekme=arena&oda=ABCDEFGH');
 });
 it('retained event beats cold URL; future identical invitations remain usable; disposal stops callbacks',async()=>{
