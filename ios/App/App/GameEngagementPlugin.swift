@@ -20,7 +20,31 @@ public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
     private var reminderBusy = false
     private var reminderGeneration = 0
 
-    public override func load() { recordDay() }
+    public override func load() { recordDay(); refreshReminderText() }
+    private func reminderContent() -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = "Kelime Teneffüsü"
+        content.body = "Bugünkü damgan seni bekliyor. Bir bölüm bitir, takvimini doldur."
+        return content
+    }
+    /// A reminder scheduled by an older build keeps its old text until replaced.
+    /// Re-adding with the same identifier swaps the text and keeps the 19:00 trigger.
+    private func refreshReminderText() {
+        let center = UNUserNotificationCenter.current()
+        center.getPendingNotificationRequests { requests in
+            DispatchQueue.main.async {
+                guard let old = requests.first(where: { $0.identifier == self.reminderID }),
+                    old.content.body != self.reminderContent().body, !self.reminderBusy else { return }
+                let generation = self.reminderGeneration
+                center.add(UNNotificationRequest(identifier: self.reminderID, content: self.reminderContent(), trigger: old.trigger)) { _ in
+                    // The player turned the reminder off meanwhile: OFF wins.
+                    DispatchQueue.main.async {
+                        if generation != self.reminderGeneration { center.removePendingNotificationRequests(withIdentifiers: [self.reminderID]) }
+                    }
+                }
+            }
+        }
+    }
     private func recordDay() {
         let day = Calendar.current.startOfDay(for: Date()).timeIntervalSince1970
         let days = defaults.array(forKey: prefix + "days") as? [Double] ?? []
@@ -59,9 +83,7 @@ public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
                     guard generation == self.reminderGeneration, granted, error == nil else {
                         self.reminderBusy = false; self.state(call); return
                     }
-                    let content = UNMutableNotificationContent()
-                    content.title = "Kelime Teneffüsü"
-                    content.body = "Günün bulmacası seni bekliyor."
+                    let content = self.reminderContent()
                     let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: 19, minute: 0), repeats: true)
                     center.add(UNNotificationRequest(identifier: self.reminderID, content: content, trigger: trigger)) { error in
                         DispatchQueue.main.async {

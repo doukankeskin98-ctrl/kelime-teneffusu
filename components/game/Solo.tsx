@@ -14,6 +14,8 @@ import {recordWeeklyCompletion} from '@/lib/game/weekly-reward';
 import {bonusOffer,chapterPace,type MechanicGuideId} from '@/lib/game/journey-flow';
 import {MechanicGuide} from './MechanicGuide';
 import {TrailResult} from './WordTrail';
+import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
+import {recordPlayDay,giftHints,spendGiftHint} from '@/lib/game/reward-calendar';
 import {FirstPlayGuide} from './FirstPlayGuide';
 import {useResultPresentation} from './useResultPresentation';
 import {gameIsActive} from '@/lib/platform/runtime';
@@ -60,7 +62,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const [journey]=useState(()=>playableJourney(config.journey??'',progress));
  const [creditedBefore]=useState(()=>config.campaign&&config.journey?chapterCredit(progress,config.journey):undefined);
  const pilotChapter=journey&&isAuthoredRevision(journey.id,journey.revision)&&!config.practice?journey.id:undefined;
- const story=livingStory(config.journey),main=config.campaign?mainChapter(config.journey):null,progressAtStart=useRef(progress),weeklyFinish=useRef<string|null>(null);
+ const story=livingStory(config.journey),main=config.campaign?mainChapter(config.journey):null,progressAtStart=useRef(progress),weeklyFinish=useRef<string|null>(null),playFinish=useRef<string|null>(null);
  const legacyState=useMemo(()=>{if(!config.classic)return null;try{return legacy.validateSave(JSON.parse(localStorage.getItem(legacy.SAVE_KEY)??'null'))??legacy.freshState(hash('classic-first-game'));}catch{return legacy.freshState(hash('classic-first-game'));}},[config.classic]);
  const [daily,setDaily]=useState(initialDaily),[dailyNow,setDailyNow]=useState(Date.now),dailyOffset=useRef(initialDaily?initialDaily.serverNow-dailyNow:0);
  const canonicalBoard=useMemo(()=>external?.board??daily?.board??(config.tutorial?TUTORIAL:journey?journeyBoard(journey):config.classic?classicBoard(config.level,legacyState!.seed):makePuzzle(config.themeId,config.level,hash(`campaign-v2:${config.themeId}:${config.level}`))),[config.themeId,config.level,config.classic,config.tutorial,journey?.id,legacyState,daily?.id,external?.board]);
@@ -155,7 +157,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   else if(!config.practice||save.complete)onProgress(p=>{
    const merged=mergeProgress(p,{...p,...(noteKey&&localNote?{definitionNotes:{[noteKey]:localNote}}:{}),...(p.revisionSaves?{revisionSaves:{}}:{}),saves:{[key]:{...save,...(journey?.revision?{revision:journey.revision}:{})}}});
    const weekly=main&&save.complete&&weeklyFinish.current?recordWeeklyCompletion(p.weekly,journey!.id,weeklyFinish.current):p.weekly;
-   return {...merged,...(weekly?{weekly}:{}),last:story?p.last:{themeId:config.themeId,level:config.level,...(journey?{journey:journey.id}:{})}};
+   const calendar=save.complete&&playFinish.current?recordPlayDay(p.calendar,playFinish.current):p.calendar;
+   return {...merged,...(weekly?{weekly}:{}),...(calendar?{calendar}:{}),last:story?p.last:{themeId:config.themeId,level:config.level,...(journey?{journey:journey.id}:{})}};
   });
  },[save,daily?.finished,localNote]);
  useEffect(()=>{if(completed&&!completionTracked.current){completionTracked.current=true;if(pilotChapter&&!creditedBefore?.complete)pilotMetric(pilotChapter,'finishes',save.elapsed);track('level_complete',save.elapsed*1000);if(main&&!creditedBefore?.complete)track('chapter_finish',main.number);window.dispatchEvent(new Event('kt-sync-now'));}},[completed]);
@@ -204,25 +207,26 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
     clueTimer.current=setTimeout(()=>setClueSuccess(null),700);
    }else setClueSuccess(null);
   }
-  if(finish&&!daily){result.prepare();if(main&&!external)weeklyFinish.current=istanbulDay();}
+  if(finish&&!daily){result.prepare();if(main&&!external)weeklyFinish.current=istanbulDay();if(!config.tutorial)playFinish.current=istanbulDay();}
   if(!daily)chime(finish);if(!daily&&!foundRef.current.length)track('first_word',performance.now()-started.current);
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'claim',stroke,label:target.label});}
   else{if(story){track('story_step');if(finish)track('story_complete');}const strokes=[...foundRef.current,stroke];foundRef.current=strokes;setSave(s=>{const latest=[...s.strokes,...(s.strokes.some(found=>found.id===stroke.id)?[]:[stroke])],complete=latest.length===board.targets.length;return {...s,strokes:latest,complete,stars:complete?3-Math.min(2,s.hints):0};});setMessage(story?story.steps.find(step=>step.word===target.text)!.reveal:finish?(main?'Bölüm tamamlandı!':'Bölüm tamamlandı!'):config.tutorial?'Kelime bulundu. Sıradakini bul.':foundLabel+' bulundu · '+wordListProgress(board,strokes).remaining+' kelime kaldı');}
   setHint(null);setHintEnd(null);
  };
  const requestHint=async(group=preferredGroup)=>{
-  if(paused||completed||help||exit||mechanic||hintCount.current>=3||dailyLocked)return;
+  const gift=hintCount.current>=3;
+  if(paused||completed||help||exit||mechanic||dailyLocked||gift&&(daily||config.tutorial||giftHints(progress.calendar)<1))return;
   if(firstStoryHint){setHint(firstStoryHint);setMessage('İlk harf işaretli. Başlangıç ipucun ücretsiz.');return;}
   const target=story?storyStage(story,board,foundRef.current).target:hintTarget(board,foundRef.current,group);if(!target)return;
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'hint',requestId:crypto.randomUUID(),targetId:target.id});return;}
   if(journey?.clues&&(reveals[target.group]??0)>=target.text.length){setMessage('Bu cevabın bütün harfleri açık.');return;}
-  const remaining=(board as Puzzle).placements.find(p=>p.id===target.id);if(remaining){if(pilotChapter)pilotMetric(pilotChapter,'hints');hintCount.current++;chime('hint');const guide=soloHintGuide(remaining,hintCount.current);
+  const remaining=(board as Puzzle).placements.find(p=>p.id===target.id);if(remaining){if(pilotChapter)pilotMetric(pilotChapter,'hints');if(gift)onProgress(p=>({...p,calendar:spendGiftHint(p.calendar)}));hintCount.current++;chime('hint');const guide=soloHintGuide(remaining,hintCount.current);
    if(journey?.clues){
     const index=Math.min(reveals[target.group]??0,target.text.length-1);
     const step=(axis:0|1)=>remaining.a[axis]+index*Math.sign(remaining.b[axis]-remaining.a[axis]);
     updateNote(target.group,{...reveals,[target.group]:index+1},Math.min(3,save.hints+1));
     setHint([step(0),step(1)]);setHintEnd(null);
-   }else{setHint(guide.start);setHintEnd(guide.end);}setSave(s=>({...s,hints:Math.min(3,s.hints+1)}));setMessage(guide.message);}
+   }else{setHint(guide.start);setHintEnd(guide.end);}setSave(s=>({...s,hints:Math.min(3,s.hints+1)}));setMessage(gift?'Hediye ipucu kullandın. Yıldızların değişmedi.':guide.message);}
  };
  const remainingHints=new Map<number,(typeof board.targets)[number]>();
  if(main&&hintPicker){
@@ -240,6 +244,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  };
  const seconds=daily?(daily.finished!==null?daily.duration/1000:Math.max(0,(dailyNow+dailyOffset.current-daily.starts)/1000)):save.elapsed;
  const resume=()=>{if(!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked&&!document.hidden&&gameIsActive()){chime('start');setHint(null);setHintEnd(null);setPreview('');setPaused(false);}};
+ const gifts=daily||config.tutorial?0:giftHints(progress.calendar),giftReady=save.hints>=3&&gifts>0;
  const controls=(settingsOnly=false)=><PlayControls settingsOnly={settingsOnly} hideSettings={!settingsOnly} onHome={()=>daily&&!completed?setExit(true):(onHome??onBack)()}
   turned={turned} onTurn={!daily&&!guide?()=>{setTurned(v=>!v);setPreview('');setMessage('Tahta döndürüldü.');}:undefined}
   paused={paused} completed={completed} blocked={dailyLocked} busy={busy}
@@ -247,7 +252,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   onSkipResult={completed&&!resultReady?result.skip:undefined}
   zoom={progress.zoom} onZoom={()=>onProgress(p=>({...p,zoom:!p.zoom}))}
   sound={progress.sound} onSound={()=>{chime(progress.sound?'mute':'enable');onProgress(p=>({...p,sound:!p.sound}));}}
-  hints={Math.max(0,3-save.hints)} onHint={openHint} onHelp={()=>setHelp(true)} canPause={!daily}/>;
+  hints={giftReady?gifts:Math.max(0,3-save.hints)} gift={giftReady} onHint={openHint} onHelp={()=>setHelp(true)} canPause={!daily}/>;
  const tutorialHint=config.tutorial&&!guideSkipped&&!save.strokes.some(s=>s.id===TUTORIAL.targets[0]!.id)?(board as Puzzle).placements.find(p=>p.id===TUTORIAL.targets[0]!.id)!.a:null;
  const improved=(!external||external.personalBestKnown===true)&&completed&&!daily&&!config.classic&&!config.tutorial&&previousBest.current?.complete&&(save.stars>previousBest.current.stars||(save.stars===previousBest.current.stars&&save.elapsed<previousBest.current.elapsed));
  const resultProgress=useMemo(()=>journey&&completed?mergeProgress(progress,{...progress,...(progress.revisionSaves?{revisionSaves:{}}:{}),saves:{[key]:{...save,...(journey.revision?{revision:journey.revision}:{})}}}):progress,[completed,progress,key,save,journey]);
@@ -310,7 +315,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 
-  {story?null:main?(nextJourney?null:<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar Günlük, Arena ve arşiv açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
+  {story?null:main?(nextJourney?null:<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {DAILY_PUZZLE_ENABLED?'Günlük, Arena ve arşiv':'Arena ve Oyunlar'} açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
   {journey&&!story&&!main&&!riddle&&nextJourney&&<button className="text-button full" onClick={onMap}>Haritayı ve ödülleri gör <Compass size={15}/></button>}</Modal>}
  </>;
 }

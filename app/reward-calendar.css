@@ -1,0 +1,33 @@
+.reward-calendar .kt-body{gap:16px}
+.reward-summary,.reward-gifts{display:flex;align-items:center;gap:12px}
+.reward-summary{justify-content:space-between;padding:0 4px}
+:is(.reward-summary,.reward-gifts) b{display:block;font:var(--t-row);color:var(--ink)}
+:is(.reward-summary,.reward-gifts) small{display:block;margin-top:3px}
+:is(.reward-summary,.reward-gifts) small,.reward-left,.reward-note{font:var(--t-callout);color:var(--ink-2)}
+.reward-count{flex:none;display:grid;place-content:center;text-align:center;width:62px;height:62px;border-radius:50%;background:var(--ui)}
+.reward-count b{font:800 24px/1 var(--rounded);color:#fff}
+.reward-count small{margin:0;font:700 11px var(--rounded);color:#e6ddff}
+.reward-track{position:relative;height:10px;margin:14px 16px 10px;border-radius:9px;background:var(--surface-2)}
+.reward-track i{display:block;height:100%;border-radius:9px;background:#ffc23d}
+.reward-track span{position:absolute;top:50%;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink-2);box-shadow:0 0 0 2px var(--line);translate:-50% -50%}
+.reward-track svg{width:16px}
+.reward-track .is-ready,.reward-chest.is-ready .kt-icon,.reward-gifts .kt-icon,.reward-gain,.hint-button.is-gift{background:#ffc849;color:#5a3800}
+.reward-track .is-opened,.reward-days .is-stamped{background:var(--ui);color:#fff}
+.reward-month{padding:12px;border-radius:22px;background:var(--surface-2)}
+.reward-week,.reward-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.reward-week span{padding-bottom:6px;font:var(--t-caption);color:var(--ink-2)}
+.reward-days span{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#fff;font:700 15px var(--rounded)}
+.reward-days span:empty,.reward-days .is-future{background:none;color:#a39dbd}
+.reward-days svg{width:18px;stroke-width:3}
+.reward-days .is-today{box-shadow:inset 0 0 0 2px var(--ui-ink)}
+.reward-chest .reward-open{width:auto;min-height:44px;padding:0 22px}
+.reward-done{display:flex;align-items:center;gap:4px;font:var(--t-caption);color:var(--ui)}
+.reward-done svg{width:16px;stroke-width:3}
+.reward-left{white-space:nowrap}
+.reward-gifts{padding:12px 14px;border-radius:22px;background:#fff6dc}
+.reward-gifts p,.reward-note{margin:0}
+.reward-note{text-align:center}
+.reward-gain{padding:6px 12px;border-radius:9px;font:800 15px/1 var(--rounded)}
+.hint-button.is-gift{box-shadow:inset 0 -4px #d98f00}
+@media(prefers-reduced-motion:no-preference){.reward-chest.is-revealed .kt-icon,.reward-gain{animation:reward-pop .5s var(--game-ease)}}
+@keyframes reward-pop{40%{transform:scale(1.28) rotate(-8deg)}70%{transform:scale(.94)}}

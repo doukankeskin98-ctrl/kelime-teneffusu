@@ -174,6 +174,7 @@ if(process.env.KAPSAM==='0.58.3'){
  process.exitCode=release.errors.length?1:0;
 }else{
  const full=!process.env.ONLY&&!process.env.SURFACES_ONLY;
- const incomplete=full && (SCREENS.length!==53 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
+ // 0.9.1: the two Günlük screens left with the hidden daily puzzle (53 → 51).
+ const incomplete=full && (SCREENS.length!==51 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
  process.exitCode=errors.length||incomplete||(full&&release.errors.length)?1:0;
 }

@@ -23,7 +23,7 @@ function text(value:unknown):string{if(typeof value==='string'||typeof value==='
 const NOW=2_000_000;
 const publicBoard=(({placements:_placements,...board})=>board)(TUTORIAL);
 function room(phase:RoomView['phase'],starts:number|null,ends:number|null):RoomView{return {revision:3,id:'arena-1',code:'ABCDEFGH',kind:'friend',phase,themeId:'uzay',starts,ends,winner:phase==='finished'?'alice':null,reason:phase==='finished'?'Süre doldu':'',round:1,serverNow:NOW,board:publicBoard,golden:null,you:{id:'alice',name:'Alice',ready:true,strokes:[TUTORIAL.placements[0]!],score:140,rematch:false},opponent:{name:'Bora',ready:true,count:1,score:120,online:true,rematch:false}};}
-function harness(initial:RoomView|null,claim?:(action?:string)=>Promise<RoomView>,get?:()=>Promise<RoomView|null>,reduced=false,shareDriver?:(title:string,url:string)=>Promise<sharing.ShareResult>){
+function harness(initial:RoomView|null,claim?:(action?:string)=>Promise<RoomView>,get?:()=>Promise<RoomView|null>,reduced=false,shareDriver?:(title:string,url:string)=>Promise<sharing.ShareResult>,zoom=false){
  let clock=0,timerId=0;const timers=new Map<number,{at:number;fn:()=>void}>();
  const shares:{title:string;url:string}[]=[],events:string[]=[];
  const sounds:unknown[]=[],scrolls:{top:number}[]=[];let live:(room:RoomView,sourceId?:string)=>void=()=>{};
@@ -41,9 +41,9 @@ function harness(initial:RoomView|null,claim?:(action?:string)=>Promise<RoomView
  const context={navigator:{onLine:true},exports,require:(name:string)=>{if(name==='../ui/GameUI')return ui;if(name==='@/lib/game/arena-clock')return arenaClock;if(name==='@/lib/platform/sharing')return sharing;if(name==='@/lib/game/word-feedback')return wordFeedback;if(name==='@/lib/platform/runtime')return {gameIsActive:()=>true};if(name==='./useResultPresentation')return resultHook;if(name==='react')return hooks;if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:'Fragment'};if(name==='lucide-react')return icons;if(name==='@/lib/game/catalog')return {findTheme:()=>({title:'Uzay'})};if(name==='@/lib/game/engine')return engine;if(name==='@/lib/game/telemetry')return {track:(event:string)=>events.push(event)};if(name==='./common')return common;if(name==='./useLiveRoom')return {useLiveRoom:(_id:string,accept:(room:RoomView,sourceId:string)=>void)=>{live=(room,sourceId=_id)=>accept(room,sourceId);return 'connected';}};return {};},location:{search:'',origin:shareDriver?'capacitor://localhost':'https://example.test',href:shareDriver?'capacitor://localhost/':'https://example.test/',pathname:'/'},history:{replaceState(){}},document:Object.assign(new EventTarget(),{hidden:false,documentElement:{dataset:{}}}),window:Object.assign(new EventTarget(),{matchMedia:()=>({matches:reduced}),scrollTo:(position:{top:number})=>scrolls.push(position)}),URL,URLSearchParams,Event,AbortController,Date:{now:()=>NOW+clock},performance:{now:()=>clock},setInterval:()=>1,clearInterval(){},setTimeout:(fn:()=>void,ms:number)=>{timers.set(++timerId,{at:clock+ms,fn});return timerId;},clearTimeout:(id:number)=>timers.delete(id)};
  const resultHook:Record<string,unknown>={};vm.runInNewContext(ts.transpileModule(readFileSync('components/game/useResultPresentation.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{...context,exports:resultHook,require:(name:string)=>name==='react'?hooks:name==='@/lib/platform/runtime'?{gameIsActive:()=>true}:wordFeedback});
  vm.runInNewContext(compiled,context);
- const render=()=>{pending=false;cursor=0;for(const slot of slots)for(const update of slot.updates?.splice(0)??[])slot.value=typeof update==='function'?update(slot.value):update;tree=exports['Arena']({authenticated:true,onLogin(){},progress:progress.emptyProgress(),onProgress(){},practice(){}});for(const effect of effects.splice(0))effect();};
+ const render=()=>{pending=false;cursor=0;for(const slot of slots)for(const update of slot.updates?.splice(0)??[])slot.value=typeof update==='function'?update(slot.value):update;tree=exports['Arena']({authenticated:true,onLogin(){},progress:{...progress.emptyProgress(),zoom},onProgress(){},practice(){}});for(const effect of effects.splice(0))effect();};
  const find=(type:string)=>{const found=nodes(tree).find(n=>n.type===type);assert.ok(found,type+' should exist');return found;};
- return {connect(online:boolean){context.navigator.onLine=online;context.window.dispatchEvent(new Event(online?'online':'offline'));},shares,events,modal:()=>find('Modal'),components:()=>nodes(tree),advance(ms:number){clock+=ms;for(const [id,timer] of [...timers])if(timer.at<=clock){timers.delete(id);timer.fn();}},apiCalls,sounds,scrolls,copy:()=>text(tree),modalCount:()=>nodes(tree).filter(n=>n.type==='Modal').length,push:(next:RoomView,sourceId?:string)=>live(next,sourceId),layout:()=>find('PlayLayout'),has:(type:string)=>nodes(tree).some(n=>n.type===type),click(label:RegExp){const button=nodes(tree).find(n=>n.type==='button'&&label.test(text(n)));assert.ok(button,label+' should exist');button.props['onClick']();},closeModal(){find('Modal').props['onClose']();},async settle(){for(let i=0;i<20;i++){await Promise.resolve();if(pending)render();}},close(){for(const slot of slots)slot.cleanup?.();timers.clear();}};
+ return {connect(online:boolean){context.navigator.onLine=online;context.window.dispatchEvent(new Event(online?'online':'offline'));},shares,events,modal:()=>find('Modal'),components:()=>nodes(tree),advance(ms:number){clock+=ms;for(const [id,timer] of [...timers])if(timer.at<=clock){timers.delete(id);timer.fn();}},apiCalls,sounds,scrolls,copy:()=>text(tree),modalCount:()=>nodes(tree).filter(n=>n.type==='Modal').length,push:(next:RoomView,sourceId?:string)=>live(next,sourceId),layout:()=>find('PlayLayout'),has:(type:string)=>nodes(tree).some(n=>n.type===type),click(label:RegExp){const button=nodes(tree).find(n=>n.type==='button'&&label.test(text(n)+' '+(n.props['aria-label']??'')));assert.ok(button,label+' should exist');button.props['onClick']();},closeModal(){find('Modal').props['onClose']();},async settle(){for(let i=0;i<20;i++){await Promise.resolve();if(pending)render();}},close(){for(const slot of slots)slot.cleanup?.();timers.clear();}};
 }
 
 describe('Arena terminal board review',()=>{
@@ -52,7 +52,7 @@ describe('Arena terminal board review',()=>{
  });
  it('opens the result first, then preserves a visible read-only board and can reopen the same result',async()=>{
   const h=harness(room('finished',NOW-121_000,NOW-1_000));
-  try{await h.settle();assert.equal(h.layout().props['readOnly'],true);assert.equal(h.layout().props['paused'],false);assert.match(h.layout().props['reviewStatus'],/Düello tamamlandı/);assert.equal(h.has('Modal'),true);h.closeModal();await h.settle();assert.equal(h.has('Modal'),false);assert.equal(h.layout().props['readOnly'],true);assert.equal(h.layout().props['strokes'].length,1);h.layout().props['onCommit'](TUTORIAL.placements[1]!.a,TUTORIAL.placements[1]!.b);await h.settle();assert.equal(h.apiCalls.length,0);h.click(/Düello sonucu/);await h.settle();assert.equal(h.has('Modal'),true);assert.match(text(h.layout().props['aside']),/Düello sonucu/);}finally{h.close();}
+  try{await h.settle();assert.equal(h.layout().props['readOnly'],true);assert.equal(h.layout().props['paused'],false);assert.match(h.layout().props['reviewStatus'],/Düello tamamlandı/);assert.equal(h.has('Modal'),true);h.closeModal();await h.settle();assert.equal(h.has('Modal'),false);assert.equal(h.layout().props['readOnly'],true);assert.equal(h.layout().props['strokes'].length,1);h.layout().props['onCommit'](TUTORIAL.placements[1]!.a,TUTORIAL.placements[1]!.b);await h.settle();assert.equal(h.apiCalls.length,0);h.click(/Düello sonucu/);await h.settle();assert.equal(h.has('Modal'),true);assert.match(text(h.layout().props['footer']),/Düello sonucu/);}finally{h.close();}
  });
  for(const [name,value,paused,readOnly] of [['countdown',room('active',NOW+4_000,NOW+124_000),true,false],['active',room('active',NOW-1_000,NOW+119_000),false,false],['expired server wait',room('active',NOW-121_000,NOW-1_000),true,false]] as const)it(`keeps ${name} input state separate from terminal review`,async()=>{const h=harness(value);try{await h.settle();assert.equal(h.layout().props['paused'],paused);assert.equal(h.layout().props['readOnly'],readOnly);}finally{h.close();}});
 });
@@ -141,8 +141,17 @@ it('plays the ready cue only after a newly ready state is accepted, never on fai
 it('shows current/next group mode, passes frozen clues and never names an unconfirmed golden answer',async()=>{
  const active:RoomView={...room('active',NOW-1000,NOW+119000),mode:'group',roundKind:'clue',nextRoundKind:'words',clues:Object.fromEntries(TUTORIAL.targets.map((t,i)=>[t.text,'Tanım '+(i+1)])),you:{...room('active',0,1).you,strokes:[]}};
  const next:RoomView={...active,revision:5,round:2,phase:'ready',roundKind:'words',nextRoundKind:'clue',board:null,clues:undefined,starts:null,ends:null};
- const h=harness(active,async()=>next);try{await h.settle();assert.equal(h.layout().props['wordList'].clues,active.clues);const aside=text(h.layout().props['aside']);assert(aside.includes('İşaretli tanım'));for(const t of TUTORIAL.targets)assert(!aside.includes(t.label));
+ const h=harness(active,async()=>next);try{await h.settle();assert.equal(h.layout().props['wordList'].clues,active.clues);// 0.9.1: the golden status is announced from the HUD status (the aside is kept only for zoom).
+  const aside=text(h.layout().props['children']);assert(aside.includes('İşaretli tanım'));for(const t of TUTORIAL.targets)assert(!aside.includes(t.label));
   h.push({...active,revision:4,phase:'finished',ends:NOW,winner:'alice'});await h.settle();h.advance(wordFeedback.RESULT_EXIT_MS);await h.settle();assert(h.copy().includes('Normal kelime turu'));h.click(/Tekrar oyna/);await h.settle();assert.match(h.copy(),/Maç\s+2/,h.copy());assert(h.copy().includes('Bilmeceli tur'));assert.equal(h.apiCalls.filter(c=>c.action==='next').length,1);
+ }finally{h.close();}
+});
+
+it('zoom mode keeps the golden status in the side panel without naming the answer',async()=>{
+ const active:RoomView={...room('active',NOW-1000,NOW+119000),mode:'group',roundKind:'clue',nextRoundKind:'words',clues:Object.fromEntries(TUTORIAL.targets.map((t,i)=>[t.text,'Tanım '+(i+1)])),you:{...room('active',0,1).you,strokes:[]}};
+ const h=harness(active,undefined,undefined,false,undefined,true);try{await h.settle();
+  assert.ok(h.layout().props['aside'],'zoom renders the side panel');
+  const side=text(h.layout().props['aside']);assert(side.includes('İşaretli tanım'),side);for(const t of TUTORIAL.targets)assert(!side.includes(t.label),t.label);
  }finally{h.close();}
 });
 
@@ -183,7 +192,7 @@ describe('Arena standings are part of the result',()=>{
  it('reopens the same scenic result from the bottom control instead of the legacy ranking dialog',async()=>{
   const h=harness(room('finished',NOW-121000,NOW-1000));
   try{await h.settle();assert.match(h.modal().props['className'],/arena-scoreboard/);assert.equal(h.modal().props['scene'],'stadium');
-   h.closeModal();await h.settle();h.click(/Maç sonucu/);await h.settle();assert.equal(h.modalCount(),1);assert.match(h.modal().props['className'],/scene-result/);
+   h.closeModal();await h.settle();h.click(/(Maç|Düello) sonucu/);await h.settle();assert.equal(h.modalCount(),1);assert.match(h.modal().props['className'],/scene-result/);
    h.closeModal();await h.settle();assert.equal(h.apiCalls.length,0,'viewing standings does not mutate progress or scores');
   }finally{h.close();}
  });

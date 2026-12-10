@@ -76,3 +76,9 @@ it('landing is a bounded independent pulse and never interrupts the next selecti
  h.play('selection');await flush();h.play('landing');h.time(100);h.play('landing');assert.equal(landed,1);assert.deepEqual(h.calls,['start','tick']);
  h.play('selection');await flush();assert.deepEqual(h.calls,['start','tick','tick']);pending.resolve();await flush();h.time(200);h.play('landing');assert.equal(landed,2);h.active(false);h.play('landing');assert.equal(landed,2);h.stop();await flush();
 });
+it('word reward escalates for quick consecutive words and resets after a pause or a completion',async()=>{
+ const levels:number[]=[];const h=setup({word:async(o?:{level:number})=>{levels.push(o?.level??-1);}});
+ for(const t of [0,1000,2500,6000,11000,11100]){h.time(t);h.play('word');}
+ h.play("complete");h.time(11200);h.play("word");await flush();
+ assert.deepEqual(levels,[0,1,2,2,0,1,0],'≤4 s apart: 0→1→2 (capped); a >4 s gap or completion starts again at 0');
+});

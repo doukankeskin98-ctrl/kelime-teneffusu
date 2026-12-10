@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState,useRef} from 'react';
+import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
 import {Toggle} from '../ui/GameUI';
 import {Bell} from 'lucide-react';
 import {reminderStatus,setDailyReminder,dismissReminderOffer,type ReminderState} from '@/lib/platform/engagement';
@@ -10,6 +11,6 @@ export function DailyReminder({offer=false}:{offer?:boolean}){
  if(!state?.available||(offer&&(state.offered||state.enabled)))return null;
  const change=async()=>{if(lock.current)return;lock.current=true;generation.current++;setBusy(true);setError('');try{const value=await setDailyReminder(!state.enabled);if(mounted.current)setState(value);}catch{if(mounted.current)setError('Hatırlatma ayarlanamadı. Yeniden deneyebilirsin.');}finally{lock.current=false;if(mounted.current)setBusy(false);}};
  const note=state.permission==='denied'?'iPhone Ayarları → Bildirimler’den açabilirsin.':'Her gün 19.00 · Sessiz bildirim';
- return <div className="daily-reminder">{offer?<><button type="button" className="comfort-setting" disabled={busy||state.permission==='denied'} onClick={()=>void change()}><Bell/><span><b>Yeni bulmacayı hatırlat</b><small>{note}</small></span></button><button className="text-button" onClick={()=>{setState({...state,offered:true});void dismissReminderOffer();}}>Şimdi değil</button></>:<Toggle icon={<Bell/>} title="Günlük hatırlatma" note={note} checked={state.enabled} disabled={busy||state.permission==='denied'} onChange={()=>void change()}/>}
+ return <div className="daily-reminder">{offer?<><button type="button" className="comfort-setting" disabled={busy||state.permission==='denied'} onClick={()=>void change()}><Bell/><span><b>{DAILY_PUZZLE_ENABLED?'Yeni bulmacayı hatırlat':'Günlük damganı hatırlat'}</b><small>{note}</small></span></button><button className="text-button" onClick={()=>{setState({...state,offered:true});void dismissReminderOffer();}}>Şimdi değil</button></>:<Toggle icon={<Bell/>} title="Günlük hatırlatma" note={note} checked={state.enabled} disabled={busy||state.permission==='denied'} onChange={()=>void change()}/>}
  {error&&<p role="status">{error}</p>}</div>;
 }

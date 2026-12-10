@@ -1,7 +1,9 @@
 'use client';
 import {GAME_TERMS} from '@/lib/game/glossary';
 import {LIVING_STORIES} from '@/lib/game/story-content';
-import {BookOpen,CalendarDays,Gamepad2,Swords} from 'lucide-react';
+import {BookOpen,CalendarDays,Gamepad2,Gift,Swords} from 'lucide-react';
+import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
+import {rewardStatus} from '@/lib/game/reward-calendar';
 import {AUTHORED_JOURNEY,isAuthoredRevision} from '@/lib/game/authored-journey';
 import {Chip} from '../ui/GameUI';
 import {streak,type Progress} from '@/lib/game/progress';
@@ -13,7 +15,7 @@ import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
 import type {SoloConfig} from './Solo';
 import {SceneArt} from './SceneArt';
 
-export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onArena,onAlbums,initialView='journey',onViewChange,lastStoryId}:{progress:Progress;onPlay:(config:SoloConfig)=>void;onExplore:()=>void;onDetails:()=>void;onDaily?:()=>void;onArena:()=>void;onAlbums:()=>void;initialView?:'stories'|'journey';onViewChange?:(view:'stories'|'journey')=>void;lastStoryId?:string}){
+export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewards,onArena,onAlbums,initialView='journey',onViewChange,lastStoryId}:{progress:Progress;onPlay:(config:SoloConfig)=>void;onExplore:()=>void;onDetails:()=>void;onDaily?:()=>void;onRewards?:()=>void;onArena:()=>void;onAlbums:()=>void;initialView?:'stories'|'journey';onViewChange?:(view:'stories'|'journey')=>void;lastStoryId?:string}){
 
  const state=mainJourneyState(progress),current=state.current,goal=journeyGoal(progress,current?.chapter.id),chapters=mainJourneyChapters(progress);
  const unfinished=(id:string)=>!progress.saves['route:'+id]?.complete;
@@ -25,10 +27,12 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onArena
  const play=(item:typeof chapters[number])=>{if(!item.unlocked)return;onPlay({themeId:item.chapter.themeId,level:0,journey:item.chapter.id,campaign:true,...(item.complete?{practice:true}:{})});};
  const earned=goal?.state.earned??Array.from({length:6},()=>!current);
  const pieces=earned.filter(Boolean).length;
- const today=istanbulDay(),run=streak(progress.days,today);
+ const today=istanbulDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
  const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined;
- const shortcuts=[
-  {label:'Günlük',name:'Günlük bulmaca',icon:CalendarDays,action:onDaily,fresh:!progress.days.includes(istanbulDay())},
+ const shortcuts:{label:string;name:string;icon:typeof Gift;action?:()=>void;fresh?:boolean;count?:number}[]=[
+  DAILY_PUZZLE_ENABLED
+   ?{label:'Günlük',name:'Günlük bulmaca',icon:CalendarDays,action:onDaily,fresh:!progress.days.includes(istanbulDay()),count:run}
+   :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':''),icon:Gift,action:onRewards,fresh:reward.ready>0,count:reward.ready?0:reward.stamps},
   {label:'Albüm',name:'Albümlerim',icon:BookOpen,action:onAlbums},
   {label:'Arena',name:'Arena',icon:Swords,action:onArena},
   {label:GAME_TERMS.games,name:'Oyunlar',icon:Gamepad2,action:onExplore},
@@ -41,8 +45,8 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onArena
     <svg viewBox="0 0 156 156" aria-hidden="true">{earned.map((filled,i)=><circle key={i} cx="78" cy="78" r="71" pathLength="360" strokeDasharray="47 313" transform={`rotate(${i*60-84} 78 78)`} className={filled?'earned':''}/>)}</svg>
     <b>{pieces}/6</b><small>Bölüm</small>
    </button>
-   {shortcuts.map(({label,name,icon:Icon,action,fresh})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
-    <span><Icon aria-hidden="true"/>{fresh&&<i aria-hidden="true"/>}</span><b>{label}</b>{label==='Günlük'&&run>0&&<em className="kt-day-count">{run} gün</em>}
+   {shortcuts.map(({label,name,icon:Icon,action,fresh,count})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
+    <span><Icon aria-hidden="true"/>{fresh&&<i aria-hidden="true"/>}</span><b>{label}</b>{!!count&&<em className="kt-day-count">{count} gün</em>}
    </button>)}
   </div>
   <div className="berrak-enter">

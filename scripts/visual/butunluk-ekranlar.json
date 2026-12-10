@@ -171,23 +171,9 @@
   ]
  },
  {
-  "ad": "Günlük bulmaca",
+  "ad": "Ödül takvimi",
   "yol": [
-   "^Günlük bulmaca$"
-  ]
- },
- {
-  "ad": "Günlük bulmaca › Başla",
-  "yol": [
-   "^Günlük bulmaca$",
-   "^Başla$"
-  ]
- },
- {
-  "ad": "Günlük bulmaca › Yeniden dene",
-  "yol": [
-   "^Günlük bulmaca$",
-   "^Yeniden dene$"
+   "^Ödül takvimi"
   ]
  },
  {
@@ -289,10 +275,10 @@
   ]
  },
  {
-  "ad": "Oyunlar › BUGÜNGünlük bulmaca · Herkese aynı tahta",
+  "ad": "Oyunlar › Ödül takvimi",
   "yol": [
    "^Oyunlar$",
-   "^BUGÜNGünlük bulmacaHer"
+   "^Ödül takvimi"
   ]
  },
  {

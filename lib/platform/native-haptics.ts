@@ -6,14 +6,16 @@ export interface NativeHapticDriver {
  selectionStart:()=>Promise<void>;
  selectionChanged:()=>Promise<void>;
  selectionEnd:()=>Promise<void>;
- word:()=>Promise<void>;
+ word:(options?:{level:number})=>Promise<void>;
  complete:()=>Promise<void>;
 }
 type Selection={busy:boolean;closed:boolean;ending:boolean;last:number};
+/** Words found close together escalate the reward: 0 = Güm-güm, 1 and 2 add a spark. */
+export const WORD_STREAK_MS=4000;
 
 /** One live native selection, no pulse queue. Late preparation cannot replay input. */
 export function nativeHaptics(driver:NativeHapticDriver,active:()=>boolean,now:()=>number=()=>performance.now()):HapticsAdapter {
- let selection:Selection|null=null,menuBusy=false,lastMenu=-Infinity,landingBusy=false,lastLanding=-Infinity;
+ let selection:Selection|null=null,menuBusy=false,lastMenu=-Infinity,landingBusy=false,lastLanding=-Infinity,lastWord=-Infinity,streak=0;
  const end=async(s:Selection)=>{
   if(s.ending)return;s.ending=true;
   try{await driver.selectionEnd();}catch{/* Haptics may be unavailable. */}
@@ -43,7 +45,10 @@ export function nativeHaptics(driver:NativeHapticDriver,active:()=>boolean,now:(
   }
   if(cue!=='selection'){
    stop();
-   try{void (cue==='word'?driver.word():driver.complete()).catch(()=>{});}catch{/* Feedback never owns game state. */}
+   const at=now();
+   if(cue==='word'){streak=at-lastWord<=WORD_STREAK_MS?streak+1:0;lastWord=at;}else{streak=0;lastWord=-Infinity;}
+   const level=Math.min(2,streak);
+   try{void (cue==='word'?driver.word({level}):driver.complete()).catch(()=>{});}catch{/* Feedback never owns game state. */}
    return;
   }
   const at=now();

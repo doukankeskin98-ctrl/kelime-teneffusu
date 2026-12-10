@@ -16,7 +16,10 @@ const files=styles(root).map(file=>{
   const css=source.toString().replace(/\/\*[\s\S]*?\*\//g,'');
   return {file:relative(root,file),bytes:source.length,important:(css.match(/!\s*important\b/gi)??[]).length};
 });
+// 0.58.4 cut the styles from 604 KB to 150 KB and left 10 bytes of room. 0.9.1 adds the
+// reward calendar window (~3 KB), so the ceiling moves to 155 KB; !important stays at 20.
+const MAX_BYTES=155000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
-console.log(JSON.stringify({files,bytes,important,maximumBytes:150000,maximumImportant:20},null,2));
-if(bytes>150000||important>20)process.exitCode=1;
+console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));
+if(bytes>MAX_BYTES||important>20)process.exitCode=1;

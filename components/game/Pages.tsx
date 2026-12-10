@@ -12,7 +12,7 @@ import {WordTrail,TrailBadge} from './WordTrail';
 import {wordTrail} from '@/lib/game/journey-flow';
 import {MechanicGuide} from './MechanicGuide';
 import {useEffect,useMemo,useState} from 'react';
-import {Hand,ArrowRight,BookOpen,CalendarDays,Check,Clock,Compass,Flame,Lightbulb,LoaderCircle,Search,Settings,Sparkles,Star,Swords,Trophy,User} from 'lucide-react';
+import {Gift,Hand,ArrowRight,BookOpen,CalendarDays,Check,Clock,Compass,Flame,Lightbulb,LoaderCircle,Search,Settings,Sparkles,Star,Swords,Trophy,User} from 'lucide-react';
 import {ACTIVE_THEMES as THEMES,findTheme,LEVEL_NAMES,type Theme} from '@/lib/game/catalog';
 import {JOURNEYS,MYSTERIES} from '@/lib/game/content';
 import {dailySpec,istanbulDay} from '@/lib/game/engine';
@@ -29,20 +29,24 @@ import type {SoloConfig} from './Solo';
 import {PublishedChapters} from './PublishedChapters';
 import type {ReleaseSummary} from '@/lib/studio/releases';
 import {DailyDiscoveries} from './DailyDiscoveries';
+import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
+import {rewardStatus} from '@/lib/game/reward-calendar';
 import type {ProgressSaveStatus} from '@/lib/game/progress-sync';
 import type {ChapterBrowseReturn,ChapterSelection} from '@/lib/studio/chapter-browse';
 export type Account={authenticated:boolean;kind?:'guest'|'native'|'email';nativeSession?:boolean;needsUsername?:boolean;needsVerification?:boolean;username?:string;email?:string;profile?:{id:string;nickname:string};stats?:{played:number;wins:number;score:number};rating?:{value:number;played:number}};
 export type LibraryPanel='riddles'|'themes'|'chapters'|'bonus'|'stories'|'other'|null;
-export function Explore({onDetails,onAlbums,journeyView,onJourneyView,lastStoryId,libraryPanel=null,onLibraryPanel,library=false,releases,releaseCounts={},onSprint,userId,progress,setTheme,openSolo,setNav,classic,onMystery,onChallenge,onExtra,browseReturn}:{onAlbums:()=>void;onDetails:()=>void;lastStoryId?:string;libraryPanel?:LibraryPanel;onLibraryPanel?:(panel:LibraryPanel)=>void;journeyView?:'stories'|'journey';onJourneyView?:(view:'stories'|'journey')=>void;library?:boolean;releases:ReleaseSummary[];releaseCounts?:Record<string,number>;onSprint:()=>void;userId?:string;progress:Progress;setTheme:(t:Theme)=>void;openSolo:(c:SoloConfig)=>void;setNav:(n:'kesfet'|'arsiv'|'arena'|'gunluk'|'profil')=>void;classic:()=>void;onMystery:(id:string)=>void;onChallenge:()=>void;onExtra:ChapterSelection;browseReturn?:ChapterBrowseReturn}){
+export function Explore({onRewards,onDetails,onAlbums,journeyView,onJourneyView,lastStoryId,libraryPanel=null,onLibraryPanel,library=false,releases,releaseCounts={},onSprint,userId,progress,setTheme,openSolo,setNav,classic,onMystery,onChallenge,onExtra,browseReturn}:{onRewards:()=>void;onAlbums:()=>void;onDetails:()=>void;lastStoryId?:string;libraryPanel?:LibraryPanel;onLibraryPanel?:(panel:LibraryPanel)=>void;journeyView?:'stories'|'journey';onJourneyView?:(view:'stories'|'journey')=>void;library?:boolean;releases:ReleaseSummary[];releaseCounts?:Record<string,number>;onSprint:()=>void;userId?:string;progress:Progress;setTheme:(t:Theme)=>void;openSolo:(c:SoloConfig)=>void;setNav:(n:'kesfet'|'arsiv'|'arena'|'gunluk'|'profil')=>void;classic:()=>void;onMystery:(id:string)=>void;onChallenge:()=>void;onExtra:ChapterSelection;browseReturn?:ChapterBrowseReturn}){
  const [chapterCollection,setChapterCollection]=useState<'studio'|'releases'>(browseReturn?.collection??'releases');
  const [localPanel,setLocalPanel]=useState<LibraryPanel>(null),panel=onLibraryPanel?libraryPanel:localPanel,setPanel=onLibraryPanel??setLocalPanel;
  const [search,setSearch]=useState('');
  const visible=useMemo(()=>THEMES.filter(t=>(t.title+' '+t.subtitle).toLocaleLowerCase('tr-TR').includes(search.toLocaleLowerCase('tr-TR'))),[search]);
+ const reward=rewardStatus(progress);
  const nextMystery=MYSTERIES.find(m=>!progress.saves['mystery:'+m.id]?.complete)??MYSTERIES[0]!;
- if(!library)return <JourneyHome onArena={()=>setNav('arena')} onAlbums={onAlbums} onDetails={onDetails} lastStoryId={lastStoryId} initialView={journeyView} onViewChange={onJourneyView} progress={progress} onPlay={openSolo} onExplore={()=>setNav('arsiv')} onDaily={()=>setNav('gunluk')}/>;
+ if(!library)return <JourneyHome onArena={()=>setNav('arena')} onAlbums={onAlbums} onDetails={onDetails} lastStoryId={lastStoryId} initialView={journeyView} onViewChange={onJourneyView} progress={progress} onPlay={openSolo} onExplore={()=>setNav('arsiv')} onDaily={()=>setNav('gunluk')} onRewards={onRewards}/>;
  return <Window title="Oyunlar" className="games-window" onClose={()=>setNav('kesfet')}>
  <div className="kt-tiles">
-  <Tile icon={<CalendarDays/>} tone="purple" badge={progress.days.includes(istanbulDay())?undefined:'BUGÜN'} title="Günlük bulmaca" note={progress.days.includes(istanbulDay())?'Bugün tamamlandı':'Herkese aynı tahta'} onClick={()=>setNav('gunluk')}/>
+  {DAILY_PUZZLE_ENABLED?<Tile icon={<CalendarDays/>} tone="purple" badge={progress.days.includes(istanbulDay())?undefined:'BUGÜN'} title="Günlük bulmaca" note={progress.days.includes(istanbulDay())?'Bugün tamamlandı':'Herkese aynı tahta'} onClick={()=>setNav('gunluk')}/>
+   :<Tile icon={<Gift/>} tone="purple" badge={reward.ready?'SANDIK':undefined} title="Ödül takvimi" note={reward.stamps?`Bu ay ${reward.stamps} gün damga`:'Bölüm bitir, damga topla'} onClick={onRewards}/>}
   <Tile icon={<Flame/>} tone="gold" title="Hızlı tur" note="60 saniyede en çok" onClick={onSprint}/>
   <Tile icon={<BookOpen/>} tone="teal" title="Hikâyeler" note="Beş kısa hikâye" onClick={()=>setPanel('stories')}/>
   <Tile icon={<Lightbulb/>} tone="rose" title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
@@ -84,7 +88,7 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
  {tab==='profile'&&<section role="tabpanel" id="collection-panel-profile" aria-labelledby="collection-tab-profile">
  <h3 className="kt-caption">İstatistikler</h3><div className="kt-stats">{[
   {Icon:BookOpen,value:stats.completed,label:'Tamamlanan bölüm'},{Icon:Star,value:stats.stars,label:'Kazanılan yıldız'},
-  {Icon:Compass,value:words,label:'Bulunan kelime'},{Icon:Flame,value:streak(progress.days,istanbulDay())+' gün',label:'Günlük seri'}
+  {Icon:Compass,value:words,label:'Bulunan kelime'},DAILY_PUZZLE_ENABLED?{Icon:Flame,value:streak(progress.days,istanbulDay())+' gün',label:'Günlük seri'}:{Icon:Gift,value:rewardStatus(progress).stamps+' gün',label:'Bu ay damga'}
  ].map(({Icon,value,label})=><div key={label}><span className="kt-icon"><Icon/></span><strong>{value}</strong><small>{label}</small></div>)}</div>
  <RowGroup title="Arena">{serviceError?<NetworkState compact onRetry={onServiceRetry??(()=>{})}/>:<Row icon={<Trophy/>} title={account.rating?arenaTitle(account.rating.value)+' · '+account.rating.value+' puan':'Arena'} note={account.stats?account.stats.wins+' galibiyet · '+account.stats.played+' maç':'Kelime yarışına katıl'} onClick={onArena}/>}</RowGroup>
  <section className="settings-card account-settings"><h2><User size={22}/>Oyuncu profilin</h2>{account.profile?<Nickname current={account.profile.nickname} onChange={nickname=>setAccount({...account,profile:{...account.profile!,nickname}})}/>:<><p>Bir ad seçip arkadaşlarınla yarışabilirsin.</p><button className="button primary" onClick={onLogin}>Profil oluştur</button></>}{account.authenticated&&<div className="auth-account">{account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id?<><small>GAME CENTER İLE BAĞLI</small><p>Oyunu bu iPhone’da ya da yeni telefonunda açtığında ilerlemen kendiliğinden gelir. Bu cihazda başka biri oynayacaksa iPhone Ayarlar › Game Center’dan çıkış yapılmalı.</p></>:account.kind==='guest'?<><small>MİSAFİR PROFİLİ</small><p>Bu profil bu cihazda hatırlanır. Çıkış yaptığında tekrar açamazsın.</p>{chatGptSignIn()&&<button className="button secondary" onClick={onLogin}>Kalıcı hesabımla devam et</button>}</>:<><small>{account.kind==='email'?'E-POSTA ADRESİN':'CHATGPT İLE BAĞLI'}</small><p>{account.email}</p></>}{!(account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id)&&<button className="text-button" onClick={async()=>{try{await onLogout();}catch{setLogoutError('Çıkış yapılamadı. Tekrar dene.');}}}>Bu profilden çıkış yap</button>}{logoutError&&<p role="alert">{logoutError}</p>}</div>}</section>
