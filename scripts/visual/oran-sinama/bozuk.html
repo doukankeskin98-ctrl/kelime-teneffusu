@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width">
+<style>body{margin:0;font:16px system-ui}.card{background:#eee;height:40px;margin:8px 0}
+.btn{background:#63c;color:#fff;border:0;height:48px;width:160px;display:block}
+.row{display:flex;gap:8px}.tile{background:#ccc;width:80px}.grid{display:grid;grid-template-columns:90px 92px;gap:8px}
+.item{background:#ddd;height:30px}.wrap{padding:0 16px}</style>
+<body>
+<div class=wrap>
+ <!-- kayık ortalama: 12 px off -->
+ <div style="width:300px"><button class=btn style="margin-left:82px">Oyna</button></div>
+ <!-- kayık ortalama (yazı) -->
+ <p style="text-align:center;padding-left:24px;width:300px">Başlık</p>
+ <!-- kenar kayması: 16 vs 19 -->
+ <div class=card style="width:330px"></div><div class=card style="margin-left:3px;width:330px"></div>
+ <!-- düzensiz boy: same row, different heights -->
+ <div class=row><div class=tile style="height:60px">A</div><div class=tile style="height:66px">B</div></div>
+ <div class=grid><div class=item>1</div><div class=item>2</div></div>
+ <!-- düzensiz aralık -->
+ <div><div class=item style="margin:0 0 8px">x</div><div class=item style="margin:0 0 14px">y</div><div class=item>z</div></div>
+ <!-- kayık düğme yazısı -->
+ <button class=btn style="padding-top:14px">Devam</button>
+ <!-- küçük dokunma alanı -->
+ <button style="width:28px;height:28px;border:0;background:#c00">×</button>
+</div>
+<!-- güvenli alan: fixed button under the home indicator -->
+<button style="position:fixed;bottom:4px;left:150px;width:100px;height:48px">Alt</button>
+<!-- yazı düğmeye değiyor: title running under the close button -->
+<div style="position:relative;width:300px;margin:8px 16px;background:#63c;height:60px"><h2 style="margin:0;padding:16px 8px;color:#fff;font-size:22px;white-space:nowrap">UZUN PENCERE BAŞLIĞI</h2><button style="position:absolute;right:8px;top:8px;width:44px;height:44px">×</button></div>
+<!-- asimetrik kenar -->
+<div class=card style="margin-left:10px;width:calc(100% - 30px)"></div>

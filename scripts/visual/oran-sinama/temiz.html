@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width">
+<style>body{margin:0;font:16px system-ui}.card{background:#eee;height:40px;margin:8px 0}
+.btn{background:#63c;color:#fff;border:0;height:48px;width:160px;display:block;margin:0 auto}
+.row{display:flex;gap:8px}.tile{background:#ccc;width:80px;height:60px}.grid{display:grid;grid-template-columns:90px 90px;gap:8px}
+.item{background:#ddd;height:30px}.wrap{padding:56px 16px 0}</style>
+<body>
+<!-- Text clipped by its scroller, running on below it where a footer button sits: not a collision. -->
+<div style="position:relative;margin:8px 16px"><div style="height:80px;overflow:auto"><div style="height:64px"></div><p style="margin:0;font-size:30px;line-height:40px">Kesilen satır</p><div style="height:200px"></div></div><button style="position:absolute;top:84px;left:0;width:100%;height:44px;border:0;background:#63c;color:#fff">Kaydet</button></div>
+
+<div class=wrap>
+ <div style="width:300px;margin:0 auto;position:relative"><button class=btn>Oyna</button><span style="position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap">Ekran okuyucu için uzun bir açıklama yazısı</span></div>
+ <p style="text-align:center">Başlık</p>
+ <div class=card></div><div class=card></div>
+ <div class=row><div class=tile>A</div><div class=tile>B</div></div>
+ <div class=grid><div class=item>1</div><div class=item>2</div></div>
+ <div style="display:grid;gap:8px"><div class=item>x</div><div class=item>y</div><div class=item>z</div></div>
+ <button class=btn>Devam</button>
+ <button style="width:44px;height:44px;border:0;background:#c00;display:block;margin:8px auto">×</button>
+</div>
+<button style="position:fixed;bottom:40px;left:145px;width:100px;height:48px">Alt</button>
+<div class=card style="margin:0 16px"></div>
+<div style="position:relative;margin:8px 16px;background:#63c;height:60px;padding:0 60px;display:grid;place-items:center"><h2 style="margin:0;color:#fff;font-size:18px">BAŞLIK</h2><button style="position:absolute;right:8px;top:8px;width:44px;height:44px">×</button></div>
+<!-- A control under the named match countdown is covered on purpose. -->
+<button style="position:fixed;top:300px;left:150px;width:90px;height:44px">Ayar</button><div class="countdown-overlay" style="position:fixed;top:290px;left:0;right:0;height:70px;background:#222"></div>
+<p style="position:absolute;top:820px;left:16px;margin:0">Sayfayla kayan yazı</p><div style="height:1400px"></div>

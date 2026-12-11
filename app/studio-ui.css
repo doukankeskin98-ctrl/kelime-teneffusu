@@ -34,8 +34,8 @@ dialog.kt-window{box-sizing:border-box;font-family:var(--font);color:var(--ink);
 dialog.kt-window{position:fixed;margin:0 auto;max-width:none}
 .kt-window[open]{display:flex;flex-direction:column}
 dialog.kt-small{margin:auto}
-.kt-head{position:relative;display:grid;place-items:center;padding:0 54px}
-.kt-head h2{color:white;text-align:center;text-transform:uppercase;margin:0;text-shadow:0 2px rgba(42,27,110,.45)}
+.kt-head{position:relative;display:grid;place-items:center;padding:0 64px}
+.kt-head h2{color:white;text-align:center;text-transform:uppercase;margin:0;text-wrap:balance;text-shadow:0 2px rgba(42,27,110,.45)}
 .kt-head button{position:absolute;min-width:40px;min-height:40px;display:grid;place-items:center;border-radius:50%;background:white;border:0;box-shadow:0 3px 0 rgba(42,27,110,.35)}
 .kt-body{overscroll-behavior:contain}
 .kt-foot{border-top:1px solid var(--line);background:var(--surface);display:grid}
@@ -171,9 +171,7 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 .kt-profile-card+.kt-segments{margin-top:16px}
 @media(max-width:340px){
 .kt-head h2{font-size:20px}
-.kt-head{padding-inline:42px}
-.kt-mini-board{width:min(216px,100%)}
-.kt-guide-art{margin-inline:auto}
+.kt-head{padding-inline:64px}
 .kt-mini-board b{font-size:20px}}
 .profile-window .cloud-status{font-size:14px;color:var(--ink-2)}
 .kt-confirm .kt-erasure-copy label span {color:var(--ink-2)}

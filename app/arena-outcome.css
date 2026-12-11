@@ -1,3 +1,4 @@
+:root{--kt-round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
 /* Arena result: the main game's result frame (gold title, green replay) with a
    head-to-head card for duels and a podium for groups. */
 .arena-outcome{--ao-soft:#d8d0f5;display:grid;gap:clamp(10px,2svh,18px);padding:2px 2px 26px;color:#fff;font-family:var(--berrak-font)}
@@ -52,3 +53,59 @@
 @keyframes arena-bar{from{width:0}}
 @media(prefers-reduced-motion:reduce){.arena-outcome *{animation:none!important}}
 html[data-reduce-motion=true] .arena-outcome *{animation:none!important}
+/* Match countdown: an opaque stage, the number in a disc. */
+.game-app:has(~ .countdown-overlay) .board-paused,.game-app:has(~ .sprint-countdown) .board-paused,
+#kelime-oyunu:has(> .sprint-countdown) .board-paused{visibility:hidden}
+.countdown-overlay,.sprint-countdown{gap:0;background:radial-gradient(circle at 50% 42%,#3b2a73f5,#120b26fa 72%);color:#fff;text-align:center;padding:24px}
+.countdown-overlay small{font:800 14px/1 var(--rounded,var(--kt-round));letter-spacing:.16em;text-transform:uppercase;color:#ffd66b}
+.countdown-overlay b,.sprint-countdown b{display:grid;place-items:center;width:clamp(128px,38vw,164px);aspect-ratio:1;margin:20px 0 22px;border-radius:50%;
+ background:radial-gradient(circle at 50% 35%,#8a63ff,#5a2be6 70%);box-shadow:0 0 0 7px #ffffff1f,0 0 0 16px #ffffff0d,0 10px 0 #2a1585;
+ font:900 clamp(64px,19vw,86px)/1 var(--rounded,var(--kt-round));color:#fff;font-variant-numeric:tabular-nums;animation:kt-count-pop .9s cubic-bezier(.2,.9,.3,1.2)}
+.countdown-overlay span,.sprint-countdown span{font:700 17px/1.3 var(--rounded,var(--kt-round));color:#fff}
+@keyframes kt-count-pop{0%{transform:scale(.55);opacity:0}45%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.countdown-overlay b,.sprint-countdown b{animation:none}}
+html[data-reduce-motion=true] :is(.countdown-overlay,.sprint-countdown) b{animation:none}
+/* Hint picker: target tiles, two per row. */
+#kelime-oyunu dialog.hint-picker{& .hint-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:4px}
+& .hint-choices>button{min-height:52px;padding:10px 12px;border:0 solid transparent;border-radius:18px;background:#f1edfc;
+ color:#1d1630;font:800 17px/1.2 var(--rounded,var(--kt-round));letter-spacing:.08em;box-shadow:0 2px 0 #ddd2f7;text-wrap:balance}
+& .hint-choices>button:active{transform:translateY(1px);box-shadow:none}
+& .hint-rule{margin:0 0 6px;font-size:14px;line-height:1.4;color:#4b4360}}
+/* Serbest oyun: 16:9 art, no crop. */
+#kelime-oyunu .free-theme-list .kt-icon{width:64px;height:36px;flex:0 0 64px;border-radius:9px;padding:0;background:none}
+#kelime-oyunu .free-theme-list .kt-icon>svg{width:100%;height:100%;display:block}
+#kelime-oyunu .free-theme-list .kt-row{grid-template-columns:64px minmax(0,1fr) 18px}
+/* Selected rack word: underline, not a frame. */
+#kelime-oyunu .target-focus-button[aria-pressed=true]{border:0 solid transparent;background:transparent;border-radius:0;box-shadow:inset 0 -3px var(--control-ui)}
+#kelime-oyunu .game-status+.game-message{width:fit-content;max-width:calc(100% - 24px);margin:6px auto 0;padding:4px 12px;border-radius:999px;
+ background:rgba(22,14,44,.74);color:#fff;font:600 13px/1.35 var(--sans);text-align:center;text-shadow:none}
+#kelime-oyunu .story-card-copy{padding:10px 30px 12px 12px;gap:4px;align-content:start}
+#kelime-oyunu .game-library-sheet .story-card-copy h3{font:800 17px/1.2 var(--rounded,var(--kt-round));text-wrap:balance}
+#kelime-oyunu .game-library-sheet .story-card-copy p{font-size:13px;line-height:1.3}
+#kelime-oyunu .story-card-copy>svg{top:auto;bottom:12px;right:10px;width:16px;height:16px}
+.guide-window .kt-guide-art{width:100%;flex:none;grid-template-columns:minmax(0,1fr)}
+.guide-window .kt-mini-board{width:min(216px,100%);height:auto;aspect-ratio:1}
+@media(max-height:620px){.guide-window .kt-mini-board{width:min(176px,100%)}.guide-window .kt-mini-board b{font-size:18px}.guide-window .kt-guide-dots{margin-bottom:10px}.guide-window .kt-guide-copy{margin-top:12px}}
+#kelime-oyunu .or-line,.auth-panel .or-line{display:flex;align-items:center;gap:12px;margin:16px 0 8px;font:600 13px/1.2 var(--sans);color:#6b6480;text-align:center}
+#kelime-oyunu .or-line::before,#kelime-oyunu .or-line::after,.auth-panel .or-line::before,.auth-panel .or-line::after{content:'';flex:1;height:1px;background:#e2dcf2}
+/* Meydan okuma cards and pickers. */
+#kelime-oyunu .friend-card{display:grid;gap:10px;padding:16px;&>:is(h2,p){margin:0}& form{display:grid;gap:8px}}
+#kelime-oyunu .option-picker-trigger{border:0 solid transparent;border-radius:18px;background:#f1edfc;color:#1d1630}
+#kelime-oyunu .option-picker-trigger:disabled{color:#6b6480}
+#kelime-oyunu .challenge-create-copy [role=alert]>.text-button{margin-inline-start:6px}
+#kelime-oyunu .arena-back.text-button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;margin-bottom:10px}
+#kelime-oyunu .journey-albums>.section-title{margin-bottom:12px}
+#kelime-oyunu .sprint-intro>.icon-button{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px 0;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #e2dbff;color:var(--control-ui)}
+/* Window titles wrap in their own lane, clear of the close button. */
+.kt-window[data-kt-surface]>.kt-head{flex:0 0 auto;height:auto;min-height:72px;padding-block:12px}
+.kt-window[data-kt-surface]>.kt-head h2{line-height:1.08}
+.kt-window[data-kt-surface]>.kt-head button{top:50%;transform:translateY(-50%)}
+@media(max-width:340px){#kelime-oyunu dialog.kt-window>.kt-head h2{font-size:17px;letter-spacing:.03em}}
+#kelime-oyunu .journey-map-world.is-current{border:0 solid transparent;outline:2px solid var(--control-ui);outline-offset:-2px}
+#kelime-oyunu .riddle-shelf summary{min-height:44px;justify-content:space-between}
+/* 320 × 568 Gizli tema header. */
+@media(max-width:340px) and (max-height:600px){#kelime-oyunu .play-title .play-context{display:none}}
+@media(max-width:340px){#kelime-oyunu .game-status+.game-message{max-width:calc(100% - 8px);padding:4px 10px;font-size:12px;letter-spacing:-.01em}}
+#kelime-oyunu .release-album-card{gap:10px;padding:14px 16px 8px;border:1px solid #e4dcfa;border-radius:18px;background:#fff;box-shadow:0 2px 0 #ece6fb;&.earned{border-color:#cbbcf6;background:#fbf9ff}&>time{font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6b6386}&>ul{counter-reset:pair;gap:6px;margin:0}&>ul>li{counter-increment:pair;display:flex;align-items:center;gap:10px;min-height:28px;font:600 15px/1.25 var(--sans);color:#231d38}&>ul>li::before{content:counter(pair);display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#f0ebff;color:#4e2cb4;font:800 12px/1 var(--sans)}&>.text-button{justify-self:center;min-height:44px}& .release-stamp{padding:2px 0}}
+#kelime-oyunu .journey-albums>*+section{margin-top:28px}
+#kelime-oyunu .cloud-status{display:flex;align-items:center;gap:6px;margin:0}#kelime-oyunu .cloud-status>svg{flex:none}

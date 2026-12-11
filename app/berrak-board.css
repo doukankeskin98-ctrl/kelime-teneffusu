@@ -195,11 +195,6 @@
   .game-app .scenic-play .letter-grid span.letter-selected {transform:none}
 }
 html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-selected {transform:none}
-.hint-picker .hint-choices {display:grid;gap:8px}
-.hint-picker .hint-choices button {
-  min-height:44px;padding:8px 14px;
-  border:1px solid #d6cdeb;font:700 16px/1.25 var(--sans);
-}
 @media (orientation:portrait) and (max-width:759px) {
   .game-app {
     --journey-heading-top:calc(max(env(safe-area-inset-top),8px) + 6px);

@@ -56,7 +56,6 @@
 .search-box input {flex:1}
 .kt-body .free-theme-list {display:block}
 .free-theme-list .kt-icon {overflow:hidden}
-#kelime-oyunu .free-theme-list .kt-icon svg {width:100%;height:100%}
 .kt-body :is(.board-color-options,.palette-options) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .kt-body .palette-options {grid-template-columns:repeat(3,minmax(0,1fr))}
 .kt-body :is(.board-color-options,.palette-options) button {display:grid;justify-items:center;align-content:start;gap:4px;padding:8px;min-width:0}
@@ -73,4 +72,4 @@
 #kelime-oyunu .riddle-shelf>.button>span {display:grid;gap:2px;min-width:0;font-size:17px;font-weight:700;color:var(--control-ink)}
 #kelime-oyunu .riddle-shelf>.button small {font-size:13px;font-weight:500;color:var(--control-ui)}
 #kelime-oyunu .riddle-shelf>.button>svg {flex:none;color:var(--control-ui)}
-#kelime-oyunu .riddle-chapter-list button {padding:10px 14px;border-radius:14px;background:var(--control-soft)}
+#kelime-oyunu .riddle-chapter-list button {padding:10px 14px;border-radius:18px;background:var(--control-soft)}

@@ -1,6 +1,6 @@
 {
   "name": "kelime-teneffusu",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -22,6 +22,7 @@
     "mobile:check": "node scripts/verify-mobile.mjs",
     "content:prepare": "node --experimental-strip-types --experimental-transform-types scripts/prepare-safe-layouts.ts",
     "lint:guard": "node scripts/lint-guard.mjs",
+    "audit:proof": "node scripts/visual/oran-sinama/sina.mjs",
     "menu:readability": "node scripts/visual/readability.mjs",
     "menu:settings-arena": "KAPSAM=0.58.3 SURFACES_ONLY=1 node scripts/visual/butunluk-kapisi.mjs",
     "menu:windows": "node scripts/visual/butunluk-kapisi.mjs",

@@ -42,7 +42,7 @@ dialog.kt-window.definition-dialog{inset:max(58px,env(safe-area-inset-top)) 10px
 @media(min-width:341px) and (max-width:380px){.definition-strip{padding:3px 6px 4px;gap:2px;--tile-h:24px}.definition-list{height:26px}}
 .definition-option b{font:800 15px/1 var(--font);letter-spacing:.06em}
 .definition-dialog {
-  & .kt-head{justify-content:start;padding-inline:20px 54px}
+  & .kt-head{padding-inline:64px}
   & .kt-head h2{text-transform:none;text-align:start}
   & .kt-body>p{padding:2px 8px 4px;margin:0 0 4px}
 }.definition-option[aria-current=true]+.definition-option{border-top-color:transparent}
@@ -88,3 +88,25 @@ dialog.kt-window.definition-dialog{inset:max(58px,env(safe-area-inset-top)) 10px
  }
 }
 }
+/* 44 pt hit lanes: arrow above, list below (its box runs into the gap above the board). */
+.definition-question{overflow-x:visible}.definition-copy{min-width:0;overflow-x:clip}
+.definition-question button{position:relative;z-index:4}
+/* Rack layer above the board stage so the list's lower half is tappable. */
+.viewport-targets.has-definition-rack{z-index:2}
+.definition-question button::after{content:'';position:absolute;inset:-2px -4px}
+.definition-list{position:relative;z-index:3}.definition-list::after{content:'';position:absolute}
+@media (orientation:portrait) and (max-width:759px){
+ .scenic-play[data-journey-frame] .definition-strip .definition-list{
+  height:38px;margin:1px 0 -13px;align-self:start;place-items:start center;padding-top:2px;
+ }
+ .scenic-play[data-journey-frame] .definition-strip .definition-list::after{inset:-3px}
+}
+@media (orientation:portrait) and (max-width:340px){
+ .scenic-play[data-journey-frame][data-authored-board] .definition-question button{align-self:start;margin-top:4px}
+ .definition-question button::after{inset:-4px -8px}
+ .scenic-play[data-journey-frame] .definition-strip .definition-list{height:24px;margin-bottom:-2px;padding-top:1px}
+ .scenic-play[data-journey-frame] .definition-strip .definition-list::after{inset:-10px -5px}
+}
+/* Both arrows and the list button are bare icons; a disabled arrow only fades. */
+#kelime-oyunu .definition-strip :is(.definition-question button,.definition-list){background:transparent;box-shadow:none}
+#kelime-oyunu .definition-strip .definition-question button:disabled{color:#bdb5d3}

@@ -8,6 +8,7 @@ import {build,preview} from 'vite';
 import react from '@vitejs/plugin-react';
 import {launch,sleep} from './chrome.mjs';
 import {paintAudit} from './paint-audit.mjs';
+import {ratioAudit} from './oran-denetimi.mjs';
 const [source,output]=process.argv.slice(2);
 if(!source||!output)throw Error('Expected a source checkout and evidence directory');
 const root=path.resolve(source),out=path.resolve(output),assets=mkdtempSync(path.join(tmpdir(),'kt-outcomes-'));
@@ -37,8 +38,9 @@ try{
    assert(await page.evaluate(visible),id+': screen missing');
    await page.evaluate('document.fonts.ready.then(()=>Promise.all([...document.images].filter(i=>i.getBoundingClientRect().width>0).map(i=>i.decode().catch(()=>{}))))');
    const file=id+'.png';await page.screenshot(path.join(dir,file));rows.push({view,ad:id,file});
-   // The Arena result is audited, not only captured: exit 1 on any paint violation.
-   if(id.startsWith('arena-result')){await sleep(700);for(const v of await page.evaluate('('+paintAudit.toString()+')()'))violations.push(`${view} ${id} · ${v.kind} · ${v.text} · ${v.detail}`);}
+   // Every outcome screen is audited, not only captured: exit 1 on any paint or proportion violation.
+   await sleep(700);
+   for(const v of [...await page.evaluate('('+paintAudit.toString()+')()'),...await page.evaluate(`(${ratioAudit})(${JSON.stringify({top,bottom})})`)])violations.push(`${view} ${id} · ${v.kind} · ${v.text} · ${v.detail}`);
   }
   writeFileSync(path.join(dir,'outcomes.json'),JSON.stringify(rows,null,2));
  }

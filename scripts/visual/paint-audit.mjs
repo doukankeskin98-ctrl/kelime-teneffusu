@@ -14,7 +14,7 @@ export function paintAudit(){
   const el=n.parentElement,label=n.textContent.trim();
   if(!label||!el||!visible(el)||el.closest('script,style,[data-cell],.letter-board'))continue;
   // Screen-reader-only copy is clipped to a 1 px box on purpose.
-  let hidden=false;for(let p=el,i=0;p&&i<4;p=p.parentElement,i++){const b=p.getBoundingClientRect();if(b.width<=1||b.height<=1){hidden=true;break;}}
+  let hidden=false;for(let p=el,i=0;p&&i<4;p=p.parentElement,i++){const b=p.getBoundingClientRect();if((b.width<=1||b.height<=1)&&getComputedStyle(p).overflow!=='visible'){hidden=true;break;}}
   if(hidden)continue;
   const range=document.createRange();range.selectNodeContents(n);
   const r=range.getBoundingClientRect();if(r.width<1||r.height<1)continue;
@@ -29,6 +29,10 @@ export function paintAudit(){
    // Content scrolled under a window's header or footer is normal scrolling, not a collision.
    let scroller=el.parentElement;while(scroller&&!(/auto|scroll/.test(getComputedStyle(scroller).overflowY)&&scroller.scrollHeight>scroller.clientHeight+1))scroller=scroller.parentElement;
    if(scroller&&!scroller.contains(hit))continue;
+   // The match countdown covers the page on purpose, like a window. Named, never inferred:
+   // the home screen's own full-screen layers must still be audited.
+   const veil=hit.closest('.countdown-overlay,.sprint-countdown');
+   if(veil&&!veil.contains(el))continue;
    // A title faded to opacity 0 under a notice is hidden on purpose; it does not cover.
    if(inLayer(el)&&inLayer(hit)&&visible(hit)&&!hit.closest('[aria-hidden=true]')&&getComputedStyle(hit).pointerEvents!=='none')out.push({kind:'örtülü yazı',text:label,detail:'üstünde: '+(hit.textContent.trim().slice(0,30)||hit.className||hit.tagName)});
    continue;

@@ -13,6 +13,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {launch,sleep} from './chrome.mjs';
 import {releaseAcceptance} from './butunluk-kapsami.mjs';
+import {ratioAudit} from './oran-denetimi.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const base=process.env.URL??'http://127.0.0.1:5191/';
@@ -24,7 +25,10 @@ const VIEWS=[
  {name:'393-uygulama',w:393,h:852,insets:{top:59,bottom:34,left:0,right:0}},
  {name:'320',w:320,h:568,insets:{top:20,bottom:0,left:0,right:0}},
 ].filter(v=>!process.env.VIEWS||process.env.VIEWS.split(',').includes(v.name));
-const LIMIT={toggleKinds:1,headKinds:1,buttonKinds:8,fontSizesPerScreen:7};
+// buttonKinds 9 (0.9.2; 0.9.0–0.9.1 shipped with 13): white round icon, plain row, home orbit on the
+// scene, green play, white secondary, soft tile, purple primary, swatch/chip selected (2 px ring),
+// round purple hint. Any further look fails the gate.
+const LIMIT={toggleKinds:1,headKinds:1,buttonKinds:9,fontSizesPerScreen:7};
 if (!VIEWS.length || !SCREENS.length) throw new Error('Ölçülecek ekran veya görünüm bulunamadı.');
 const fx=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings',path.join(here,'tahta-fixture.ts'),'118'],{encoding:'utf8',maxBuffer:1e8}));
 fx.progress.sound=true; // anahtarlar açık durumda başlar; kapı her birini kapatıp yeniden açar
@@ -102,6 +106,7 @@ for(const v of VIEWS)for(const s of SCREENS){
    const r=await page.evaluate(`(()=>{const e=document.querySelector('[data-kapi-odak]');const c=getComputedStyle(e);const v=(c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0)||/0px 0px 0px [1-9]/.test(c.boxShadow);return v?e.tagName+' '+e.textContent.trim().slice(0,20):''})()`);
    await page.send('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]});await page.evaluate(`document.querySelector('[data-kapi-odak]')?.removeAttribute('data-kapi-odak')`);return r||null;}catch(err){return 'ölçülemedi: '+String(err).slice(0,60)}})();
  const a=await page.evaluate(AUDIT);
+ a.oran=await page.evaluate(`(${ratioAudit})(${JSON.stringify(v.insets)})`);
  if(s.challengeForm){
   a.challengeForm=await page.evaluate(`(()=>{
    const card=document.querySelector('.challenge-create-card');
@@ -149,6 +154,7 @@ for(const v of VIEWS)for(const s of SCREENS){
  if(a.gaps.length)e.push(`grup içi boşluk ${a.gaps.join(',')} px`);
  if(a.empties)e.push(`${a.empties} içi boş çerçeve`);
  if(a.overflowX.length)e.push(`ekrandan taşan öğe: ${a.overflowX.join(', ')}`);
+ for(const o of a.oran)e.push(`${o.kind}: ${o.text} (${o.detail})`);
  if(a.sizes>LIMIT.fontSizesPerScreen)e.push(`${a.sizes} yazı boyu (en çok ${LIMIT.fontSizesPerScreen})`);
  for(const x of e)errors.push(`${tag}: ${x}`);
  console.log(e.length?'✗':'✓',tag,e.join(' | '));

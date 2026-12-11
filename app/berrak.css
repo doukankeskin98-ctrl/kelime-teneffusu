@@ -113,3 +113,8 @@ html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dial
 .berrak-shortcut[aria-label="Oyunlar"]{width:max(var(--shortcut),51px);min-width:var(--shortcut);grid-template-columns:minmax(0,1fr)}
 .berrak-shortcut>b{white-space:nowrap}
 .native-shell .option-picker-trigger:disabled{opacity:1;color:var(--berrak-muted);background:var(--berrak-wash)}
+/* Ses düzeyi: label and value on one line, the preview and the note on lines of their own. */
+.sound-options .sound-slider-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sound-options .sound-slider-row output{font-weight:700;font-variant-numeric:tabular-nums}
+.sound-options .sound-preview{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.sound-options>div>small{display:block}

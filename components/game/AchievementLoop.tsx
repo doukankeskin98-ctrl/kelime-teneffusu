@@ -36,7 +36,7 @@ export function VictorySummary({goal,rewards,stars,hints,seconds,total,improved,
   {!tutorial&&<div className="victory-stats grid-cols-3 rounded-xl p-2 [&_span]:block" aria-label="Bölüm özeti"><div><b>{total}</b><span>kelime</span></div><div><b>{timeLabel(seconds)}</b><span>{daily?'toplam süre':'süre'}</span></div><div><b>{hints}</b><span>ipucu</span></div></div>}
   {improved&&<p className="victory-record mx-auto rounded-xl bg-amber-100 p-2 text-amber-950"><Trophy size={18}/>Bu bölümde yeni kişisel en iyin!</p>}
   {!improved&&best?.complete&&!tutorial&&!daily&&<p className="my-2 block text-sm">En iyi sonucun korunuyor: <b>{best.stars} yıldız · {timeLabel(best.elapsed)}</b></p>}
-  {!daily&&!tutorial&&<details className="my-3 text-sm"><summary>Yıldızlar nasıl kazanılıyor?</summary><p>{mastery.rule}{goal&&' Parçanı kazanmak için yıldız şartı yok.'}</p></details>}
+  {!daily&&!tutorial&&<details className="star-rule"><summary>Yıldızlar nasıl kazanılıyor?</summary><p>{mastery.rule}{goal&&' Parçanı kazanmak için yıldız şartı yok.'}</p></details>}
  </div>;
 }
 export function NextJourneyPreview({goal}:{goal:Goal}){

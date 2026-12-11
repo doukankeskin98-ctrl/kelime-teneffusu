@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width">
+<!-- Paint audit: a label under a button on a full-screen click-through layer (the home screen's
+     shortcut layer) must be reported; a label under the named match countdown must not. -->
+<style>body{margin:0;font:16px system-ui}</style>
+<body>
+<p style="position:absolute;top:120px;left:20px;margin:0">Gizlenen etiket</p>
+<div style="position:fixed;inset:0;pointer-events:none"><button style="position:absolute;top:110px;left:10px;width:160px;height:44px;pointer-events:auto;background:#63c;color:#fff;border:0">Ödül</button></div>
+<p style="position:absolute;top:400px;left:20px;margin:0">Sayaç altında</p>
+<div class="countdown-overlay" style="position:fixed;top:380px;left:0;right:0;height:80px;background:#222;color:#fff">3</div>
+</body>

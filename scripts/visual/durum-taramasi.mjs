@@ -10,6 +10,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
 import {launch,sleep} from './chrome.mjs';
 import {paintAudit} from './paint-audit.mjs';
+import {ratioAudit} from './oran-denetimi.mjs';
 
 const out=path.resolve(process.argv[2]??'outputs/durum-taramasi');
 const url=process.env.URL??'http://127.0.0.1:5173/';
@@ -52,7 +53,7 @@ try{
     for(const step of steps){await until(page,click(step),screen+' · '+step);await sleep(900);}
     // A first-play guide may cover the board; the audit measures what is on screen either way.
     await page.evaluate('document.fonts.ready.then(()=>true)');await sleep(350);
-    const rows=await page.evaluate('('+paintAudit.toString()+')()');
+    const rows=[...await page.evaluate('('+paintAudit.toString()+')()'),...await page.evaluate(`(${ratioAudit})(${JSON.stringify({top,bottom})})`)];
     const file=`${state}-${screen}.png`;await page.screenshot(path.join(dir,file));
     for(const row of rows)report.push({view,state,screen,...row});
     total+=rows.length;

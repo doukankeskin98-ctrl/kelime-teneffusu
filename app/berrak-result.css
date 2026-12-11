@@ -175,3 +175,10 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
  color:white;
 }
 .modal.scenic-outcome:not(.berrak-result)>:is(.modal-head,.modal-actions){background:transparent;color:white}
+/* "Yıldızlar nasıl kazanılıyor?": a 44 pt row, centred with its chevron, opening to a short note. */
+.star-rule{margin:8px 0 4px;font-size:14px}
+.star-rule>summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;font-weight:600}
+.star-rule>summary::-webkit-details-marker{display:none}
+.star-rule>summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.star-rule[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.star-rule>p{margin:0 auto;max-width:34ch;text-align:center;line-height:1.4}
