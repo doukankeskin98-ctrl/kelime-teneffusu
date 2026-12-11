@@ -247,6 +247,13 @@
   ]
  },
  {
+  "ad": "Arena › Arkadaşlarım",
+  "yol": [
+   "^Arena$",
+   "^Arkadaşlarım$"
+  ]
+ },
+ {
   "ad": "Arena › Meydan okuma",
   "challengeForm": true,
   "yol": [

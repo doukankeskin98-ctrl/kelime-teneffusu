@@ -20,7 +20,7 @@
 .arena-vs-mark{align-self:center;display:grid;place-items:center;width:44px;height:44px;margin-top:-30px;border-radius:50%;background:var(--berrak-gold);box-shadow:0 3px 0 #0007;color:#3b2600;font:900 16px/1 var(--berrak-font)}
 .arena-vs-bar{grid-column:1/-1;height:10px;margin-top:12px;overflow:hidden;border-radius:99px;background:#8d7bd0}
 .arena-vs-bar i{display:block;width:var(--share);height:100%;border-radius:inherit;background:var(--berrak-gold);animation:arena-bar .6s .25s ease-out both}
-/* Report or block stays one tap away; quiet, but readable on the dark card. */
+/* Report or block. */
 #kelime-oyunu .arena-outcome .icon-button{width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:#ffffff1c;color:#fff}
 .arena-outcome :is(.arena-vs-side,.arena-podium li)>.icon-button{position:absolute;top:-16px;right:-6px}
 #kelime-oyunu .arena-podium li>.icon-button{top:-12px;right:-12px;background:transparent}
@@ -65,7 +65,7 @@ html[data-reduce-motion=true] .arena-outcome *{animation:none!important}
 @keyframes kt-count-pop{0%{transform:scale(.55);opacity:0}45%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.countdown-overlay b,.sprint-countdown b{animation:none}}
 html[data-reduce-motion=true] :is(.countdown-overlay,.sprint-countdown) b{animation:none}
-/* Hint picker: target tiles, two per row. */
+/* Hint picker. */
 #kelime-oyunu dialog.hint-picker{& .hint-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:4px}
 & .hint-choices>button{min-height:52px;padding:10px 12px;border:0 solid transparent;border-radius:18px;background:#f1edfc;
  color:#1d1630;font:800 17px/1.2 var(--rounded,var(--kt-round));letter-spacing:.08em;box-shadow:0 2px 0 #ddd2f7;text-wrap:balance}
@@ -103,7 +103,7 @@ html[data-reduce-motion=true] :is(.countdown-overlay,.sprint-countdown) b{animat
 @media(max-width:340px){#kelime-oyunu dialog.kt-window>.kt-head h2{font-size:17px;letter-spacing:.03em}}
 #kelime-oyunu .journey-map-world.is-current{border:0 solid transparent;outline:2px solid var(--control-ui);outline-offset:-2px}
 #kelime-oyunu .riddle-shelf summary{min-height:44px;justify-content:space-between}
-/* 320 × 568 Gizli tema header. */
+/* 320 × 568 header. */
 @media(max-width:340px) and (max-height:600px){#kelime-oyunu .play-title .play-context{display:none}}
 @media(max-width:340px){#kelime-oyunu .game-status+.game-message{max-width:calc(100% - 8px);padding:4px 10px;font-size:12px;letter-spacing:-.01em}}
 #kelime-oyunu .release-album-card{gap:10px;padding:14px 16px 8px;border:1px solid #e4dcfa;border-radius:18px;background:#fff;box-shadow:0 2px 0 #ece6fb;&.earned{border-color:#cbbcf6;background:#fbf9ff}&>time{font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6b6386}&>ul{counter-reset:pair;gap:6px;margin:0}&>ul>li{counter-increment:pair;display:flex;align-items:center;gap:10px;min-height:28px;font:600 15px/1.25 var(--sans);color:#231d38}&>ul>li::before{content:counter(pair);display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#f0ebff;color:#4e2cb4;font:800 12px/1 var(--sans)}&>.text-button{justify-self:center;min-height:44px}& .release-stamp{padding:2px 0}}

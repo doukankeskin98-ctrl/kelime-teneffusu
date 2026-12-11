@@ -1,10 +1,10 @@
 .daily-studio-copy,.challenge-create-copy {display:grid;gap:12px;padding:16px}
 .challenge-create-card>.scene-art {display:block;width:100%;height:88px;object-fit:cover;object-position:center 42%}
 .account-settings,.quest-collection,.release-stamp,.quick-entry,.privacy-copy,.riddle-shelf {padding:14px}
-.bonus-library,.riddle-chapter-list,.friends-page,.clue-copy,.victory-mastery,.victory-stats,.story-result {display:grid;gap:10px}
+.bonus-library,.riddle-chapter-list,.clue-copy,.victory-mastery,.victory-stats,.story-result {display:grid;gap:10px}
 .event-menu,.arena-room-content,.journey-map-all,.install-setting,.auth-submit {margin-top:12px}
 .journey-map .journey-map-back,.support-preview-toggle {justify-self:start}
-.chapter-lock-note,.search-box,.friend-code-form,.arena-ready-buttons,.sprint-footer,.sprint-best,.weekly-pips,
+.chapter-lock-note,.search-box,.arena-ready-buttons,.sprint-footer,.sprint-best,.weekly-pips,
 .standings-personal,.victory-stars,.victory-record,.story-result-stars,.story-result-stats,.release-stamp {display:flex;align-items:center;gap:8px}
 .world-welcome {min-height:100dvh;padding-block:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
 .world-welcome,.arena-result {--btn-h:44px}
@@ -22,7 +22,7 @@
 .arena-roster li strong,.arena-series li strong,.rankings li strong {flex:1;min-width:7ch;overflow-wrap:anywhere}
 .arena-series li small,.victory-stats span,.block-note,.clue-question small {display:block}
 .arena-series h2,.rankings .section-title,.riddle-shelf summary {display:flex;align-items:center;gap:8px}
-.arena-series .is-you,.arena-roster .is-you {box-shadow:inset 3px 0 var(--gold)}
+.arena-series .is-you,.arena-roster .is-you {outline:2px solid var(--gold);outline-offset:-2px}
 .arena-series,.standings-personal {color:var(--ink);background:var(--paper);border-radius:12px}
 .standings-personal,.sprint-footer {justify-content:space-between;padding:8px}
 .countdown-overlay,.sprint-countdown {position:fixed;inset:0;z-index:60;display:grid;align-content:center;justify-items:center;background:#24193deb;color:white}
@@ -46,7 +46,7 @@
 .story-result-stats>span,.week-dots>span {display:inline-flex;align-items:center;justify-content:center;gap:3px}
 .week-dots>span {aspect-ratio:1;max-height:36px;background:var(--berrak-wash);border-radius:50%}
 .week-dots .today {outline:2px solid var(--berrak-ui)}
-.play-screen,.board-word-access,.search-box input,.friend-code-form input {min-width:0}
+.play-screen,.board-word-access,.search-box input {min-width:0}
 .clue-face {grid-area:1/1;min-width:0;overflow-wrap:anywhere}
 .stroke-outline {stroke:var(--board-rim,transparent)}
 .word-flight {pointer-events:none}

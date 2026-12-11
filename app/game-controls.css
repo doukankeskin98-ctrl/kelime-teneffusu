@@ -97,4 +97,3 @@
   & .settings-window .palette-options b {color:var(--control-ink)}
   & :is(.first-play-guide .text-button,.arena-back.text-button) {background:white;color:var(--control-ui);border-radius:18px}
 }
-.social-empty {background:white;color:var(--control-ink);padding:18px;border-radius:18px;text-align:center}

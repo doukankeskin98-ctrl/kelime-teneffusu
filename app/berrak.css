@@ -83,14 +83,14 @@ html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dial
  --ink:var(--berrak-ink);--muted:var(--berrak-muted);--green:var(--berrak-ui);--green-dark:var(--berrak-ui-dark);
  --paper:#f7f6fb;--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold);
 }
-.app-shell :is(.daily-studio-card,.daily-week,.friend-card,.challenge-create-card,.team-panel,.settings-card,.invitation-card,.recent-challenge,.rankings,.social-mode-grid>button,.auth-account,.empty-state,.match-history,.collection-settings-link),
+.app-shell :is(.daily-studio-card,.daily-week,.friend-card,.challenge-create-card,.settings-card,.invitation-card,.recent-challenge,.rankings,.auth-account),
 .auth-action-page .auth-action-card{
  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--berrak-radius);box-shadow:0 3px 0 #201d4818;
  & p {color:var(--muted)}
 }
 .native-shell {
-& :is(.daily-rules,.week-dots,.friend-card,.invite-ticket,.daily-week,.social-toolbar) svg{color:var(--berrak-ui)}
-& .week-dots .done, & .social-tabs button.active{background:var(--berrak-ui);color:white}
+& :is(.daily-rules,.week-dots,.friend-card,.invite-ticket,.daily-week) svg{color:var(--berrak-ui)}
+& .week-dots .done{background:var(--berrak-ui);color:white}
 & .week-dots .done svg{color:white}
 & .arena-room-lobby{background:var(--berrak-deep);color:white;border-color:var(--berrak-line)}
 & .arena-room-actions{background:var(--berrak-deep)}
