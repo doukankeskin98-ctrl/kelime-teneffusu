@@ -30,6 +30,7 @@ export function Arena({authenticated,ownerId,onLogin,progress,onProgress,practic
  const result=useResultPresentation(room?.phase==='finished',room?room.id+':'+room.round:'none');
  const preferenceKey='kt-arena-riddles-v1:'+(ownerId??'device');
  const [riddles,setRiddles]=useState(false);
+ const [clueGroup,setClueGroup]=useState<number|null>(null);
  useEffect(()=>{try{setRiddles(localStorage.getItem(preferenceKey)==='on');}catch{setRiddles(false);}},[preferenceKey]);
  const toggleRiddles=()=>{const next=!riddles;setRiddles(next);try{localStorage.setItem(preferenceKey,next?'on':'off');}catch{}};
  const roundPreference=<Group><Toggle icon={<PuzzleIcon/>} title="Araya bilmece ekle" note={riddles?'Önce kelime, sonra bilmece.':'Kelimeyi gör ve çiz.'} checked={riddles} disabled={busy} onChange={toggleRiddles}/></Group>;
@@ -157,7 +158,10 @@ export function Arena({authenticated,ownerId,onLogin,progress,onProgress,practic
  const claims=room.shared?room.claims??[]:null,owners=new Map(claims?.map(c=>[c.id,c])),mySeat=people.find(p=>p.id===room.you.id)?.seat??0;
  const ink:WordInk|undefined=claims?{color:id=>{const c=owners.get(id);return c?seatColor(c.seat):pending?.id===id?seatColor(mySeat):undefined;},mine:id=>owners.has(id)?owners.get(id)!.by===room.you.id:pending?.id===id}:undefined;
  const boardStrokes=claims?[...strokes.filter(s=>(owners.get(s.id)?.by??room.you.id)===room.you.id),...claims.filter(c=>c.by!==room.you.id)]:strokes;
- const wordList={board,strokes:claims??room.you.strokes,golden,clues:room.clues,ink};
+ const listStrokes=claims??room.you.strokes,openGroup=(group:number|null|undefined)=>group!=null&&board.targets.some(t=>t.group===group&&!listStrokes.some(s=>s.id===t.id))?group:null;
+ // Riddle rounds use the same one-line definition strip as journey riddles: the slot list wraps and pushes the definition out of the fixed panel.
+ const definition=room.clues?{selected:openGroup(clueGroup)??openGroup(board.targets.find(t=>t.id===golden)?.group),select:setClueGroup,reveals:{},success:null,miss:0}:undefined;
+ const wordList={board,strokes:listStrokes,golden,clues:room.clues,ink,definition};
  const rival=people.find(p=>p.id!==room.you.id&&!p.left);
  const myRank=people.find(p=>p.id===room.you.id)?.rank??1,urgent=!finished&&seconds<20,duo=members.length===2&&!!rival;
  const notice=finished?undefined:connection==='reconnecting'?'Bağlantı yenileniyor…':connection!=='connected'?'Bağlanıyor…':golden?'Altın Kelime açık · ×2 puan':undefined;

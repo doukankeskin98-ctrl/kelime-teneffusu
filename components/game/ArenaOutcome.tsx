@@ -39,7 +39,7 @@ export function ArenaOutcome({people,you,winner,round,reason,total,series,childr
 function Versus({me,rival,winner,total}:{me:ArenaParticipant;rival:ArenaParticipant;winner:string|null;total:number}){
  const sum=me.score+rival.score,share=sum?Math.round(me.score/sum*100):50;
  const side=(p:ArenaParticipant,mine:boolean)=><div className={'arena-vs-side'+(winner===p.id?' is-winner':'')+(mine?' is-you':'')}>
-  <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'#111216'}}>{initial(p.name)}{winner===p.id&&<Crown/>}</span>
+  <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'var(--cell-ink,#111216)'}}>{initial(p.name)}{winner===p.id&&<Crown/>}</span>
   <b className="arena-vs-name">{p.name}</b>
   <small className="arena-vs-tag">{mine?'Sen':p.left?'Ayrıldı':'Rakip'}</small>
   <strong className="arena-vs-score">{p.score}<small> puan</small></strong>
@@ -60,7 +60,7 @@ function Field({ranked,you,winner,total}:{ranked:ArenaParticipant[];you:string;w
  // Read in rank order; CSS stands the winner in the middle (second, first, third).
  return <>
   <ol className="arena-podium" aria-label="İlk üç">{podium.map(p=><li key={p.id} className={(p.id===you?'is-you ':'')+(winner===p.id?'is-winner':'')} data-place={Math.min(p.rank,3)}>
-   <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'#111216'}}>{initial(p.name)}{winner===p.id&&<Crown/>}</span>
+   <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'var(--cell-ink,#111216)'}}>{initial(p.name)}{winner===p.id&&<Crown/>}</span>
    <b className="arena-podium-name">{p.name}</b>{p.id===you&&<small className="arena-vs-tag">Sen</small>}
    <strong>{p.score}<small> puan</small></strong>
    <small className="arena-podium-words">{p.left?'Ayrıldı':`${p.count}/${total} kelime`}</small>
