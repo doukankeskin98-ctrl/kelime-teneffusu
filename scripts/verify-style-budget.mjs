@@ -18,7 +18,8 @@ const files=styles(root).map(file=>{
 });
 // 0.58.4 cut the styles from 604 KB to 150 KB and left 10 bytes of room. 0.9.1 adds the
 // reward calendar window (~3 KB), so the ceiling moves to 155 KB; !important stays at 20.
-const MAX_BYTES=155000;
+// 0.9.2 adds the Arena result board (head-to-head card, podium, field; ~7 KB): 162 KB.
+const MAX_BYTES=162000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
 console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));

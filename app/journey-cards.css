@@ -12,7 +12,7 @@
 .journey-map-world-copy :is(small,strong,span),.chapter-world-cover span {color:white}
 .journey-map-world-copy>span {justify-self:start;background:#19152ed9;padding:0 5px;border-radius:4px}
 .journey-map-world-copy strong {font-size:20px}
-.chapter-picker-grid button>span,.collection-ribbon,.collection-route-seal {display:flex;align-items:center;gap:5px}
+.chapter-picker-grid button>span,.collection-ribbon {display:flex;align-items:center;gap:5px}
 .journey-map-dots span,.album-piece-dots i {display:grid;place-items:center;min-width:22px;height:22px;border:1px solid;border-radius:50%;font-style:normal}
 .journey-map-dots .now,.album-piece-dots .earned {background:var(--berrak-gold);color:#34243b}
 .chapter-picker .chapter-picker-grid {grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr));margin:0}
@@ -25,7 +25,7 @@
 .collection-mosaic {position:absolute;inset:0;display:grid;grid-template:1fr 1fr / repeat(3,1fr)}
 .collection-mosaic span {display:grid;place-items:center}
 .collection-mosaic .covered {background:#eeebf5eb;color:var(--control-ink)}
-.collection-mosaic .revealed i,.collection-ribbon,.collection-route-seal,.story-card-number,.story-card-stars {background:white;padding:4px 8px;border-radius:8px;color:var(--control-ink)}
+.collection-mosaic .revealed i,.collection-ribbon,.story-card-number,.story-card-stars {background:white;padding:4px 8px;border-radius:8px;color:var(--control-ink)}
 .assembled .collection-mosaic {display:none}
 .discovery-album-card>div+div,.published-chapter-card>div {display:grid;gap:8px;padding:12px}
 .collection-piece-list li {display:flex;align-items:center;gap:8px;padding:6px 0}

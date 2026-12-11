@@ -5,7 +5,6 @@ import {BookOpen,CalendarDays,Gamepad2,Gift,Swords} from 'lucide-react';
 import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
 import {rewardStatus} from '@/lib/game/reward-calendar';
 import {AUTHORED_JOURNEY,isAuthoredRevision} from '@/lib/game/authored-journey';
-import {Chip} from '../ui/GameUI';
 import {streak,type Progress} from '@/lib/game/progress';
 import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
 import {istanbulDay} from '@/lib/game/engine';
@@ -28,11 +27,11 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const earned=goal?.state.earned??Array.from({length:6},()=>!current);
  const pieces=earned.filter(Boolean).length;
  const today=istanbulDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
- const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined;
+ const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined,hard=tier==='zor'||tier==='final';
  const shortcuts:{label:string;name:string;icon:typeof Gift;action?:()=>void;fresh?:boolean;count?:number}[]=[
   DAILY_PUZZLE_ENABLED
    ?{label:'Günlük',name:'Günlük bulmaca',icon:CalendarDays,action:onDaily,fresh:!progress.days.includes(istanbulDay()),count:run}
-   :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':''),icon:Gift,action:onRewards,fresh:reward.ready>0,count:reward.ready?0:reward.stamps},
+   :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),icon:Gift,action:onRewards,fresh:reward.ready>0,count:reward.ready?0:reward.stamps},
   {label:'Albüm',name:'Albümlerim',icon:BookOpen,action:onAlbums},
   {label:'Arena',name:'Arena',icon:Swords,action:onArena},
   {label:GAME_TERMS.games,name:'Oyunlar',icon:Gamepad2,action:onExplore},
@@ -46,13 +45,13 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
     <b>{pieces}/6</b><small>Bölüm</small>
    </button>
    {shortcuts.map(({label,name,icon:Icon,action,fresh,count})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
-    <span><Icon aria-hidden="true"/>{fresh&&<i aria-hidden="true"/>}</span><b>{label}</b>{!!count&&<em className="kt-day-count">{count} gün</em>}
+    <span><Icon aria-hidden="true"/>{count?<em className="kt-day-count" aria-hidden="true">{count} gün</em>:fresh&&<i aria-hidden="true"/>}</span><b>{label}</b>
    </button>)}
   </div>
   <div className="berrak-enter">
    {story?<><button className="stage-play" onClick={playStory}>{storySave?'Devam et':'Oyna'}</button><button className="berrak-story-return" onClick={()=>onViewChange?.('journey')}>Bölüm yolculuğuna dön</button></>
-    :current&&goal?<button className="stage-play" aria-label={`Bölüm ${current.number} · ${worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title} · ${state.continuing?'Devam et':'Oyna'}`} onClick={()=>play(chapters.find(c=>c.chapter.id===current.chapter.id)!)}>
-      {(tier==='zor'||tier==='final')&&<Chip tone="hard">ZOR</Chip>}{current.chapter.clues&&<small className="berrak-tag">Bilmece</small>}Bölüm {current.number}
+    :current&&goal?<button className="stage-play" aria-label={`Bölüm ${current.number}${hard?' · Zor':''}${current.chapter.clues?' · Bilmece':''} · ${worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title} · ${state.continuing?'Devam et':'Oyna'}`} onClick={()=>play(chapters.find(c=>c.chapter.id===current.chapter.id)!)}>
+      {(hard||current.chapter.clues)&&<span className="berrak-tags" aria-hidden="true">{hard&&<small className="berrak-tag" data-tone="hard">Zor</small>}{current.chapter.clues&&<small className="berrak-tag">Bilmece</small>}</span>}Bölüm {current.number}
      </button>
     :<><p>{state.total} bölüm tamamlandı</p><button className="stage-play" onClick={onDetails}>Bölümleri aç</button></>}
   </div>

@@ -58,7 +58,8 @@
 .berrak-shortcut i{position:absolute;right:-2px;top:-2px;width:14px;height:14px;border:2px solid white;border-radius:50%;background:#208b49}
 .berrak-enter{align-self:center;display:grid;justify-items:center;gap:10px;width:100%}
 .berrak-landing .stage-play{position:relative;display:grid;grid-template-columns:1fr;place-items:center;text-align:center;margin:0;min-width:min(250px,100%);width:auto;min-height:clamp(54px,8.7svh,74px);padding:8px 24px;border:none;border-radius:40px;background:var(--berrak-cta);box-shadow:var(--berrak-cta-shadow);color:white;font:800 clamp(26px,7.7vw,32px)/1.12 var(--berrak-font);text-transform:uppercase;text-shadow:0 2px 0 #074822;animation:berrak-invite 2.4s ease-in-out infinite}
-.berrak-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 10px;background:var(--berrak-ui);color:white;border-radius:20px;font-size:13px;text-shadow:none;white-space:nowrap}
+.berrak-tags{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.berrak-tag{padding:3px 10px;border:2px solid #fff;border-radius:20px;background:var(--berrak-ui);box-shadow:0 2px 0 #0003;color:#fff;font-size:13px;line-height:1.2;text-shadow:none;white-space:nowrap}.berrak-tag[data-tone=hard]{background:#c8283d}
 .berrak-story-return{min-height:44px;border-radius:22px;border:0;background:var(--berrak-hud);color:var(--berrak-ink);padding:0 16px;font-weight:750}
 .berrak-enter p{margin:0;text-shadow:0 1px 3px #000}
 @keyframes berrak-invite{0%,65%,100%{transform:scale(1)}80%{transform:scale(1.025)}}

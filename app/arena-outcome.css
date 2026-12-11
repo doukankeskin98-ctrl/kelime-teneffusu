@@ -1,0 +1,54 @@
+/* Arena result: the main game's result frame (gold title, green replay) with a
+   head-to-head card for duels and a podium for groups. */
+.arena-outcome{--ao-soft:#d8d0f5;display:grid;gap:clamp(10px,2svh,18px);padding:2px 2px 26px;color:#fff;font-family:var(--berrak-font)}
+.arena-outcome-kicker{justify-self:center;margin:0;padding:5px 14px;border-radius:99px;background:#130e2bc2;font:800 13px/1.25 var(--berrak-font);letter-spacing:.06em;text-transform:uppercase}
+.arena-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px;padding:22px 10px 14px;border:1px solid #ffffff2e;border-radius:24px;background:linear-gradient(#2c1f62f2,#191236f2);box-shadow:0 6px 0 #0c081d8c}
+.arena-vs-side,.arena-podium li{position:relative;display:grid;justify-items:center;gap:2px;min-width:0;animation:arena-in .38s cubic-bezier(.2,.8,.25,1) both}
+.arena-vs-side:nth-child(3){animation-delay:.08s}
+.arena-avatar{position:relative;display:grid;place-items:center;width:clamp(58px,17vw,76px);aspect-ratio:1;margin-bottom:6px;border:3px solid #ffffff59;border-radius:50%;background:linear-gradient(#8a63ff,#5532cf);font:800 clamp(24px,7vw,32px)/1 var(--berrak-font)}
+.is-you>.arena-avatar{border-color:#fff}
+.is-winner>.arena-avatar{border-color:var(--berrak-gold);box-shadow:0 0 0 4px #ffc83d40,0 0 22px #ffc83d73}
+.arena-avatar svg{position:absolute;top:-19px;left:50%;width:28px;height:28px;transform:translateX(-50%) rotate(-8deg);color:var(--berrak-gold);fill:var(--berrak-gold);filter:drop-shadow(0 2px 0 #0007)}
+.arena-vs-name,.arena-podium-name,.arena-field b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.arena-vs-name{font-size:16px;line-height:1.25}
+.arena-vs-tag{color:var(--ao-soft);font:800 12px/1.2 var(--berrak-font);letter-spacing:.08em;text-transform:uppercase}
+.arena-vs-score{margin-top:4px;font:800 clamp(30px,9vw,40px)/1.2 var(--berrak-font)}
+.arena-outcome strong small{color:var(--ao-soft);font-size:14px}
+.is-winner>.arena-vs-score,.arena-podium [data-place="1"] em,.arena-podium .is-you>.arena-vs-tag,.arena-field .is-you small{color:var(--berrak-gold)}
+.arena-vs-words,.arena-podium-words,.arena-field span{color:var(--ao-soft);font:600 13px/1.3 var(--berrak-font)}
+.arena-vs-mark{align-self:center;display:grid;place-items:center;width:44px;height:44px;margin-top:-30px;border-radius:50%;background:var(--berrak-gold);box-shadow:0 3px 0 #0007;color:#3b2600;font:900 16px/1 var(--berrak-font)}
+.arena-vs-bar{grid-column:1/-1;height:10px;margin-top:12px;overflow:hidden;border-radius:99px;background:#8d7bd0}
+.arena-vs-bar i{display:block;width:var(--share);height:100%;border-radius:inherit;background:var(--berrak-gold);animation:arena-bar .6s .25s ease-out both}
+/* Report or block stays one tap away; quiet, but readable on the dark card. */
+#kelime-oyunu .arena-outcome .icon-button{width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:#ffffff1c;color:#fff}
+.arena-outcome :is(.arena-vs-side,.arena-podium li)>.icon-button{position:absolute;top:-16px;right:-6px}
+#kelime-oyunu .arena-podium li>.icon-button{top:-12px;right:-12px;background:transparent}
+.arena-podium{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.arena-podium .arena-avatar{width:clamp(44px,12.5vw,56px);font-size:20px}
+.arena-podium [data-place="1"] .arena-avatar{width:clamp(54px,16vw,70px);font-size:26px}
+.arena-podium-name{font-size:14px;line-height:1.25}
+.arena-podium strong{font:800 18px/1.15 var(--berrak-font)}
+.arena-podium [data-place="1"] strong{color:var(--berrak-gold);font-size:22px}
+.arena-podium-step{display:grid;justify-items:center;align-content:start;width:100%;height:var(--step);margin-top:6px;padding-top:7px;border-radius:14px 14px 4px 4px;background:linear-gradient(#7b56f0,#4a2aae);box-shadow:inset 0 3px #ffffff40;transform-origin:bottom;animation:arena-rise .45s .1s cubic-bezier(.2,.8,.25,1) both}
+.arena-podium [data-place="1"]{order:2;--step:clamp(62px,10svh,96px);animation-delay:.12s}
+.arena-podium [data-place="2"]{order:1;--step:clamp(48px,7.5svh,72px)}
+.arena-podium [data-place="3"]{order:3;--step:clamp(40px,6svh,56px);animation-delay:.2s}
+.arena-podium-step em{color:#fff;font:900 clamp(26px,8vw,34px)/1 var(--berrak-font);font-style:normal;text-shadow:0 2px 0 #0005}
+.arena-podium [data-place="2"] em{color:#e6e9f2}.arena-podium [data-place="3"] em{color:#f3b57c}
+.arena-field{display:grid;gap:6px;margin:0;padding:0;list-style:none;text-align:left}
+.arena-field li{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto 44px;align-items:center;gap:8px;min-height:48px;padding:0 2px 0 12px;border:1px solid #ffffff21;border-radius:14px;background:#1a1238de}
+.arena-field li.is-you{border-color:var(--berrak-gold);background:#2d2163e8}
+.arena-field em{color:var(--ao-soft);font:800 16px/1 var(--berrak-font);font-style:normal}
+.arena-field b{font-size:15px}.arena-field strong{font:800 16px/1 var(--berrak-font)}
+#kelime-oyunu .arena-field-pages{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff}#kelime-oyunu .arena-field-pages .text-button{color:#fff}#kelime-oyunu .arena-field-pages .text-button:disabled{color:var(--ao-soft);opacity:.6}
+.arena-outcome-me{justify-self:center;margin:0;padding:6px 16px;border:2px solid var(--berrak-gold);border-radius:99px;background:#1a1238de;font:700 15px/1.25 var(--berrak-font)}.arena-outcome-me b{color:var(--berrak-gold)}
+.arena-outcome-series,.arena-outcome-next{justify-self:center;margin:0;color:var(--ao-soft);font:600 14px/1.35 var(--berrak-font)}
+.arena-outcome-series b,.arena-outcome-next b{color:#fff;font-weight:800}
+.modal.berrak-result .arena-outcome-leave,#kelime-oyunu .arena-outcome-leave{min-height:44px;padding:0 24px;border:0;border-radius:99px;background:#fff;box-shadow:0 3px 0 #0004;color:var(--berrak-ui-dark);font:800 16px/1 var(--berrak-font)}
+#kelime-oyunu .arena-outcome-leave:disabled{opacity:.6}
+.modal.arena-outcome-window>.modal-content{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),#0000);mask-image:linear-gradient(#000 calc(100% - 22px),#0000)}
+@keyframes arena-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes arena-rise{from{transform:scaleY(.15)}}
+@keyframes arena-bar{from{width:0}}
+@media(prefers-reduced-motion:reduce){.arena-outcome *{animation:none!important}}
+html[data-reduce-motion=true] .arena-outcome *{animation:none!important}

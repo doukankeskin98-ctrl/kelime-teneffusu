@@ -18,7 +18,8 @@ VIEWS = ("320", "393-uygulama", "430-safari")
 CHANNEL_DELTA = 24
 SCREEN_THRESHOLD = 0.01
 SCREENS = json.loads(Path(__file__).with_name("butunluk-ekranlar.json").read_text())
-OUTCOMES = ["arena-countdown", "arena-result", "world-welcome", "medal-record", "story-finish"]
+OUTCOMES = ["arena-countdown", "arena-result", "arena-result-yenilgi", "arena-result-berabere", "arena-result-grup",
+            "arena-result-grup-ilk", "arena-result-kalabalik", "world-welcome", "medal-record", "story-finish"]
 
 
 def captures(root, view, filename, names):
