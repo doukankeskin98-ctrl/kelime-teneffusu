@@ -40,7 +40,7 @@ export async function POST(request:Request){try{
  switch(data['action']){
   case 'rename':return json(await game.rename(user.userId,data['name']));
   case 'enter':if(data['roundPolicy']!==undefined&&!['words','mixed'].includes(String(data['roundPolicy'])))throw new GameError('Tur tercihi geçersiz.');return json(await game.enter(user.userId,data['kind']==='friend'?'friend':'quick',typeof data['code']==='string'?data['code']:undefined,data['mode']==='group',data['roundPolicy']==='mixed'?'mixed':'words'));
-  case 'ready':return json(await game.ready(user.userId,id,data['round']));
+  case 'ready':return json(await game.ready(user.userId,id,data['round'],data['board']==='shared'));
   case 'start':return json(await game.start(user.userId,id,data['round']));
   case 'next':return json(await game.nextGame(user.userId,id,data['round']));
   case 'claim':return json(await game.claim(user.userId,id,data['a'],data['b'],data['round']));

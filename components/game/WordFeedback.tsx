@@ -2,13 +2,13 @@
 import {useEffect,useLayoutEffect,useRef,type RefObject} from 'react';
 import type {Puzzle,Stroke} from '@/lib/game/engine';
 import {wordFeedbackLedger,wordFlightPlan,wordFlightFrames,WORD_FLIGHT_MS,WORD_LANDING_MS,WORD_RESULT_DELAY_MS} from '@/lib/game/word-feedback';
-import {strokeColor} from '@/lib/game/stroke-color';
+import {inkColor,type WordInk} from '@/lib/game/stroke-color';
 import {gameIsActive} from '@/lib/platform/runtime';
 import {playHaptic} from '@/lib/game/haptics';
 import {usePlayHapticsEnabled} from './PlayPreferences';
 
 /** Decoration observes server words and an optional local match; never grants score. */
-export function WordFeedback({root,scope,board,confirmed,preview,turned,paused}:{root:RefObject<HTMLElement|null>;scope:string;board:Pick<Puzzle,'size'|'targets'|'grid'>;confirmed:Stroke[];preview?:Stroke|null;turned:boolean;paused:boolean}){
+export function WordFeedback({root,scope,board,confirmed,ink,preview,turned,paused}:{ink?:WordInk;root:RefObject<HTMLElement|null>;scope:string;board:Pick<Puzzle,'size'|'targets'|'grid'>;confirmed:Stroke[];preview?:Stroke|null;turned:boolean;paused:boolean}){
  const enabled=usePlayHapticsEnabled(),live=useRef({enabled,paused});live.current={enabled,paused};
  const ledger=useRef(wordFeedbackLedger(scope,confirmed.map(s=>s.id)));
  const work=useRef(new Map<string,()=>void>()),previousTurn=useRef(turned);
@@ -42,7 +42,7 @@ export function WordFeedback({root,scope,board,confirmed,preview,turned,paused}:
   const measured=new Map<HTMLElement,DOMRect>();
   const measure=(element:HTMLElement)=>{let rect=measured.get(element);if(!rect){rect=element.getBoundingClientRect();measured.set(element,rect);}return rect;};
   const flights=[];
-  for(const id of fresh.slice(-4)){
+  for(const id of fresh.filter(id=>!ink||ink.mine(id)).slice(-4)){
    const stroke=confirmed.find(s=>s.id===id)??(preview?.id===id?preview:undefined),target=board.targets.find(t=>t.id===id);if(!stroke||!target)continue;
    const bonusSink=screen.querySelector<HTMLElement>('[data-bonus-sink]');
    const destination=bonusSink??candidates.find(el=>el.dataset['wordGroup']===String(target.group)&&measure(el).width>0)
@@ -51,7 +51,7 @@ export function WordFeedback({root,scope,board,confirmed,preview,turned,paused}:
    const label=Array.from(destination.querySelectorAll<HTMLElement>('[data-word-part]')).find(el=>el.dataset['wordPart']===id);
    const dest=measure(label??destination);
    const plan=wordFlightPlan(board,stroke,target,turned,rect,bounds,dest);
-   if(plan)flights.push({id,plan,destination,color:strokeColor(id,board.targets.indexOf(target))});
+   if(plan)flights.push({id,plan,destination,color:inkColor(ink,id,board.targets.indexOf(target))});
   }
   for(const {id,plan,destination,color} of flights){
    while(work.current.size>=4)work.current.values().next().value?.();

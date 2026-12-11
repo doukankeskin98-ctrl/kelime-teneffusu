@@ -8,19 +8,23 @@ import {nextArenaKind,arenaWordKey,arenaGridKey,type ArenaRoundKind} from './are
 export interface Statement { bind(...values: unknown[]): Statement; first<T=Record<string,unknown>>(): Promise<T|null>; all<T=Record<string,unknown>>(): Promise<{results:T[]}>; run():Promise<{meta:{changes:number}}> }
 export interface Database {prepare(sql:string):Statement;batch(statements:Statement[]):Promise<{meta:{changes:number}}[]>}
 export class GameError extends Error {constructor(message:string,public status=400,public code?:string){super(message);}}
-export interface DuelPlayer { id:string; name:string; ready:boolean; strokes:Stroke[]; score:number; seen:number; lastFind:number; rematch:boolean;left?:boolean }
+export interface DuelPlayer { id:string; name:string; ready:boolean; strokes:Stroke[]; score:number; seen:number; lastFind:number; rematch:boolean;left?:boolean;shared?:boolean }
 export type ArenaRoundPolicy='words'|'mixed';
-export interface Room {roundPolicy?:ArenaRoundPolicy;id:string;code:string;kind:'quick'|'friend';phase:'waiting'|'ready'|'active'|'finished'|'cancelled';themeId:string;level:number;seed:number;starts:number|null;ends:number|null;winner:string|null;reason:string;players:DuelPlayer[];round:number;queuedAt?:number;mode?:'group';protocol?:2;puzzle?:Puzzle;roundKind?:ArenaRoundKind;clues?:Record<string,string>;usedRiddleIds?:string[];contentOrdinal?:number;writeToken?:string;ranks?:Record<string,number>;lastResult?:ArenaResult}
+export interface Room {roundPolicy?:ArenaRoundPolicy;id:string;code:string;kind:'quick'|'friend';phase:'waiting'|'ready'|'active'|'finished'|'cancelled';themeId:string;level:number;seed:number;starts:number|null;ends:number|null;winner:string|null;reason:string;players:DuelPlayer[];round:number;queuedAt?:number;mode?:'group';protocol?:2;puzzle?:Puzzle;roundKind?:ArenaRoundKind;clues?:Record<string,string>;usedRiddleIds?:string[];contentOrdinal?:number;writeToken?:string;ranks?:Record<string,number>;lastResult?:ArenaResult;shared?:boolean}
 interface RoomRow {id:string;data:string;revision:number;expires:number}
 interface Daily {id:string;day:string;starts:number;strokes:Stroke[];hints:number;finished:number|null;duration:number}
 interface DailyRow {id:string;data:string;revision:number}
-export interface ArenaParticipant {id:string;name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean;left:boolean;rank:number}
+export interface ArenaParticipant {id:string;name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean;left:boolean;rank:number;seat?:number}
+/** Shared board: one word, one owner. `seat` picks the owner's color on every device. */
+export interface ArenaClaim extends Stroke {by:string;seat:number}
+/** 2–4 players who all run a shared-board client play one board; 5+ keep separate boards. */
+export const SHARED_BOARD_MAX=4;
 export interface ArenaResult {round:number;roundKind?:ArenaRoundKind;winner:string|null;reason:string;players:ArenaParticipant[]}
 export interface ArenaSeriesPlayer {id:string;name:string;played:number;wins:number;draws:number;score:number;rank:number;active:boolean}
 export interface ArenaSeries {rounds:number;players:ArenaSeriesPlayer[]}
 export interface RoomUnchanged {unchanged:true;id:string;revision:number;serverNow:number}
 export type RoomPoll=RoomView|RoomUnchanged;
-export interface RoomView {roundPolicy?:ArenaRoundPolicy;roundKind?:ArenaRoundKind;nextRoundKind?:ArenaRoundKind;clues?:Record<string,string>;roundUnavailable?:string;series?:ArenaSeries;lastResult?:ArenaResult;mode?:'group'|'duel';hostId?:string;canStart?:boolean;players?:ArenaParticipant[];contentOrdinal?:number;revision:number;id:string;code:string;kind:string;phase:Room['phase'];themeId:string;starts:number|null;ends:number|null;winner:string|null;reason:string;round:number;serverNow:number;board:Omit<Puzzle,'placements'>|null;golden:string|null;you:{id:string;name:string;ready:boolean;strokes:Stroke[];score:number;rematch:boolean};opponent:{name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean}|null}
+export interface RoomView {shared?:boolean;claims?:ArenaClaim[];roundPolicy?:ArenaRoundPolicy;roundKind?:ArenaRoundKind;nextRoundKind?:ArenaRoundKind;clues?:Record<string,string>;roundUnavailable?:string;series?:ArenaSeries;lastResult?:ArenaResult;mode?:'group'|'duel';hostId?:string;canStart?:boolean;players?:ArenaParticipant[];contentOrdinal?:number;revision:number;id:string;code:string;kind:string;phase:Room['phase'];themeId:string;starts:number|null;ends:number|null;winner:string|null;reason:string;round:number;serverNow:number;board:Omit<Puzzle,'placements'>|null;golden:string|null;you:{id:string;name:string;ready:boolean;strokes:Stroke[];score:number;rematch:boolean};opponent:{name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean}|null}
 interface ArenaAllocation {poolId:string;from:number;next:number}
 export interface DailyView extends Daily {serverNow:number;board:Omit<Puzzle,'placements'>}
 export const publicBoard=({placements:_placements,...board}:Puzzle)=>board;
@@ -78,10 +82,17 @@ export class GameService {
    }
    try{const result=await this.db.batch(statements);return result[updateIndex]?.meta.changes===1;}catch(e){const message=safetyFailure(e);if(message)throw new GameError(message,409);throw e;}
  }
- private settle(room:Room,now:number){if(room.phase==='active'&&room.ends!==null&&now>=room.ends){room.phase='finished';room.reason='Süre doldu';const eligible=room.players.filter(p=>!p.left).sort((a,b)=>b.score-a.score);room.winner=eligible.length&&(!eligible[1]||eligible[0]!.score>eligible[1].score)?eligible[0]!.id:null;}}
+ private settle(room:Room,now:number){if(room.phase==='active'&&room.ends!==null&&now>=room.ends){room.phase='finished';room.reason='Süre doldu';room.winner=this.leader(room);}}
+ /** Highest score among players still in the room; a tie at the top is a draw. */
+ private leader(room:Room){const eligible=room.players.filter(p=>!p.left).sort((a,b)=>b.score-a.score);return eligible.length&&(!eligible[1]||eligible[0]!.score>eligible[1].score)?eligible[0]!.id:null;}
  private ranks(room:Room){
    const better=(a:DuelPlayer,b:DuelPlayer)=>Number(!!a.left)-Number(!!b.left)||Number(b.id===room.winner)-Number(a.id===room.winner)||b.score-a.score;
    return Object.fromEntries(room.players.map(p=>[p.id,1+room.players.filter(x=>better(x,p)<0).length]));
+ }
+ /** Every start path goes through here, so the shared-board decision is made once per round. */
+ private launch(room:Room,players:DuelPlayer[],delay:number){
+   room.players=players;room.phase='active';room.starts=this.clock()+delay;room.ends=room.starts+120000;
+   if(players.length>=2&&players.length<=SHARED_BOARD_MAX&&players.every(p=>p.shared))room.shared=true;else delete room.shared;
  }
  private starters(room:Room){return room.players.filter(p=>!p.left&&(!(room.kind==='quick'&&room.mode==='group')||this.clock()-p.seen<30000));}
  private view(room:Room,userId:string,revision=0):RoomView {
@@ -89,13 +100,14 @@ export class GameService {
    const other=room.players.find(p=>p.id!==userId);const now=this.clock();
    const puzzle=room.phase==='active'||room.phase==='finished'?roomPuzzle(room):null;
    const ranks=room.ranks??this.ranks(room),sorted=[...room.players].sort((a,b)=>ranks[a.id]!-ranks[b.id]!||a.id.localeCompare(b.id));
-   const participants=sorted.map(p=>({id:p.id,name:p.name,ready:p.ready,count:p.strokes.length,score:p.score,online:!p.left&&now-p.seen<15000,rematch:p.rematch,left:!!p.left,rank:ranks[p.id]!}));
+   const participants=sorted.map(p=>({id:p.id,name:p.name,ready:p.ready,count:p.strokes.length,score:p.score,online:!p.left&&now-p.seen<15000,rematch:p.rematch,left:!!p.left,rank:ranks[p.id]!,...(room.shared?{seat:room.players.indexOf(p)}:{})}));
+   const claims:ArenaClaim[]|undefined=room.shared&&puzzle?room.players.flatMap((p,seat)=>p.strokes.map(s=>({...s,by:p.id,seat}))):undefined;
    const starters=this.starters(room);
    const roundKind=room.mode==='group'?(room.roundKind??'words'):'words',nextRoundKind=room.mode==='group'&&room.roundPolicy!=='words'?nextArenaKind(roundKind):'words';
    const roundUnavailable=room.mode==='group'&&roundKind==='clue'&&['waiting','ready'].includes(room.phase)&&!hasFreshRiddles(room.usedRiddleIds??[])?'Bu odadaki yeni bilmeceler tamamlandı. Önceki bilmece yeniden açılmadı.':'',clues=roundKind==='clue'?room.clues:undefined;
    // Older clients already render target.label. Mask answers there too, until confirmed.
-   const board=puzzle?{...publicBoard(puzzle),targets:puzzle.targets.map(t=>({...t,label:clues?.[t.text]&&!you.strokes.some(s=>s.id===t.id)?clues[t.text]!:t.label}))}:null;
-   return {roundPolicy:room.roundPolicy,roundKind,nextRoundKind,clues:clues?{...clues}:undefined,roundUnavailable:roundUnavailable||undefined,lastResult:room.lastResult,revision,id:room.id,code:room.code,kind:room.kind,mode:room.mode??'duel',hostId:starters[0]?.id,canStart:!roundUnavailable&&starters.length>=2&&starters.every(p=>p.ready),players:participants,contentOrdinal:room.contentOrdinal,phase:room.phase,themeId:room.themeId,starts:room.starts,ends:room.ends,winner:room.winner,reason:room.reason,round:room.round,serverNow:now,board,golden:puzzle&&room.starts!==null?goldenId(puzzle.targets,room.starts,now):null,you:{id:you.id,name:you.name,ready:you.ready,strokes:you.strokes,score:you.score,rematch:you.rematch},opponent:other?{name:other.name,ready:other.ready,count:other.strokes.length,score:other.score,online:!other.left&&now-other.seen<15000,rematch:other.rematch}:null};
+   const board=puzzle?{...publicBoard(puzzle),targets:puzzle.targets.map(t=>({...t,label:clues?.[t.text]&&!(claims??you.strokes).some(s=>s.id===t.id)?clues[t.text]!:t.label}))}:null;
+   return {...(room.shared?{shared:true,claims}:{}),roundPolicy:room.roundPolicy,roundKind,nextRoundKind,clues:clues?{...clues}:undefined,roundUnavailable:roundUnavailable||undefined,lastResult:room.lastResult,revision,id:room.id,code:room.code,kind:room.kind,mode:room.mode??'duel',hostId:starters[0]?.id,canStart:!roundUnavailable&&starters.length>=2&&starters.every(p=>p.ready),players:participants,contentOrdinal:room.contentOrdinal,phase:room.phase,themeId:room.themeId,starts:room.starts,ends:room.ends,winner:room.winner,reason:room.reason,round:room.round,serverNow:now,board,golden:puzzle&&room.starts!==null?goldenId(puzzle.targets,room.starts,now):null,you:{id:you.id,name:you.name,ready:you.ready,strokes:you.strokes,score:you.score,rematch:you.rematch},opponent:other?{name:other.name,ready:other.ready,count:other.strokes.length,score:other.score,online:!other.left&&now-other.seen<15000,rematch:other.rematch}:null};
  }
  private fence(room:Room,expectedRound?:unknown){if(expectedRound===undefined&&!room.mode&&!room.protocol)return;if(!Number.isSafeInteger(expectedRound)||expectedRound!==room.round)throw new GameError('Maç değişti. Güncel odayı yeniden kontrol et.',409,'ARENA_ROUND_CHANGED');}
  private async publicView(room:Room,userId:string,revision=0):Promise<RoomView>{
@@ -232,7 +244,7 @@ export class GameService {
      if(room.phase==='ready'&&room.kind==='quick'&&room.mode==='group'&&!you.left){
       const starters=this.starters(room);
       if(starters.some(p=>p.id===userId)&&starters.length>=2&&starters.every(p=>p.ready)){
-       room.players=starters;room.phase='active';room.starts=now+5000;room.ends=room.starts+120000;
+       this.launch(room,starters,5000);
       }
      }
      if(JSON.stringify(room)===row.data)return this.publicView(room,userId,row.revision);
@@ -303,24 +315,28 @@ export class GameService {
    ]);}catch{const existing=await this.active(userId);if(existing)return this.state(userId,existing.id);throw new GameError('Oda hazırlanamadı.',503);}
    return kind==='quick'?this.state(userId,id):this.publicView(room,userId);
  }
- async ready(userId:string,id:string,expectedRound?:unknown){return this.mutate(userId,id,(room,p)=>{
+ async ready(userId:string,id:string,expectedRound?:unknown,sharedBoard=false){return this.mutate(userId,id,(room,p)=>{
    this.fence(room,expectedRound);if(p.left)throw new GameError('Bu maçtan ayrıldın.',409);
    if(room.phase==='active'&&p.ready)return;
-   if(room.phase!=='ready')throw new GameError('Başka bir oyuncu bekleniyor.',409);p.ready=true;p.seen=this.clock();
-   if(!room.mode&&room.players.length===2&&room.players.every(x=>x.ready)){room.phase='active';room.starts=this.clock()+4000;room.ends=room.starts+120000;}
+   if(room.phase!=='ready')throw new GameError('Başka bir oyuncu bekleniyor.',409);p.ready=true;p.seen=this.clock();if(sharedBoard)p.shared=true;else delete p.shared;
+   if(!room.mode&&room.players.length===2&&room.players.every(x=>x.ready))this.launch(room,room.players,4000);
  });}
  async start(userId:string,id:string,expectedRound:unknown){return this.mutate(userId,id,(room,p)=>{
    this.fence(room,expectedRound);const starters=this.starters(room);if(p.left||starters[0]?.id!==userId)throw new GameError('Maçı oda sahibi başlatabilir.',403);
    if(room.phase==='active')return;
    if(room.mode!=='group'||room.phase!=='ready'||starters.length<2||!starters.every(p=>p.ready))throw new GameError('Başlamak için en az iki oyuncu ve herkesin hazır olması gerekir.',409);
-   room.players=starters;room.phase='active';room.starts=this.clock()+4000;room.ends=room.starts+120000;
+   this.launch(room,starters,4000);
  });}
  async claim(userId:string,id:string,a:unknown,b:unknown,expectedRound?:unknown){return this.mutate(userId,id,(room,p)=>{
    this.fence(room,expectedRound);const now=this.clock();if(p.left||room.phase!=='active'||room.starts===null||room.ends===null||now<room.starts||now>=room.ends)throw new GameError('Bu maçta seçim süresi açık değil.',409);
    const board=roomPuzzle(room);const target=match(board,a,b);if(!target)throw new GameError('Bu seçim listedeki bir kelimeyi oluşturmuyor.');
    if(p.strokes.some(s=>s.id===target.id))return;
+   // CAS retries re-run this on the fresh room: of two simultaneous claims exactly one commits.
+   const owner=room.shared?room.players.find(x=>x.strokes.some(s=>s.id===target.id)):undefined;
+   if(owner)throw new GameError(`Bu kelimeyi ${owner.name} kaptı.`,409,'ARENA_WORD_TAKEN');
    p.strokes.push({id:target.id,a:a as Cell,b:b as Cell});p.score+=pointsFor(target,goldenId(board.targets,room.starts,now)===target.id);p.seen=now;p.lastFind=now;
-   if(p.strokes.length===board.targets.length){room.phase='finished';room.winner=p.id;room.reason='Tüm kelimeler bulundu';room.ends=now;}
+   if(room.shared){if(room.players.reduce((n,x)=>n+x.strokes.length,0)===board.targets.length){room.phase='finished';room.reason='Tüm kelimeler kapıldı';room.ends=now;room.winner=this.leader(room);}}
+   else if(p.strokes.length===board.targets.length){room.phase='finished';room.winner=p.id;room.reason='Tüm kelimeler bulundu';room.ends=now;}
  });}
  async leave(userId:string,id:string,expectedRound?:unknown,waitingOnly=false){
    await this.mutate(userId,id,(room,p)=>{this.fence(room,expectedRound);
@@ -340,7 +356,7 @@ export class GameService {
     this.fence(room,expectedRound);if(room.phase!=='finished')throw new GameError('Maç henüz bitmedi.',409);
     room.lastResult={round:room.round,roundKind:room.roundKind??'words',winner:room.winner,reason:room.reason,players:this.view(room,userId).players!};
     if(room.mode==='group')room.roundKind=room.roundPolicy==='words'?'words':nextArenaKind(room.roundKind??'words');delete room.clues;
-    room.protocol=2;room.round++;room.starts=null;room.ends=null;room.winner=null;room.reason='';delete room.puzzle;delete room.contentOrdinal;delete room.ranks;
+    room.protocol=2;room.round++;room.starts=null;room.ends=null;room.winner=null;room.reason='';delete room.puzzle;delete room.contentOrdinal;delete room.ranks;delete room.shared;
     room.players=room.players.filter(x=>!x.left).map(x=>player(x.id,x.name,this.clock()));room.phase=room.players.length>1?'ready':'waiting';
    });
  }
@@ -350,7 +366,7 @@ export class GameService {
    return this.mutate(userId,id,(room,p)=>{
     this.fence(room,expectedRound);if(room.players.some(x=>x.left))throw new GameError('Bir oyuncu odadan ayrıldı. Yeni bir oda açabilirsin.',409);if(room.mode)throw new GameError('Güncel Yeni oyun oyna eylemini kullan.',409);
     if(room.phase!=='finished')throw new GameError('Düello henüz bitmedi.',409);p.rematch=true;p.seen=this.clock();
-    if(room.players.every(x=>x.rematch)){room.lastResult={round:room.round,roundKind:room.roundKind??'words',winner:room.winner,reason:room.reason,players:this.view(room,userId).players!};room.protocol=2;room.round++;room.seed=hash(crypto.randomUUID());room.starts=null;room.ends=null;room.winner=null;room.reason='';room.phase='ready';delete room.puzzle;delete room.contentOrdinal;delete room.ranks;room.players=room.players.map(x=>player(x.id,x.name,this.clock()));}
+    if(room.players.every(x=>x.rematch)){room.lastResult={round:room.round,roundKind:room.roundKind??'words',winner:room.winner,reason:room.reason,players:this.view(room,userId).players!};room.protocol=2;room.round++;room.seed=hash(crypto.randomUUID());room.starts=null;room.ends=null;room.winner=null;room.reason='';room.phase='ready';delete room.puzzle;delete room.contentOrdinal;delete room.ranks;delete room.shared;room.players=room.players.map(x=>player(x.id,x.name,this.clock()));}
    });
  }
  private dailyView(d:Daily&{hintReceipts?:{id:string;cell:Cell}[]}){const {hintReceipts:_receipts,...view}=d;return {...view,serverNow:this.clock(),board:publicBoard(dailyBoard(d.day))};}
