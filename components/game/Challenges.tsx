@@ -15,13 +15,14 @@ import {useResultPresentation} from './useResultPresentation';
 import {CompetitionHud} from './CompetitionHud';
 import {newerChallenge} from '@/lib/game/challenge-state';
 import type {ChallengeChoice} from '@/lib/game/challenge-content';
+import {MYSTERY_ENABLED} from '@/lib/game/features';
 
 type Preview={title?:string;code:string;themeId:string;nickname:string;ready:boolean};
 export function Challenges({authenticated,onLogin,onHome,progress,onProgress,inviteCode='',onPlaying}:{onHome?:()=>void;authenticated:boolean;onLogin:()=>void;progress:Progress;onProgress:Dispatch<SetStateAction<Progress>>;inviteCode?:string;onPlaying?:(playing:boolean)=>void}){
  const [view,setView]=useState<ChallengeView|null>(null),[themeId,setThemeId]=useState('all'),[chapterId,setChapterId]=useState('uzay-1'),[catalogue,setCatalogue]=useState<ChallengeChoice[]>([]),[catalogueError,setCatalogueError]=useState(''),[catalogueAttempt,setCatalogueAttempt]=useState(0),[preview,setPreview]=useState<Preview|null>(null),[overview,setOverview]=useState<SocialOverview|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[now,setNow]=useState(Date.now()),[selection,setSelection]=useState(''),[pending,setPending]=useState<Stroke|null>(null),[share,setShare]=useState(''),[code,setCode]=useState(inviteCode),[review,setReview]=useState(false),[exit,setExit]=useState<false|true|'home'>(false),[help,setHelp]=useState(false);
  const result=useResultPresentation(view?.finished!==null&&!!view,view?.id??'none');
  const claimLock=useRef(false),startLock=useRef(false);
- useEffect(()=>{const c=new AbortController();getSocial<{chapters:ChallengeChoice[]}>('?action=catalogue',c.signal).then(data=>{if(!c.signal.aborted){if(!Array.isArray(data.chapters))throw new Error('Invalid catalogue');setCatalogue(data.chapters);}}).catch(e=>{if(e.name!=='AbortError')setCatalogueError('Bölümler alınamadı. Bağlantını kontrol edip yeniden dene.');});return ()=>c.abort();},[catalogueAttempt]);
+ useEffect(()=>{const c=new AbortController();getSocial<{chapters:ChallengeChoice[]}>('?action=catalogue',c.signal).then(data=>{if(!c.signal.aborted){if(!Array.isArray(data.chapters))throw new Error('Invalid catalogue');setCatalogue(MYSTERY_ENABLED?data.chapters:data.chapters.filter(c=>!c.id.startsWith('mystery:')));}}).catch(e=>{if(e.name!=='AbortError')setCatalogueError('Bölümler alınamadı. Bağlantını kontrol edip yeniden dene.');});return ()=>c.abort();},[catalogueAttempt]);
  const choices=catalogue.filter(c=>themeId==='all'||c.themeId===themeId),selected=choices.find(c=>c.id===chapterId)??choices[0];
  const offset=useRef(0),chime=useChime(progress.sound,progress.haptics),mounted=useRef(true);
  const currentView=useRef(view);currentView.current=view;

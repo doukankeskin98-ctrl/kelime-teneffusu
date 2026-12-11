@@ -296,13 +296,6 @@
   ]
  },
  {
-  "ad": "Oyunlar › Gizli tema · Ortak konuyu bul",
-  "yol": [
-   "^Oyunlar$",
-   "^Gizli temaOrtak konuyu"
-  ]
- },
- {
   "ad": "Oyunlar › İpucu avı · Tanımdan kelimeye",
   "yol": [
    "^Oyunlar$",
@@ -334,7 +327,7 @@
   "ad": "Oyunlar › Bonus turları",
   "yol": [
    "^Oyunlar$",
-   "^Bonus turları$"
+   "^Bonus turları"
   ]
  },
  {

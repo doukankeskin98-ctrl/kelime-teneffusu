@@ -22,7 +22,7 @@ type AppearanceProps={progress:Progress;onChange:(patch:PreferencePatch)=>void;c
 const palettes=[
  {id:'classic',name:'Defter',note:''},
  {id:'ocean',name:'Kıyı',note:'3 bölüm tamamla'},
- {id:'orchid',name:'Orkide',note:'2 Gizli Tema tamamla'}
+ {id:'orchid',name:'Orkide',note:'10 bölüm bitir'}
 ] as const;
 
 export function AppearanceSettings({progress,onChange,comfort,onComfort}:AppearanceProps){
@@ -37,7 +37,7 @@ export function AppearanceSettings({progress,onChange,comfort,onComfort}:Appeara
   <Disclosure title="Tahta ve çizgi renkleri" icon={<Palette/>} note="Tahtanın görünümünü seç">
    <BoardColorSettings value={progress.boardColor} onChange={boardColor=>onChange({boardColor})}/>
    <div className="palette-options">{palettes.map(p=>{
-    const unlocked=p.id==='classic'||(p.id==='ocean'?completed>=3:progress.mysteries.length>=2);
+    const unlocked=p.id==='classic'||(p.id==='ocean'?completed>=3:completed>=10||progress.mysteries.length>=2);
     return <button type="button" key={p.id} disabled={!unlocked} aria-pressed={progress.palette===p.id} onClick={()=>onChange({palette:p.id})}>
      <span className="palette-swatches flex items-center justify-center gap-1 [&>i]:size-2 [&>i]:rounded-full" data-palette-choice={p.id} aria-hidden="true"><i/><i/><i/></span>
      <b>{p.name}</b><small>{unlocked?(progress.palette===p.id&&<Check size={18} aria-hidden="true"/>):<><LockKeyhole size={12}/>{p.note}</>}</small>

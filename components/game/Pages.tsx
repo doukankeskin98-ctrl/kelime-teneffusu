@@ -29,7 +29,7 @@ import type {SoloConfig} from './Solo';
 import {PublishedChapters} from './PublishedChapters';
 import type {ReleaseSummary} from '@/lib/studio/releases';
 import {DailyDiscoveries} from './DailyDiscoveries';
-import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
+import {DAILY_PUZZLE_ENABLED,MYSTERY_ENABLED} from '@/lib/game/features';
 import {rewardStatus} from '@/lib/game/reward-calendar';
 import type {ProgressSaveStatus} from '@/lib/game/progress-sync';
 import type {ChapterBrowseReturn,ChapterSelection} from '@/lib/studio/chapter-browse';
@@ -49,14 +49,15 @@ export function Explore({onRewards,onDetails,onAlbums,journeyView,onJourneyView,
    :<Tile icon={<Gift/>} tone="purple" badge={reward.ready?'SANDIK':undefined} title="Ödül takvimi" note={reward.stamps?`Bu ay ${reward.stamps} gün damga`:'Bölüm bitir, damga topla'} onClick={onRewards}/>}
   <Tile icon={<Flame/>} tone="gold" title="Hızlı tur" note="60 saniyede en çok" onClick={onSprint}/>
   <Tile icon={<BookOpen/>} tone="teal" title="Hikâyeler" note="Beş kısa hikâye" onClick={()=>setPanel('stories')}/>
-  <Tile icon={<Lightbulb/>} tone="rose" title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
+  {MYSTERY_ENABLED?<Tile icon={<Lightbulb/>} tone="rose" title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
+   :<Tile icon={<Sparkles/>} tone="rose" title="Bonus turları" note="Bir kelime, 60 saniye" onClick={()=>setPanel('bonus')}/>}
   <Tile icon={<Search/>} tone="blue" title="İpucu avı" note="Tanımdan kelimeye" onClick={()=>setPanel('riddles')}/>
   <Tile icon={<Compass/>} tone="green" title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>
  </div>
  <RowGroup>
   <Row icon={<CalendarDays/>} title="Ek bölümler" note="Tarih ve konuya göre bütün ek bölümler" onClick={()=>setPanel('chapters')}/>
   <Row icon={<Hand/>} title="Alıştırma" note="Çizmeyi baştan dene" onClick={()=>openSolo({themeId:'uzay',level:0,tutorial:true})}/>
-  <Row icon={<Flame/>} title="Bonus turları" onClick={()=>setPanel('bonus')}/>
+  {MYSTERY_ENABLED&&<Row icon={<Flame/>} title="Bonus turları" onClick={()=>setPanel('bonus')}/>}
  </RowGroup>
 
  {panel==='bonus'&&<Modal title="Bonus turları" className="game-library-sheet" onClose={()=>setPanel(null)}><BonusLibrary progress={progress} onPlay={openSolo}/></Modal>}

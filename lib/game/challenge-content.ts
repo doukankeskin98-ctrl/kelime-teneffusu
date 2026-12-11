@@ -10,13 +10,14 @@ import type {Puzzle} from './engine.ts';
 import {hash} from './engine.ts';
 import {presentationBoard} from './journey-presentation.ts';
 import {safeSnapshot} from './board-quality.ts';
+import {MYSTERY_ENABLED} from './features.ts';
 
 export interface ChallengeChoice {id:string;title:string;themeId:string;world:string;words:number;kind:'journey'|'extra';number?:number}
 export interface ChallengeContent {version:1;chapterId:string;title:string;themeId:string;board:Puzzle;clues?:Record<string,string>}
 const ordered=[...MAIN_JOURNEY.map(x=>x.chapter),...ACTIVE_JOURNEYS.filter(j=>!MAIN_JOURNEY.some(x=>x.chapter.id===j.id))];
 const coreChoices=ordered.map((j):ChallengeChoice=>({id:j.id,title:worldChapter(j.id)?.topic??j.title,themeId:originalThemeId(j.themeId),world:findTheme(originalThemeId(j.themeId)).title,words:j.words.length,kind:'journey',number:MAIN_JOURNEY.find(x=>x.chapter.id===j.id)?.number}));
 export async function challengeCatalogue(db:Database,now:number):Promise<ChallengeChoice[]>{
- const entries:ChallengeChoice[]=[...coreChoices,...MYSTERIES.map(m=>({id:'mystery:'+m.id,title:m.answer,themeId:originalThemeId(m.themeId),world:'Gizli Tema',words:m.words.length+1,kind:'journey' as const}))],store=new ChapterStore(db,()=>now);
+ const entries:ChallengeChoice[]=[...coreChoices,...(MYSTERY_ENABLED?MYSTERIES:[]).map(m=>({id:'mystery:'+m.id,title:m.answer,themeId:originalThemeId(m.themeId),world:'Gizli Tema',words:m.words.length+1,kind:'journey' as const}))],store=new ChapterStore(db,()=>now);
  // Source releases are immutable. Traverse every batch, not the 24-card shelf page.
  for(const batch of RELEASE_BATCHES)for(const {chapter} of batch.chapters){
   if(batch.date>new Date(now).toISOString().slice(0,10)||chapter.publishedAt>now||RETIRED_RELEASE_IDS.has(chapter.id))continue;

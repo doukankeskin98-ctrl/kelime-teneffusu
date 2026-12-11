@@ -760,11 +760,14 @@ it('opens all six game tiles, bonus rounds, practice and extra chapters from the
  const click=(label:string)=>{const n=walk(h.tree).find(n=>n.type==='button'&&(text(n).trim().startsWith(label)||text(n).includes(label)));assert(n,label);n.props['onClick']();h.paint();};
  try{
   h.start('Explore',props);const primary=walk(h.tree).find(n=>n.props['className']==='kt-tiles')!;assert.equal(walk(primary).filter(n=>n.type==='button').length,6);
+  // 0.9.3: Gizli tema is hidden (code, saves and challenge links kept); Bonus turları takes its tile.
+  assert(walk(primary).some(n=>n.type==='button'&&text(n).includes('Bonus turları')));
+  assert.equal(walk(primary).some(n=>n.type==='button'&&text(n).includes('Gizli')),false);
   // 0.9.1: Günlük is hidden (code kept); the reward calendar takes its tile.
   assert.equal(walk(primary).some(n=>n.type==='button'&&text(n).includes('Günlük')),false);
   click('Ödül takvimi');assert.equal(calls.pop(),'rewards');click('Hızlı tur');assert.equal(calls.pop(),'sprint');click('Bonus turları');assert.equal(h.find('Modal').props['title'],'Bonus turları');h.find('Modal').props['onClose']();h.paint();assert.equal(walk(h.tree).some(n=>n.type==='Modal'),false);
   for(const label of ['Hikâyeler','İpucu avı','Serbest oyun','Ek bölümler']){click(label);assert.equal(h.find('Modal').props['title'],label);h.find('Modal').props['onClose']();h.paint();}
-  click('Gizli tema');assert.equal(calls.pop(),content.MYSTERIES[0]!.id);click('Alıştırma');assert.equal(calls.pop().tutorial,true);
+  click('Alıştırma');assert.equal(calls.pop().tutorial,true);
  }finally{h.close();}
 });
 it('keeps solo notices in the footer before, during and after a hint without changing the puzzle',()=>{

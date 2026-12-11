@@ -85,7 +85,7 @@ describe('chapter challenges use shared immutable content',()=>{
   }finally{f.sqlite.close();}
  });
  it('lists all active main and optional chapters and all eligible source releases, beyond the shelf page',async()=>{
-  const f=fixture(Date.parse('2026-11-06T12:00:00Z'));try{const choices=await challengeCatalogue(f.db,f.clock());assert.equal(choices.length,386);assert.equal(new Set(choices.map(c=>c.id)).size,choices.length);for(const j of ACTIVE_JOURNEYS)assert(choices.some(c=>c.id===j.id),j.id);assert(!choices.some(c=>c.id==='20261027-0002-4000-8000-000000000001'));assert(choices.filter(c=>c.kind==='extra').length>24);}finally{f.sqlite.close();}
+  const f=fixture(Date.parse('2026-11-06T12:00:00Z'));try{const choices=await challengeCatalogue(f.db,f.clock());assert.equal(choices.length,380);assert(!choices.some(c=>c.id.startsWith('mystery:')),'Gizli tema is hidden');assert.equal((await challengeContent(f.db,'mystery:raylar',f.clock())).chapterId,'mystery:raylar','old Gizli tema challenge links still open');assert.equal(new Set(choices.map(c=>c.id)).size,choices.length);for(const j of ACTIVE_JOURNEYS)assert(choices.some(c=>c.id===j.id),j.id);assert(!choices.some(c=>c.id==='20261027-0002-4000-8000-000000000001'));assert(choices.filter(c=>c.kind==='extra').length>24);}finally{f.sqlite.close();}
  });
  it('shares one canonical clue board, validates both directions and keeps every participant path private',async()=>{
   const f=fixture(),service=new SocialService(f.db,f.clock);try{
