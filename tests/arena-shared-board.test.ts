@@ -69,6 +69,30 @@ describe('Arena shared board: first to draw a word owns it',()=>{
   await s.game.ready(s.users[0]!,s.id,2,true);const second=await s.game.ready(s.users[1]!,s.id,2,false);
   assert.equal(second.phase,'active');assert.equal(second.shared,undefined,'an older client in round 2 turns it off');
  });
+ it('a room created with separate boards never shares, even with 2–4 capable players',async()=>{
+  const s=fixture(),users=['own-0','own-1','own-2'];
+  const first=(await s.game.enter(users[0]!,'friend',undefined,true,'words','separate'))!;
+  assert.equal(first.boardMode,'separate');assert.equal(s.room(first.id).board,'separate');
+  const joined=(await s.game.enter(users[1]!,'friend',first.code))!;assert.equal(joined.boardMode,'separate','the host decides; joining by code keeps it');
+  await s.game.enter(users[2]!,'friend',first.code);
+  for(const u of users)await s.game.ready(u,first.id,1,true);
+  const started=await s.game.start(users[0]!,first.id,1);s.advance(4000);assert.equal(started.shared,undefined);assert.equal(started.claims,undefined);
+  const p=s.puzzle(first.id).placements[0]!;for(const u of users)await s.game.claim(u,first.id,p.a,p.b,1);
+  assert(s.room(first.id).players.every(x=>x.strokes.length===1),'everyone may find the same word');
+ });
+ it('a default room reports the shared board, and rooms saved before the choice stay shared',async()=>{
+  const s=await lobby(2);const view=(await s.game.state(s.users[0]!,s.id))!;assert.equal(view.boardMode,'shared');assert.equal(s.room(s.id).board,undefined);
+  assert.equal((await start(s)).shared,true);
+ });
+ it('quick match keeps shared and separate players apart; older clients join the shared pool',async()=>{
+  const s=fixture();
+  const sep=(await s.game.enter('q-sep','quick',undefined,true,'words','separate'))!;
+  const shr=(await s.game.enter('q-shr','quick',undefined,true,'words','shared'))!;
+  assert.notEqual(sep.id,shr.id,'different choices never meet');
+  const old=(await s.game.enter('q-old','quick',undefined,true,'words'))!;assert.equal(old.id,shr.id,'no choice sent = shared pool');
+  const sep2=(await s.game.enter('q-sep2','quick',undefined,true,'words','separate'))!;assert.equal(sep2.id,sep.id);
+  assert.equal(sep2.boardMode,'separate');assert.equal(old.boardMode,'shared');
+ });
  it('reveals a riddle answer once anyone claims it',async()=>{
   const s=await lobby(2);await start(s);const room=s.room(s.id),word=s.puzzle(s.id).placements[0]!;
   const text=s.puzzle(s.id).targets.find(t=>t.id===word.id)!.text;room.roundKind='clue';room.clues={[text]:'Gizli tanım'};

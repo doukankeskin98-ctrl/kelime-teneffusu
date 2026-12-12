@@ -47,7 +47,7 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
   if(a.content!=='none'){const tx=a.transform&&a.transform!=='none'?new DOMMatrix(a.transform).m41:0;const L=px(a.left)+tx,W=px(a.width);if(L+W>rr.width+0.5||L<-0.5)over=true}
   for(const k of el.children){const kr=k.getBoundingClientRect();if(kr.width&&(kr.right>rr.right+0.5||kr.left<rr.left-0.5))over=true}
   const st=ctrl.getAttribute('aria-checked')??ctrl.getAttribute('aria-pressed')??String(ctrl.checked);
-  return {id:${LABEL}(ctrl).slice(0,40),on:st==='true',w:Math.round(rr.width),h:Math.round(rr.height),bg:c.backgroundColor,border:c.borderTopWidth+' '+c.borderTopColor,knobOverflow:over}}).filter(Boolean);
+  return {id:${LABEL}(ctrl).slice(0,40),title:ctrl.querySelector('.kt-label > b')?.textContent.trim()||null,on:st==='true',w:Math.round(rr.width),h:Math.round(rr.height),bg:c.backgroundColor,border:c.borderTopWidth+' '+c.borderTopColor,knobOverflow:over}}).filter(Boolean);
  const heads=[...root.querySelectorAll('h1,h2')].filter(vis).map(h=>{const c=getComputedStyle(h);return {t:h.textContent.trim().slice(0,30),s:[c.fontWeight,c.textAlign,c.textTransform,c.color,c.fontFamily.split(',')[0]].join(' / '),size:c.fontSize}});
  // Odak halkası: yalnız odaktaki öğe sayılır (tasarım gereği çerçeveli öğeler halka değildir).
  const rings=[...root.querySelectorAll(':focus')].filter(e=>vis(e)&&ring(e)).map(e=>e.tagName+' '+${LABEL}(e).slice(0,24));
@@ -126,8 +126,9 @@ for(const v of VIEWS)for(const s of SCREENS){
  const file=`${v.name}-${s.ad.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,60)}.png`;await page.screenshot(path.join(out,file));
  // Her anahtar: ters çevir, ölç, geri çevir.
  const flipped=[];
- // Anahtarın yazısı durumla değişebilir (ör. Arena); eşleştirme sıradan ve adın ilk 16 harfinden yapılır.
- for(const [i,t] of a.toggles.entries()){const re='^'+t.id.slice(0,16).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ // Anahtarın notu durumla değişir (ör. Arena 'Ortak tahta'); eşleştirme sıradan ve başlıktan yapılır.
+ // Başlığı olmayan eski anahtarlarda adın ilk 16 harfi kullanılır.
+ for(const [i,t] of a.toggles.entries()){const re='^'+(t.title??t.id.slice(0,16)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   if(!await tap(re)){errors.push(`${tag}: anahtar "${t.id}" dokunulamadı`);continue;}
   const b=await page.evaluate(AUDIT);const t2=b.toggles[i];
   if(!t2||t2.on===t.on)errors.push(`${tag}: anahtar "${t.id}" durum değiştirmedi`);else flipped.push(t2);
