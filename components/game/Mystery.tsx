@@ -8,7 +8,7 @@ import {ArrowRight,Check,Clock,Lightbulb,LockKeyhole,Sparkles,Star,Trophy} from 
 import {MYSTERIES,mysteryBoard} from '@/lib/game/content';
 import {canonicalStroke,presentationStrokes} from '@/lib/game/board-quality';
 import {presentationBoard} from '@/lib/game/journey-presentation';
-import {match,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
+import {match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import {cleanSave,type Progress} from '@/lib/game/progress';
 import {keepBestSave} from '@/lib/game/discovery';
 import {hintTarget,focusedWordGroup} from '@/lib/game/word-card';
@@ -43,7 +43,7 @@ export function Mystery({id,progress,onProgress,onBack,onNext}:{id:string;progre
   const stroke=canonicalStroke(canonicalBoard,board,a,b);if(!stroke)return;
   const strokes=[...foundRef.current,stroke],complete=strokes.length===board.targets.length;foundRef.current=strokes;
   if(complete)result.prepare();
-  setSave(s=>({...s,strokes,complete,stars:complete?3-Math.min(2,s.hints):0}));setHint(null);chime(complete);
+  setSave(s=>({...s,strokes,complete,stars:complete?3-Math.min(2,s.hints):0}));setHint(null);chime(complete,0,{letters:[...target.text].length,accent:wordAccent(target)!==null});
   setMessage(complete?'Bağlantı kuruldu. Bölüm tamam!':baseFound===2&&!solved?'Üç kelime buldun. Sence ortak bağlantı ne?':'Bir ipucu daha ortaya çıktı.');
   if(complete){track('level_complete');window.dispatchEvent(new Event('kt-sync-now'));}
  };

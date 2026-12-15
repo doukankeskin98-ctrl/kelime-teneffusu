@@ -9,7 +9,7 @@ import {playableJourney,journeyPresentationKey,revisionSave} from '@/lib/game/jo
 import {canonicalStroke,presentationStrokes} from '@/lib/game/board-quality';
 import {presentationBoard} from '@/lib/game/journey-presentation';
 import {firstPlayStep,needsFirstPlayGuide} from '@/lib/game/first-play';
-import {istanbulDay} from '@/lib/game/engine';
+import {istanbulDay,wordAccent} from '@/lib/game/engine';
 import {recordWeeklyCompletion} from '@/lib/game/weekly-reward';
 import {bonusOffer,chapterPace,type MechanicGuideId} from '@/lib/game/journey-flow';
 import {MechanicGuide} from './MechanicGuide';
@@ -69,7 +69,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const presentationKey=external?.presentationKey??(config.tutorial?'tutorial':journey?journeyPresentationKey(journey):`${config.themeId}.${config.level}`);
  const keepCanonical=!!daily||!!(external&&!external.presentationKey)||!!config.classic;
  const board=useMemo(()=>keepCanonical?canonicalBoard:presentationBoard(canonicalBoard as Puzzle,presentationKey),[canonicalBoard,presentationKey,keepCanonical]);
- const world=worldChapter(journey?.id,journey?.revision),veils=chapterVeils(journey?.id,board.targets,journey?.revision),veilNote=veilInstruction(veils);
+ const world=worldChapter(journey?.id,journey?.revision),veils=useMemo(()=>chapterVeils(journey?.id,board.targets,journey?.revision),[journey?.id,board.targets,journey?.revision]),veilNote=veilInstruction(veils);
  const key=journey?'route:'+journey.id:`${config.themeId}.${config.level}`;
  const previousBest=useRef(external?.save??progress.saves[key]);
  const [save,setSave]=useState<SavedLevel>(()=>{const initial=external?cleanSave(config.practice?undefined:external.save,canonicalBoard):daily?{strokes:daily.strokes,elapsed:0,hints:daily.hints,complete:daily.finished!==null,stars:3-Math.min(2,daily.hints)}:config.tutorial||config.practice?cleanSave(undefined,canonicalBoard):config.classic?cleanSave({strokes:legacyState!.strokes[config.level]!,elapsed:legacyState!.elapsed[config.level]!,hints:legacyState!.hints[config.level]!,complete:false,stars:0},canonicalBoard):cleanSave(revisionSave(progress,key,journey?.revision??1),canonicalBoard);return journey?.revision?{...initial,revision:journey.revision}:initial;});
@@ -208,7 +208,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
    }else setClueSuccess(null);
   }
   if(finish&&!daily){result.prepare();if(main&&!external)weeklyFinish.current=istanbulDay();if(!config.tutorial)playFinish.current=istanbulDay();}
-  if(!daily)chime(finish);if(!daily&&!foundRef.current.length)track('first_word',performance.now()-started.current);
+  if(!daily)chime(finish,0,{letters:[...target.text].length,accent:wordAccent(target,veils)!==null});if(!daily&&!foundRef.current.length)track('first_word',performance.now()-started.current);
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'claim',stroke,label:target.label});}
   else{if(story){track('story_step');if(finish)track('story_complete');}const strokes=[...foundRef.current,stroke];foundRef.current=strokes;setSave(s=>{const latest=[...s.strokes,...(s.strokes.some(found=>found.id===stroke.id)?[]:[stroke])],complete=latest.length===board.targets.length;return {...s,strokes:latest,complete,stars:complete?3-Math.min(2,s.hints):0};});setMessage(story?story.steps.find(step=>step.word===target.text)!.reveal:finish?(main?'Bölüm tamamlandı!':'Bölüm tamamlandı!'):config.tutorial?'Kelime bulundu. Sıradakini bul.':foundLabel+' bulundu · '+wordListProgress(board,strokes).remaining+' kelime kaldı');}
   setHint(null);setHintEnd(null);

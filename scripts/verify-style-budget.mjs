@@ -21,7 +21,8 @@ const files=styles(root).map(file=>{
 // 0.9.2 adds the Arena result board (head-to-head card, podium, field; ~7 KB): 162 KB.
 // 0.9.2 visual audit (countdown stage, hint tiles, window title lanes, Gizli tema card, 13 more
 // fixes; replaced rules deleted): 170 KB.
-const MAX_BYTES=170000;
+// 0.9.6 word celebration (sparks, list stamp, ink shine; praise stars moved into the flex row): 171 KB.
+const MAX_BYTES=171000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
 console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));

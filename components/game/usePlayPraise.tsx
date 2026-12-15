@@ -1,13 +1,14 @@
 'use client';
 import {Star} from 'lucide-react';
 import {useEffect,useLayoutEffect,useRef,useCallback} from 'react';
-import {match,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
+import {match,wordAccent,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
+import type {WordInk} from '@/lib/game/stroke-color';
 import {playPraiseLedger,PRAISE_VISIBLE_MS} from '@/lib/game/play-praise';
 import {observeGameActivity} from '@/lib/platform/activity';
 import {gameIsActive} from '@/lib/platform/runtime';
 
 /** Deliberately independent of pointer movement, flights, audio and scoring. */
-export function usePlayPraise({scope,board,confirmed,unavailable,terminal,hint,demonstration}:{scope:string;board:Pick<Puzzle,'size'|'grid'|'targets'>;confirmed:Stroke[];unavailable:boolean;terminal:boolean;hint?:Cell|null;demonstration?:{a:Cell;b:Cell}|null}){
+export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,terminal,hint,demonstration}:{scope:string;board:Pick<Puzzle,'size'|'grid'|'targets'>;veils?:Readonly<Record<number,string>>;ink?:WordInk;confirmed:Stroke[];unavailable:boolean;terminal:boolean;hint?:Cell|null;demonstration?:{a:Cell;b:Cell}|null}){
  const ledger=useRef(playPraiseLedger(confirmed)),currentScope=useRef(scope);
  const node=useRef<HTMLSpanElement>(null),timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  const active=useRef(true),selectionSinceAttempt=useRef(false);
@@ -25,11 +26,14 @@ export function usePlayPraise({scope,board,confirmed,unavailable,terminal,hint,d
  const help=hint??demonstration?.a,helpRow=help?.[0],helpColumn=help?.[1];
  useLayoutEffect(()=>{if(helpRow!==undefined&&helpColumn!==undefined){ledger.current.assist([helpRow,helpColumn]);dismiss();}},[scope,helpRow,helpColumn,dismiss]);
  useLayoutEffect(()=>{
-  const text=ledger.current.confirm(confirmed,performance.now(),board.size,active.current&&!document.hidden&&gameIsActive()&&!unavailable,terminal);
+  const facts=(id:string)=>{const target=board.targets.find(t=>t.id===id);return target?{accent:wordAccent(target,veils),letters:[...target.text].length}:undefined;};
+  // Shared board: an opponent's claim on the line I just drew is theirs, not a moment of mine.
+  const own=ink?confirmed.filter(s=>ink.mine(s.id)):confirmed;
+  const text=ledger.current.confirm(own,performance.now(),board.size,active.current&&!document.hidden&&gameIsActive()&&!unavailable,terminal,facts);
   // An older acknowledgement still counts toward the streak while the player draws again.
   if(!text||selectionSinceAttempt.current||!node.current?.firstElementChild)return;
   dismiss();node.current.firstElementChild.textContent=text;node.current.hidden=false;timer.current=setTimeout(dismiss,PRAISE_VISIBLE_MS);
- },[confirmed,scope,unavailable,terminal,board.size,dismiss]);
+ },[confirmed,scope,unavailable,terminal,board.size,board.targets,veils,ink,dismiss]);
  return {
   beginSelection(){selectionSinceAttempt.current=true;dismiss();},
   attempt(a:Cell,b:Cell){

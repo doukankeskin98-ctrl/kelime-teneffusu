@@ -100,3 +100,14 @@ export function goldenId(targets:Target[],starts:number,now:number):string|null 
 }
 export const pointsFor=(target:Target,golden:boolean)=>(100+normalize(target.text).length*10)*(golden?2:1);
 export const timeLabel=(seconds:number)=>`${Math.floor(Math.max(0,seconds)/60)}:${String(Math.floor(Math.max(0,seconds))%60).padStart(2,'0')}`;
+
+/** Presentation facts about a found word (celebration and praise only; never scoring).
+ * 7+ letters is about one word in six across the journey; rare enough to feel special. */
+export const LONG_WORD=7;
+export type WordAccent='long'|'hidden'|null;
+/** A concealed (✱) word outranks length: finding it is the harder feat. */
+export function wordAccent(target:{text:string;group:number},veils?:Readonly<Record<number,string>>):WordAccent{
+ const veil=veils?.[target.group];
+ if(veil&&veil!=='open')return 'hidden';
+ return [...target.text].length>=LONG_WORD?'long':null;
+}

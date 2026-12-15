@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import {describe,it} from 'node:test';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
+import * as engine from '../lib/game/engine.ts';
+import * as projection from '../lib/game/board-projection.ts';
+import * as view from '../lib/game/board-view.ts';
+import * as feedback from '../lib/game/word-feedback.ts';
+import * as colors from '../lib/game/stroke-color.ts';
+import * as celebration from '../lib/game/word-celebration.ts';
+
+type Anim={target:{dataset?:{cell?:string}};cancelled:boolean;cancel():void};
+type Slot={current?:unknown;deps?:unknown[];cleanup?:(()=>void)|void};
+type Stroke={id:string;a:[number,number];b:[number,number]};
+type Props=Record<string,unknown>;
+/** Runs the real WordCelebration component against a small fake DOM: 6×6 board, word i on row i. */
+function harness({initial=[] as string[],targets=2,mine=(id:string)=>id.length>0}={}){
+ const slots:Slot[]=[],effects:(()=>void)[]=[],timers=new Map<number,()=>void>(),animations:Anim[]=[],nodes=new Set<object>();
+ let cursor=0,time=0,reduced=false;
+ const active=true;
+ const animate=function(this:Anim['target']){const a:Anim={target:this,cancelled:false,cancel(){this.cancelled=true;}};animations.push(a);return a;};
+ const rect=(r:number,c:number)=>({left:c*50,top:150+r*50,width:50,height:50});
+ const letters=new Map<string,object>();
+ for(let r=0;r<6;r++)for(let c=0;c<6;c++){const cell=`${r},${c}`;letters.set(cell,{dataset:{cell},animate,getBoundingClientRect:()=>rect(r,c)});}
+ const svg={querySelector:()=>({animate}),appendChild:(node:object)=>{nodes.add(node);}};
+ const letterBoard={animate,getBoundingClientRect:()=>({left:0,top:150,width:300,height:300}),querySelector:(s:string)=>s==='svg.board-ink'?svg:letters.get(/data-cell="([^"]+)"/.exec(s)?.[1]??'')??null,querySelectorAll:()=>[...letters.values()]};
+ const chip={getBoundingClientRect:()=>({left:10,top:70,width:80,height:30})};
+ const screen={isConnected:true,getBoundingClientRect:()=>({left:0,top:0}),querySelector:(s:string)=>s==='.letter-board'?letterBoard:s.startsWith('[data-word-part')?chip:null,querySelectorAll:()=>[chip],appendChild:(node:object)=>{nodes.add(node);}};
+ const element=()=>({className:'',style:{} as Record<string,string>,setAttribute(){},animate,remove(){nodes.delete(this);}});
+ const doc=Object.assign(new EventTarget(),{hidden:false,documentElement:{dataset:{} as Record<string,string>},createElement:element,createElementNS:element});
+ const motion=Object.defineProperty(new EventTarget(),'matches',{get:()=>reduced});
+ const win=Object.assign(new EventTarget(),{matchMedia:()=>motion});
+ const hooks={useLayoutEffect:(fn:()=>(()=>void)|void,deps:unknown[])=>hooks.useEffect(fn,deps),useRef(value:unknown){return slots[cursor++]??={current:value};},useEffect(fn:()=>(()=>void)|void,deps:unknown[]){const i=cursor++,slot=slots[i];if(!slot||deps.some((d,j)=>!Object.is(d,slot.deps?.[j]))){slots[i]={deps,cleanup:slot?.cleanup};effects.push(()=>{slots[i]!.cleanup?.();slots[i]!.cleanup=fn();});}}};
+ const modules:Record<string,unknown>={react:hooks,'@/lib/game/engine':engine,'@/lib/game/board-projection':projection,'@/lib/game/board-view':view,'@/lib/game/word-feedback':feedback,'@/lib/game/stroke-color':colors,'@/lib/game/word-celebration':celebration,'@/lib/platform/runtime':{gameIsActive:()=>active}};
+ const exports:{WordCelebration?:(props:Props)=>unknown}={};
+ vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordCelebration.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>{if(!(name in modules))throw new Error('unmapped '+name);return modules[name];},window:win,document:doc,MutationObserver:undefined,CSS:{escape:(s:string)=>s},setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
+ const stroke=(id:string):Stroke=>({id,a:[Number(id),0],b:[Number(id),3]});
+ const props:Props={root:{current:screen},scope:'A',board:{size:6,grid:Array.from({length:6},()=>[...'KALEXX']),targets:Array.from({length:targets},(_,i)=>({id:String(i),group:i,text:'KALE',label:'KALE'}))},confirmed:initial.map(stroke),ink:{color:()=>'#ff0000',mine:(id:string)=>mine(id)},turned:false,paused:false};
+ const render=(changes:Props={})=>{Object.assign(props,changes);cursor=0;exports.WordCelebration!(props);while(effects.length)effects.shift()!();};render();
+ const live=()=>animations.filter(a=>!a.cancelled);
+ return {render,stroke,props,animations,live,nodes,timers,
+  cellsAnimated:()=>[...new Set(live().filter(a=>a.target?.dataset?.cell).map(a=>a.target.dataset!.cell))].sort(),
+  reduce(){reduced=true;},expire(){for(const fn of [...timers.values()])fn();},close(){for(const slot of slots)slot.cleanup?.();}};
+}
+
+describe('WordCelebration component',()=>{
+ it('pops exactly the found word\'s letters, adds the shine, and cleans everything up when it ends',()=>{
+  const h=harness();
+  try{
+   h.render({confirmed:[h.stroke('0')]});
+   assert.deepEqual(h.cellsAnimated(),['0,0','0,1','0,2','0,3']);
+   assert.equal(h.nodes.size,1,'one shine line');
+   h.expire();h.expire();
+   assert.equal(h.nodes.size,0);assert.equal(h.timers.size,0);assert.ok(h.animations.every(a=>a.cancelled));
+  }finally{h.close();}
+ });
+ it('stays silent for an opponent\'s word and for words restored from a save',()=>{
+  const rival=harness({mine:()=>false});
+  try{rival.render({confirmed:[rival.stroke('0')]});assert.equal(rival.animations.length,0);assert.equal(rival.nodes.size,0);}finally{rival.close();}
+  const restored=harness({initial:['0']});
+  try{restored.render();restored.render({confirmed:[restored.stroke('0')]});assert.equal(restored.animations.length,0);}finally{restored.close();}
+ });
+ it('withdraws a refused or stolen word at once: animations cancelled, shine removed, timers cleared',()=>{
+  const h=harness();
+  try{
+   h.render({preview:h.stroke('0')});
+   assert.ok(h.live().length>0);
+   h.render({preview:null});
+   assert.equal(h.live().length,0);assert.equal(h.nodes.size,0);assert.equal(h.timers.size,0);
+  }finally{h.close();}
+ });
+ it('the last word ripples the whole board, and the end-of-board pause lets it play out',()=>{
+  const h=harness({initial:['0']});
+  try{
+   h.render({confirmed:[h.stroke('0'),h.stroke('1')]});
+   assert.equal(h.cellsAnimated().length,36,'own word plus the rest of the board');
+   h.render({paused:true});
+   assert.equal(h.cellsAnimated().length,36,'finishing pauses play but not the flourish');
+  }finally{h.close();}
+  const mid=harness({targets:3});
+  try{mid.render({confirmed:[mid.stroke('0')]});assert.ok(mid.live().length>0);mid.render({paused:true});assert.equal(mid.live().length,0,'a real pause mid-board still stops it');}finally{mid.close();}
+ });
+ it('animates the cells shown on screen when the board is turned',()=>{
+  const h=harness();
+  try{h.render({turned:true});h.render({confirmed:[h.stroke('0')]});assert.deepEqual(h.cellsAnimated(),['5,2','5,3','5,4','5,5']);}finally{h.close();}
+ });
+ it('a turn, or reduced motion, never replays or starts a celebration',()=>{
+  const h=harness();
+  try{h.render({confirmed:[h.stroke('0')]});h.render({turned:true});assert.equal(h.live().length,0);assert.equal(h.nodes.size,0);}finally{h.close();}
+  const r=harness();
+  try{r.reduce();r.render({confirmed:[r.stroke('0')]});assert.equal(r.animations.length,0);}finally{r.close();}
+ });
+});

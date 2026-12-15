@@ -83,7 +83,7 @@ it('shared praise waits for confirmed local gestures and yields immediately to t
   const key=h.find('Board').key;h.find('Board').props['onCommit'](a.a,a.b);props={...props,strokes:[a]};h.update('PlayLayout',props);assert(!praise(),'optimistic ink alone is not success');
   props={...props,wordList:{board:puzzle,strokes:[a]}};h.update('PlayLayout',props);assert(!praise());h.time(11200);
   h.find('Board').props['onCommit'](b.b,b.a);props={...props,strokes:[a,b],wordList:{board:puzzle,strokes:[a,b]}};h.update('PlayLayout',props);
-  assert.equal(praise()!.props['ref'].current.firstElementChild.textContent,'Çok iyi!');assert.equal(String(praise()!.props['aria-hidden']),'true');assert.equal(h.find('Board').key,key);assert.equal(h.find('Board').props['readOnly'],false);
+  assert.equal(praise()!.props['ref'].current.firstElementChild.textContent,'Seri ×2');assert.equal(String(praise()!.props['aria-hidden']),'true');assert.equal(h.find('Board').key,key);assert.equal(h.find('Board').props['readOnly'],false);
   h.time(11500);assert(praise(),'praise stays visible while the next selection has not started');
   h.find('Board').props['onSelectStart']();assert(!praise(),'the next real selection immediately owns the feedback rail');
   h.time(12441);h.update('PlayLayout',props);assert(!praise(),'the previous timer and repeated ACK cannot replay praise');
@@ -114,11 +114,12 @@ it('a late confirmation never covers a newer selection, and subsequent earned pr
   board()['onSelectStart']();commit(0);confirm(0);
   h.time(11000);board()['onSelectStart']();commit(1);
   board()['onSelectStart']();confirm(1);assert(praise().hidden,'the late ACK belongs to an older gesture');
-  h.time(13400);commit(2);confirm(2);
-  h.time(15100);board()['onSelectStart']();commit(3);confirm(3);
-  assert.equal(praise().hidden,false);assert.equal(praise().firstElementChild.textContent,'Harika!');
-  h.time(15100+playPraise.PRAISE_VISIBLE_MS-1);assert.equal(praise().hidden,false);
-  h.time(15100+playPraise.PRAISE_VISIBLE_MS);assert(praise().hidden);
+  // A new chain (more than eight seconds later) earns its own ×2, shown for the normal lifetime.
+  h.time(20000);commit(2);confirm(2);
+  h.time(21700);board()['onSelectStart']();commit(3);confirm(3);
+  assert.equal(praise().hidden,false);assert.equal(praise().firstElementChild.textContent,'Seri ×2');
+  h.time(21700+playPraise.PRAISE_VISIBLE_MS-1);assert.equal(praise().hidden,false);
+  h.time(21700+playPraise.PRAISE_VISIBLE_MS);assert(praise().hidden);
  }finally{h.close();}
 });
 

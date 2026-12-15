@@ -1,4 +1,4 @@
-import type {HapticsAdapter,HapticCue} from '../game/haptics.ts';
+import type {HapticsAdapter,HapticCue,HapticDetail} from '../game/haptics.ts';
 
 export interface NativeHapticDriver {
  menu?:()=>Promise<void>;
@@ -6,8 +6,9 @@ export interface NativeHapticDriver {
  selectionStart:()=>Promise<void>;
  selectionChanged:()=>Promise<void>;
  selectionEnd:()=>Promise<void>;
- word:(options?:{level:number})=>Promise<void>;
- complete:()=>Promise<void>;
+ /** letters: ripple length (same rhythm as the letter wave); accent: long or hidden word crackle. */
+ word:(options?:{level:number;letters?:number;accent?:boolean})=>Promise<void>;
+ complete:(options?:{letters?:number})=>Promise<void>;
 }
 type Selection={busy:boolean;closed:boolean;ending:boolean;last:number};
 /** Words found close together escalate the reward: 0 = Güm-güm, 1 and 2 add a spark. */
@@ -32,7 +33,7 @@ export function nativeHaptics(driver:NativeHapticDriver,active:()=>boolean,now:(
   }catch{s.closed=true;}
   finally{s.busy=false;if(s.closed)void end(s);}
  };
- const play=(cue:HapticCue)=>{
+ const play=(cue:HapticCue,detail?:HapticDetail)=>{
   if(!active()){stop();return;}
   // A previous word can land while the next drag is active. Never end that drag.
   if(cue==='landing'){
@@ -48,7 +49,8 @@ export function nativeHaptics(driver:NativeHapticDriver,active:()=>boolean,now:(
    const at=now();
    if(cue==='word'){streak=at-lastWord<=WORD_STREAK_MS?streak+1:0;lastWord=at;}else{streak=0;lastWord=-Infinity;}
    const level=Math.min(2,streak);
-   try{void (cue==='word'?driver.word({level}):driver.complete()).catch(()=>{});}catch{/* Feedback never owns game state. */}
+   const letters=Number.isFinite(detail?.letters)?Math.max(0,Math.min(13,Math.floor(detail!.letters!))):0;
+   try{void (cue==='word'?driver.word({level,...(letters?{letters}:{}),...(detail?.accent?{accent:true}:{})}):letters?driver.complete({letters}):driver.complete()).catch(()=>{});}catch{/* Feedback never owns game state. */}
    return;
   }
   const at=now();

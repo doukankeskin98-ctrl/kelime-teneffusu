@@ -25,11 +25,14 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     private var selecting = false
     private var lastLetter = -Double.infinity
     private var inactiveObserver: NSObjectProtocol?
-    // Word reward ("Güm-güm"): two deep beats, the second stronger, with a short ring.
+    // Word reward: a light ripple that runs through the word's letters on the same beat as the
+    // on-screen letter wave, then "Güm-güm" (two beats, the second stronger) as the ink settles.
     // Core Haptics only for the reward; letter ticks keep their original generator and strength.
     private let supportsCore = CHHapticEngine.capabilitiesForHardware().supportsHaptics
     private var engine: CHHapticEngine?
     private var rewardPlayer: CHHapticPatternPlayer?
+    /// Media time until which the reward's Güm-güm must not be cut by the next drag.
+    private var rewardBeatsEnd: CFTimeInterval = 0
 
     public override func load() {
         inactiveObserver = NotificationCenter.default.addObserver(
@@ -57,8 +60,9 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     }
     @objc func selectionStart(_ call: CAPPluginCall) {
         onMain(call) {
-            // A new drag always wins: cut the rest of a reward still ringing.
-            self.stopReward()
+            // A new drag cuts the rest of a reward still ringing, but never its Güm-güm:
+            // a fast player starts the next word before the ripple's beats have landed.
+            self.stopRewardAfterBeats()
             self.selecting = true
             self.letter = self.letter ?? UIImpactFeedbackGenerator(style: .rigid)
             self.wordImpact = self.wordImpact ?? UIImpactFeedbackGenerator(style: .medium)
@@ -87,7 +91,9 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
             self.landingImpact = self.landingImpact ?? UIImpactFeedbackGenerator(style: .light)
             self.landingImpact?.prepare()
             let level = min(2, max(0, call.getInt("level") ?? 0))
-            if !self.playPattern(self.wordReward(level: level)) {
+            let letters = min(13, max(0, call.getInt("letters") ?? 0))
+            let accent = call.getBool("accent") ?? false
+            if !self.playPattern(self.wordReward(level: level, letters: letters, accent: accent), keep: Self.beatsEnd(letters: letters)) {
                 self.wordImpact?.impactOccurred(intensity: 1)
                 self.wordImpact?.prepare()
             }
@@ -103,7 +109,8 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func complete(_ call: CAPPluginCall) {
         onMain(call, pulse: true) {
             self.selecting = false
-            if !self.playPattern(self.completeReward()) {
+            let letters = min(13, max(0, call.getInt("letters") ?? 0))
+            if !self.playPattern(self.completeReward(letters: letters), keep: Self.beatsEnd(letters: letters)) {
                 self.success = self.success ?? UINotificationFeedbackGenerator()
                 self.success?.notificationOccurred(.success)
             }
@@ -117,7 +124,7 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    // MARK: Core Haptics reward patterns (each at most 0.35 s)
+    // MARK: Core Haptics reward patterns (ripple ≤ 0.48 s, then at most 0.48 s)
     private func coreEngine() -> CHHapticEngine? {
         guard supportsCore else { return nil }
         if let engine = engine { return engine }
@@ -142,7 +149,20 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
         try? rewardPlayer?.stop(atTime: CHHapticTimeImmediate)
         rewardPlayer = nil
     }
-    private func playPattern(_ events: [CHHapticEvent]) -> Bool {
+    private func stopRewardAfterBeats() {
+        let wait = rewardBeatsEnd - CACurrentMediaTime()
+        guard wait > 0, let player = rewardPlayer else { stopReward(); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in
+            guard let self = self, self.rewardPlayer === player else { return }
+            self.stopReward()
+        }
+    }
+    /// When the reward's two beats have rung out: thunk + second beat + its ring.
+    static func beatsEnd(letters: Int) -> TimeInterval {
+        let step = waveStep(letters: letters)
+        return (step > 0 ? Double(letters - 1) * step + 0.05 : 0) + 0.11 + 0.12
+    }
+    private func playPattern(_ events: [CHHapticEvent], keep: TimeInterval = 0) -> Bool {
         guard let engine = coreEngine() else { return false }
         do {
             try engine.start()
@@ -150,6 +170,7 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
             stopReward()
             try player.start(atTime: CHHapticTimeImmediate)
             rewardPlayer = player
+            rewardBeatsEnd = CACurrentMediaTime() + keep
             return true
         } catch {
             self.engine = nil
@@ -176,22 +197,54 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
             CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.9)
         ], relativeTime: time)
     }
-    /// 0: Güm-güm. 1: plus one spark (two quick words). 2: plus two sparks (a run).
-    private func wordReward(level: Int) -> [CHHapticEvent] {
-        var events = beat(0, intensity: 0.72, sharpness: 0.2, ring: 0.05) + beat(0.12, intensity: 1, sharpness: 0.32, ring: 0.12)
-        if level >= 1 { events.append(spark(0.25, intensity: 0.6)) }
-        if level >= 2 { events.append(spark(0.31, intensity: 0.75)) }
+    /// Same rhythm as lib/game/word-celebration.ts waveStep: about 280 ms across the word,
+    /// 40–70 ms per letter. 0 for a word too short to ripple.
+    static func waveStep(letters: Int) -> TimeInterval {
+        guard letters >= 2 else { return 0 }
+        let ms = min(70.0, max(40.0, (280.0 / Double(letters)).rounded()))
+        return ms / 1000
+    }
+    /// One light tap per letter, rising a little, sharp enough to read as "clicking into place".
+    private func ripple(letters: Int) -> (events: [CHHapticEvent], thunk: TimeInterval) {
+        let step = Self.waveStep(letters: letters)
+        guard step > 0 else { return ([], 0) }
+        var events: [CHHapticEvent] = []
+        for i in 0..<letters {
+            let rise = Float(i) / Float(max(1, letters - 1))
+            events.append(CHHapticEvent(eventType: .hapticTransient, parameters: [
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.34 + 0.26 * rise),
+                CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.55)
+            ], relativeTime: Double(i) * step))
+        }
+        // The thunk lands 50 ms after the last letter starts its pop (THUNK_AFTER_WAVE_MS).
+        return (events, Double(letters - 1) * step + 0.05)
+    }
+    /// Ripple, then Güm-güm. accent (long or hidden word): a short crackle like the sparks on screen.
+    /// level 1 / 2 (quick consecutive words): one or two bright sparks after it.
+    private func wordReward(level: Int, letters: Int, accent: Bool) -> [CHHapticEvent] {
+        let (rippleEvents, t) = ripple(letters: letters)
+        var events = rippleEvents
+            + beat(t, intensity: 0.85, sharpness: 0.32, ring: 0.05)
+            + beat(t + 0.11, intensity: 1, sharpness: 0.42, ring: 0.12)
+        var after = t + 0.25
+        if accent {
+            for (i, intensity) in [Float(0.5), 0.42, 0.34].enumerated() { events.append(spark(after + Double(i) * 0.05, intensity: intensity)) }
+            after += 0.17
+        }
+        if level >= 1 { events.append(spark(after, intensity: 0.6)) }
+        if level >= 2 { events.append(spark(after + 0.06, intensity: 0.75)) }
         return events
     }
-    /// Last word: Güm-güm, then a rising swell into the chapter celebration.
-    private func completeReward() -> [CHHapticEvent] {
+    /// Last word: ripple, Güm-güm, then a rising swell into the chapter celebration.
+    private func completeReward(letters: Int) -> [CHHapticEvent] {
+        let (rippleEvents, t) = ripple(letters: letters)
         let swell = CHHapticEvent(eventType: .hapticContinuous, parameters: [
             CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.9),
             CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.25),
             CHHapticEventParameter(parameterID: .attackTime, value: 0.1),
             CHHapticEventParameter(parameterID: .decayTime, value: 0.06),
             CHHapticEventParameter(parameterID: .sustained, value: 0)
-        ], relativeTime: 0.2, duration: 0.15)
-        return beat(0, intensity: 0.8, sharpness: 0.22, ring: 0.05) + beat(0.11, intensity: 1, sharpness: 0.35, ring: 0.08) + [swell]
+        ], relativeTime: t + 0.2, duration: 0.15)
+        return rippleEvents + beat(t, intensity: 0.85, sharpness: 0.3, ring: 0.05) + beat(t + 0.11, intensity: 1, sharpness: 0.4, ring: 0.08) + [swell]
     }
 }

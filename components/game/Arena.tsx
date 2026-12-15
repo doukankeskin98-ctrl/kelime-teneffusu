@@ -11,7 +11,7 @@ import {gameIsActive} from '@/lib/platform/runtime';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight,Check,Clock,Copy,Grid3x3,Link2,LoaderCircle,Puzzle as PuzzleIcon,Radio,RefreshCw,Share2,ShieldCheck,Star,Swords,Trophy,Users,Volume2,VolumeX,WifiOff,ZoomIn} from 'lucide-react';
 import {findTheme} from '@/lib/game/catalog';
-import {goldenId,match,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
+import {goldenId,match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import type {Progress} from '@/lib/game/progress';
 import type {ArenaParticipant,ArenaSeries,RoomView} from '@/lib/game/server';
 import {track} from '@/lib/game/telemetry';
@@ -112,7 +112,7 @@ export function Arena({authenticated,ownerId,onLogin,progress,onProgress,practic
   const owner=room.shared?room.claims?.find(c=>c.id===target.id&&c.by!==room.you.id):undefined;
   if(owner){chime('miss');setPreview(`Bu kelimeyi ${room.players?.find(p=>p.id===owner.by)?.name??'rakibin'} kaptı.`);return;}
   if((room.shared?room.claims?.length??0:room.you.strokes.length)+1===room.board.targets.length)result.prepare();
-  actionLock.current=true;const stamp=context();setBusy(true);setPending({id:target.id,a,b});setError('');chime();
+  actionLock.current=true;const stamp=context();setBusy(true);setPending({id:target.id,a,b});setError('');chime(false,0,{letters:[...target.text].length,accent:wordAccent(target)!==null});
   try{const next=await arenaRequest(signal=>api<RoomView>('claim',{id:room.id,round:room.round,expectedOwnerId:room.you.id,a,b},signal));if(!isCurrent(stamp))return;accept(next);if(currentRoom.current?.you.strokes.some(s=>s.id===target.id))setPreview('Bir kelime daha!');}catch(e){if(isCurrent(stamp)){result.skip();const message=(e as Error).message;
    // Lost a race on the shared board: the word is simply someone else's now, not an error.
    if(/^Bu kelimeyi .+ kaptı\.$/.test(message)){chime('miss');setPreview(message);}else setError(message);}}finally{actionLock.current=false;if(mounted.current){setBusy(false);setPending(null);}}

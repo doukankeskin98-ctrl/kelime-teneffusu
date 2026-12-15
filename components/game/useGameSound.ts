@@ -2,7 +2,7 @@
 import {gameIsActive} from '@/lib/platform/runtime';
 import {useEffect,useRef} from 'react';
 import {GameSound,readSoundLevel,setSoundLevel,DEFAULT_SOUND_LEVEL,SOUND_LEVEL_EVENT,type SoundCue} from '@/lib/game/sound';
-import {playHaptic,stopHapticSelection} from '@/lib/game/haptics';
+import {playHaptic,stopHapticSelection,type HapticDetail} from '@/lib/game/haptics';
 export type SoundAction=SoundCue|boolean|'enable'|'mute';
 // The document keeps one audio context across Solo/Arena/settings transitions.
 // Closing it on every component unmount loses iOS activation and races the next screen.
@@ -28,7 +28,8 @@ export function useChime(enabled:boolean,haptics=false){
  },[]);
  useEffect(()=>{engine.current?.setEnabled(enabled);},[enabled]);
  useEffect(()=>{if(!haptics)stopHapticSelection();},[haptics]);
- return (action:SoundAction=false,step=0)=>{
+ /** detail: the found word's length and accent, so the haptic ripple matches the letter wave. */
+ return (action:SoundAction=false,step=0,detail?:HapticDetail)=>{
   if(!alive.current)return;
   if(action==='mute'){settings.current.enabled=false;engine.current?.setEnabled(false);return;}
   if(action==='enable'){settings.current.enabled=true;if(readSoundLevel()===0)setSoundLevel(DEFAULT_SOUND_LEVEL);} // Explicit unmute also recovers from a zero slider.
@@ -36,7 +37,7 @@ export function useChime(enabled:boolean,haptics=false){
   if(document.hidden||!gameIsActive()||!pageActive.current)return;
   if(cue==='pause'||cue==='miss')stopHapticSelection();
   if(cue==='miss')playHaptic('menu',settings.current.haptics);
-  if(cue==='letter'||cue==='select'||cue==='word'||cue==='complete'||cue==='reveal')playHaptic(cue==='letter'||cue==='select'?'selection':cue==='word'?'word':'complete',settings.current.haptics);
+  if(cue==='letter'||cue==='select'||cue==='word'||cue==='complete'||cue==='reveal')playHaptic(cue==='letter'||cue==='select'?'selection':cue==='word'?'word':'complete',settings.current.haptics,cue==='word'||cue==='complete'?detail:undefined);
   if(settings.current.enabled){const sound=get();if(action==='enable')sound.unlock();sound.play(cue,step);}
  };
 }

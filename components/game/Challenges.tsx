@@ -4,7 +4,7 @@ import {inviteLink,shareMessage,shareSucceeded} from '@/lib/platform/sharing';
 import {useEffect,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {ArrowLeft,ArrowRight,Check,Clock,Copy,Flag,Link2,LoaderCircle,Play,Share2,Star,Trophy,Users,Volume2,VolumeX} from 'lucide-react';
 import {ACTIVE_THEMES,findTheme} from '@/lib/game/catalog';
-import {match,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
+import {match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import type {Progress} from '@/lib/game/progress';
 import type {ChallengeView,SocialOverview} from '@/lib/game/social';
 import {track} from '@/lib/game/telemetry';
@@ -51,7 +51,7 @@ export function Challenges({authenticated,onLogin,onHome,progress,onProgress,inv
  const claim=async(a:Cell,b:Cell)=>{
   if(!view||claimLock.current||view.finished!==null)return;const target=match(view.board,a,b);if(!target){chime('miss');setSelection('Bir başka yönden bak.');track('selection_miss');return;}if(view.strokes.some(s=>s.id===target.id))return;
   if(view.strokes.length+1===view.board.targets.length)result.prepare();
-  claimLock.current=true;setPending({id:target.id,a,b});setBusy(true);setError('');chime();
+  claimLock.current=true;setPending({id:target.id,a,b});setBusy(true);setError('');chime(false,0,{letters:[...target.text].length,accent:wordAccent(target)!==null});
   try{const next=await challengeRequest(signal=>socialApi<ChallengeView>('claim',{code:view.code,a,b},signal));if(!mounted.current||currentView.current?.id!==view.id)return;const confirmed=currentView.current.finished===null&&!currentView.current.strokes.some(s=>s.id===target.id)&&next.id===view.id&&next.strokes.some(s=>s.id===target.id);accept(next);if(confirmed&&next.finished!==null)chime(true);if(next.finished!==null){setReview(false);track('challenge_complete',next.duration);}}
   catch(e){if(mounted.current&&currentView.current?.id===view.id){result.skip();setError((e as Error).message);void recover();}}finally{claimLock.current=false;if(mounted.current){setPending(null);setBusy(false);}}
  };
