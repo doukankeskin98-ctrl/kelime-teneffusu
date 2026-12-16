@@ -1,39 +1,77 @@
 'use client';
-import {Star} from 'lucide-react';
 import {useEffect,useLayoutEffect,useRef,useCallback} from 'react';
 import {match,wordAccent,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
 import type {WordInk} from '@/lib/game/stroke-color';
-import {playPraiseLedger,PRAISE_VISIBLE_MS} from '@/lib/game/play-praise';
+import {playPraiseLedger,praiseFontSize,streakLabel,PRAISE_VISIBLE_MS,type PraiseMoment} from '@/lib/game/play-praise';
 import {observeGameActivity} from '@/lib/platform/activity';
 import {gameIsActive} from '@/lib/platform/runtime';
 
-/** Deliberately independent of pointer movement, flights, audio and scoring. */
+const calm=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset['reduceMotion']==='true';
+
+/** Deliberately independent of pointer movement, flights, audio and scoring.
+ * `element` is the big praise over the board; `chain` is the chain chip and its draining bar in the word list band. */
 export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,terminal,hint,demonstration}:{scope:string;board:Pick<Puzzle,'size'|'grid'|'targets'>;veils?:Readonly<Record<number,string>>;ink?:WordInk;confirmed:Stroke[];unavailable:boolean;terminal:boolean;hint?:Cell|null;demonstration?:{a:Cell;b:Cell}|null}){
  const ledger=useRef(playPraiseLedger(confirmed)),currentScope=useRef(scope);
  const node=useRef<HTMLSpanElement>(null),timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+ const chain=useRef<HTMLSpanElement>(null),chainEnd=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),drain=useRef<Animation|undefined>(undefined);
  const active=useRef(true),selectionSinceAttempt=useRef(false);
  const dismiss=useCallback(()=>{clearTimeout(timer.current);timer.current=undefined;if(node.current&&!node.current.hidden)node.current.hidden=true;},[]);
- const interrupt=useCallback(()=>{ledger.current.interrupt();dismiss();},[dismiss]);
+ const breakChain=useCallback(()=>{clearTimeout(chainEnd.current);chainEnd.current=undefined;drain.current?.cancel();drain.current=undefined;if(chain.current&&!chain.current.hidden)chain.current.hidden=true;},[]);
+ const interrupt=useCallback(()=>{ledger.current.interrupt();dismiss();breakChain();},[dismiss,breakChain]);
  useEffect(()=>{
   const stop=observeGameActivity(document,window,gameIsActive,value=>{active.current=value;if(!value)interrupt();});
   window.addEventListener('blur',interrupt);
-  return()=>{stop();window.removeEventListener('blur',interrupt);clearTimeout(timer.current);};
+  return()=>{stop();window.removeEventListener('blur',interrupt);clearTimeout(timer.current);clearTimeout(chainEnd.current);drain.current?.cancel();};
  },[interrupt]);
  useLayoutEffect(()=>{
-  if(currentScope.current!==scope){currentScope.current=scope;ledger.current=playPraiseLedger(confirmed);dismiss();}
+  if(currentScope.current!==scope){currentScope.current=scope;ledger.current=playPraiseLedger(confirmed);dismiss();breakChain();}
   if(unavailable||terminal)interrupt();
- },[scope,confirmed,unavailable,terminal,dismiss,interrupt]);
+ },[scope,confirmed,unavailable,terminal,dismiss,breakChain,interrupt]);
  const help=hint??demonstration?.a,helpRow=help?.[0],helpColumn=help?.[1];
- useLayoutEffect(()=>{if(helpRow!==undefined&&helpColumn!==undefined){ledger.current.assist([helpRow,helpColumn]);dismiss();}},[scope,helpRow,helpColumn,dismiss]);
+ useLayoutEffect(()=>{if(helpRow!==undefined&&helpColumn!==undefined){ledger.current.assist([helpRow,helpColumn]);dismiss();breakChain();}},[scope,helpRow,helpColumn,dismiss,breakChain]);
+ const showPraise=useCallback((moment:PraiseMoment)=>{
+  const praise=node.current!,text=praise.firstElementChild!,badge=praise.querySelector<HTMLElement>('small');
+  dismiss();
+  text.textContent=moment.text.toLocaleUpperCase('tr');
+  if(badge){badge.hidden=moment.streak<2;badge.textContent=moment.streak>=2?'SERİ '+streakLabel(moment.streak):'';}
+  if(praise.dataset)praise.dataset['tier']=String(moment.tier);
+  const width=praise.parentElement?.clientWidth;
+  if(width)praise.style.setProperty('--ps',praiseFontSize(moment.text,moment.tier,width)+'px');
+  // Restart the entrance even when the previous word's praise is still on screen.
+  void praise.offsetWidth;
+  praise.hidden=false;timer.current=setTimeout(dismiss,PRAISE_VISIBLE_MS);
+ },[dismiss]);
+ const showChain=useCallback((moment:PraiseMoment,now:number)=>{
+  const root=chain.current;
+  if(!root)return;
+  if(moment.streak<2){breakChain();return;}
+  const left=moment.deadline-now;if(left<=0){breakChain();return;}
+  clearTimeout(chainEnd.current);drain.current?.cancel();
+  root.dataset['tier']=String(moment.tier);
+  const label=root.firstElementChild as HTMLElement|null;if(label)label.textContent=streakLabel(moment.streak);
+  root.hidden=false;
+  const bar=root.lastElementChild as HTMLElement|null;
+  if(!calm()&&typeof bar?.animate==='function'){
+   drain.current=bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:left,easing:'linear',fill:'both'});
+   label?.animate([{transform:'scale(1)'},{transform:'scale(1.35)',offset:.35},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+   // From ×3 the board itself answers with a pulse in the chain's colour.
+   const letters=node.current?.parentElement?.querySelector<HTMLElement>('.letter-board');
+   if(moment.tier>=3&&letters){const colour=getComputedStyle(root).getPropertyValue('--c').trim()||'var(--gold)';letters.animate([{boxShadow:`0 0 0 0 ${colour}`},{boxShadow:`0 0 0 7px ${colour}`,offset:.3},{boxShadow:`0 0 0 0 transparent`}],{duration:620,easing:'ease-out'});}
+  }
+  chainEnd.current=setTimeout(breakChain,left);
+ },[breakChain]);
  useLayoutEffect(()=>{
   const facts=(id:string)=>{const target=board.targets.find(t=>t.id===id);return target?{accent:wordAccent(target,veils),letters:[...target.text].length}:undefined;};
   // Shared board: an opponent's claim on the line I just drew is theirs, not a moment of mine.
   const own=ink?confirmed.filter(s=>ink.mine(s.id)):confirmed;
-  const text=ledger.current.confirm(own,performance.now(),board.size,active.current&&!document.hidden&&gameIsActive()&&!unavailable,terminal,facts);
-  // An older acknowledgement still counts toward the streak while the player draws again.
-  if(!text||selectionSinceAttempt.current||!node.current?.firstElementChild)return;
-  dismiss();node.current.firstElementChild.textContent=text;node.current.hidden=false;timer.current=setTimeout(dismiss,PRAISE_VISIBLE_MS);
- },[confirmed,scope,unavailable,terminal,board.size,board.targets,veils,ink,dismiss]);
+  const now=performance.now(),moment=ledger.current.confirm(own,now,board.size,active.current&&!document.hidden&&gameIsActive()&&!unavailable,terminal,facts);
+  // An unearned word (restored, assisted, too late) resets the ledger; the chip must not outlive it.
+  if(!moment){if(!ledger.current.streak)breakChain();return;}
+  // The chain keeps running while the player is already drawing the next word; only the big word waits.
+  showChain(moment,now);
+  if(selectionSinceAttempt.current||!node.current?.firstElementChild)return;
+  showPraise(moment);
+ },[confirmed,scope,unavailable,terminal,board.size,board.targets,veils,ink,showPraise,showChain,breakChain]);
  return {
   beginSelection(){selectionSinceAttempt.current=true;dismiss();},
   attempt(a:Cell,b:Cell){
@@ -41,6 +79,7 @@ export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,termi
    if(!unavailable&&!terminal&&active.current&&!document.hidden&&gameIsActive())ledger.current.attempt(a,b,performance.now(),!!match(board,a,b));
   },
   interrupt,
-  element:<span ref={node} className="play-praise" aria-hidden="true" hidden><strong/><Star className="praise-star left" aria-hidden="true"/><Star className="praise-star right" aria-hidden="true"/>{Array.from({length:8},(_,i)=><i key={i} style={{'--spark':i} as import('react').CSSProperties}/>)}</span>,
+  element:<span ref={node} className="play-praise" aria-hidden="true" hidden><strong/><small/>{Array.from({length:10},(_,i)=><i key={i} style={{'--ray':i} as import('react').CSSProperties}/>)}</span>,
+  chain:<span ref={chain} className="word-chain" aria-hidden="true" hidden><b/><i/></span>,
  };
 }

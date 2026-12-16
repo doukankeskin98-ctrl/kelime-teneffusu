@@ -51,7 +51,7 @@ type Slot={value?:any;ref?:{current:any};deps?:unknown[];cleanup?:()=>void};
 const walk=(v:any):Node[]=>Array.isArray(v)?v.flatMap(walk):v&&typeof v==='object'?[v,...['children','aside','footer','headerAction'].flatMap(k=>walk(v.props?.[k]))]:[];
 const text=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(text).join(''):v&&typeof v==='object'?text(v.props?.['children']):'';
 const visible=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(visible).join(''):v&&typeof v==='object'&&v.props?.['aria-hidden']!==true&&v.props?.['style']?.visibility!=='hidden'?visible(v.props?.['children']):'';
-const jsx=(type:any,props:Record<string,unknown>,key?:unknown):any=>{if(props?.['className']==='play-praise')(props['ref'] as {current:unknown}).current??={hidden:true,firstElementChild:{textContent:''}};return typeof type==='function'&&['GameToolsSheet','Tile','Row','RowGroup','Button'].includes(type.name)?type(props):({type,props,key});},icons=new Proxy({},{get:(_t,k)=>String(k)});
+const jsx=(type:any,props:Record<string,unknown>,key?:unknown):any=>{if(props?.['className']==='play-praise')(props['ref'] as {current:unknown}).current??={hidden:true,firstElementChild:{textContent:''},dataset:{},style:{setProperty(){}},parentElement:null,querySelector:()=>null};return typeof type==='function'&&['GameToolsSheet','Tile','Row','RowGroup','Button'].includes(type.name)?type(props):({type,props,key});},icons=new Proxy({},{get:(_t,k)=>String(k)});
 function openSettings(entry:Record<string,unknown>){
  const h=view('components/game/SettingsHome.tsx',{'@/lib/game/haptics':{hapticsAvailable:()=>true}});
  h.start('SettingsWindow',entry);
@@ -81,9 +81,9 @@ it('shared praise waits for confirmed local gestures and yields immediately to t
  const h=shared(props),praise=()=>walk(h.tree).find(n=>n.props['className']==='play-praise'&&!n.props['ref'].current.hidden);
  try{
   const key=h.find('Board').key;h.find('Board').props['onCommit'](a.a,a.b);props={...props,strokes:[a]};h.update('PlayLayout',props);assert(!praise(),'optimistic ink alone is not success');
-  props={...props,wordList:{board:puzzle,strokes:[a]}};h.update('PlayLayout',props);assert(!praise());h.time(11200);
+  props={...props,wordList:{board:puzzle,strokes:[a]}};h.update('PlayLayout',props);assert.equal(praise()!.props['ref'].current.firstElementChild.textContent,'GÜZEL!','the confirmed word is named');h.time(11200);
   h.find('Board').props['onCommit'](b.b,b.a);props={...props,strokes:[a,b],wordList:{board:puzzle,strokes:[a,b]}};h.update('PlayLayout',props);
-  assert.equal(praise()!.props['ref'].current.firstElementChild.textContent,'Seri ×2');assert.equal(String(praise()!.props['aria-hidden']),'true');assert.equal(h.find('Board').key,key);assert.equal(h.find('Board').props['readOnly'],false);
+  assert.equal(praise()!.props['ref'].current.firstElementChild.textContent,'HARİKA!');assert.equal(String(praise()!.props['aria-hidden']),'true');assert.equal(h.find('Board').key,key);assert.equal(h.find('Board').props['readOnly'],false);
   h.time(11500);assert(praise(),'praise stays visible while the next selection has not started');
   h.find('Board').props['onSelectStart']();assert(!praise(),'the next real selection immediately owns the feedback rail');
   h.time(12441);h.update('PlayLayout',props);assert(!praise(),'the previous timer and repeated ACK cannot replay praise');
@@ -117,7 +117,7 @@ it('a late confirmation never covers a newer selection, and subsequent earned pr
   // A new chain (more than eight seconds later) earns its own ×2, shown for the normal lifetime.
   h.time(20000);commit(2);confirm(2);
   h.time(21700);board()['onSelectStart']();commit(3);confirm(3);
-  assert.equal(praise().hidden,false);assert.equal(praise().firstElementChild.textContent,'Seri ×2');
+  assert.equal(praise().hidden,false);assert.equal(praise().firstElementChild.textContent,'HARİKA!');
   h.time(21700+playPraise.PRAISE_VISIBLE_MS-1);assert.equal(praise().hidden,false);
   h.time(21700+playPraise.PRAISE_VISIBLE_MS);assert(praise().hidden);
  }finally{h.close();}

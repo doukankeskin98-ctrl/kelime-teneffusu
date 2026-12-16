@@ -64,7 +64,7 @@ svg{flex-shrink:0}html,body{overscroll-behavior:none}
 .letter-grid span{display:grid;place-items:center;min-width:0;min-height:0;line-height:1;font-weight:800;font-size:var(--board-letter-size,24px)}
 .board-ink{z-index:1}.board-paused{position:absolute;inset:0;display:grid;place-content:center;z-index:4;border-radius:inherit;background:#f5f0fff2;color:#322855}
 .board-paused span{font-weight:850;font-size:24px}.board-paused small{display:block}
-.selection-bubble:has(>b[hidden]),.play-praise[hidden]{display:none}
+.selection-bubble:has(>b[hidden]),.play-praise[hidden],.word-chain[hidden]{display:none}
 .game-note:empty,.play-notice:empty{display:none}
 @media(min-width:760px) and (orientation:landscape) {
  .play-columns{display:grid;grid-template-columns:minmax(190px,.65fr) minmax(0,1.45fr);align-items:start}

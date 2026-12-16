@@ -12,7 +12,6 @@
 .scenic-play {
   & .target-topic{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px 13px 0 0;color:#fff6db}
   & .target-topic h1{margin:0;flex:1;font-size:19px;line-height:24px;font-weight:800;text-align:center;overflow-wrap:anywhere}
-  & .target-topic>span{font-size:12px;line-height:20px;font-weight:700;font-variant-numeric:tabular-nums;color:#e3eadb}
   & .viewport-targets:has(.target-topic){overflow:hidden}
 }
 .scenic-play .target-rack,.game-app .scenic-play .target-rack{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;padding:0 4px;border-radius:0 0 13px 13px}

@@ -90,7 +90,7 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
     <div className="bonus-discoveries" role="progressbar" aria-label="Bulunan kelimeler"
      aria-valuenow={save.found.length} aria-valuemin={0} aria-valuemax={board.targets.length}>
      <i style={{transform:`scaleX(${save.found.length/board.targets.length})`}}/>
-     <span>{save.found.length} / {board.targets.length}</span>
+     <span data-word-counter>{save.found.length} / {board.targets.length}</span>
     </div>
    </div>
    <p className="bonus-notice" role="status">{message}</p>

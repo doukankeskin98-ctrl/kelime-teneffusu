@@ -94,7 +94,7 @@
 }
 .scenic-play {
 & .selection-bubble{padding:3px 16px}
-& .selection-bubble, & .play-praise{box-shadow:0 2px 0 var(--berrak-ui-dark)}
+& .selection-bubble{box-shadow:0 2px 0 var(--berrak-ui-dark)}
 & .play-feedback-rail{z-index:1}
 & .first-play-guide, & .first-play-guide>[role=status], & .play-notice>span:not(:empty):not(.sr-only){background:#352854;color:white}
 & .first-play-guide .text-button{min-width:44px;color:#fff;background:var(--berrak-ui-dark);border-radius:999px}
@@ -112,7 +112,6 @@
   .scenic-play.quiet-play .play-chapter-number{font-size:24px}
   .scenic-play {
   & .selection-bubble{font-size:18px;line-height:22px}
-  & .play-praise strong{font-size:21px}
   & .target-topic{min-height:28px}
   & .solo-control-dock.has-first-play-guide .play-controls{width:auto}
   }
@@ -159,12 +158,12 @@
   width:fit-content;max-width:100%;padding:0 8px;border-radius:10px;
   color:white;background:var(--berrak-deep);text-align:center;font:700 13px/1.12 var(--sans);
 }
-&.has-selection .board-action-notice, & .play-feedback-rail:has(.play-praise:not([hidden])) .board-action-notice{visibility:hidden}
+&.has-selection .board-action-notice{visibility:hidden}
 & .play-controls .journey-skip-reward{border:0;box-shadow:var(--berrak-press);
 }
 &[data-tall-targets] .target-topic{position:relative}
 &[data-tall-targets] .target-topic .play-feedback-rail{position:absolute;inset:0;height:100%;width:100%}
-&[data-tall-targets].has-selection .target-topic h1, &[data-tall-targets] .target-topic:has(.board-action-notice,.play-praise:not([hidden])) h1{opacity:0}
+&[data-tall-targets].has-selection .target-topic h1, &[data-tall-targets] .target-topic:has(.board-action-notice) h1{opacity:0}
 }
 @media(max-width:759px) and (orientation:portrait){
   .game-app .scenic-play {
@@ -232,7 +231,7 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
   & .target-topic .play-feedback-rail {position:absolute;inset:0;height:100%;width:100%;margin:0}
   }
   .scenic-play[data-journey-frame].has-selection .target-topic h1,
-  .scenic-play[data-journey-frame] .target-topic:has(.board-action-notice,.play-praise:not([hidden])) h1 {opacity:0}
+  .scenic-play[data-journey-frame] .target-topic:has(.board-action-notice) h1 {opacity:0}
   .game-app .scenic-play[data-journey-frame] {
   & .target-rack {
     min-height:0;height:var(--frame-list);padding:0 10px;gap:0 14px;align-items:center;
@@ -289,7 +288,7 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
   .scenic-play[data-journey-frame] {
   & .target-topic {position:relative}
   & .target-topic .play-feedback-rail {position:absolute;inset:0;width:100%;height:100%;margin:0}
-  &.has-selection .target-topic h1, & .target-topic:has(.board-action-notice,.play-praise:not([hidden])) h1 {opacity:0}
+  &.has-selection .target-topic h1, & .target-topic:has(.board-action-notice) h1 {opacity:0}
   }
 }
 @media (min-width:341px) { .scenic-play { --rack-type:15px } }

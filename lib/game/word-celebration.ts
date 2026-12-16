@@ -13,7 +13,6 @@ export const LETTER_POP_MS=300,THUNK_AFTER_WAVE_MS=50;
  * settled by CHAPTER_FADE_MS, when the chapter's own letter fade begins (interactions.css). */
 export const BOARD_WAVE_CELL_MS=30,BOARD_WAVE_MAX_DELAY_MS=180,BOARD_WAVE_POP_MS=240,CHAPTER_FADE_MS=420;
 export const MAX_SPARKS=18;
-
 const letterCount=(letters:number)=>Number.isFinite(letters)?Math.max(0,Math.min(13,Math.floor(letters))):0;
 
 /** Same formula on the native side (GameHapticsPlugin.waveStep). */
@@ -60,3 +59,15 @@ export function sparkPlan(letters:number,seed:string){
  }
  return sparks;
 }
+
+/** Stars fly from the word into the word counter: at most five, launched on the thunk one after another. */
+export const STAR_MAX=5,STAR_STAGGER_MS=70,STAR_FLIGHT_MS=640;
+export const starCount=(letters:number)=>Math.min(STAR_MAX,letterCount(letters));
+/** Which letters launch a star: spread evenly from the first letter to the last. */
+export function starLetters(letters:number){
+ const n=letterCount(letters),k=starCount(n);
+ if(k<=1)return k?[0]:[];
+ return Array.from({length:k},(_,i)=>Math.round(i*(n-1)/(k-1)));
+}
+/** When the last star has landed in the counter (ms from the word's confirmation). */
+export const starsLandAt=(letters:number)=>{const k=starCount(letters);return k?thunkAt(letters)+(k-1)*STAR_STAGGER_MS+STAR_FLIGHT_MS:0;};
