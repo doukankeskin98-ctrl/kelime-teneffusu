@@ -78,7 +78,7 @@ html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dial
 .native-shell .subpage-heading h1{color:white}
 .auth-action-page .button.primary{border:0;border-radius:26px;background:var(--berrak-cta);color:white;box-shadow:0 3px 0 #095529;font-weight:800}
 .auth-action-page :is(.button.secondary,.button.gold){border:0;border-radius:24px;background:var(--berrak-ui);box-shadow:0 3px 0 var(--berrak-ui-dark);color:white;font-weight:750}
-.native-shell :is(.subpage-heading,.arena-room-heading)>p{color:#f8f5ff}
+.native-shell .subpage-heading>p{color:#f8f5ff}
 :is(.native-shell,.game-app,.auth-action-page){
  --ink:var(--berrak-ink);--muted:var(--berrak-muted);--green:var(--berrak-ui);--green-dark:var(--berrak-ui-dark);
  --paper:#f7f6fb;--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold);
@@ -92,9 +92,7 @@ html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dial
 & :is(.daily-rules,.week-dots,.friend-card,.invite-ticket,.daily-week) svg{color:var(--berrak-ui)}
 & .week-dots .done{background:var(--berrak-ui);color:white}
 & .week-dots .done svg{color:white}
-& .arena-room-lobby{background:var(--berrak-deep);color:white;border-color:var(--berrak-line)}
-& .arena-room-actions{background:var(--berrak-deep)}
-& .arena-roster>*, & .match-standings li, & .arena-room-summary{background:#332952;color:white;border-color:#695a86}
+& .arena-roster>*, & .match-standings li{background:#332952;color:white;border-color:#695a86}
 & .competition-hud{background:var(--berrak-deep);color:white;border-color:#8776a6}
 & :is(.competition-clock,.rank-position,.avatar){color:var(--berrak-ui-dark);background:var(--berrak-wash)}
 }

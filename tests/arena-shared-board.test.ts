@@ -101,4 +101,32 @@ describe('Arena shared board: first to draw a word owns it',()=>{
   await s.game.claim(s.users[0]!,s.id,word.a,word.b,1);
   const shown=(await s.game.state(s.users[1]!,s.id))!.board!.targets.find(t=>t.id===word.id)!;assert.notEqual(shown.label,'Gizli tanım');
  });
+ it('lobby seats preview the match seat, so a seat shows its ink color before the start (18 Dec 2026)',async()=>{
+  const s=await lobby(3);
+  const before=(await s.game.state(s.users[2]!,s.id))!;
+  const seats=new Map(before.players!.map(x=>[x.id,x.seat]));
+  assert.deepEqual(s.users.map(u=>seats.get(u)),[0,1,2],'join order is the seat order in the lobby');
+  await s.game.leave(s.users[1]!,s.id,1);
+  const after=(await s.game.state(s.users[0]!,s.id))!;
+  assert.deepEqual(after.players!.filter(x=>!x.left).map(x=>[x.id,x.seat]).sort(),[[s.users[0],0],[s.users[2],1]].sort(),'a leaver frees the seat and the rest close up');
+  assert.equal(after.players!.find(x=>x.left)?.seat,undefined,'a player who left has no seat');
+  const started=await start({...s,users:[s.users[0]!,s.users[2]!]});
+  assert.equal(started.shared,true);
+  const p=s.puzzle(s.id).placements[0]!;const claimed=await s.game.claim(s.users[2]!,s.id,p.a,p.b,1);
+  assert.equal(claimed.claims?.[0]?.seat,after.players!.find(x=>x.id===s.users[2])!.seat,'the match ink is the lobby seat');
+ });
+ it('lobby seats stay off for separate boards, duels and five or more players',async()=>{
+  const sep=fixture(),first=(await sep.game.enter('ls-0','friend',undefined,true,'words','separate'))!;await sep.game.enter('ls-1','friend',first.code);
+  assert((await sep.game.state('ls-0',first.id))!.players!.every(x=>x.seat===undefined),'separate');
+  const d=await duel();assert((await d.game.state(d.users[0]!,d.id))!.players!.every(x=>x.seat===undefined),'duel');
+  const five=await lobby(5);assert((await five.game.state(five.users[0]!,five.id))!.players!.every(x=>x.seat===undefined),'five');
+ });
+ it('lobby seats are withdrawn when a ready player runs a client without the shared board',async()=>{
+  const s=await lobby(3),look=async()=>(await s.game.state(s.users[0]!,s.id))!.players!;
+  assert((await look()).every(x=>x.seat!==undefined),'all seated before anyone readies');
+  await s.game.ready(s.users[1]!,s.id,1,true);
+  assert((await look()).every(x=>x.seat!==undefined),'a shared-capable ready keeps the seats');
+  await s.game.ready(s.users[2]!,s.id,1,false);
+  assert((await look()).every(x=>x.seat===undefined),'an older client readied: separate boards, no ink color promised');
+ });
 });

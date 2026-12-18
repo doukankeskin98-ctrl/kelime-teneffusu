@@ -1,7 +1,7 @@
 'use client';
 import {seatColor,type WordInk} from '@/lib/game/stroke-color';
 import {RULES_COPY} from '@/lib/game/rules-copy';
-import {Window,Button,Tile,RowGroup,Row,Toggle,Hero,Group} from '../ui/GameUI';
+import {Window,Tile,RowGroup,Row,Toggle,Hero,Group} from '../ui/GameUI';
 import {PlayerSafety} from './PlayerSafety';
 import {ArenaOutcome,arenaDuel,arenaOutcomeTitle} from './ArenaOutcome';
 import {inviteLink,shareMessage,shareSucceeded} from '@/lib/platform/sharing';
@@ -9,7 +9,7 @@ import {useResultPresentation} from './useResultPresentation';
 import {startArenaClock} from '@/lib/game/arena-clock';
 import {gameIsActive} from '@/lib/platform/runtime';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Check,Clock,Copy,Grid3x3,Link2,LoaderCircle,Puzzle as PuzzleIcon,Radio,RefreshCw,Share2,ShieldCheck,Star,Swords,Trophy,Users,Volume2,VolumeX,WifiOff,ZoomIn} from 'lucide-react';
+import {ArrowRight,Clock,Grid3x3,Link2,Puzzle as PuzzleIcon,Radio,RefreshCw,ShieldCheck,Star,Trophy,Users} from 'lucide-react';
 import {findTheme} from '@/lib/game/catalog';
 import {goldenId,match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import type {Progress} from '@/lib/game/progress';
@@ -18,6 +18,7 @@ import {track} from '@/lib/game/telemetry';
 import {api,getApi,Modal,PlayLayout,MatchTools,TurnBoardButton,shareLink,useChime} from './common';
 import {SceneArt,GameScene} from './SceneArt';
 import {CompetitionHud} from './CompetitionHud';
+import {ArenaLobby} from './ArenaLobby';
 import {useLiveRoom} from './useLiveRoom';
 
 const CompassIcon=()=> <Radio size={19}/>;
@@ -39,7 +40,10 @@ export function Arena({authenticated,ownerId,onLogin,progress,onProgress,practic
  const roomChoices={roundPolicy:riddles?'mixed':'words',boardMode:sharedBoard?'shared':'separate'};
  const roundPreference=<Group><Toggle icon={<Grid3x3/>} title="Ortak tahta" note={sharedBoard?'Kelimeyi ilk çizen kapar.':'Herkes kendi tahtasında.'} checked={sharedBoard} disabled={busy} onChange={toggleBoard}/><Toggle icon={<PuzzleIcon/>} title="Araya bilmece ekle" note={riddles?'Önce kelime, sonra bilmece.':'Kelimeyi gör ve çiz.'} checked={riddles} disabled={busy} onChange={toggleRiddles}/></Group>;
  const [hubPanel,setHubPanel]=useState<'friend'|'rules'|'rankings'|null>(null);
+ const rulesModal=(close:()=>void)=><Modal className="game-library-sheet" title="Arena kuralları" onClose={close}><p>Herkes aynı bulmacaya aynı anda başlar. 120 saniyede kelimeleri bul.</p><p>Ortak tahta açıksa 2–4 kişilik maçlarda herkes aynı tahtada oynar: bir kelimeyi ilk çizen kapar ve kelime herkesin tahtasında onun renginde görünür. Kapalıysa ya da maç daha kalabalıksa herkes kendi tahtasında oynar. Bu seçimi odayı kuran yapar; hızlı eşleşte aynı seçimi yapan oyuncular eşleşir.</p><p>{RULES_COPY.masked}</p><p>İşaretli Altın Kelime, açık olduğu sırada iki kat puan verir. İpucu ve satın alınan avantaj yok.</p><p>Hızlı grup ve özel oda maçları dereceyi değiştirmez. Dereceli düello iki kişiyle oynanır.</p><button className="button primary full" onClick={close}>Anladım</button></Modal>;
  useEffect(()=>{if(room)setHubPanel(null);},[room?.id]);
+ // The lobby's rules window belongs to one room and round, so once the match starts it never reopens over the next lobby or the hub.
+ const [lobbyRules,setLobbyRules]=useState('');
  const actionLock=useRef(false),epoch=useRef(0);
  useEffect(()=>{window.scrollTo({top:0});},[room?.id]);
  const offset=useRef(0),mounted=useRef(true),chime=useChime(progress.sound,progress.haptics),tracked=useRef('');
@@ -135,27 +139,18 @@ export function Arena({authenticated,ownerId,onLogin,progress,onProgress,practic
   {error&&<p className="error-box" role="alert">{error}</p>}
   {hubPanel==='friend'&&<Modal className="game-library-sheet text-start" title="Özel oda" onClose={()=>setHubPanel(null)}><div className="room-entry-sheet"><p style={{marginBottom:14}}>Odanı oluştur, davet bağlantısını arkadaşlarınla paylaş.</p><div style={{marginBottom:14}}>{roundPreference}</div><button className="button primary full" disabled={busy||!online} onClick={authenticated?()=>void run('enter',{kind:'friend',mode:'group',...roomChoices}):()=>{setHubPanel(null);onLogin();}}><Link2 size={19}/>{busy?'Oda hazırlanıyor…':'Özel oda oluştur'}</button><div className="or-line"><span>veya oda koduyla katıl</span></div><form className="kt-code-form" onSubmit={e=>{e.preventDefault();if(!online)return;if(!authenticated){setHubPanel(null);onLogin();return;}void run('enter',{kind:'friend',code});}}><label htmlFor="room-code">Oda kodu</label><div><input id="room-code" placeholder="8 karakter" maxLength={8} autoCapitalize="characters" autoComplete="off" value={code} onChange={e=>setCode(e.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,''))}/><button className="kt-go" type="submit" aria-label="Odaya katıl" disabled={code.length!==8||busy||!online}><ArrowRight/></button></div></form><p className="muted">Herkes hazır olduğunda oda sahibi başlatır. Özel maçlar derece puanını değiştirmez.</p>{error&&<p className="error-box" role="alert">{error}</p>}</div></Modal>}
   {hubPanel==='rankings'&&<Modal className="game-library-sheet text-start" title="Derece sıralaması" onClose={()=>setHubPanel(null)} footer={<button className="button primary full" onClick={()=>setHubPanel(null)}>Arena’ya dön</button>}><p className="my-3 text-sm">Dereceli düelloların genel sıralaması. Oda maçlarının puanları bu listeyi değiştirmez.</p><Rankings/></Modal>}
-  {hubPanel==='rules'&&<Modal className="game-library-sheet" title="Arena kuralları" onClose={()=>setHubPanel(null)}><p>Herkes aynı bulmacaya aynı anda başlar. 120 saniyede kelimeleri bul.</p><p>Ortak tahta açıksa 2–4 kişilik maçlarda herkes aynı tahtada oynar: bir kelimeyi ilk çizen kapar ve kelime herkesin tahtasında onun renginde görünür. Kapalıysa ya da maç daha kalabalıksa herkes kendi tahtasında oynar. Bu seçimi odayı kuran yapar; hızlı eşleşte aynı seçimi yapan oyuncular eşleşir.</p><p>{RULES_COPY.masked}</p><p>İşaretli Altın Kelime, açık olduğu sırada iki kat puan verir. İpucu ve satın alınan avantaj yok.</p><p>Hızlı grup ve özel oda maçları dereceyi değiştirmez. Dereceli düello iki kişiyle oynanır.</p><button className="button primary full" onClick={()=>setHubPanel(null)}>Anladım</button></Modal>}
+  {hubPanel==='rules'&&rulesModal(()=>setHubPanel(null))}
  </Window></>;
  const people=room.players??[{...room.you,count:room.you.strokes.length,online:true,left:false,rank:1},...(room.opponent?[{...room.opponent,id:'opponent',left:false,rank:2}]:[])];
- const group=room.mode==='group',members=people.filter(p=>!p.left),host=room.hostId===room.you.id,allReady=members.length>=2&&members.every(p=>p.ready);
- if(room.phase==='waiting'||room.phase==='ready'||room.phase==='cancelled')return <><GameScene scene="stadium"/><section className="arena-room-lobby mx-auto grid max-w-xl gap-3 rounded-2xl p-4">
-  <header className="arena-room-heading flex items-center gap-2"><button className="icon-button" aria-label="Odadan ayrıl" disabled={busy} onClick={()=>void leave()}><ArrowRight style={{transform:'rotate(180deg)'}}/></button><div><small>{group?'Birlikte Arena':'Dereceli düello'} · Maç {room.round}</small><h1>{room.phase==='cancelled'?'Oda kapandı':room.phase==='waiting'?'Rakip aranıyor':'Maça hazırlanalım'}</h1></div></header>
-  {group&&<p className="room-round-policy">{room.roundPolicy==='words'?'Kelimeleri gör, tahtada bul':'Aralarda bilmece turları'} · {room.boardMode==='separate'?'Herkese ayrı tahta':'Ortak tahta'}</p>}<div className="arena-room-summary rounded-xl p-3"><Swords size={25}/><div><b>{group?roundLabel(room.roundKind):'Kelime düellosu'}</b><p>{group&&room.roundKind==='clue'?'Tanımı çöz, cevabı tahtada bul.':'Kelimeleri bul, en yüksek puanı topla.'} 120 saniye. {room.boardMode!=='separate'&&members.length<=4?'Tahta ortak: kelimeyi ilk çizen kapar. Bütün kelimeler kapılınca ya da süre dolunca en yüksek puan kazanır.':'Herkes kendi tahtasında oynar. İlk bitiren turu kazanır; süre dolarsa en yüksek puan kazanır.'}</p></div></div>
-  <div className="arena-room-content space-y-3"><h2>{members.length} oyuncu<span> · {members.filter(p=>p.ready).length} hazır</span></h2><ArenaRoster people={members} you={room.you.id} lobby/>
-  {room.kind==='friend'&&<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-3"><span><small>Oda kodu</small>{' '}<b>{room.code}</b></span><button className="button secondary" disabled={busy} onClick={()=>void copy()}><Share2 size={18}/>Arkadaşlarını davet et</button>{share&&<p role="status">{share}</p>}</div>}
-  {group&&room.nextRoundKind!==room.roundKind&&<p className="my-3 text-sm">Sonraki maç: {roundLabel(room.nextRoundKind)}</p>}<div className="flex flex-wrap items-center gap-2">{room.series&&room.series.rounds>0&&<button className="text-button" onClick={()=>setSeriesOpen(true)}><Trophy size={17}/>Oda galibiyetleri</button>}{room.lastResult&&<button className="text-button" onClick={()=>setPreviousResult(true)}>Önceki maç sonucu</button>}</div>
-  </div>
-  <footer className="arena-room-actions">
-  {room.roundUnavailable&&<p className="error-box" role="status">{room.roundUnavailable}</p>}
-  {onChallenge&&room.kind==='quick'&&room.phase==='waiting'&&members.length===1&&now-offset.current-joinedAt>=15000&&<div className="arena-wait-alternative"><p>Beklemek istemezsen aynı bulmacada farklı saatlerde yarışabilirsin.</p><button className="button secondary full" disabled={busy} onClick={()=>void waitingChallenge()}>Meydan okumaya geç <ArrowRight size={18}/></button></div>}
-  {room.phase==='cancelled'?<p>{room.reason}</p>:room.phase==='waiting'?<p role="status"><LoaderCircle className="spin" size={16}/>{room.kind==='friend'?'Davet ettiğin oyuncular bekleniyor.':'Bir oyuncu daha katılınca hazırlanabilirsiniz.'}</p>:<><p>{room.you.ready?(group&&room.kind==='quick'?'Herkes hazır olduğunda maç 5 saniye içinde başlar.':group&&!host?'Oda sahibinin başlatması bekleniyor.':group?'Herkes hazır olduğunda maçı başlat.':'Rakibin hazır olduğunda düello başlar.'):'Hazır olduğunda aşağıya dokun.'}</p><div className="arena-ready-buttons"><button className="button primary" disabled={room.you.ready||busy} onClick={()=>void run('ready',{id:room.id})}>{busy?<LoaderCircle className="spin" size={18}/>:<Check size={18}/>} {room.you.ready?'Hazırsın':'Hazırım'}</button>{group&&host&&room.kind!=='quick'&&<button className="button gold" disabled={!(room.canStart??allReady)||busy} onClick={()=>void run('start',{id:room.id})}>Maçı başlat <ArrowRight size={18}/></button>}</div></>}
-  {connection==='reconnecting'&&<p role="status">Bağlantı yenileniyor…</p>}{error&&<div className="error-box" role="alert">{error}<button className="text-button" disabled={busy} onClick={()=>void recover()}>Odayı kontrol et</button></div>}
-  <button className="text-button full" disabled={busy} onClick={()=>void leave()}>{room.phase==='cancelled'?'Arena’ya dön':'Odadan ayrıl'}</button>
-  </footer>
+ const group=room.mode==='group',members=people.filter(p=>!p.left),host=room.hostId===room.you.id;
+ if(room.phase==='waiting'||room.phase==='ready'||room.phase==='cancelled')return <><GameScene scene="stadium"/><ArenaLobby room={room} members={members} group={group} host={host} busy={busy} joinedAt={joinedAt} share={share} error={error} reconnecting={connection==='reconnecting'}
+  waitAlternative={!!onChallenge&&room.kind==='quick'&&room.phase==='waiting'&&members.length===1&&now-offset.current-joinedAt>=15000}
+  onLeave={()=>void leave()} onReady={()=>void run('ready',{id:room.id})} onStart={()=>void run('start',{id:room.id})} onShare={()=>void copy()} onRecover={()=>void recover()} onRules={()=>setLobbyRules(room.id+':'+room.round)} onChallenge={()=>void waitingChallenge()}
+  onSeries={room.series&&room.series.rounds>0?()=>setSeriesOpen(true):undefined} onPrevious={room.lastResult?()=>setPreviousResult(true):undefined}/>
+  {lobbyRules===room.id+':'+room.round&&rulesModal(()=>setLobbyRules(''))}
   {seriesOpen&&room.series&&<Modal scene="stadium" className="arena-scoreboard" title="Oda galibiyetleri" onClose={()=>setSeriesOpen(false)} footer={<button className="button primary full" onClick={()=>setSeriesOpen(false)}>Lobiye dön</button>}><ArenaSeriesBoard series={room.series} you={room.you.id}/></Modal>}
   {previousResult&&room.lastResult&&<Modal scene="stadium" className="arena-result arena-scoreboard achievement-modal" title={`Maç ${room.lastResult.round} · Sonuç`} onClose={()=>setPreviousResult(false)} footer={<button className="button primary full" onClick={()=>setPreviousResult(false)}>Lobiye dön</button>}><p className="center muted">{room.lastResult.reason}</p><ArenaMatchStandings people={room.lastResult.players} you={room.you.id} historical/></Modal>}
- </section></>;
+ </>;
  const board=room.board;if(!board)return <p role="status">Tahta hazırlanıyor…</p>;
  const countdown=room.starts!==null?Math.max(0,Math.ceil((room.starts-now)/1000)):0,seconds=room.ends!==null?Math.min(120,Math.max(0,(room.ends-now)/1000)):0,finished=room.phase==='finished',golden=room.starts!==null&&!finished?goldenId(board.targets,room.starts,now):null;
  const strokes=!finished&&pending&&!room.you.strokes.some(s=>s.id===pending.id)?[...room.you.strokes,pending]:room.you.strokes;
@@ -197,9 +192,9 @@ export function ArenaSeriesBoard({series,you}:{series:ArenaSeries;you:string;exp
   {series.rounds===0?<p>İlk tamamlanan maçtan sonra galibiyetler burada birikir.</p>:<><p>Eşit galibiyetler aynı sırayı paylaşır.</p><ol aria-label="Oda serisi galibiyetleri">{series.players.slice(current*12,current*12+12).map(p=><li key={p.id} className={p.id===you?'is-you':''}><span>{p.rank}.</span><strong>{p.name}{p.id===you?' · Sen':''}<small>{p.played} maç · {p.draws} beraberlik{!p.active?' · Odadan ayrıldı':''}</small></strong><b>{p.wins}<small>galibiyet</small></b></li>)}</ol>{pages>1&&<nav aria-label="Seri sıralaması sayfaları"><button className="text-button" disabled={current===0} onClick={()=>setPage(current-1)}>Önceki</button><span>{current+1}/{pages}</span><button className="text-button" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Sonraki</button></nav>}</>}
  </section>;
 }
-export function ArenaRoster({people,you,lobby=false,historical=false}:{people:ArenaParticipant[];you:string;lobby?:boolean;historical?:boolean}){
+export function ArenaRoster({people,you,historical=false}:{people:ArenaParticipant[];you:string;historical?:boolean}){
  const [page,setPage]=useState(0);const pages=Math.max(1,Math.ceil(people.length/12)),current=Math.min(page,pages-1);
- return <div className="arena-roster"><ol aria-label={lobby?'Odadaki oyuncular':'Maç sıralaması'}>{people.slice(current*12,current*12+12).map(p=><li key={p.id} className={p.id===you?'is-you':''}><span className="font-bold tabular-nums">{lobby?<Users size={16}/>:p.rank}</span><strong>{p.seat!==undefined&&<i aria-hidden="true" style={{display:'inline-block',width:12,height:12,borderRadius:6,marginInlineEnd:6,verticalAlign:'middle',background:seatColor(p.seat)}}/>}{p.name}{p.id===you&&<small> · Sen</small>}</strong><span>{lobby?(p.ready?'Hazır':'Hazırlanıyor'):`${p.score} puan`}</span><small>{p.left?'Ayrıldı':!historical&&!p.online?'Bağlantı bekliyor':lobby?'':`${p.count} kelime`}</small>{p.id!==you&&<PlayerSafety id={p.id} name={p.name}/>}</li>)}</ol>{pages>1&&<nav aria-label="Oyuncu sayfaları"><button className="text-button" disabled={current===0} onClick={()=>setPage(current-1)}>Önceki</button><span>{current+1}/{pages}</span><button className="text-button" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Sonraki</button></nav>}</div>;
+ return <div className="arena-roster"><ol aria-label="Maç sıralaması">{people.slice(current*12,current*12+12).map(p=><li key={p.id} className={p.id===you?'is-you':''}><span className="font-bold tabular-nums">{p.rank}</span><strong>{p.seat!==undefined&&<i aria-hidden="true" style={{display:'inline-block',width:12,height:12,borderRadius:6,marginInlineEnd:6,verticalAlign:'middle',background:seatColor(p.seat)}}/>}{p.name}{p.id===you&&<small> · Sen</small>}</strong><span>{`${p.score} puan`}</span><small>{p.left?'Ayrıldı':!historical&&!p.online?'Bağlantı bekliyor':`${p.count} kelime`}</small>{p.id!==you&&<PlayerSafety id={p.id} name={p.name}/>}</li>)}</ol>{pages>1&&<nav aria-label="Oyuncu sayfaları"><button className="text-button" disabled={current===0} onClick={()=>setPage(current-1)}>Önceki</button><span>{current+1}/{pages}</span><button className="text-button" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Sonraki</button></nav>}</div>;
 }
 type RankingsData={day:string;daily:{nickname:string;duration:number}[];arena:{nickname:string;played:number;wins:number;score:number;rating:number}[]};
 export function Rankings({daily=false}:{daily?:boolean}){

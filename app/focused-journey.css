@@ -1,6 +1,5 @@
 .journey-albums-link{margin:12px 0}
 .journey-albums .section-title{margin-top:10px}
-.room-round-policy{color:#e5eddc;font-size:14px;text-align:center}
 .scenic-play.quiet-play {
   & .play-heading{justify-content:space-between;min-height:46px;margin-bottom:4px;padding-block:0}
   & .play-title{flex:1}
@@ -58,9 +57,6 @@
 }.clue-slots .target-letters{flex-wrap:nowrap;max-width:none}
 .scenic-play .play-notice{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 36px;height:36px;min-height:36px;margin:0;padding:0 4px;color:#fff9e9;font-size:12px;line-height:16px;text-align:center}
 .play-notice>span:not(:empty):not(.sr-only){background:#163e38;padding:2px 8px;border-radius:6px;max-width:100%}
-.arena-wait-alternative{width:100%;max-width:440px;margin:8px auto 16px;padding-top:12px;border-top:1px solid #d8e4d540}
-.arena-wait-alternative p{font-size:14px;line-height:1.5;color:#e2ebdf;margin-bottom:10px}
-.arena-room-actions .arena-wait-alternative>.button.secondary{color:#193e37;background:#fff6df;border-color:#b8c7ac;font-weight:750}
 .solo-control-dock{display:flex;flex-direction:column;width:100%}
 @media(max-width:759px) and (max-height:720px){
  .scenic-play[data-dense-board=true] {

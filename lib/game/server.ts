@@ -103,9 +103,14 @@ export class GameService {
    const other=room.players.find(p=>p.id!==userId);const now=this.clock();
    const puzzle=room.phase==='active'||room.phase==='finished'?roomPuzzle(room):null;
    const ranks=room.ranks??this.ranks(room),sorted=[...room.players].sort((a,b)=>ranks[a.id]!-ranks[b.id]!||a.id.localeCompare(b.id));
-   const participants=sorted.map(p=>({id:p.id,name:p.name,ready:p.ready,count:p.strokes.length,score:p.score,online:!p.left&&now-p.seen<15000,rematch:p.rematch,left:!!p.left,rank:ranks[p.id]!,...(room.shared?{seat:room.players.indexOf(p)}:{})}));
-   const claims:ArenaClaim[]|undefined=room.shared&&puzzle?room.players.flatMap((p,seat)=>p.strokes.map(s=>({...s,by:p.id,seat}))):undefined;
    const starters=this.starters(room);
+   // Lobby of a shared-board group: the seat each starter would take if the match began now
+   // (launch keeps this order), so the lobby shows the color the player inks words with. A player
+   // readied by an older client (no shared board) means separate boards: then no seat is promised.
+   const lobbySeat=['waiting','ready'].includes(room.phase)&&room.mode==='group'&&boardOf(room)==='shared'&&starters.length<=SHARED_BOARD_MAX&&starters.every(p=>!p.ready||p.shared)?(p:DuelPlayer)=>starters.indexOf(p):null;
+   const seatOf=(p:DuelPlayer)=>lobbySeat?lobbySeat(p):room.shared?room.players.indexOf(p):-1;
+   const participants=sorted.map(p=>({id:p.id,name:p.name,ready:p.ready,count:p.strokes.length,score:p.score,online:!p.left&&now-p.seen<15000,rematch:p.rematch,left:!!p.left,rank:ranks[p.id]!,...(seatOf(p)>=0?{seat:seatOf(p)}:{})}));
+   const claims:ArenaClaim[]|undefined=room.shared&&puzzle?room.players.flatMap((p,seat)=>p.strokes.map(s=>({...s,by:p.id,seat}))):undefined;
    const roundKind=room.mode==='group'?(room.roundKind??'words'):'words',nextRoundKind=room.mode==='group'&&room.roundPolicy!=='words'?nextArenaKind(roundKind):'words';
    const roundUnavailable=room.mode==='group'&&roundKind==='clue'&&['waiting','ready'].includes(room.phase)&&!hasFreshRiddles(room.usedRiddleIds??[])?'Bu odadaki yeni bilmeceler tamamlandı. Önceki bilmece yeniden açılmadı.':'',clues=roundKind==='clue'?room.clues:undefined;
    // Older clients already render target.label. Mask answers there too, until confirmed.
