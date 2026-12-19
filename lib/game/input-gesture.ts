@@ -63,6 +63,30 @@ export function touchReleaseWord(board:Pick<Puzzle,'grid'|'size'>,targets:Target
  }
  return result;
 }
+/** How far (in cells) a moving finger may drift sideways off a ray and still extend it.
+ * It widens with distance from the anchor because a thumb arcs on long words. Straight
+ * rays stop short of the next row's centre; diagonal neighbours sit 0.71 off the ray,
+ * so a diagonal never reaches them. */
+export function rayDrift(direction:Cell,along:number,release=false){
+ const diagonal=direction[0]!==0&&direction[1]!==0,distance=Math.abs(along);
+ const extra=release?.04:0;
+ return diagonal?Math.min(.7,.45+.05*distance+extra):Math.min(.75,.5+.08*distance)+extra;
+}
+function sideways(start:Cell,direction:Cell,point:Cell){
+ const [dr,dc]=direction;
+ return Math.abs((point[0]-start[0]-.5)*dc-(point[1]-start[1]-.5)*dr)/Math.hypot(dr,dc);
+}
+function followsRay(start:Cell,direction:Cell,contact:Cell,projection:number,length:number,outside:boolean,release:boolean){
+ // The anchor's neighbours and samples beyond the frame keep the exact letter tests.
+ // Midway between two letters along the ray is ambiguous: drift waits for the next one.
+ if(length<2||outside)return false;
+ if(Math.abs(projection-length)>.4||sideways(start,direction,contact)>rayDrift(direction,projection,release))return false;
+ // Drift lies on an off-ray letter: a finger resting near that letter's centre is on it,
+ // not drifting, so the ray waits instead of taking the next letter.
+ const own:Cell=[Math.floor(contact[0]),Math.floor(contact[1])];
+ const onRay=(own[0]-start[0])*direction[1]===(own[1]-start[1])*direction[0];
+ return onRay||Math.hypot(contact[0]-own[0]-.5,contact[1]-own[1]-.5)>=.35;
+}
 export function advanceGesture(start:Cell,current:Cell,axis:Cell|null,point:Cell,size:BoardShape,release=false,downContact?:Cell):GestureStep{
  const unchanged={cell:current,axis},shape=dimensions(size),limits=[shape.rows,shape.columns];
  if(!point.every(Number.isFinite)||limits.some(n=>!Number.isInteger(n)||n<1))return unchanged;
@@ -102,7 +126,9 @@ export function advanceGesture(start:Cell,current:Cell,axis:Cell|null,point:Cell
  // The old circular gate rejected diagonal corners while the ink already covered
  // the final glyph. Do not clamp here: outside capture keeps its bounded drift test.
  // Center tolerance still absorbs small gaps and a last-sample direction change.
- if(!isInsideCell(contact,cell)&&distance>(release?.65:CELL_HIT_RADIUS))return unchanged;
+ // Between letters a thumb drifts and arcs off the ray; while it stays within the
+ // ray's drift band the selection keeps following instead of freezing.
+ if(!isInsideCell(contact,cell)&&distance>(release?.65:CELL_HIT_RADIUS)&&!followsRay(start,direction,contact,projection,length,outside,release))return unchanged;
  return {cell,axis:direction};
 }
 
@@ -119,7 +145,9 @@ export function gestureTip(start:Cell,current:Cell,axis:Cell|null,point:Cell,siz
  // cell can project onto the next letter even though the word still ends here.
  const selectedLength=Math.max(Math.abs(current[0]-start[0]),Math.abs(current[1]-start[1]));
  const contact=edgeContact(start,direction,point,size);
- let limit=isInsideCell(contact,current)?Infinity:selectedLength;
+ // Within the drift band the ink reaches the selected letter's far edge, so it keeps
+ // moving with the finger up to the point where the next letter is taken.
+ let limit=isInsideCell(contact,current)?Infinity:selectedLength>=2&&sideways(start,direction,contact)<=rayDrift(direction,projection)?selectedLength+.5:selectedLength;
  for(let i=0;i<2;i++){
   const delta=direction[i]!;
   if(delta>0)limit=Math.min(limit,limits[i]!-1-start[i]!);

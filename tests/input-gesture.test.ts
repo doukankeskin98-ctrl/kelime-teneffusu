@@ -2,7 +2,7 @@ import {nearMissMessage} from '../lib/game/word-card.ts';
 import {journeyBoard,journeyById} from '../lib/game/content.ts';
 import {describe,it} from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceGesture,CELL_HIT_RADIUS,earlyWordEnd,gestureTip,touchReleaseWord} from '../lib/game/input-gesture.ts';
+import {advanceGesture,CELL_HIT_RADIUS,earlyWordEnd,gestureTip,rayDrift,touchReleaseWord} from '../lib/game/input-gesture.ts';
 import type {Cell} from '../lib/game/engine.ts';
 const center=(cell:Cell):Cell=>[cell[0]+.5,cell[1]+.5];
 const directions:Cell[]=[[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
@@ -107,13 +107,48 @@ describe('whole-cell acceptance on an established word ray',()=>{
   const start:Cell=[4,4];
   for(const [dr,dc] of directions){
    const current:Cell=[4+2*dr,4+2*dc],axis:Cell=[dr,dc];
-   const besideNext:Cell=[4.5+3*dr+.6*dc,4.5+3*dc-.6*dr];
+   // Beyond the drift band: .9 of a cell off a straight ray, .85 off a diagonal.
+   const side=dr&&dc?.6:.9,besideNext:Cell=[4.5+3*dr+side*dc,4.5+3*dc-side*dr];
    const selection=advanceGesture(start,current,axis,besideNext,9);
    assert.deepEqual(selection.cell,current);
    assert.deepEqual(gestureTip(start,selection.cell,selection.axis,besideNext,9),center(current));
    const withinCurrent:Cell=[4.5+2.2*dr,4.5+2.2*dc];
    assert.deepEqual(gestureTip(start,current,axis,withinCurrent,9),withinCurrent);
   }
+ });
+});
+
+describe('a drifting thumb keeps extending the selection',()=>{
+ const across=(direction:Cell,amount:number):Cell=>{const n=Math.hypot(direction[0],direction[1]);return [direction[1]/n*amount,-direction[0]/n*amount];};
+ for(const direction of directions)it('follows a steady sideways drift inside the band on '+direction,()=>{
+  const start:Cell=[1+3*(direction[0]<0?1:0)*2,1+3*(direction[1]<0?1:0)*2],drift=across(direction,direction[0]&&direction[1]?.45:.65);
+  let step={cell:start,axis:null as Cell|null},lastTip:Cell|null=null,still=0;
+  for(let k=1;k<=60;k++){
+   const along=k/10,point:Cell=[start[0]+.5+direction[0]*along+(along>=1?drift[0]:0),start[1]+.5+direction[1]*along+(along>=1?drift[1]:0)];
+   step=advanceGesture(start,step.cell,step.axis,point,9);
+   const reached=Math.max(Math.abs(step.cell[0]-start[0]),Math.abs(step.cell[1]-start[1]));
+   // At most a tenth of a cell behind: the midpoint between two letters waits for the next one.
+   if(along>=2)assert.ok(reached>=Math.round(along-.11)&&reached<=Math.round(along),'selection behind the finger at '+along+': '+reached);
+   const tip=gestureTip(start,step.cell,step.axis,point,9);
+   still=lastTip&&Math.hypot(tip[0]-lastTip[0],tip[1]-lastTip[1])<.05?still+1:0;
+   if(along>=2)assert.ok(still<=1,'ink froze at '+along);
+   lastTip=tip;
+  }
+  assert.deepEqual(advanceGesture(start,step.cell,step.axis,[start[0]+.5+direction[0]*6+drift[0],start[1]+.5+direction[1]*6+drift[1]],9,true).cell,[start[0]+6*direction[0],start[1]+6*direction[1]]);
+ });
+ it('narrows the band near the anchor and on diagonals',()=>{
+  assert.equal(rayDrift([0,1],0),.5);assert.equal(rayDrift([0,1],10),.75);
+  assert.equal(rayDrift([1,1],0),.45);assert(rayDrift([1,1],20)<Math.SQRT1_2);assert(rayDrift([1,1],20,true)<Math.SQRT1_2);
+  assert(rayDrift([0,1],3,true)>rayDrift([0,1],3));
+ });
+ it('never takes the next letter from drift that leaves the band, nor from the first step',()=>{
+  // Second letter of a straight ray from the side: still the exact cell test.
+  assert.deepEqual(advanceGesture([4,1],[4,1],null,[5.05,2.9],9),{cell:[4,1],axis:null});
+  // Arcing a full row away keeps the last letter.
+  assert.deepEqual(advanceGesture([4,1],[4,4],[0,1],[5.4,6.5],9).cell,[4,4]);
+  // A finger resting near another letter's centre beside a diagonal does not extend it.
+  for(const release of [false,true])assert.deepEqual(advanceGesture([0,0],[4,4],[1,1],[5.41,6.39],9,release).cell,[4,4]);
+  assert.deepEqual(advanceGesture([0,0],[0,0],null,[5.41,6.39],9),{cell:[0,0],axis:null});
  });
 });
 

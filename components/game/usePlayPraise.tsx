@@ -55,8 +55,18 @@ export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,termi
    drain.current=bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:left,easing:'linear',fill:'both'});
    label?.animate([{transform:'scale(1)'},{transform:'scale(1.35)',offset:.35},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
    // From ×3 the board itself answers with a pulse in the chain's colour.
-   const letters=node.current?.parentElement?.querySelector<HTMLElement>('.letter-board');
-   if(moment.tier>=3&&letters){const colour=getComputedStyle(root).getPropertyValue('--c').trim()||'var(--gold)';letters.animate([{boxShadow:`0 0 0 0 ${colour}`},{boxShadow:`0 0 0 7px ${colour}`,offset:.3},{boxShadow:`0 0 0 0 transparent`}],{duration:620,easing:'ease-out'});}
+   // The halo is its own layer animating opacity and scale only: the board under the
+   // player's next stroke is never repainted (an animated box-shadow repainted it every frame).
+   const stage=node.current?.parentElement,letters=stage?.querySelector<HTMLElement>('.letter-board');
+   if(moment.tier>=3&&stage&&letters){
+    const colour=getComputedStyle(root).getPropertyValue('--c').trim()||'var(--gold)';
+    const box=letters.getBoundingClientRect(),frame=stage.getBoundingClientRect(),halo=document.createElement('span');
+    halo.className='board-pulse';halo.setAttribute('aria-hidden','true');
+    Object.assign(halo.style,{position:'absolute',zIndex:'3',left:box.left-frame.left+'px',top:box.top-frame.top+'px',width:box.width+'px',height:box.height+'px',borderRadius:getComputedStyle(letters).borderRadius,boxShadow:`0 0 0 7px ${colour}`,pointerEvents:'none',opacity:'0'});
+    stage.appendChild(halo);
+    const pulse=halo.animate([{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.01)'}],{duration:620,easing:'ease-out'});
+    pulse.onfinish=pulse.oncancel=()=>halo.remove();
+   }
   }
   chainEnd.current=setTimeout(breakChain,left);
  },[breakChain]);
