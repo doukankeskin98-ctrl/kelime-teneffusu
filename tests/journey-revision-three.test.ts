@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {LAST_WORLD} from '../lib/game/progress-catalogue.ts';
 import {it} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {emptyProgress,readProgress,progressBoard,cleanSave,mergeProgress,type Progress} from '../lib/game/progress.ts';
@@ -45,9 +46,9 @@ it('stores a full authored catalogue losslessly within the existing compact cap 
  const fixtureDb=fixture();
  try{
   const cloud=new CloudProgress(fixtureDb.db,fixtureDb.clock);
-  const saved=await cloud.save('full',JSON.parse(raw),3,2,true);
+  const saved=await cloud.save('full',JSON.parse(raw),3,2,LAST_WORLD);
   assert.deepEqual(saved.progress,p);
-  assert.deepEqual((await cloud.read('full',3,2,true)).progress,p);
+  assert.deepEqual((await cloud.read('full',3,2,LAST_WORLD)).progress,p);
   const ordinary=emptyProgress(),key='route:'+MAIN_JOURNEY[18]!.chapter.id;
   ordinary.saves[key]=p.saves[key]!;
   await cloud.save('new-rev-two',JSON.parse(encodeProgress(ordinary)),3,2);

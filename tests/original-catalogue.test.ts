@@ -21,7 +21,7 @@ import {newerChallenge} from '../lib/game/challenge-state.ts';
 const finish=(p:ReturnType<typeof emptyProgress>,id:string,hints=0)=>{const b=journeyBoard(journeyById(id)!);p.saves['route:'+id]=cleanSave({strokes:b.placements,elapsed:42,hints,complete:false,stars:0},b);};
 describe('original catalogue retains earned progress',()=>{
  it('replaces thirty active slots, keeps every legacy board resolvable and bounds new authored boards',()=>{
-  assert.equal(ORIGINAL_CHAPTERS.length,30);assert.equal(MAIN_JOURNEY.length,452);
+  assert.equal(ORIGINAL_CHAPTERS.length,30);assert.equal(MAIN_JOURNEY.length,592);
   for(const [old,next] of Object.entries(CHAPTER_REPLACEMENTS)){assert(journeyById(old));assert(ACTIVE_JOURNEYS.some(j=>j.id===next));assert(!ACTIVE_JOURNEYS.some(j=>j.id===old));assert(!MAIN_JOURNEY.some(j=>j.chapter.id===old));assert(journeyBoard(journeyById(next)!).size<=9,next);}
   assert(ACTIVE_THEMES.every(t=>!RETIRED_THEMES.has(t.id)));
   const forbidden=['AMELİE','MATRİX','ATARI','OSCAR','ROCKY','TAZO','AVATAR','BATMAN'];

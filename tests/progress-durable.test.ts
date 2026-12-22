@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {it} from 'node:test';
 import {DurableProgress,ACTIVE_PROGRESS_OWNER,durableProgressKey,type DurableStore} from '../lib/game/progress-durable.ts';
-import {emptyProgress,PROGRESS_KEY,readProgress} from '../lib/game/progress.ts';
+import {cleanSave,emptyProgress,progressBoard,PROGRESS_KEY,readProgress,type Progress} from '../lib/game/progress.ts';
+import {TRAVEL_ROUTES} from '../lib/game/travel-content.ts';
 import {encodeProgress} from '../lib/game/progress-codec.ts';
 import {progressStorageKeys,readStoredProgress,writeStoredProgress} from '../lib/game/progress-storage.ts';
 function setup(){
@@ -52,4 +53,20 @@ it('retains late accepted old-owner writes without switching active owner back',
 });
 it('a malformed deletion marker cannot clear the healthy primary',async()=>{
  for(const deleted of ['bad',1,{},false]){const f=setup(),p=progress();writeStoredProgress(f.local,'alice',p);f.rows.set(durableProgressKey('alice'),JSON.stringify({schema:1,owner:'alice',revision:1,deleted}));assert.deepEqual(await f.create().open('alice'),p);assert.deepEqual(readStoredProgress(f.local,'alice'),p);}
+});
+it('brings back what an older build set aside, keeps current settings and never revives a deleted owner',async()=>{
+ const id=TRAVEL_ROUTES[7]!.chapters[0]!.id,key='route:'+id,done=(p:Progress)=>{const b=progressBoard(key,2)!;p.saves[key]=cleanSave({revision:2,strokes:b.placements,hints:0,elapsed:20,complete:true,stars:3},b);return p;};
+ for(const owner of ['','alice']){
+  // 0.10.0 cannot open world 60: it moves the save aside and overwrites both working copies with the older state.
+  const f=setup(),keys=progressStorageKeys(owner),aside=keys.compact+':unreadable',older=progress('2026-12-01');older.sound=false;
+  const first=f.create();await first.open(owner);writeStoredProgress(f.local,owner,older);await first.save(owner,older);
+  f.primary.set(aside,encodeProgress(done(progress('2026-12-20'))));
+  const back=await f.create().open(owner);assert.equal(back.saves[key]?.stars,3);assert.deepEqual(back.days,['2026-12-01','2026-12-20']);assert.equal(back.sound,false);
+  assert.equal(f.saved(owner).saves[key]?.stars,3);assert.equal(readStoredProgress(f.local,owner).saves[key]?.stars,3);assert.equal(f.local.getItem(aside),null);
+  assert.deepEqual(await f.create().open(owner),back);
+ }
+ const f=setup(),a=f.create(),aside=progressStorageKeys('alice').compact+':unreadable';await a.open('alice');await a.save('alice',progress());await a.forget('alice',true);
+ f.primary.set(aside,encodeProgress(done(progress())));assert.deepEqual((await f.create().open('alice')).saves,{});assert.equal(f.local.getItem(aside),null);
+ // Bytes nobody can read stay where they are.
+ const g=setup(),junk=progressStorageKeys('').compact+':unreadable';g.primary.set(junk,'{broken');await g.create().open('');assert.equal(g.local.getItem(junk),'{broken');
 });

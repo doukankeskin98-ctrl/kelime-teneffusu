@@ -12,7 +12,7 @@ import path from 'node:path';
 import {launch} from './chrome.mjs';
 
 const out=path.resolve(process.env.OUT??'tahta-olcum');
-const MAX_LEVEL=452;
+const MAX_LEVEL=592;
 const all=process.env.LEVELS==='hepsi';
 const levels=all?Array.from({length:MAX_LEVEL},(_,i)=>i+1):(process.env.LEVELS??'1,4,5,28,69,70,118,12,60,93').split(',').map(Number);
 

@@ -20,7 +20,7 @@ describe('Yeni Ufuklar authored pack',()=>{
   assert.deepEqual(JSON.parse(JSON.stringify(EXPEDITIONS.slice(0,32))),baseline.worlds);
   for(const [id,digest] of Object.entries(baseline.boards))assert.equal(createHash('sha256').update(JSON.stringify(journeyBoard(journeyById(id)!))).digest('hex'),digest,id);
   for(const [key,digest] of Object.entries(baseline.presentation))assert.equal(createHash('sha256').update(JSON.stringify(SAFE_LAYOUTS[key])).digest('hex'),digest,key+' existing visible layout');
-  assert.equal(MAIN_JOURNEY_IDS.length,452);assert.deepEqual(MAIN_JOURNEY_ORDER.slice(192,312),HORIZON_CHAPTERS.map(c=>c.id));
+  assert.equal(MAIN_JOURNEY_IDS.length,592);assert.deepEqual(MAIN_JOURNEY_ORDER.slice(192,312),HORIZON_CHAPTERS.map(c=>c.id));
  });
  it('adds 120 distinct topic sets, 480 targets, 80 definitions and restrained veils',()=>{
   assert.equal(HORIZON_ROUTES.length,20);for(const route of HORIZON_ROUTES){assert.equal(route.pieces.length,6);assert.equal(new Set(route.pieces).size,6);route.pieces.forEach((piece,i)=>assert.notEqual(piece,route.chapters[i]!.title));}assert.equal(HORIZON_CHAPTERS.length,120);let definitions=0,initials=0;

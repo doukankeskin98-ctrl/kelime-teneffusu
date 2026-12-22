@@ -21,7 +21,7 @@ describe('reviewed optional riddle chapters preserve the numbered journey',()=>{
   const items=RIDDLE_BANKS.flatMap(b=>b.items.map(([word,clue])=>({id:riddleId(b.themeId,word),word,clue})));
   assert.equal(items.length,144);assert.equal(new Set(items.map(i=>i.id)).size,144);assert.equal(new Set(items.map(i=>i.clue)).size,144);
   assert.equal(RIDDLE_CHAPTERS.length,32);assert.equal(new Set(RIDDLE_CHAPTERS.map(c=>c.id)).size,32);
-  assert.equal(ALL_JOURNEYS.length,312);assert.equal(PLAYABLE_JOURNEYS.length,519);assert.deepEqual([...MAIN_JOURNEY_IDS].sort(),MAIN_JOURNEY.map(c=>c.chapter.id).sort());
+  assert.equal(ALL_JOURNEYS.length,312);assert.equal(PLAYABLE_JOURNEYS.length,659);assert.deepEqual([...MAIN_JOURNEY_IDS].sort(),MAIN_JOURNEY.map(c=>c.chapter.id).sort());
   for(const item of items){assert(/^[A-ZÇĞİÖŞÜ]{2,8}$/u.test(item.word));assert(item.clue.length>=12&&item.clue.length<=95);assert.notEqual(item.clue.toLocaleUpperCase('tr-TR'),item.word);}
   const oldSets=new Set(ALL_JOURNEYS.map(c=>JSON.stringify([...c.words].sort())));
   for(const c of RIDDLE_CHAPTERS){assert.equal(c.words.length,4);assert.equal(Object.keys(c.clues!).length,4);assert(!oldSets.has(JSON.stringify([...c.words].sort())),c.id);const board=journeyBoard(c);assert.equal(board.size,c.size);for(const p of board.placements){assert(c.clues![p.text]);assert.equal(match(board,p.a,p.b)?.id,p.id);}}

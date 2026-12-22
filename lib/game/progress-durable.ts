@@ -28,6 +28,13 @@ function localCopies(storage:ProgressStorage,owner:string){
  }
  return {good,bad,failed};
 }
+/** A build that could not read a newer save set it aside. Once this build can read it, it counts again:
+ * otherwise a guest who went back a version and returned would silently lose the later worlds. */
+function setAside(storage:ProgressStorage,owner:string){
+ const keys=progressStorageKeys(owner),found:{key:string;progress:Progress}[]=[];
+ for(const key of [keys.legacy+':unreadable',keys.compact+':unreadable'])try{const raw=storage.getItem(key);if(raw)found.push({key,progress:readProgress(raw)});}catch{/* Still unreadable here: leave it exactly as it is. */}
+ return found;
+}
 
 export class DurableProgress {
  private lifecycle=0;private writable=new Set<string>();
@@ -54,7 +61,9 @@ export class DurableProgress {
    let preferBackup=false;
    try{const meta=JSON.parse(this.local.getItem(progressStorageKeys(owner).legacy+':durable-meta')??'null');const last=local.good.reduce((a,b)=>mergeProgress(a,b),emptyProgress());preferBackup=!!copy?.payload&&meta?.revision<=copy.revision&&meta?.payload===encodeProgress(last);}catch{}
    const saved=copy?.payload?[readProgress(copy.payload)]:[];
-   const candidates=copy?.deleted?[]:preferBackup?[...local.good,...saved]:[...saved,...local.good];
+   // First, so that the settings of the copies in use win.
+   const returned=copy?.deleted?[]:setAside(this.local,owner);
+   const candidates=copy?.deleted?[]:[...returned.map(r=>r.progress),...(preferBackup?[...local.good,...saved]:[...saved,...local.good])];
    if(!copy?.deleted&&!candidates.length&&(local.bad.length||local.failed||corrupt))throw new Error('No readable progress copy');
    const progress=candidates.reduce((a,b)=>mergeProgress(a,b),emptyProgress());
    if(requestedEpoch!==this.epoch||!allowed())throw new ProgressTransitionCanceled();
@@ -75,6 +84,7 @@ export class DurableProgress {
      this.local.removeItem?.(bad.key);
     }
     writeStoredProgress(this.local,owner,progress);
+    for(const {key} of returned)if(!local.bad.some(bad=>bad.key+':unreadable'===key))this.local.removeItem?.(key);
     if(owner)this.local.setItem(PROGRESS_KEY+':last-user',owner);else this.local.removeItem?.(PROGRESS_KEY+':last-user');
    }catch{this.report();}
    if(local.bad.length||local.failed||corrupt)this.report();

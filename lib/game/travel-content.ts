@@ -16,6 +16,13 @@ const DETAILS:Record<string,TravelDetail>={
  'sahra-bin-yildiz':{themeId:'dunya',accent:'#7f86c4',bonus:'DEVE',pieces:'Deve çanı|Vaha hurması|Çarşı feneri|Masal lambası|Tuz kristali|Yıldız haritası'},
  'amazon-kalbi':{themeId:'hayvanlar',accent:'#7fae7a',bonus:'NEHİR',pieces:'Kano küreği|Orkide yaprağı|Kakao çekirdeği|Kelebek kanadı|Papağan tüyü|Festival maskesi'},
  'bali-sabah-sisi':{themeId:'dunya',accent:'#93b88f',bonus:'BAMBU',pieces:'Pirinç başağı|Yasemin çiçeği|Sörf tahtası|Ahşap maske|Gölge kuklası|Bayram feneri'},
+ 'londra-bes-cayi':{themeId:'dunya',accent:'#8fa6b8',bonus:'FİNCAN',pieces:'Otobüs bileti|Dinozor dişi|Muhafız düğmesi|Gümüş yüksük|Tenis topu|Gelin buketi'},
+ 'rio-karnaval':{themeId:'muzik',accent:'#4fae9f',bonus:'SAMBA',pieces:'Plaj topu|Mavi fayans|Davul tokmağı|Zümrüt küpe|Karnaval tacı|Altın madalya'},
+ 'alpler-ilk-kar':{themeId:'dunya',accent:'#8db3d6',bonus:'KIZAK',pieces:'Kayak gözlüğü|Peynir rendesi|Buz pateni|Kurtarma tasması|Ladin kozalağı|Buz heykeli'},
+ 'istanbul-vapur':{themeId:'turkiye',accent:'#7fb0b5',bonus:'SİMİT',pieces:'Erguvan dalı|Kedi yumağı|Bakır cezve|İznik çinisi|Vapur düdüğü|Dilek kurdelesi'},
+ 'kyoto-sonbahar':{themeId:'dunya',accent:'#c97b5a',bonus:'TURNA',pieces:'Çay kâsesi|Kâğıt turna|Geyik bisküvisi|Kil vazo|Siyah oyun taşı|Kâğıt fener'},
+ 'nil-gun-batimi':{themeId:'dunya',accent:'#d0a05c',bonus:'LOTUS',pieces:'Papirüs rulosu|Keten yelken|Altın maske|Parfüm şişesi|Tapınak taşı|Renkli yumurta'},
+ 'newyork-yilbasi':{themeId:'dunya',accent:'#6f86b8',bonus:'ŞEHİR',pieces:'Kestane külahı|Caz plağı|Pizza küreği|Basketbol forması|Muhabir kartı|Geri sayım saati'},
 };
 export interface TravelRoute {id:string;number:number;title:string;themeId:string;accent:string;pieces:string[];chapters:Journey[]}
 export const TRAVEL_ROUTES:readonly TravelRoute[]=AUTHORED_WORLDS.map(({id,number,title})=>{

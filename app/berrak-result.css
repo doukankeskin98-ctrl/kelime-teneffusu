@@ -10,6 +10,8 @@
  height:min(820px,var(--result-height));max-height:var(--result-height);
  padding:0;color:white;background:transparent;box-shadow:none;border:0;border-radius:0;
 }
+/* The star total and home button line up with the play header, a few pixels above this box. */
+.modal.berrak-result[open]{overflow:visible}
 .modal.berrak-result::backdrop{background:linear-gradient(#10152880,#11182cad);backdrop-filter:blur(5px)}
 .modal.berrak-result>.modal-head{
  position:relative;z-index:2;text-align:center;display:block;flex:none;min-height:0;padding:calc(var(--result-inset) + 54px) 6px 0;

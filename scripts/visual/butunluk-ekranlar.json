@@ -164,10 +164,10 @@
   ]
  },
  {
-  "ad": "Yolculuğum: bölümler ve albümler › 52 dünyayı gör",
+  "ad": "Yolculuğum: bölümler ve albümler › Bütün dünyaları gör",
   "yol": [
    "^Yolculuğum: bölümler v",
-   "^52 dünyayı gör$"
+   "^\\d+ dünyayı gör$"
   ]
  },
  {

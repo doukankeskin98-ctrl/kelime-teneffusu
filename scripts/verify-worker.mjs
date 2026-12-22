@@ -46,7 +46,7 @@ try{
  check(/<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/.test(home),'production HTML declares a real device viewport and safe areas');
  check(home.includes('id="journey-home-title"')&&home.includes('stage-play')&&home.includes('Bölüm 1')&&!home.includes('theme-grid')&&!home.includes('play-modes'),'home has one numbered main journey without competing mode grids');
  check(['Yolculuk','Arena','Yolculuğum','aria-label="Oyunlar"'].every(label=>home.includes(label)),'main navigation preserves Journey, Arena and secondary games with on-demand journey details');
- check(home.includes('Yıldız İskelesi')&&!home.includes('stage-trail')&&EXPEDITIONS.length===59,'numbered journey exposes fifty-nine independently registered routes');
+ check(home.includes('Yıldız İskelesi')&&!home.includes('stage-trail')&&EXPEDITIONS.length===66,'numbered journey exposes sixty-six independently registered routes');
  check(home.includes('Gökyüzüne bak')&&home.includes('Yolculuğum: bölümler ve albümler')&&!home.includes('stage-milestone'),'home preserves the actual next chapter and chapter map without duplicate shortcuts');
  const released=releaseCatalogue();check(home.includes('aria-label="Oyunlar"'),'secondary exploration and archive entry remains visible');
  check(!home.includes('stage-reward')&&!home.includes('YENİ ALBÜM PARÇASI'),'home does not award an unauthenticated visitor a collection piece');
@@ -353,11 +353,21 @@ try{
  travelProgress.saves['route:amsterdam-bahar-1']=cleanSave({strokes:travelBoard.placements,elapsed:30,hints:0,complete:false,stars:0,revision:2},travelBoard);
  const travelSaved=await json('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,progress:JSON.parse(encodeProgress(travelProgress))}});
  check(travelSaved.capabilities.worlds===1&&travelSaved.progress.saves['route:amsterdam-bahar-1'][3]===1,'later worlds persist through the real Worker');
+ // World 60 on: a build that only says worlds=1 (0.10.0) is asked to update and never overwrites.
+ const furtherProgress=structuredClone(travelProgress),furtherBoard=journeyBoard(journeyRevision('londra-bes-cayi-1',2)),furtherBody=lastWorld=>({expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,...(lastWorld?{lastWorld}:{}),progress:JSON.parse(encodeProgress(lastWorld?furtherProgress:travelProgress))});
+ furtherProgress.saves['route:londra-bes-cayi-1']=cleanSave({strokes:furtherBoard.placements,elapsed:30,hints:0,complete:false,stars:0,revision:2},furtherBoard);
+ const furtherSaved=await json('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:furtherBody(66)});
+ check(furtherSaved.capabilities.lastWorld===66&&typeof furtherSaved.progress.saves['route:londra-bes-cayi-1'][0]==='string','worlds from 60 persist in the short form');
+ const olderRead=await json('/api/progress?format=3&catalogue=2&worlds=1&expectedOwnerId='+encodeURIComponent(reporter),{cookie:safetyCookies[0],expected:409});
+ check(olderRead.code==='PROGRESS_UPGRADE_REQUIRED','0.10.0 is asked to update for world 60');
+ await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:furtherBody(0),expected:409});
+ const kept=await json('/api/progress?format=3&catalogue=2&worlds=1&lastWorld=66&expectedOwnerId='+encodeURIComponent(reporter),{cookie:safetyCookies[0]});
+ check(kept.progress.saves['route:londra-bes-cayi-1'][3]===1,'world 60 survives the older build');
  const travelRow=JSON.stringify(await db.prepare('SELECT data,revision FROM campaign_saves WHERE user_id=?').bind(reporter).first());check(JSON.parse(JSON.parse(travelRow).data).v===3,'later worlds are always stored as v3');
  check((await json('/api/progress?format=3&catalogue=2',{cookie:safetyCookies[0],expected:409})).code==='PROGRESS_UPGRADE_REQUIRED','a 0.9.x reader is asked to update');
  await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,progress:JSON.parse(encodeProgress(revisionProgress))},expected:409});
  check(JSON.stringify(await db.prepare('SELECT data,revision FROM campaign_saves WHERE user_id=?').bind(reporter).first())===travelRow,'a refused 0.9.x write leaves the row unchanged');
- await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,progress:JSON.parse(encodeProgress(revisionProgress))}});
+ await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,lastWorld:66,progress:JSON.parse(encodeProgress(revisionProgress))}});
  await db.prepare('UPDATE campaign_save_migrations SET backup_data=source_data,backup_revision=source_revision WHERE user_id=?').bind(reporter).run();
  const otherShadow=await db.prepare('SELECT compact_data FROM campaign_save_migrations WHERE user_id=?').bind(a.profile.id).first();
  const receipt='7'.repeat(64),eraseBody={receipt,expectedOwner:reporter,confirm:'DELETE'};
