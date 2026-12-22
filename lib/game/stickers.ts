@@ -1,11 +1,11 @@
-/** Album stickers: six per world, one for each album piece. Presentation only; the pieces
- * themselves are still counted from finished chapters in discovery.ts. */
-const PAINTED:Record<string,string>={'amsterdam-bahar':'amsterdam'};
-/** The painted sticker, or null while this world's set has not been drawn: the album then
- * shows a cut-out of the world's own scene instead (StickerArt). */
+import {expeditionById} from './discovery.ts';
+/** Album stickers: one painted picture for each album piece. The picture belongs to the piece's own
+ * name, so "Cep pusulası" is the same compass in every album. Presentation only: which stickers a
+ * player owns is still counted from finished chapters in discovery.ts. */
+export const stickerSlug=(piece:string)=>piece.toLocaleLowerCase('tr').replaceAll('ı','i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');
+/** The painted sticker, or null for a place that does not exist. Every piece has its picture on
+ * disk (tests/premium-feel.test.ts), so a new world cannot ship without its six stickers. */
 export function stickerImage(worldId:string,index:number):string|null{
- const set=PAINTED[worldId];
- return set&&Number.isInteger(index)&&index>=0&&index<6?`/art/stickers/${set}/${index+1}-v1.webp`:null;
+ const piece=Number.isInteger(index)?expeditionById(worldId)?.pieces[index]:undefined;
+ return piece?`/art/stickers/${stickerSlug(piece)}-v1.webp`:null;
 }
-/** Which part of the tall scene each unpainted sticker is cut from (x%, y%). */
-export const STICKER_CUTS=[[24,30],[74,34],[50,48],[22,64],[76,66],[50,80]] as const;

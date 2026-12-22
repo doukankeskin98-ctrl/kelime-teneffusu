@@ -19,7 +19,7 @@ function harness({reduced=false,hidden=false,fresh=true}={}){
  let active=true,cancels=0,disconnects=0,preference=()=>{};
  const sequences:unknown[][]=[];
  const elements={star:{name:'star'},portrait:{name:'portrait'},piece:{name:'piece'},stamp:{name:'stamp'},caption:{name:'caption'}};
- const root={querySelectorAll:()=>[elements.star],querySelector:(s:string)=>s.includes('art')?elements.portrait:s.includes('just-earned')?fresh?elements.piece:null:s.includes('count')?elements.stamp:elements.caption};
+ const root={querySelectorAll:()=>[elements.star],querySelector:(s:string)=>s.includes('sticker')||s.includes('slot')?null:s.includes('art')?elements.portrait:s.includes('just-earned')?fresh?elements.piece:null:s.includes('count')?elements.stamp:elements.caption};
  const exports:Record<string,(root:unknown)=>()=>void>={};
  const source=ts.transpileModule(readFileSync('lib/game/result-motion.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  vm.runInNewContext(source,{exports,document:doc,window:win,MutationObserver:class{constructor(fn:()=>void){preference=fn;}observe(){}disconnect(){disconnects++;}},require:(n:string)=>n==='motion'?{animate:(sequence:unknown[])=>{sequences.push(sequence);return{cancel(){cancels++;}};}}:n.includes('activity')?activity:{gameIsActive:()=>active}});
@@ -61,14 +61,14 @@ it('actual result view shows saved stars and six earned segments; replay never c
  const save=value.saves['route:'+chapter.id]!,after=achievement.journeyGoal(value,chapter.id)!;
  type Node={type:unknown;props:Record<string,unknown>};const nodes=(n:unknown):Node[]=>{if(Array.isArray(n))return n.flatMap(nodes);if(!n||typeof n!=='object'||!('props' in n))return [];const node=n as Node;return [node,...nodes(node.props?.['children'])];};
  const exports:Record<string,(props:unknown)=>Node>={};const jsx=(type:unknown,props:Node['props'])=>({type,props});
- const modules:Record<string,unknown>={'react':{useRef:()=>({current:null}),useLayoutEffect:()=>{}},'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{Star:'Star',Check:'Check'},'@/lib/game/world-ring':worldRing,'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':main,'@/lib/game/world-presentation':worlds,'@/lib/game/engine':engine,'./SceneArt':{SceneArt:'SceneArt'},'@/lib/game/result-motion':{playResultSequence(){throw Error('SSR must not animate');}}};
+ const modules:Record<string,unknown>={'react':{useRef:()=>({current:null}),useLayoutEffect:()=>{}},'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{Star:'Star',Check:'Check'},'@/lib/game/world-ring':worldRing,'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':main,'@/lib/game/world-presentation':worlds,'@/lib/game/engine':engine,'./SceneArt':{SceneArt:'SceneArt'},'./GameArt':{Bird:'Bird',StickerArt:'StickerArt',WorldAir:'WorldAir'},'@/lib/game/result-motion':{playResultSequence(){throw Error('SSR must not animate');}}};
  vm.runInNewContext(ts.transpileModule(readFileSync('components/game/JourneyResult.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:(n:string)=>modules[n]});
  for(const fresh of [true,false]){
   const tree=exports['JourneyResult']!({before,after,save,rewards:fresh?[{id:`piece:${after.state.expedition.id}:${after.position}`,kind:'piece'}]:[]}),all=nodes(tree);
   assert.equal(all.filter(n=>n.props?.['className']==='result-star earned').length,save.stars);
   assert.equal(all.filter(n=>String(n.props?.['className']).startsWith('world-piece')).length,6);
   assert.equal(all.filter(n=>String(n.props?.['className']).includes('just-earned')).length,fresh?1:0);
-  assert(all.some(n=>n.props?.['aria-label']===`${after.state.album.title}: 1 / 6 albüm parçası`));
+  assert(all.some(n=>n.props?.['aria-label']===`${after.state.album.title}: 1 / 6 albüm çıkartması`));
   assert.equal(nodes(all.find(n=>n.type==='details')).filter(n=>n.type==='summary').length,1);
   const opened=nodes(exports['JourneyResult']!({before,after,save,rewards:[{kind:'world',id:'world:anadolu',title:'Anadolu Patikası'}]}));
   assert(opened.some(n=>n.props?.['className']==='result-unlock-notice'));

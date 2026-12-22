@@ -18,11 +18,12 @@ export function attachLegacyTouch(element:HTMLElement,handlers:()=>Handlers,view
 export function openGameDialog(dialog:HTMLDialogElement,onClose:()=>void,view:View){
  const doc=dialog.ownerDocument,previous=doc.activeElement as HTMLElement|null,overflow=doc.body.style.overflow;let disposed=false;
  const native=typeof dialog.showModal==='function';let overlay:HTMLDivElement|null=null;
+ // Before the dialog is measured, so that the page behind it is laid out once and not twice.
+ doc.body.style.overflow='hidden';
  if(native){if(!dialog.open)dialog.showModal();}else{
   dialog.setAttribute('open','');dialog.classList.add('dialog-fallback');
   overlay=doc.createElement('div');overlay.className='dialog-fallback-backdrop';overlay.setAttribute('aria-hidden','true');overlay.addEventListener('click',onClose);doc.body.appendChild(overlay);
  }
- doc.body.style.overflow='hidden';
  const fit=()=>{
   if(disposed)return;
   if(dialog.dataset?.['layout']==='viewport'){dialog.style.setProperty('--visible-height',(view.visualViewport?.height||view.innerHeight)+'px');return;}

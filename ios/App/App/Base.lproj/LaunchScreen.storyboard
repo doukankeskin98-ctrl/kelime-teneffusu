@@ -17,18 +17,18 @@
                         <autoresizingMask key="autoresizingMask"/>
                         <subviews>
                             <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="Splash" translatesAutoresizingMaskIntoConstraints="NO" id="kt-launch-mark">
-                                <rect key="frame" x="155.5" y="301.5" width="64" height="64"/>
+                                <rect key="frame" x="77.5" y="123.5" width="220" height="220"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="64" id="kt-mark-width"/>
-                                    <constraint firstAttribute="height" constant="64" id="kt-mark-height"/>
+                                    <constraint firstAttribute="width" constant="220" id="kt-mark-width"/>
+                                    <constraint firstAttribute="height" constant="220" id="kt-mark-height"/>
                                 </constraints>
                             </imageView>
                         </subviews>
                         <constraints>
                             <constraint firstItem="kt-launch-mark" firstAttribute="centerX" secondItem="snD-IY-ifK" secondAttribute="centerX" id="kt-mark-x"/>
-                            <constraint firstItem="kt-launch-mark" firstAttribute="centerY" secondItem="snD-IY-ifK" secondAttribute="centerY" id="kt-mark-y"/>
+                            <constraint firstItem="kt-launch-mark" firstAttribute="centerY" secondItem="snD-IY-ifK" secondAttribute="centerY" constant="-100" id="kt-mark-y"/>
                         </constraints>
-                        <color key="backgroundColor" red="0.1372549020" green="0.1137254902" blue="0.2509803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.2392156863" green="0.1333333333" blue="0.5882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -36,5 +36,5 @@
             <point key="canvasLocation" x="53" y="375"/>
         </scene>
     </scenes>
-    <resources><image name="Splash" width="64" height="64"/></resources>
+    <resources><image name="Splash" width="220" height="220"/></resources>
 </document>

@@ -16,10 +16,14 @@ export function fitGameFrame(width:number,height:number,overhead:number,cells:Bo
 
 type View=Window&typeof globalThis;
 const drawingBoards=new WeakSet<HTMLElement>();
+let held=0;
+/** True while a finger is on any board. */
+export const boardIsHeld=()=>held>0;
 /** Physical pointer contact only; a two-tap anchor must not freeze layout. */
 export function setBoardDrawing(element:HTMLElement,drawing:boolean,view:View){
- if(drawing){drawingBoards.add(element);return;}
+ if(drawing){if(!drawingBoards.has(element)){drawingBoards.add(element);held++;}return;}
  if(!drawingBoards.delete(element))return;
+ held--;
  view.dispatchEvent(new view.Event('kt-board-drawing-end'));
 }
 const pixels=(value:string)=>Number.parseFloat(value)||0;

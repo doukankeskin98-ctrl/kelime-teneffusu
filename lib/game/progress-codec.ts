@@ -38,12 +38,14 @@ function unpackSave(value:unknown,key:string){
  const strokes=paths.map(path=>{if(!Array.isArray(path)||path.length!==5||typeof path[0]!=='string'||path[0].length>64||path.slice(1).some(n=>!Number.isInteger(n)||n<0||n>31))return fail();return {id:path[0],a:[path[1],path[2]],b:[path[3],path[4]]};});
  return {strokes,elapsed,hints,complete:complete===1,stars,...((revision===2||revision===3)?{revision:revision as 2|3}:{})};
 }
-export function parseProgressEnvelope(raw:string):Record<string,unknown>{
+export const parseProgressEnvelope=(raw:string)=>openProgressEnvelope(raw).data;
+/** `compact` tells the caller which envelope it was, so the text is parsed once and not twice. */
+export function openProgressEnvelope(raw:string):{data:Record<string,unknown>;compact:boolean}{
  if(progressBytes(raw)>PROGRESS_MAX_BYTES)return fail();
  let data:unknown;try{data=JSON.parse(raw);}catch{return fail();}
  if(!object(data)||![2,3].includes(data['v'] as number)||!object(data['saves']))return fail();
  if(Object.keys(data['saves']).length>PROGRESS_MAX_BOARDS)return fail();
- if(data['v']===2)return data;
+ if(data['v']===2)return {data,compact:false};
  const saves=Object.fromEntries(Object.entries(data['saves']).map(([key,value])=>[key,unpackSave(value,key)]));
  let revisionSaves:Record<string,unknown>|undefined;
  if(data['revisionSaves']!==undefined){
@@ -53,7 +55,7 @@ export function parseProgressEnvelope(raw:string):Record<string,unknown>{
    return [key,Object.fromEntries(Object.entries(versions).map(([version,save])=>[version,unpackSave(save,key)]))];
   }));
  }
- return {...data,v:2,saves,...(revisionSaves?{revisionSaves}:{})};
+ return {data:{...data,v:2,saves,...(revisionSaves?{revisionSaves}:{})},compact:true};
 }
 export function encodeProgress(progress:Progress,format:2|3=3):string{
  const pack=format===3&&furthestWorld(progress)>=SHORT_FROM_WORLD?packFinished:(_key:string,save:SavedLevel)=>packSave(save);

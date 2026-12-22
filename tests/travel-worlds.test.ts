@@ -81,7 +81,7 @@ describe('twenty-chapter worlds after chapter 312',()=>{
  });
  it('keeps the six-chapter worlds exactly as they were',()=>{
   const p=emptyProgress();for(const {chapter} of MAIN_JOURNEY.slice(0,4))finish(p,chapter.id);
-  for(const s of discoveryState(p).slice(0,52)){assert.deepEqual(s.earned,s.finished);assert.equal(s.pieces,s.completed);assert.equal(s.total,6);assert.equal(s.album.description,'Altı bölümden altı parça.');}
+  for(const s of discoveryState(p).slice(0,52)){assert.deepEqual(s.earned,s.finished);assert.equal(s.pieces,s.completed);assert.equal(s.total,6);assert.equal(s.album.description,'Altı bölümden altı çıkartma.');}
   for(let i=0;i<6;i++)assert.deepEqual(ringArc(i,6,47,6),{strokeDasharray:'47 313',angle:i*60-84,dash:47});
  });
 });

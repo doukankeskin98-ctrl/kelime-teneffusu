@@ -3,7 +3,7 @@
 //   1) Ekran: menu-denetimi.mjs'nin metrics.json çıktısı. ZORUNLU ekran envanteri (34 ekran) eksiksiz olmalı.
 //   2) Yolculuk (--yolculuk <yeni-oyuncu log.json>): sonuç, bonus ve rehber pencerelerinin tam metni.
 //   3) Kaynak (--kaynak <repo kökü>): components/ ve app/ altındaki oyuncuya görünen dizgeler (admin hariç). KAPIDIR.
-//      lib/ altındaki içerik dizgeleri (dünya, parça, açıklama metni) KAPI DEĞİL: --icerik-raporu <dosya> ile listelenir;
+//      lib/ altındaki içerik dizgeleri (dünya, çıkartma, açıklama metni) KAPI DEĞİL: --icerik-raporu <dosya> ile listelenir;
 //      içerik metnini Claude düzeltir (Codex Türkçe içerik yazmaz). Tahta kelime listeleri (BÜYÜK|HARF) atlanır.
 // İstisna: terim-istisnalari.json (tam metin + gerekçe). Gerekçesiz istisna girdi hatasıdır.
 // Kullanım: node terim-denetimi.mjs <olcum klasörü> 393 [--yolculuk log.json] [--kaynak <repo>] [--icerik-raporu out.txt]
@@ -21,7 +21,7 @@ const KURAL=[
  [/(?<!\p{L})ke(?:şif(?:ler\p{L}*)?|şf(?:i(?:ni?n?|ne|nde|n)?|e))(?!\p{L})/iu,'"keşif" bölüm anlamında kullanılmaz; "bölüm" / "ek bölüm" de'],
  [/\brota(da|nın|lar|ya|sı)?\b/iu,'"rota" kullanılmaz; "dünya" de'],
  [/\bdurak\b/iu,'"durak" kullanılmaz; "bölüm" de'],
- [/hatıra/iu,'"hatıra" bütün oyundan çıkar: albümde "parça", haftalıkta "kartpostal", rozette "rozet"'],
+ [/hatıra/iu,'"hatıra" bütün oyundan çıkar: albümde "çıkartma", haftalıkta "kartpostal", rozette "rozet"'],
  [/Defteri\b/u,'dünya albümü için "Defter" adı kullanılmaz (tek ad: dünyanın adı + albüm)'],
  [/Günlüğü\b/u,'dünya albümü için "Günlük" adı kullanılmaz; "Günlük bulmaca" ile karışır'],
  [/yıldız saklı bir harf/iu,'yıldız (★) harf göstermez; gizli harf işareti ✱ (M3)'],
@@ -35,7 +35,7 @@ const KURAL=[
  [/^KELİME USTASI$/u,'profil unvanı "Usta gezgin"; "Kelime ustası" yalnız Sözcük Yolu (M2)'],
  [/Kelime ustası/iu,'Arena ligi en üst adı "Arena ustası" (M2)',/^(06|1[6-9]|2[01])-/],
 ];
-// İstisna: albüm parçalarının özel adları (sözlük anlamıyla kullanılan kelime)
+// İstisna: albüm çıkartmalarının özel adları (sözlük anlamıyla kullanılan kelime)
 const IF=join(dirname(fileURLToPath(import.meta.url)),'terim-istisnalari.json');let ISTISNA=[];
 if(existsSync(IF)){try{const L=JSON.parse(readFileSync(IF,'utf8'));for(const x of L){if(!x.metin||!x.gerekce||String(x.gerekce).trim().length<8)errs.push('gerekçesiz istisna: '+JSON.stringify(x));else ISTISNA.push(x);}}catch(e){errs.push('terim-istisnalari.json okunamadı: '+e.message);}}
 const test=(s,ekran,yer,kapi=true)=>{if(ISTISNA.some(x=>x.metin===s&&(!x.ekran||x.ekran===ekran)))return;for(const [re,why,only] of KURAL){if(only&&!(ekran&&only.test(ekran)))continue;if(re.test(s)){if(kapi){n++;out.push(`${yer}: "${s.slice(0,56)}" → ${why}`);}else icerik.push(`${yer}: "${s.slice(0,80)}" → ${why}`);}}};

@@ -63,7 +63,7 @@ describe('the visible goal follows real permanent progression',()=>{
   const p=first(2);let g=achievement.journeyGoal(p,'uzay-3')!;assert.equal(g.milestone.total,3);assert.equal(g.milestone.value,2);assert.match(g.milestone.label,/1 durak daha/);
   finish(p,'uzay-3',3);g=achievement.journeyGoal(p,'uzay-4')!;assert.equal(g.milestone.total,5);assert.equal(g.milestone.value,3);assert.match(g.milestone.label,/2 bölüm kaldı/);
   finish(p,'uzay-4');finish(p,'uzay-5');const bonus=JOURNEY_BONUSES.find(j=>j.themeId==='uzay')!;g=achievement.journeyGoal(p,bonus.id)!;assert.equal(g.milestone.total,6);assert.equal(g.milestone.value,5);assert.equal(g.position,5);assert.match(g.milestone.label,/Son bölüm açık/);
-  finish(p,bonus.id);g=achievement.journeyGoal(p,bonus.id)!;assert.equal(g.milestone.value,6);assert.equal(g.earned,true);assert.match(g.milestone.label,/Altı parça da albümünde/);
+  finish(p,bonus.id);g=achievement.journeyGoal(p,bonus.id)!;assert.equal(g.milestone.value,6);assert.equal(g.earned,true);assert.match(g.milestone.label,/Altı çıkartma da albümünde/);
  });
  it('respects previously started worlds and a completed catalogue instead of promising a locked reward',()=>{
   const p=emptyProgress(),b=journeyBoard(journeyById('turkiye-4')!);p.saves['route:turkiye-4']=cleanSave({strokes:[b.placements[0]!],elapsed:1,hints:0,complete:false,stars:0},b);
@@ -80,7 +80,7 @@ describe('real home and victory markup',()=>{
  it('shows the exact recommended piece and stage, with permanent collection status',()=>{
   const p=first(1),rec=nextDiscovery(p),goal=achievement.journeyGoal(p,rec.config.journey)!;
   const html=render(home['DiscoveryStart'],{recommendation:rec,progress:p,onPlay(){},onArena(){}});
-  assert.ok(html.includes(goal.piece));assert.ok(html.includes(rec.title));assert.match(html,/1 \/ 6 koleksiyon parçası/);assert.match(html,/Bölüme başla/);assert.match(html,/İpuçlarıyla da parçanı kazanırsın/);
+  assert.ok(html.includes(goal.piece));assert.ok(html.includes(rec.title));assert.match(html,/1 \/ 6 koleksiyon çıkartması/);assert.match(html,/Bölüme başla/);assert.match(html,/İpuçlarıyla da çıkartmanı kazanırsın/);
  });
  it('keeps a standard continuation honest without promising an unrelated map piece',()=>{
   const p=emptyProgress();p.last={themeId:'hababam',level:0};const b=engine.makePuzzle('hababam',0,engine.hash('campaign-v2:hababam:0'));p.saves['hababam.0']=cleanSave({strokes:[b.placements[0]!],elapsed:12,hints:0,complete:false,stars:0},b);
@@ -88,20 +88,20 @@ describe('real home and victory markup',()=>{
  });
  it('puts the actually earned piece and new world before stats and mastery',()=>{
   const before=first(2),p=finish(copy(before),'uzay-3',3),html=result(p,'uzay-3',before,{stars:1,hints:3});
-  assert.match(html,/YENİ PARÇAN SENİN/);assert.match(html,/YENİ DÜNYA AÇILDI/);assert.match(html,/3 \/ 6 koleksiyon parçası/);assert.ok(html.indexOf('victory-keepsake')<html.indexOf('victory-stats'));assert.ok(html.indexOf('Yeni dünya')<html.indexOf('victory-mastery'));assert.match(html,/Bu tur 1 \/ 3 yıldız/);assert.match(html,/Parçanı kazanmak için yıldız şartı yok/);
+  assert.match(html,/YENİ ÇIKARTMAN SENİN/);assert.match(html,/YENİ DÜNYA AÇILDI/);assert.match(html,/3 \/ 6 koleksiyon çıkartması/);assert.ok(html.indexOf('victory-keepsake')<html.indexOf('victory-stats'));assert.ok(html.indexOf('Yeni dünya')<html.indexOf('victory-mastery'));assert.match(html,/Bu tur 1 \/ 3 yıldız/);assert.match(html,/Çıkartmanı kazanmak için yıldız şartı yok/);
  });
  it('shows the bonus and completed album only when their existing gates are reached',()=>{
   const four=first(4),five=finish(copy(four),'uzay-5'),bonus=JOURNEY_BONUSES.find(j=>j.themeId==='uzay')!;
   const fifth=result(five,'uzay-5',four);assert.match(fifth,/BONUS KEŞİF AÇILDI/);assert.doesNotMatch(fifth,/KOLEKSİYON TAMAMLANDI/);
-  const six=finish(copy(five),bonus.id),final=result(six,bonus.id,five);assert.match(final,/KOLEKSİYON TAMAMLANDI/);assert.match(final,/6 \/ 6 koleksiyon parçası/);
+  const six=finish(copy(five),bonus.id),final=result(six,bonus.id,five);assert.match(final,/KOLEKSİYON TAMAMLANDI/);assert.match(final,/6 \/ 6 koleksiyon çıkartması/);
  });
  it('distinguishes the current replay from the preserved best and never awards another piece',()=>{
   const p=first(1),best=p.saves['route:uzay-1']!,raw=JSON.stringify(p),html=result(p,'uzay-1',p,{stars:1,hints:3,seconds:90,best});
-  assert.match(html,/Bu parça daha önce kazanıldı/);assert.doesNotMatch(html,/YENİ PARÇAN SENİN|Yeni dünya/);assert.match(html,/Bu tur 1 \/ 3 yıldız/);assert.match(html,/En iyi sonucun korunuyor/);assert.match(html,/3 yıldız · 0:45/);assert.equal(JSON.stringify(p),raw);
+  assert.match(html,/Bu çıkartma daha önce kazanıldı/);assert.doesNotMatch(html,/YENİ ÇIKARTMAN SENİN|Yeni dünya/);assert.match(html,/Bu tur 1 \/ 3 yıldız/);assert.match(html,/En iyi sonucun korunuyor/);assert.match(html,/3 yıldız · 0:45/);assert.equal(JSON.stringify(p),raw);
  });
  it('announces a personal best only when the real caller confirms it and explains stars for standard play',()=>{
   const props={goal:null,rewards:[],stars:2,hints:1,seconds:25,total:4};const unknown=render(loop['VictorySummary'],props),known=render(loop['VictorySummary'],{...props,improved:true});
-  assert.doesNotMatch(unknown,/yeni kişisel en iyin|En iyi sonucun|parça|albümüne/);assert.match(unknown,/Bir ipucuyla bitirdin/);assert.match(unknown,/Süre yıldızı etkilemez/);assert.match(known,/Bu bölümde yeni kişisel en iyin/);
+  assert.doesNotMatch(unknown,/yeni kişisel en iyin|En iyi sonucun|çıkartma|albümüne/);assert.match(unknown,/Bir ipucuyla bitirdin/);assert.match(unknown,/Süre yıldızı etkilemez/);assert.match(known,/Bu bölümde yeni kişisel en iyin/);
  });
  it('shows the actual next journey and returns no misleading goal when the route is exhausted',()=>{
   const p=first(1),next=nextJourneyAfter(p,'uzay-1')!,goal=achievement.journeyGoal(p,next.id)!;
@@ -115,16 +115,16 @@ const scene=component('components/game/JourneyScene.tsx',{});
 const ui=component('components/ui/GameUI.tsx',{});
 const gameArt=component('components/game/GameArt.tsx',{'@/lib/game/world-air':worldAir,'@/lib/game/stickers':stickers});
 const numberedHome=component('components/game/JourneyHome.tsx',{'./GameArt':gameArt,'../ui/GameUI':ui,'@/lib/game/progress':progressModule,'@/lib/game/authored-journey':authoredModule,'./JourneyScene':scene,'./WorldArt':art,'./AchievementLoop':loop,'./RiddleShelf':riddleShelf,'./StoryExperience':{StoryShelf:()=>null}});
-const numberedResult=component('components/game/JourneyResult.tsx',{'./Discovery':collection,'./AchievementLoop':loop});
+const numberedResult=component('components/game/JourneyResult.tsx',{'./GameArt':gameArt,'./Discovery':collection,'./AchievementLoop':loop});
 describe('numbered journey home and real result',()=>{
  it('shows one primary action and chapter access without duplicate menu shortcuts',()=>{
   const html=render(numberedHome['JourneyHome'],{progress:emptyProgress(),onPlay(){},onExplore(){}});
   assert.match(html,/Oyna/);assert.match(html,/Bölüm 1/);assert.doesNotMatch(html,/stage-reward|stage-trail/);assert.match(html,/Yolculuğum: bölümler ve albümler/);assert.match(html,/Oyunlar/);assert.doesNotMatch(html,/stage-milestone|stage-wordmark/);assert.equal((html.match(/class="stage-play/g)??[]).length,1);assert.doesNotMatch(html,/theme-grid|play-modes|atlas-adventure/);
  });
  it('names the real piece on its way, with its own sticker once that is painted, and never promises an earned one',()=>{
-  let html=render(numberedHome['JourneyHome'],{progress:first(2),onPlay(){},onExplore(){}});assert.match(html,/2\/6/);assert.match(html,/Bu bölümde: /);assert.match(html,/kt-sticker is-cut/);
+  let html=render(numberedHome['JourneyHome'],{progress:first(2),onPlay(){},onExplore(){}});assert.match(html,/2\/6/);assert.match(html,/Bu bölümde: /);assert.match(html,/art\/stickers\/[a-z-]+-v1\.webp/);
   const p=emptyProgress();for(const item of mainJourney.MAIN_JOURNEY.slice(0,324))finish(p,item.chapter.id);
-  html=render(numberedHome['JourneyHome'],{progress:p,onPlay(){},onExplore(){}});assert.match(html,/12\/20/);assert.match(html,/Peynir tekeri 1 bölüm uzakta/);assert.match(html,/stickers\/amsterdam\/4-v1\.webp/);assert.match(html,/3 \/ 6 parça/);
+  html=render(numberedHome['JourneyHome'],{progress:p,onPlay(){},onExplore(){}});assert.match(html,/12\/20/);assert.match(html,/Peynir tekeri 1 bölüm uzakta/);assert.match(html,/stickers\/peynir-tekeri-v1\.webp/);assert.match(html,/3 \/ 6 çıkartma/);
  });
  it('continues an existing route and shows a truthful complete-catalogue state',()=>{
   const p=emptyProgress(),b=journeyBoard(journeyById('uzay-2')!);p.saves['route:uzay-2']=cleanSave({strokes:[b.placements[0]!],hints:0,elapsed:10,complete:false,stars:0},b);p.last={themeId:'uzay',level:0,journey:'uzay-2'};
@@ -134,8 +134,8 @@ describe('numbered journey home and real result',()=>{
  });
  it('renders actual album before/after and the new world, then keeps replay unchanged',()=>{
   const before=first(2),p=finish(copy(before),'uzay-3'),props={before:achievement.journeyGoal(before,'uzay-3'),after:achievement.journeyGoal(p,'uzay-3'),rewards:discoveryRewards(before,p),save:p.saves['route:uzay-3']};
-  let html=render(numberedResult['JourneyResult'],props);assert.match(html,/Bölüm 3 tamamlandı/);assert.match(html,/Albüm: 2\/6 → 3\/6 parça/);assert.match(html,/3\/6 parça/);assert.match(html,/Sıradaki dünyanın yolu açıldı/);assert.doesNotMatch(html,/Yeni dünya açıldı/);assert.match(html,/Anadolu Patikası/);
-  html=render(numberedResult['JourneyResult'],{...props,before:props.after,rewards:[]});assert.match(html,/Albümündeki parça/);assert.match(html,/Albüm: 3\/6 → 3\/6 parça/);assert.match(html,/3\/6 parça/);assert.doesNotMatch(html,/Yeni dünya|Sıradaki dünyanın yolu açıldı/);
+  let html=render(numberedResult['JourneyResult'],props);assert.match(html,/Bölüm 3 tamamlandı/);assert.match(html,/Albüm: 2\/6 → 3\/6 çıkartma/);assert.match(html,/3\/6 çıkartma/);assert.match(html,/Sıradaki dünyanın yolu açıldı/);assert.doesNotMatch(html,/Yeni dünya açıldı/);assert.match(html,/Anadolu Patikası/);
+  html=render(numberedResult['JourneyResult'],{...props,before:props.after,rewards:[]});assert.match(html,/Albümündeki çıkartma/);assert.match(html,/Albüm: 3\/6 → 3\/6 çıkartma/);assert.match(html,/3\/6 çıkartma/);assert.doesNotMatch(html,/Yeni dünya|Sıradaki dünyanın yolu açıldı/);
  });
  it('explains tutorial reward status and displays no permanent stars',()=>{
   const html=render(loop['VictorySummary'],{goal:null,rewards:[],stars:3,hints:0,seconds:15,total:3,tutorial:true});assert.match(html,/Yolculuğuna devam etmeye hazırsın/);assert.doesNotMatch(html,/victory-stars|Bu tur 3|Yıldızlar nasıl/);
@@ -144,7 +144,7 @@ describe('numbered journey home and real result',()=>{
 
 
 it('numbered result announces the actually unlocked album finale without awarding it',()=>{
- const before=first(4),after=finish(copy(before),'uzay-5'),resultModule=component('components/game/JourneyResult.tsx',{'./AchievementLoop':loop,'./Discovery':collection});
+ const before=first(4),after=finish(copy(before),'uzay-5'),resultModule=component('components/game/JourneyResult.tsx',{'./GameArt':gameArt,'./AchievementLoop':loop,'./Discovery':collection});
  const html=render(resultModule['JourneyResult'],{number:9,before:achievement.journeyGoal(before,'uzay-5'),after:achievement.journeyGoal(after,'uzay-5'),rewards:discoveryRewards(before,after),save:after.saves['route:uzay-5']});
  assert.match(html,/Final bölümü açıldı/);assert.doesNotMatch(html,/Albüm tamamlandı/);assert.equal(after.saves['route:uzay-gozlemevi'],undefined);
 });
@@ -169,5 +169,5 @@ describe('actual story collection, clue scene and result markup',()=>{
 it('does not celebrate a same-named piece from another route as a new coast reward',()=>{
  const p=emptyProgress();finish(p,'kiyi-liman-2');const after=achievement.journeyGoal(p,'kiyi-liman-2')!;
  const foreign={id:'piece:dunya:1',kind:'piece',themeId:'dunya',title:after.piece,description:'Eski rota'};
- const html=render(numberedResult['JourneyResult'],{before:after,after,rewards:[foreign],save:p.saves['route:kiyi-liman-2']});assert.doesNotMatch(html,/Albümüne eklendi/);assert.match(html,/Albümündeki parça/);
+ const html=render(numberedResult['JourneyResult'],{before:after,after,rewards:[foreign],save:p.saves['route:kiyi-liman-2']});assert.doesNotMatch(html,/Albümüne eklendi/);assert.match(html,/Albümündeki çıkartma/);
 });

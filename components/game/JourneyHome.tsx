@@ -11,7 +11,7 @@ import {istanbulDay} from '@/lib/game/engine';
 import {worldChapter} from '@/lib/game/world-presentation';
 import {journeyGoal} from '@/lib/game/achievement-view';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
-import type {CSSProperties} from 'react';
+import {useEffect,type CSSProperties} from 'react';
 import type {SoloConfig} from './Solo';
 import {SceneArt} from './SceneArt';
 import {Bird,ItemArt,StickerArt,WorldAir,type ItemKind} from './GameArt';
@@ -34,13 +34,15 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
   DAILY_PUZZLE_ENABLED
    ?{label:'Günlük',name:'Günlük bulmaca',item:'suitcase',action:onDaily,badge:progress.days.includes(today)?(run?`${run} gün`:undefined):'Yeni',ready:!progress.days.includes(today)}
    :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),item:reward.ready?'suitcase-open':'suitcase',action:onRewards,badge:reward.ready?'Aç':chest&&reward.stamps?`${reward.stamps}/${chest.at}`:undefined,ready:reward.ready>0},
-  {label:'Albüm',name:'Albümlerim'+(goal?` · ${goal.state.expedition.title}: ${goal.state.pieces} / 6 parça`:''),item:'album',action:onAlbums,badge:goal?.state.pieces?`${goal.state.pieces}/6`:undefined},
+  {label:'Albüm',name:'Albümlerim'+(goal?` · ${goal.state.expedition.title}: ${goal.state.pieces} / 6 çıkartma`:''),item:'album',action:onAlbums,badge:goal?.state.pieces?`${goal.state.pieces}/6`:undefined},
   {label:'Arena',name:'Arena',item:'trophy',action:onArena},
   {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks',action:onExplore},
  ];
  // What the next chapter brings: the album piece on its way and how far along it is.
  const steps=world.pieceSteps,from=goal&&steps?steps[goal.pieceIndex-1]??0:0,to=goal&&steps?steps[goal.pieceIndex]!:6;
  const near=goal&&!goal.earned?steps?{text:`${goal.piece} ${goal.untilPiece} bölüm uzakta`,fill:(completed-from)/(to-from)}:{text:`Bu bölümde: ${goal.piece}`,fill:goal.state.pieces/6}:null;
+ // The app's launch cover reads this to open onto the place the player left.
+ const place=story?.title??world.title;useEffect(()=>{try{localStorage.setItem('kt-boot-place',JSON.stringify({scene,title:place}));}catch{/* The plain cover is complete on its own. */}},[scene,place]);
  return <section className="berrak-landing" aria-labelledby="journey-home-title">
   <div className="berrak-landscape" aria-hidden="true"><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/><WorldAir scene={scene}/></div>
   <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title">{story?.title??world.title}</h1></div>
@@ -61,7 +63,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
       {(hard||current.chapter.clues)&&<span className="berrak-tags" aria-hidden="true">{hard&&<small className="berrak-tag" data-tone="hard">Zor</small>}{current.chapter.clues&&<small className="berrak-tag">Bilmece</small>}</span>}Bölüm {current.number}
      </button>
     :<><p>{state.total} bölüm tamamlandı</p><button className="stage-play" onClick={onDetails}>Bölümleri aç</button></>}
-   {!story&&near&&<button type="button" className="home-next" onClick={onAlbums} aria-label={`${near.text} · Albümü aç`}><StickerArt worldId={world.id} theme={theme} index={goal!.pieceIndex}/><span><b>{near.text}</b><i><u style={{width:Math.round(Math.max(.04,Math.min(1,near.fill))*100)+'%'}}/></i></span></button>}
+   {!story&&near&&<button type="button" className="home-next" onClick={onAlbums} aria-label={`${near.text} · Albümü aç`}><StickerArt worldId={world.id} index={goal!.pieceIndex}/><span><b>{near.text}</b><i><u style={{width:Math.round(Math.max(.04,Math.min(1,near.fill))*100)+'%'}}/></i></span></button>}
   </div>
  </section>;
 }

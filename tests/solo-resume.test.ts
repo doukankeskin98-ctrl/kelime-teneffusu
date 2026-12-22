@@ -1,4 +1,5 @@
 import * as rewardCalendar from '../lib/game/reward-calendar.ts';
+import * as viewport from '../lib/game/viewport.ts';
 import * as gameFeatures from '../lib/game/features.ts';
 import * as authoredJourney from '../lib/game/authored-journey.ts';
 import {pilotMetric} from '../lib/game/telemetry.ts';
@@ -89,7 +90,7 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
  vm.runInNewContext(ts.transpileModule(readFileSync('components/game/useResultPresentation.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:resultHook,require:(n:string)=>n==='react'?hooks:n==='@/lib/platform/runtime'?{gameIsActive:()=>true}:wordFeedback,window:windowTarget,document:documentTarget,performance:{now:()=>now},setTimeout:timer(false),clearTimeout:(id:number)=>timers.delete(id)});
  modules['./useResultPresentation']=resultHook;
  const exports:Record<string,unknown>={};
- vm.runInNewContext(compiled,{exports,require:(name:string)=>name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/authored-journey'?authoredJourney:name==='@/lib/game/journey-revisions'?journeyRevisions:name==='@/lib/game/progress-storage'?progressStorage:name==='@/lib/game/progress-codec'?progressCodec:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/navigation'?navigation:name==='@/lib/game/first-play'?firstPlay:name==='./FirstPlayGuide'?{FirstPlayGuide:'FirstPlayGuide'}:name==='@/lib/game/world-presentation'?worldPresentation:name==='@/lib/game/scene'?scenePresentation:name==='@/lib/game/board-view'?boardPresentation:modules[name]??{},
+ vm.runInNewContext(compiled,{exports,require:(name:string)=>name==='@/lib/game/viewport'?viewport:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/authored-journey'?authoredJourney:name==='@/lib/game/journey-revisions'?journeyRevisions:name==='@/lib/game/progress-storage'?progressStorage:name==='@/lib/game/progress-codec'?progressCodec:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/navigation'?navigation:name==='@/lib/game/first-play'?firstPlay:name==='./FirstPlayGuide'?{FirstPlayGuide:'FirstPlayGuide'}:name==='@/lib/game/world-presentation'?worldPresentation:name==='@/lib/game/scene'?scenePresentation:name==='@/lib/game/board-view'?boardPresentation:modules[name]??{},
   window:windowTarget,document:documentTarget,performance:{now:()=>now},Event,
   setInterval:timer(true),setTimeout:timer(false),clearInterval:(id:number)=>timers.delete(id),clearTimeout:(id:number)=>timers.delete(id)
  });
@@ -161,6 +162,17 @@ describe('Solo live account resumption',()=>{
    page.pause();await page.settle();page.tick(2);await page.settle();assert.equal(page.save.elapsed,48);
    assert.equal(page.save.hints,2);
   }finally{page.close();}
+ });
+ it('waits with the clock while a finger draws and then counts every second once',async()=>{
+  const page=harness({initial:saved([0],2)}),finger={} as HTMLElement,view={Event,dispatchEvent:()=>true} as unknown as Window&typeof globalThis;
+  try{
+   await page.settle();viewport.setBoardDrawing(finger,true,view);page.tick(2);await page.settle();assert.equal(page.save.elapsed,2);
+   viewport.setBoardDrawing(finger,false,view);page.tick(1);await page.settle();assert.equal(page.save.elapsed,5);
+   page.tick(1);await page.settle();assert.equal(page.save.elapsed,6);
+   viewport.setBoardDrawing(finger,true,view);page.tick(3);await page.settle();assert.equal(page.save.elapsed,6);
+   page.commit(1);viewport.setBoardDrawing(finger,false,view);await page.settle();assert.equal(page.save.elapsed,9);
+   page.tick(1);await page.settle();assert.equal(page.save.elapsed,10);
+  }finally{viewport.setBoardDrawing(finger,false,view);page.close();}
  });
  it('does not turn account history into a fresh word burst or overlap an open help view',async()=>{
   const page=harness({initial:saved([0],5)});

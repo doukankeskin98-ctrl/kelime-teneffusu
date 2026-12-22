@@ -1,5 +1,5 @@
 import {newerDefinitionNote,type DefinitionNote} from './definition-notes.ts';
-import {parseProgressEnvelope,sameProgress,ProgressFormatError} from './progress-codec.ts';
+import {openProgressEnvelope,sameProgress,ProgressFormatError} from './progress-codec.ts';
 import {journeyRevision,savedRevision} from './journey-revisions.ts';
 import {cleanWeekly,mergeWeekly,type WeeklyProgress} from './weekly-reward.ts';
 import {cleanCalendar,mergeCalendar,type RewardCalendar} from './reward-calendar.ts';
@@ -62,7 +62,7 @@ function validDefinitionNotes(notes:unknown,saves:Progress['saves'],history:Prog
 export function loadProgress(raw:string|null):Progress {
  try{return raw?readProgress(raw):emptyProgress();}catch{return emptyProgress();}
 }
-export function readProgress(raw:string):Progress {const decoded=parseProgressEnvelope(raw);return normalizeProgress(decoded,JSON.parse(raw).v===3);}
+export function readProgress(raw:string):Progress {const {data,compact}=openProgressEnvelope(raw);return normalizeProgress(data,compact);}
 /** Called only with a bounded envelope or an already validated in-memory value. */
 export function normalizeProgress(value:unknown,strict=false):Progress {
   const r=value as Partial<Progress>|null;if(!r||r.v!==2)throw new ProgressFormatError('Unsupported progress');

@@ -57,9 +57,7 @@
 }
 .kt-day-count{position:absolute;top:-9px;right:-11px;min-width:24px;padding:3px 7px;border:2px solid #fff;border-radius:14px;background:#6a3fe6;box-shadow:0 2px 0 #0003;color:#fff;font:800 12px/1.15 ui-rounded,-apple-system,system-ui,sans-serif;font-style:normal;white-space:nowrap;
  &[data-ready=true]{background:#b34700}}
-.kt-sticker{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #3a24104d);
- /* Not painted yet: a die-cut circle of the world's own scene, white sticker edge included. */
- &.is-cut{box-sizing:border-box;border:3px solid #fff;border-radius:50%;background:#fff;& i{display:block;width:100%;height:100%;border-radius:50%;background-size:300% auto}}}
+.kt-sticker{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #3a24104d);}
 #kelime-oyunu .berrak-profile>span:has(.kt-bird){background:linear-gradient(#cfe9ff,#fff);& .kt-bird{width:112%;height:112%;object-fit:contain;transform:translateY(6%)}}
 /* The world's own air: each piece loops on its own clock; transform and opacity only. */
 .world-air{position:absolute;inset:0;overflow:hidden;
@@ -94,4 +92,4 @@
 /* Stillness: the player's setting, the system's, or a window on top. */
 @media(prefers-reduced-motion:reduce){.world-air{display:none}#kelime-oyunu .berrak-landing :is(.home-bird,.stage-play,.berrak-landscape)::before,#kelime-oyunu .berrak-landing :is(.home-bird,.stage-play){animation:none}}
 html[data-reduce-motion=true]{& .world-air{display:none}& #kelime-oyunu .berrak-landing :is(.home-bird,.stage-play),& #kelime-oyunu .berrak-landscape::before{animation:none}}
-.native-shell:has(dialog[open]){& .world-air i,& .berrak-landscape::before,& .home-bird,& .stage-play{animation-play-state:paused}}
+.native-shell:has(dialog[open]){& .berrak-landing .world-air i,& .berrak-landscape::before,& .home-bird,& .stage-play{animation-play-state:paused}}

@@ -58,7 +58,7 @@ async function shot(width,name){
   const buttons=[...scope.querySelectorAll('button,summary,input:not([type=hidden])')].filter(visible);
   const rects=buttons.map(e=>{const r=e.getBoundingClientRect();return {name:e.getAttribute('aria-label')||e.textContent.trim().slice(0,60),w:r.width,h:r.height}});
   const style=sel=>{const e=scope.querySelector(sel);if(!e)return null;const s=getComputedStyle(e);return {fg:s.color,bg:s.backgroundColor,fill:s.backgroundImage,font:s.fontSize}};
-  return {small:rects.filter(r=>r.w<43.9||r.h<43.9),letters:style('[data-cell]'),topic:style('.target-topic'),primary:style('.stage-play,.result-continue'),panel:style('.discovery-album-card,.profile-header,.support-report>label')};
+  return {small:rects.filter(r=>r.w<43.9||r.h<43.9),letters:style('[data-cell]'),topic:style('.target-topic'),primary:style('.stage-play,.result-continue'),panel:style('.album-card,.profile-header,.support-report>label')};
  })()`);
  assert.equal(info.overflow,false,name+' overflow');records.push({width,name,...info,...measurements});
 }

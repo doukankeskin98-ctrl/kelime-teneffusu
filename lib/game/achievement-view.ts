@@ -13,7 +13,7 @@ export function journeyGoal(progress:Pick<Progress,'saves'>,journeyId?:string){
   :nextWorld&&!nextWorld.unlocked?{label:`${nextWorld.expedition.title} için ${Math.max(0,gate-state.done)} ${steps?'bölüm':'durak'} daha`,value:Math.min(gate,state.done),total:gate}
   :!state.bonusUnlocked?{label:`Albümün son bölümüne ${state.chapters.length-state.done} bölüm kaldı`,value:state.done,total:state.chapters.length}
   :!state.complete?{label:'Son bölüm açık · Albümünü tamamla',value:state.pieces,total:6}
-  :{label:'Altı parça da albümünde',value:6,total:6};
+  :{label:'Altı çıkartma da albümünde',value:6,total:6};
  // Longer worlds give a piece every few chapters: show the next one still to come.
  const waiting=state.earned.indexOf(false),pieceIndex=steps?(waiting<0?state.earned.length-1:waiting):position;
  return {state,chapter,piece:state.expedition.pieces[pieceIndex]!,pieceIndex,position,earned:state.earned[pieceIndex]!,

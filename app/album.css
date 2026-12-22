@@ -1,0 +1,51 @@
+/* The sticker album: a paper notebook inside the shared window. Earned pieces are stuck on the
+ * page, missing ones leave their own shadow. Static paint only; nothing here loops. */
+#kelime-oyunu .kt-window{
+ & .album-total{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px 10px 10px;border-radius:22px;background:var(--surface-2);
+  & .kt-bird{flex:none;width:58px;height:58px;object-fit:contain}
+  & b{display:block;font:800 19px/1.2 var(--rounded);color:var(--ink)}
+  & small{display:block;margin-top:2px;font:var(--t-callout);color:var(--ink-2)}}
+ & .album-shelf{display:grid;gap:14px}
+ & .album-shelf>h3{margin:4px 6px -4px}
+ & .album-card{position:relative;display:grid;gap:8px;width:100%;padding:12px 12px 14px 26px;border:0;border-radius:10px 20px 20px 10px;text-align:left;color:#3b2508;
+  background:repeating-linear-gradient(#c9ad7a 0 8px,transparent 8px 22px) 9px 12px/7px calc(100% - 20px) no-repeat,linear-gradient(105deg,#fffaf0,#f3e5c9);box-shadow:0 4px 0 #dcc594,0 10px 18px #2a17631f;
+  &:active{transform:translateY(2px)}
+  &[data-locked]{background:repeating-linear-gradient(#c5bfd6 0 8px,transparent 8px 22px) 9px 12px/7px calc(100% - 20px) no-repeat,linear-gradient(105deg,#fbfaff,#ebe7f6);box-shadow:0 4px 0 #d5cfe6;color:#4d4766;& .album-card-head i{background:#dcd6ee;color:#4d4766}}}
+ & .album-card-head{display:flex;align-items:center;gap:8px;min-width:0;
+  & b{flex:1;min-width:0;font:800 17px/1.2 var(--rounded)}
+  & i{flex:none;padding:3px 9px;border-radius:99px;background:#ecd9ad;color:#5a3a06;font:800 14px/1.2 var(--rounded);font-style:normal;font-variant-numeric:tabular-nums}
+  & svg{flex:none;width:18px;height:18px;opacity:.6}}
+ & .album-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;& .kt-sticker{width:100%;height:auto;aspect-ratio:1}}
+ & .kt-sticker.is-missing{filter:brightness(0);opacity:.13}
+ & :is(.album-card-head,.album-grid) em{flex:none;padding:3px 9px;border:2px solid #fff;border-radius:99px;background:#c8283d;color:#fff;font:800 12px/1.15 var(--rounded);font-style:normal;letter-spacing:.06em}
+ & .album-stamp{position:absolute;display:grid;place-content:center;justify-items:center;width:88px;height:88px;border:3px double #b3263a;border-radius:50%;color:#a81f33;background:#fff4d8d9;transform:rotate(-13deg);
+  & b{font:900 12px/1.1 var(--rounded);letter-spacing:.04em;white-space:nowrap}& i{font:900 14px/1.1 var(--rounded);font-style:normal}
+  &.is-small{position:static;flex:none;width:auto;height:auto;padding:3px 9px;border-radius:7px;font:900 14px/1.2 var(--rounded);letter-spacing:.08em;transform:rotate(-7deg)}}
+}
+#kelime-oyunu .sticker-album.kt-window[data-kt-surface]{
+ &>.kt-body{gap:14px;padding:18px 16px 16px 34px;overflow-x:clip;color:#3b2508;background:repeating-linear-gradient(#cdb383 0 11px,transparent 11px 30px) 12px 16px/9px 100% no-repeat local,linear-gradient(100deg,#ecdcb9,#fffaf0 9%,#f3e5c9)}
+ & .album-photo{position:relative;margin:2px 4px 0;padding:8px 8px 0;border-radius:4px;background:#fff;box-shadow:0 6px 16px #5a3a0638;transform:rotate(-1.4deg);
+  &::before{content:'';position:absolute;z-index:1;top:-9px;left:50%;width:92px;height:22px;background:#ffd98ccc;transform:translateX(-50%) rotate(1.6deg)}
+  & .scene-art{display:block;width:100%;height:auto;aspect-ratio:2.35;object-fit:cover;object-position:50% 30%}
+  & figcaption{display:grid;justify-items:center;gap:2px;padding:9px 6px 11px;
+   & h3{margin:0;font:800 19px/1.15 var(--rounded);letter-spacing:0;color:#3b2508;text-align:center;text-wrap:balance}
+   & span{font:700 14px/1.2 var(--rounded);color:#7a5a24}}
+  & .album-stamp{right:-4px;top:34%}}
+ & .album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;
+  & button{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;padding:6px 2px 8px;border:0;border-radius:16px;background:none;color:#7a5a24;text-align:center;
+   &>span{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1.12}
+   & .kt-sticker{width:min(92%,96px);height:auto;aspect-ratio:1;transition:transform .18s var(--game-ease,ease)}
+   & em{position:absolute;top:-2px;right:-2px;transform:rotate(7deg)}
+   & b{font:800 15px/1.15 var(--rounded);text-wrap:balance;overflow-wrap:anywhere}
+   & small{display:inline-flex;align-items:center;gap:3px;color:#7a5a24;font:700 13px/1.2 var(--rounded);& svg{width:13px;height:13px;stroke-width:3.4}}
+   &[data-earned]{& b{color:#3b2508}& small{color:#5f7a1d}}
+   &:not([data-earned])>span{border:2px dashed #cdb383;border-radius:18px;width:88%}
+   &[aria-pressed=true]{border:0;color:#7a5a24;background:#fffdf5;box-shadow:inset 0 0 0 2px #d9b566;& .kt-sticker{transform:scale(1.06)}}}}
+ & .album-note{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:12px;min-height:84px;padding:10px 14px 10px 10px;border-radius:20px;background:#fffdf0;box-shadow:inset 0 0 0 2px #ecdcb0;
+  & .kt-bird{width:54px;height:54px;object-fit:contain}
+  & p{margin:0;font:600 15px/1.35 var(--font);color:#4b3512;& b{display:block;font:800 15px/1.25 var(--rounded);color:#3b2508}}}
+ & .album-chapters{justify-self:center;width:auto;min-height:44px;padding:0 22px;border-radius:99px;background:#fffdf0;color:#5a3a06;box-shadow:inset 0 0 0 2px #dcc594;font:800 16px/1 var(--rounded)}
+ &>.kt-foot{background:linear-gradient(#f3e5c9,#eddcb8);& .kt-play{flex-direction:column;gap:1px;& small{font:700 13px/1.1 var(--rounded);color:#e4ffe9}}}
+}
+@media(max-width:340px){#kelime-oyunu .sticker-album.kt-window[data-kt-surface]{&>.kt-body{padding-left:28px;padding-right:10px}& .album-grid{gap:8px 2px;& b{font-size:14px;letter-spacing:-.02em}& small{font-size:12px}}& .album-photo .album-stamp{top:12%;transform:rotate(-13deg) scale(.86)}}}
+@media(prefers-reduced-motion:reduce){#kelime-oyunu .sticker-album .album-grid .kt-sticker{transition:none}}

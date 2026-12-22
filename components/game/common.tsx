@@ -35,7 +35,8 @@ export async function getApi<T>(query='',signal?:AbortSignal):Promise<T>{const r
 export async function socialApi<T>(action:string,data:Record<string,unknown>={},signal?:AbortSignal):Promise<T>{const res=await memberFetch('/api/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data}),signal});const value=await res.json();if(!res.ok)throw new Error(errorText(value));return value as T;}
 export async function getSocial<T>(query='',signal?:AbortSignal):Promise<T>{const res=await memberFetch('/api/social'+query,{signal});const data=await res.json();if(!res.ok)throw new Error(errorText(data));return data as T;}
 export {useChime} from './useGameSound';
-export function Modal({title,onClose,children,className='',footer,scene,resultStars,resultStarGain=0}:{
+export function Modal({title,onClose,children,className='',footer,scene,resultStars,resultStarGain=0,glow}:{
+ /** Drawn behind a result window. */glow?:ReactNode;
  title:string; onClose:()=>void; children:ReactNode; className?:string; footer?:ReactNode;
  resultStarGain?:number; resultStars?:number; scene?:SceneKind;
 }){
@@ -45,11 +46,11 @@ export function Modal({title,onClose,children,className='',footer,scene,resultSt
   panelArt={scoreboard?sceneImage(scene):undefined}
   scene={scene&&!scoreboard?{background:`url("${sceneImage(scene)}")`,home:resultStars!==undefined,
    leading:resultStars!==undefined?<StarTotal total={resultStars} gain={resultStarGain}/>:undefined,
-   decoration:celebrate?<Celebration grand={className.includes('milestone-outcome')}/>:undefined}:undefined}>
+   decoration:celebrate||glow?<>{glow}{celebrate&&<Celebration grand={className.includes('milestone-outcome')}/>}</>:undefined}:undefined}>
   {children}
  </Window>;
 }
-export interface WordListData {ink?:WordInk;definition?:DefinitionState;veils?:Record<number,WordVeil>;board:Pick<Puzzle,'targets'>;strokes:Stroke[];golden?:string|null;clues?:Record<string,string>;focusedGroup?:number|null;onFocusGroup?:(group:number)=>void;activeOnly?:number|null}
+export interface WordListData {ink?:WordInk;definition?:DefinitionState;veils?:Record<number,WordVeil>;board:Pick<Puzzle,'targets'>;strokes:Stroke[];golden?:string|null;clues?:Record<string,string>;focusedGroup?:number|null;onFocusGroup?:(group:number)=>void;activeOnly?:number|null;/** The word the first chapter draws together with the player. */guidedGroup?:number}
 /** A read-only view. Opening it never pauses, selects or changes the board. */
 export function BoardWords({words}:{words:WordListData}){
  const [open,setOpen]=useState(false),opener=useRef<HTMLButtonElement>(null),focusFrame=useRef(0);
@@ -98,13 +99,13 @@ export function MobileTargets({words,unavailable=false,passive=false}:{words:Wor
 /** Equal letter cells keep hidden and revealed labels in exactly the same footprint. */
 function targetLetters(text:string,veil:WordVeil='open',stable=false,concealed=false){return <span className="target-letters">{[...veiledText(text,veil)].map((char,index)=><span data-target-letter key={index} style={stable?{width:targetAdvance([...text][index]??char,concealed&&index>0)+'em',padding:0}:undefined} className={char==='✱'?'masked-letter':/\s/.test(char)?'target-space':undefined}>{char==='✱'?<><span className="mask-text">✱</span><svg aria-hidden="true" viewBox="0 0 12 16"><path d="M6 2v12M1 5l10 6M1 11l10-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg></>:char}</span>)}</span>;}
 
-export function WordList({ink,board,strokes,golden,clues,veils,focusedGroup,onFocusGroup,rack=false,authored=false,unavailable=false}:WordListData&{rack?:boolean;authored?:boolean;unavailable?:boolean}){
+export function WordList({ink,board,strokes,golden,clues,veils,focusedGroup,onFocusGroup,guidedGroup,rack=false,authored=false,unavailable=false}:WordListData&{rack?:boolean;authored?:boolean;unavailable?:boolean}){
  const groups=[...new Set(board.targets.map(t=>t.group))],[seen,setSeen]=useState(()=>new Set(groups.filter(group=>board.targets.filter(t=>t.group===group).every(t=>strokes.some(s=>s.id===t.id)))));
  const rows=rack&&authored?rowsForTargets(board.targets,veils):[];
  const entries=groups.map(group=>{
   const parts=board.targets.filter(t=>t.group===group),target=parts[0]!,done=parts.every(t=>strokes.some(s=>s.id===t.id));
   const split=parts.length>1,clue=clues?.[target.text],copy=wordCardCopy(target,done,clues,veils?.[group]);
-  return <div className={'word-tag'+(done?' found'+(!seen.has(group)?' word-confirmed':''):'')+(clue?' clue-tag':'')+(veils?.[group]&&veils[group]!=='open'?' veiled-target':'')+(parts.some(t=>t.id===golden)?' golden':'')+(onFocusGroup&&!done?' focusable-target':'')+(onFocusGroup&&!done&&focusedGroup===group?' is-focus-target':'')}
+  return <div className={'word-tag'+(done?' found'+(!seen.has(group)?' word-confirmed':''):'')+(clue?' clue-tag':'')+(veils?.[group]&&veils[group]!=='open'?' veiled-target':'')+(parts.some(t=>t.id===golden)?' golden':'')+(onFocusGroup&&!done?' focusable-target':'')+(onFocusGroup&&!done&&focusedGroup===group?' is-focus-target':'')+(guidedGroup===group&&!done?' is-guided':'')}
    key={group} data-word-group={group} onAnimationEnd={()=>{if(done&&!seen.has(group))setSeen(old=>new Set(old).add(group));}} role="listitem" aria-label={(copy.spoken??copy.text)+(copy.detail&&!copy.spoken?' · '+copy.detail:'')+(done?' bulundu':' aranıyor')}
    style={{'--word-chars':target.label.length,'--word-rows':target.label.length>12?2:1,...(done?{background:`color-mix(in srgb, ${ink?.color(target.id)??strokeColor(target.id)} 35%, transparent)`}:{})} as CSSProperties}>
    <span className="word-state" aria-hidden="true">{done?<Check size={15}/>:<i/>}</span>

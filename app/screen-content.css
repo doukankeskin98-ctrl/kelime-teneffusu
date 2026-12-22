@@ -63,7 +63,6 @@
 .section-heading,.mechanic-guide .kt-body,.room-entry-sheet .kt-body {overflow-wrap:break-word}
 .bonus-controls,.riddle-chapter-list button {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .riddle-chapter-list button {min-height:44px;text-align:left}
-.first-play-guide [role=status] b {display:block}
 #kelime-oyunu .riddle-shelf>header h2 {flex:1;min-width:0;margin:0;font-size:20px}
 #kelime-oyunu .riddle-shelf>header>span {font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--control-ui)}
 #kelime-oyunu .riddle-shelf>p {margin:0;font-size:15px;line-height:1.5}

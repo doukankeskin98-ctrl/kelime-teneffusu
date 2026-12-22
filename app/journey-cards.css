@@ -1,4 +1,4 @@
-.journey-albums .section-title,.discovery-album-card small {
+.journey-albums .section-title {
   display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
 .journey-map-world>.scene-art,.chapter-world-cover>.scene-art,.story-card-art>.scene-art,.collection-scene>.scene-art {
@@ -19,17 +19,15 @@
 .chapter-picker-grid>button {display:grid;grid-template-columns:1fr;align-content:start;gap:5px;min-height:48px;padding:6px;text-align:center;min-width:0;background:var(--control-soft)}
 .chapter-picker-grid button>span {justify-content:center;min-height:34px;border-radius:12px}
 .chapter-picker-grid button em {font-style:normal;font-weight:700}
-.chapter-picker-grid small span,.discovery-album-card small span {display:inline-flex;align-items:center}
-.discovery-album-card,.story-card,.published-chapter-card {overflow:hidden;padding:0;text-align:left}
+.chapter-picker-grid small span {display:inline-flex;align-items:center}
+.story-card,.published-chapter-card {overflow:hidden;padding:0;text-align:left}
 .collection-scene {aspect-ratio:2/1;background:var(--control-soft)}
 .collection-mosaic {position:absolute;inset:0;display:grid;grid-template:1fr 1fr / repeat(3,1fr)}
 .collection-mosaic span {display:grid;place-items:center}
 .collection-mosaic .covered {background:#eeebf5eb;color:var(--control-ink)}
 .collection-mosaic .revealed i,.collection-ribbon,.story-card-number,.story-card-stars {background:white;padding:4px 8px;border-radius:8px;color:var(--control-ink)}
 .assembled .collection-mosaic {display:none}
-.discovery-album-card>div+div,.published-chapter-card>div {display:grid;gap:8px;padding:12px}
-.collection-piece-list li {display:flex;align-items:center;gap:8px;padding:6px 0}
-.collection-piece-list small {display:block}
+.published-chapter-card>div {display:grid;gap:8px;padding:12px}
 .story-card-art {aspect-ratio:1.45}
 .story-card-copy>svg {position:absolute;right:10px;top:50%}
 .published-chapter-card>.theme-art,.published-chapter-card>.world-art {display:block;width:100%;height:90px}

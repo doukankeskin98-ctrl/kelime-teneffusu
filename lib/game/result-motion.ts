@@ -21,6 +21,9 @@ export function playResultSequence(root:HTMLElement,traceBoard=false){
  });
  const portrait=root.querySelector<HTMLElement>('.result-world-art');
  if(portrait)sequence.push([portrait,{transform:['scale(.88)','scale(1)'],opacity:[.45,1]},{at:.18,duration:.38,ease:[.16,1,.3,1]}]);
+ // A new album sticker spins in over the ring, then its copy travels down to its own slot.
+ const sticker=root.querySelector<HTMLElement>('.result-sticker'),slot=root.querySelector<HTMLElement>('.result-slot.is-new'),copy=slot?.firstElementChild;
+ if(sticker)sequence.push([sticker,{transform:['perspective(700px) scale(.2) rotateY(-200deg)','perspective(700px) scale(1.12) rotateY(12deg)','perspective(700px) scale(1) rotateY(0deg)'],opacity:[0,1,1]},{at:landing+.16,duration:.62,ease:[.16,1,.3,1]}]);
  if(piece)sequence.push([piece,{opacity:[0,1]},{at:landing||.5,duration:.08}]);
  const stamp=root.querySelector<HTMLElement>('.result-world-count');
  if(stamp)sequence.push([stamp,{transform:['translateX(-50%) translateY(8px) scale(.85)','translateX(-50%) translateY(0) scale(1)'],opacity:[0,1]},{at:.52,duration:.26,ease:[.16,1,.3,1]}]);
@@ -29,7 +32,14 @@ export function playResultSequence(root:HTMLElement,traceBoard=false){
  if(!sequence.length)return ()=>{};
  const playback=animate(sequence);
  // CSS is the final state: cancellation immediately restores it, even mid-flight.
- let trace:SVGSVGElement|undefined,frame=0;
+ let trace:SVGSVGElement|undefined,frame=0,drop=0;const drops:Animation[]=[];
+ if(sticker&&slot&&copy&&dialog)drop=requestAnimationFrame(()=>{
+  const from=sticker.getBoundingClientRect(),to=copy.getBoundingClientRect();
+  if(!dialog.open||!to.width||reduced()||!gameIsActive())return;
+  const dx=from.x+from.width/2-to.x-to.width/2,dy=from.y+from.height/2-to.y-to.height/2,delay=(landing+.86)*1000;
+  drops.push(copy.animate([{transform:`translate(${dx}px,${dy}px) scale(${from.width/to.width})`,opacity:0},{opacity:1,offset:.2},{transform:'none',opacity:1}],{delay,duration:520,easing:'cubic-bezier(.5,0,.2,1)',fill:'backwards'}),
+   slot.animate([{transform:'none'},{transform:'scale(1.2)'},{transform:'none'}],{delay:delay+480,duration:280,easing:'ease-out'}));
+ });
  if(landing&&piece&&dialog)frame=requestAnimationFrame(()=>{
   const line=document.querySelector<SVGLineElement>('.chapter-play.is-celebrating [data-last-stroke] .found-stroke');
   const ink=line?.getScreenCTM(),ring=piece.ownerSVGElement,sector=piece.getScreenCTM();
@@ -49,7 +59,7 @@ export function playResultSequence(root:HTMLElement,traceBoard=false){
   ],{duration:landing*1000,easing:'cubic-bezier(.3,.12,.34,1)',fill:'both'});
   flight.onfinish=()=>layer.remove();
  });
- const cancel=()=>{if(frame)cancelAnimationFrame(frame);trace?.remove();playback.cancel();};
+ const cancel=()=>{if(frame)cancelAnimationFrame(frame);if(drop)cancelAnimationFrame(drop);for(const run of drops)run.cancel();trace?.remove();playback.cancel();};
  const settle=(event:Event)=>{if(!(event.target as Element).closest('button,summary,a'))cancel();};
  dialog?.addEventListener('pointerdown',settle);
  const stopActivity=observeGameActivity(document,window,gameIsActive,active=>{if(!active)cancel();});

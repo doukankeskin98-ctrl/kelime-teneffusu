@@ -81,15 +81,19 @@ export function snapLine(a:Cell,b:Cell,size:number):Cell[] {
   for(let i=0;i<=Math.max(Math.abs(y),Math.abs(x));i++){const r=a[0]+dy*i,c=a[1]+dx*i;if(r<0||c<0||r>=size||c>=size)break;cells.push([r,c]);}
   return cells;
 }
+/** Runs for every saved word whenever a save is read back, so it builds nothing but the two spellings. */
 export function match(puzzle: Pick<Puzzle,'grid'|'size'|'targets'>, a:unknown,b:unknown):Target|null {
-  const cells=exactLine(a,b,puzzle.size);if(!cells)return null;
-  if(cells.some(([r,c])=>!puzzle.grid[r]?.[c]))return null;
-  const text=cells.map(([r,c])=>puzzle.grid[r]![c]).join('');
-  const reversed=[...text].reverse().join('');
+  if(!isCell(a,puzzle.size)||!isCell(b,puzzle.size))return null;
+  const dy=b[0]-a[0],dx=b[1]-a[1],down=Math.sign(dy),right=Math.sign(dx),last=Math.max(Math.abs(dy),Math.abs(dx));
+  if(!last||(dx!==0&&dy!==0&&Math.abs(dx)!==Math.abs(dy)))return null;
+  let text='',reversed='';
+  for(let i=0;i<=last;i++){const letter=puzzle.grid[a[0]+down*i]?.[a[1]+right*i];if(!letter)return null;text+=letter;reversed=letter+reversed;}
   return puzzle.targets.find(t=>t.text===text||t.text===reversed)??null;
 }
+/** Building an Intl formatter costs several frames' worth of work on a phone; one serves the whole session. */
+let istanbulFormat:Intl.DateTimeFormat|undefined;
 export function istanbulDay(now=Date.now()):string {
-  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now));
+  const parts=(istanbulFormat??=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'})).formatToParts(new Date(now));
   const get=(type:string)=>parts.find(p=>p.type===type)?.value??'';
   return `${get('year')}-${get('month')}-${get('day')}`;
 }

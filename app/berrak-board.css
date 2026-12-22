@@ -96,9 +96,7 @@
 & .selection-bubble{padding:3px 16px}
 & .selection-bubble{box-shadow:0 2px 0 var(--berrak-ui-dark)}
 & .play-feedback-rail{z-index:1}
-& .first-play-guide, & .first-play-guide>[role=status], & .play-notice>span:not(:empty):not(.sr-only){background:#352854;color:white}
-& .first-play-guide .text-button{min-width:44px;color:#fff;background:var(--berrak-ui-dark);border-radius:999px}
-& .first-play-guide :is(b,span){color:white}
+& .play-notice>span:not(:empty):not(.sr-only){background:#352854;color:white}
 }
 @media(min-height:760px) and (orientation:portrait) and (max-width:1100px){
   .scenic-play {
@@ -113,24 +111,7 @@
   .scenic-play {
   & .selection-bubble{font-size:18px;line-height:22px}
   & .target-topic{min-height:28px}
-  & .solo-control-dock.has-first-play-guide .play-controls{width:auto}
   }
-}
-@media(max-width:759px) and (orientation:portrait){
-  .scenic-play {
-  & .solo-control-dock.has-first-play-guide{
-    display:grid;grid-template-columns:var(--tool-size) minmax(0,1fr) auto;column-gap:14px;align-items:center;
-  }
-  & .has-first-play-guide>.play-controls{grid-area:1 / 1;justify-self:center;width:auto}
-  & .has-first-play-guide>.first-play-guide{display:contents}
-  & .has-first-play-guide>.first-play-guide>[role=status]{
-    grid-area:1 / 2;display:block;margin:0;min-height:0;padding:4px 7px;border-radius:8px;line-height:1.25;
-  }
-  & .has-first-play-guide>.first-play-guide>.text-button{grid-area:1 / 3}
-  }
-  html[data-left-handed=true] .scenic-play .solo-control-dock.has-first-play-guide{grid-template-columns:auto minmax(0,1fr) var(--tool-size)}
-  html[data-left-handed=true] .scenic-play .has-first-play-guide>.play-controls{grid-column:3}
-  html[data-left-handed=true] .scenic-play .has-first-play-guide>.first-play-guide>.text-button{grid-column:1}
 }
 @media(max-width:759px) and (max-height:740px) and (orientation:portrait){
   .scenic-play {
@@ -338,3 +319,28 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
 @media (orientation:portrait) and (max-width:340px){
  .game-app .scenic-play.quiet-play[data-journey-frame]:has([data-authored-rack][data-target-count="12"]){--column-w:calc(100vw - 10px)}
 }
+/* The swallow and its speech bubble stand where the tool buttons are; the dock keeps its height. */
+.scenic-play .solo-control-dock:has(.first-play-guide){
+ position:relative;
+ & .play-controls{visibility:hidden}
+ &:has(.is-farewell) .play-controls{visibility:visible;animation:guide-dock-return .28s 2.3s ease-out both}
+}
+.first-play-guide{
+ position:absolute;z-index:3;inset:0 50% auto auto;top:50%;display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:0 6px;width:min(100%,430px);transform:translate(50%,-50%);
+ & .guide-bird{width:112px;height:112px;margin:-14px -16px -12px -8px;object-fit:contain;transform-origin:50% 90%;animation:guide-bird-in .42s cubic-bezier(.2,1.5,.4,1) both}
+ & .guide-bubble{position:relative;padding:11px 14px;border-radius:18px;background:#fffdf5;color:#2f2349;box-shadow:0 4px #d8c49a,0 9px 18px #1a0e4b4d;font:700 17px/1.28 ui-rounded,'SF Pro Rounded',var(--sans);animation:guide-bubble-in .3s .12s ease-out both;
+  &::before{content:'';position:absolute;left:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:4px;background:inherit;transform:rotate(45deg)}
+  & span{position:relative;display:block;text-wrap:balance}& b{color:#5130c4;font-weight:800}}
+ &.is-farewell{grid-template-columns:88px auto;justify-content:center;pointer-events:none;animation:guide-farewell .3s 2.1s ease-in forwards}
+}
+#kelime-oyunu .first-play-guide .text-button{min-width:52px;min-height:44px;margin-left:4px;padding:0 10px;border-radius:99px;background:#352854;color:#fff;font:700 15px/1 ui-rounded,'SF Pro Rounded',var(--sans)}
+.word-tag.is-guided [data-word-label]{border-radius:8px;background:#e4dcfb;box-shadow:0 0 0 5px #e4dcfb;color:#4a29b8}
+@media(max-height:790px){.first-play-guide .guide-bird{width:82px;height:82px;margin:-8px -2px -8px -2px}}
+@media(max-height:460px){.first-play-guide .guide-bird{width:70px;height:70px;margin:-6px 6px -6px 4px}}
+@media(max-width:350px){.first-play-guide{grid-template-columns:62px minmax(0,1fr) auto;& .guide-bird{width:64px;height:64px;margin:-6px -4px -6px -2px}& .guide-bubble{padding:6px 11px;font-size:15px;line-height:1.22}&.is-farewell{grid-template-columns:62px auto}}}
+@keyframes guide-bird-in{from{opacity:0;transform:translateY(18px) scale(.8)}}
+@keyframes guide-bubble-in{from{opacity:0;transform:translateX(-10px) scale(.94)}}
+@keyframes guide-farewell{to{opacity:0;visibility:hidden;transform:translate(50%,-40%)}}
+@keyframes guide-dock-return{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.first-play-guide :is(.guide-bird,.guide-bubble){animation:none}.first-play-guide.is-farewell{animation-duration:1ms}.scenic-play .solo-control-dock:has(.is-farewell) .play-controls{animation-duration:1ms}}
+html[data-reduce-motion=true] .first-play-guide :is(.guide-bird,.guide-bubble){animation:none}

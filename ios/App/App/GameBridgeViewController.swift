@@ -10,7 +10,7 @@ private final class LaunchCover: UIView, WKScriptMessageHandler {
         self.restoreStatusBar = restoreStatusBar
         super.init(frame: webView.bounds)
         autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        backgroundColor = UIColor(red: 35/255, green: 29/255, blue: 64/255, alpha: 1)
+        backgroundColor = UIColor(red: 61/255, green: 34/255, blue: 150/255, alpha: 1)
         isAccessibilityElement = false
         isUserInteractionEnabled = false
         let mark = UIImageView(image: UIImage(named: "Splash"))
@@ -19,9 +19,9 @@ private final class LaunchCover: UIView, WKScriptMessageHandler {
         addSubview(mark)
         NSLayoutConstraint.activate([
             mark.centerXAnchor.constraint(equalTo: centerXAnchor),
-            mark.centerYAnchor.constraint(equalTo: centerYAnchor),
-            mark.widthAnchor.constraint(equalToConstant: 64),
-            mark.heightAnchor.constraint(equalToConstant: 64)
+            mark.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -100),
+            mark.widthAnchor.constraint(equalToConstant: 220),
+            mark.heightAnchor.constraint(equalToConstant: 220)
         ])
         webView.addSubview(self)
         let messages = webView.configuration.userContentController

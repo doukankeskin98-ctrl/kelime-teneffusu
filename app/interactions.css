@@ -30,12 +30,12 @@ html[data-reduce-motion=true] .board-entering{animation:board-fade-in 140ms ease
 .draw-guide{position:absolute;inset:0;z-index:5;pointer-events:none;--guide-loop:2600ms}
 .draw-guide[hidden],.letter-board[data-selecting=true] .draw-guide{display:none}
 .draw-guide-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.draw-guide-path line{stroke:#e9b83d;stroke-opacity:.58;stroke-dasharray:1;animation:guide-line var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
-.draw-guide-path circle{fill:none;stroke:#825c17;stroke-width:.05;opacity:.8}
+.draw-guide-path line{stroke:#7a55ff;stroke-opacity:.32;stroke-width:.74;stroke-dasharray:1;animation:guide-line var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
+.draw-guide-path circle{fill:none;stroke:#5b2ee0;stroke-width:.05;opacity:.8}
 .draw-guide-traveller{position:absolute;left:var(--guide-x);top:var(--guide-y);width:0;height:0;pointer-events:none;animation:guide-travel var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
 .draw-guide-hand{position:absolute;left:0;top:0;width:42px;height:48px;overflow:visible;transform-origin:9px 8px;transform:translate(-9px,-8px) rotate(var(--guide-turn-start,0deg));filter:drop-shadow(0 2px 2px #092c4640);animation:guide-touch var(--guide-loop) infinite ease-in-out,guide-turn var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
-.draw-guide-hand path{fill:#fff9e7;stroke:#224c4b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.draw-guide-touch{fill:#fff2bb;stroke:#ac7c21;stroke-width:1;opacity:.5}
+.draw-guide-hand path{fill:#ffd9b8;stroke:#7a3f1f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.draw-guide-touch{fill:#e4dcfb;stroke:#5b2ee0;stroke-width:1;opacity:.5}
 @media(prefers-reduced-motion:reduce){.draw-guide *{animation:none;transition:none}.draw-guide-path line{stroke-dashoffset:0;stroke-dasharray:.12 .12;opacity:1}}
 html[data-reduce-motion=true] .draw-guide *{animation:none;transition:none}
 html[data-reduce-motion=true] .draw-guide-path line{stroke-dashoffset:0;stroke-dasharray:.12 .12;opacity:1}

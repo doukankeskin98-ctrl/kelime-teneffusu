@@ -5,7 +5,9 @@ import {fingerWordPlace,inkGloss} from '../lib/game/finger-word.ts';
 import {AIR_PATHS,MAX_AIR_PIECES,airPieces,airPose,worldAir} from '../lib/game/world-air.ts';
 import {EXPEDITIONS,expeditionTheme} from '../lib/game/discovery.ts';
 import {sceneFocus,sceneForRoute} from '../lib/game/scene.ts';
-import {STICKER_CUTS,stickerImage} from '../lib/game/stickers.ts';
+import {stickerImage,stickerSlug} from '../lib/game/stickers.ts';
+import {NOTED_WORLDS,stickerNote} from '../lib/game/sticker-notes.ts';
+import {earnedMask,firstSeen,freshPieces,parseSeen} from '../lib/game/album-seen.ts';
 import type {Cell} from '../lib/game/engine.ts';
 
 describe('bubble over the drawing finger',()=>{
@@ -54,8 +56,25 @@ describe('air of each world',()=>{
  });
 });
 describe('album stickers',()=>{
- it('every painted sticker is on disk and an unpainted one falls back, never to a missing file',()=>{
-  let painted=0;for(const world of EXPEDITIONS)for(let i=0;i<6;i++){const file=stickerImage(world.id,i);if(file){painted++;assert(existsSync('public'+file),file);}}
-  assert(painted>=6);assert.equal(stickerImage('uzay',9),null);assert.equal(STICKER_CUTS.length,6);
+ it('every one of the pieces has its own painted sticker on disk, and one name is one picture',()=>{
+  const names=new Map<string,string>();
+  for(const world of EXPEDITIONS)world.pieces.forEach((piece,i)=>{
+   const file=stickerImage(world.id,i)!;assert(existsSync('public'+file),`${world.id}: ${piece} → ${file}`);
+   const slug=stickerSlug(piece);assert.match(slug,/^[a-z0-9]+(-[a-z0-9]+)*$/,piece);assert.equal(names.get(slug)??piece,piece);names.set(slug,piece);
+  });
+  assert.equal(stickerSlug('Işıklı İğne Şöleni'),'isikli-igne-soleni');assert.equal(stickerImage('uzay',9),null);assert.equal(stickerImage('yok',0),null);
+ });
+ it('real places carry one short note per sticker; the training road simply has none',()=>{
+  const real=EXPEDITIONS.slice(52).map(w=>w.id);assert.deepEqual([...NOTED_WORLDS].sort(),[...real].sort());
+  for(const id of real)for(let i=0;i<6;i++){const note=stickerNote(id,i)!;assert(note.length>=20&&note.length<=92,`${id} ${i}: ${note.length}`);assert.match(note,/[.]$/);assert.doesNotMatch(note,/['"]/);}
+  assert.equal(stickerNote('uzay',0),null);assert.equal(stickerNote(real[0]!,6),null);
+ });
+ it('marks only stickers earned since the album was last opened, and never a wall of old ones',()=>{
+  const earned=[true,true,false,true,false,false];assert.equal(earnedMask(earned),11);
+  const start=firstSeen([{id:'a',earned},{id:'b',earned:[false,false,false,false,false,false]}]);assert.deepEqual(start,{a:11});
+  assert.deepEqual(freshPieces(start,'a',[true,true,true,true,false,false]),[false,false,true,false,false,false]);
+  assert.deepEqual(freshPieces(start,'b',[true,false,false,false,false,false]),[true,false,false,false,false,false]);
+  assert.deepEqual(freshPieces(null,'a',earned),earned.map(()=>false));
+  for(const bad of ['','{','[]','3','null'])assert.equal(parseSeen(bad),null);assert.deepEqual(parseSeen('{"a":3,"b":-1,"c":99,"d":"x"}'),{a:3});
  });
 });

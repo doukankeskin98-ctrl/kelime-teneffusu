@@ -34,6 +34,8 @@ const LEGACY_EXPEDITIONS:readonly Expedition[]=[
  ...TRAVEL_ROUTES.map((r):Expedition=>({id:r.id,themeId:r.themeId,title:r.title,subtitle:'Dünya turu',place:String(r.number),pieces:r.pieces,accent:r.accent,chapterIds:r.chapters.slice(0,-1).map(c=>c.id),bonusId:r.chapters.at(-1)!.id,gate:TRAVEL_GATE,pieceSteps:TRAVEL_PIECE_STEPS,album:{themeId:r.id,title:r.title+' Albümü',description:'Dünya turu',stamp:'DÜNYA TURU'}})),
 ];
 export const EXPEDITIONS:readonly Expedition[]=LEGACY_EXPEDITIONS.map(world=>{const route=ORIGINAL_ROUTES.find(r=>r.legacyThemeId===world.id);return route?{...world,title:route.title,subtitle:'Altı bölüm, altı yeni konu.',themeId:route.themeId,chapterIds:route.chapters.slice(0,5).map(c=>c.id),bonusId:route.chapters[5]!.id,album:{themeId:world.id,title:route.title+' Albümü',description:'Altı bölümden hatıralar.',stamp:'YOLCULUK HATIRASI'}}:world;});
+const EXPEDITION_BY_ID=new Map(EXPEDITIONS.map(e=>[e.id,e]));
+export const expeditionById=(id:string)=>EXPEDITION_BY_ID.get(id);
 export const expeditionTheme=(world:Expedition)=>world.themeId??world.id;
 export const expeditionBonusId=(world:Expedition)=>world.bonusId??JOURNEY_BONUSES.find(j=>j.themeId===world.id)!.id;
 const WORLD_BY_CHAPTER=new Map(EXPEDITIONS.flatMap(w=>[...w.chapterIds,expeditionBonusId(w)].map(id=>[id,w] as const)));
@@ -61,7 +63,7 @@ export function discoveryState(progress:Pick<Progress,'saves'>):ExpeditionState[
   finished.push(bonusDone);
   const completed=finished.filter(Boolean).length,steps=expedition.pieceSteps,earned=steps?steps.map(step=>completed>=step):[...finished];
   const next=unlocked?(chapters.find((_,i)=>!finished[i])??(bonusUnlocked&&!bonusDone?bonus:null)):null;
-  states.push({expedition,chapters,bonus,done,finished,completed,total:finished.length,pieces:earned.filter(Boolean).length,earned,unlocked,bonusUnlocked,complete:finished.every(Boolean),remaining:previous?Math.max(0,worldGate(previous.expedition)-previous.done):0,previousTitle:previous?.expedition.title??null,next,nextPiece:next?expedition.pieces[steps?earned.indexOf(false):[...chapters,bonus].findIndex(j=>j.id===next.id)]!:null,album:{...(expedition.album??ALBUMS.find(a=>a.themeId===expedition.id)!),title:worldAlbumTitle(expedition.title),description:steps?`${finished.length} bölümden altı parça.`:'Altı bölümden altı parça.'}});
+  states.push({expedition,chapters,bonus,done,finished,completed,total:finished.length,pieces:earned.filter(Boolean).length,earned,unlocked,bonusUnlocked,complete:finished.every(Boolean),remaining:previous?Math.max(0,worldGate(previous.expedition)-previous.done):0,previousTitle:previous?.expedition.title??null,next,nextPiece:next?expedition.pieces[steps?earned.indexOf(false):[...chapters,bonus].findIndex(j=>j.id===next.id)]!:null,album:{...(expedition.album??ALBUMS.find(a=>a.themeId===expedition.id)!),title:worldAlbumTitle(expedition.title),description:steps?`${finished.length} bölümden altı çıkartma.`:'Altı bölümden altı çıkartma.'}});
  }
  return states;
 }
@@ -76,10 +78,10 @@ export function discoveryRewards(before:Pick<Progress,'saves'>,after:Pick<Progre
  const previous=discoveryState(before),current=discoveryState(after),rewards:DiscoveryReward[]=[];
  for(let i=0;i<current.length;i++){
   const old=previous[i]!,now=current[i]!;
-  now.earned.forEach((earned,k)=>{if(earned&&!old.earned[k])rewards.push({id:`piece:${now.expedition.id}:${k}`,kind:'piece',title:now.expedition.pieces[k]!,description:`${now.album.title} · ${now.pieces}/6 parça`,themeId:expeditionTheme(now.expedition)});});
+  now.earned.forEach((earned,k)=>{if(earned&&!old.earned[k])rewards.push({id:`piece:${now.expedition.id}:${k}`,kind:'piece',title:now.expedition.pieces[k]!,description:`${now.album.title} · ${now.pieces}/6 çıkartma`,themeId:expeditionTheme(now.expedition)});});
   if(now.unlocked&&!old.unlocked)rewards.push({id:'world:'+now.expedition.id,kind:'world',title:now.expedition.title,description:'Keşif haritanda yeni bir durak açıldı.',themeId:expeditionTheme(now.expedition)});
   if(now.bonusUnlocked&&!old.bonusUnlocked)rewards.push({id:'bonus:'+now.bonus.id,kind:'bonus',title:now.bonus.title,description:now.expedition.pieceSteps?`${now.chapters.length} bölümü tamamladın. Kutlama bölümü açıldı.`:'Beş durağı tamamladın. Bonus bölüm açıldı.',themeId:expeditionTheme(now.expedition)});
-  if(now.complete&&!old.complete)rewards.push({id:'album:'+now.expedition.id,kind:'album',title:now.album.title,description:'Altı parçalık sahnen tamamlandı. Hatıran hep senin.',themeId:expeditionTheme(now.expedition)});
+  if(now.complete&&!old.complete)rewards.push({id:'album:'+now.expedition.id,kind:'album',title:now.album.title,description:'Altı çıkartmalık sahnen tamamlandı. Hatıran hep senin.',themeId:expeditionTheme(now.expedition)});
  }
  return rewards;
 }

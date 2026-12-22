@@ -19,11 +19,21 @@ export function readStoredProgress(storage:Pick<ProgressStorage,'getItem'>,owner
  const legacy=old?readProgress(old):emptyProgress();
  return compact?mergeProgress(legacy,readProgress(compact)):legacy;
 }
-function verified(raw:string,expected:Progress){if(!sameProgress(readProgress(raw),normalizeProgress(expected)))throw new ProgressFormatError('Kayıt dönüşümü doğrulanamadı.');}
+let proven:{raw:string;progress:Progress}|undefined;
+/** Every text is decoded and compared once before it is stored. The second copy usually carries the very
+ * same text for the very same progress; comparing the two values then proves it without decoding again. */
+export function verifyProgressText(raw:string,expected:Progress):Progress{
+ if(proven?.raw===raw&&sameProgress(proven.progress,expected))return proven.progress;
+ const decoded=readProgress(raw);
+ if(!sameProgress(decoded,expected)&&!sameProgress(decoded,normalizeProgress(expected)))throw new ProgressFormatError('Kayıt dönüşümü doğrulanamadı.');
+ proven={raw,progress:decoded};return decoded;
+}
+/** The text was proven before writing; reading back the identical text proves the write. */
+function confirmStored(storage:ProgressStorage,key:string,raw:string){if(storage.getItem(key)!==raw)throw new ProgressFormatError('Kayıt dönüşümü doğrulanamadı.');}
 export function shadowProgress(storage:ProgressStorage,owner:string,progress:Progress){
- const key=progressStorageKeys(owner).shadow,raw=encodeProgress(progress);verified(raw,progress);
+ const key=progressStorageKeys(owner).shadow,raw=encodeProgress(progress);verifyProgressText(raw,progress);
  if(storage.getItem(key)===raw)return raw;
- storage.setItem(key,raw);verified(storage.getItem(key)??'',progress);return raw;
+ storage.setItem(key,raw);confirmStored(storage,key,raw);return raw;
 }
 export function writeStoredProgress(storage:ProgressStorage,owner:string,progress:Progress,activate=COMPACT_PROGRESS_WRITES){
  try{writeLocalProgress(storage,owner,progress,activate);}finally{backupWriter?.(owner,progress);}
@@ -38,10 +48,10 @@ function writeLocalProgress(storage:ProgressStorage,owner:string,progress:Progre
  // Never overwrite an unreadable original, even after a failed app boot.
  validateStored(storage,keys.legacy,legacy);validateStored(storage,keys.compact,compact);
  if(!activate&&!compact){const raw=encodeProgress(progress,2);storage.setItem(keys.legacy,raw);validated.get(storage)?.set(keys.legacy,raw);return;}
- const raw=encodeProgress(progress);verified(raw,progress);
- storage.setItem(keys.pending,raw);verified(storage.getItem(keys.pending)??'',progress);
+ const raw=encodeProgress(progress);verifyProgressText(raw,progress);
+ storage.setItem(keys.pending,raw);confirmStored(storage,keys.pending,raw);
  if(!storage.getItem(keys.backup)&&legacy){storage.setItem(keys.backup,legacy);if(storage.getItem(keys.backup)!==legacy)throw new ProgressFormatError('Kayıt yedeği doğrulanamadı.');}
  // Atomic authoritative replacement is last; v2 and its exact backup stay intact.
- try{storage.setItem(keys.compact,raw);verified(storage.getItem(keys.compact)??'',progress);}catch(error){if(compact)storage.setItem(keys.compact,compact);else storage.removeItem?.(keys.compact);throw error;}
+ try{storage.setItem(keys.compact,raw);confirmStored(storage,keys.compact,raw);}catch(error){if(compact)storage.setItem(keys.compact,compact);else storage.removeItem?.(keys.compact);throw error;}
  validated.get(storage)?.set(keys.compact,raw);storage.removeItem?.(keys.pending);
 }
