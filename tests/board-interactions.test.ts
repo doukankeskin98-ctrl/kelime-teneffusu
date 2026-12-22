@@ -2,6 +2,7 @@ import * as colors from '../lib/game/stroke-color.ts';
 import * as projection from '../lib/game/board-projection.ts';
 import * as viewport from '../lib/game/viewport.ts';
 import * as legacyUI from '../lib/game/legacy-ui.ts';
+import * as fingerWordModel from '../lib/game/finger-word.ts';
 import * as gestures from '../lib/game/input-gesture.ts';
 // Actual Board TSX with controlled hooks, pointer coordinates, global events and RAF.
 // This is not a DOM/native event ordering, screen-reader, phone or FPS test.
@@ -27,7 +28,7 @@ function harness(options:{legacy?:boolean;zoom?:boolean;pan?:boolean;paused?:boo
  const dom=new Map<string,any>(),clones=new Set<Ink>();
  const makeInk=():Ink=>{const el:Ink={attributes:new Map(),classList:{add(){},remove(){},contains(){return false;}},setAttribute(k:string,v:string){this.attributes.set(k,v);},removeAttribute(k:string){this.attributes.delete(k);},cloneNode:()=>makeInk(),remove(){clones.delete(el);},parentNode:{appendChild(node:Ink){clones.add(node);}}};return el;};
  const mount=(node:Node)=>{const r=node.props?.['ref'];if(!r)return;if(node.props['role']==='application'){r.current=element;return;}const key=node.props['data-cell']??node.props['className']??'selection-line';let el=dom.get(key);if(!el){const names=new Set<string>();el={attributes:new Map(),classList:{add:(v:string)=>names.add(v),remove:(v:string)=>names.delete(v),contains:(v:string)=>names.has(v)},setAttribute(k:string,v:string){this.attributes.set(k,v);}};if(key==='active-selection')el=makeInk();dom.set(key,el);}if(typeof r==='function')r(el);else r.current=el;};
- const letters:number[]=[],commits:{a:Cell;b:Cell}[]=[],previews:string[]=[],accepted=options.strokes??[];
+ const bubbles:string[]=[],letters:number[]=[],commits:{a:Cell;b:Cell}[]=[],previews:string[]=[],accepted=options.strokes??[];
  let cursor=0,dirty=true,mounted=true,afterUnmount=0,frameId=0,tree:unknown,resize=()=>{},width=600,height=600,left=10,top=20;
  const boardClasses=new Set<string>();
  const element=Object.assign(new EventTarget(),{classList:{add:(name:string)=>boardClasses.add(name),remove:(name:string)=>boardClasses.delete(name),contains:(name:string)=>boardClasses.has(name)},attributes:new Map<string,string>(),setAttribute(k:string,v:string){this.attributes.set(k,v);},style:{values:new Map<string,string>(),getPropertyValue(name:string){return this.values.get(name)??'';},setProperty(name:string,value:string){this.values.set(name,value);}},get clientWidth(){return width;},get clientHeight(){return height;},getBoundingClientRect:()=>({left,top,width,height}),setPointerCapture(_id:number){}});
@@ -46,6 +47,7 @@ function harness(options:{legacy?:boolean;zoom?:boolean;pan?:boolean;paused?:boo
   if(name==='react-dom')return {flushSync:(commit:()=>void)=>commit()};
   if(name==='@/lib/game/stroke-color')return colors;
   if(name==='./DrawGuide')return {DrawGuide:'DrawGuide'};
+  if(name==='@/lib/game/finger-word')return fingerWordModel;if(name==='./fingerWord')return {fingerWord:()=>({show:(word:string)=>{bubbles.push(word);},hide(){bubbles.push('');},remove(){}})};
   if(name==='@/lib/platform/runtime')return {gameIsActive:()=>true};
   if(name==='@/lib/game/input-gesture')return gestures;if(name==='@/lib/game/browser-compat')return {};if(name==='@/lib/game/viewport')return viewport;if(name==='@/lib/game/legacy-ui')return legacyUI;
   if(name==='react')return {...hooks,useLayoutEffect:hooks.useEffect};if(name==='react/jsx-runtime')return {jsx,jsxs:jsx,Fragment:'Fragment'};
@@ -56,7 +58,7 @@ function harness(options:{legacy?:boolean;zoom?:boolean;pan?:boolean;paused?:boo
  const paint=(commit=true)=>{for(let i=0;(dirty||(commit&&effects.length))&&i<25;i++){if(dirty){dirty=false;cursor=0;tree=exports['Board'](props);renders++;for(const node of nodes(tree))mount(node);}if(commit)while(effects.length)effects.shift()!();}return tree;};
  const send=(name:string,cell:Cell,extra:Record<string,unknown>={})=>{const e={pointerId:1,isPrimary:true,pointerType:'touch',button:0,clientX:left+(cell[1]+.5)*width/props.board.grid[0]!.length,clientY:top+(cell[0]+.5)*height/props.board.grid.length,preventDefault(){},...extra};boardNode().props[name](e);paint();};
  paint();
- return {strokeColor:exports['strokeColor'],get rejected(){return clones.size;},letters,commits,previews,accepted,props,paint,boardNode,send,attributes:element.attributes,get pathBuilds(){return pathBuilds;},
+ return {strokeColor:exports['strokeColor'],get rejected(){return clones.size;},bubbles,letters,commits,previews,accepted,props,paint,boardNode,send,attributes:element.attributes,get pathBuilds(){return pathBuilds;},
   native(type:string,cells:Cell[],changed=cells){const touch=(cell:Cell)=>({identifier:1,clientX:left+(cell[1]+.5)*width/props.board.grid[0]!.length,clientY:top+(cell[0]+.5)*height/props.board.grid.length});element.dispatchEvent(Object.assign(new Event(type,{cancelable:true}),{touches:cells.map(touch),changedTouches:changed.map(touch)}));paint();},
   reflow(dx=2,dy=2,dw=0){left+=dx;top+=dy;width+=dw;height+=dw;windowTarget.dispatchEvent(new Event('kt-board-layout'));paint();},
   toolbar(){(windowTarget as any).innerHeight-=44;top+=8;windowTarget.dispatchEvent(new Event('resize'));paint();},
@@ -70,7 +72,7 @@ function harness(options:{legacy?:boolean;zoom?:boolean;pan?:boolean;paused?:boo
   blur(){boardNode().props['onBlur']();paint();},
   key(key:string){boardNode().props['onKeyDown']({key,preventDefault(){}});paint();},
   tap(cell:Cell,extra:Record<string,unknown>={}){send('onPointerDown',cell,extra);send('onPointerUp',cell,extra);},
-  selected(){return [...dom].filter(([key,el])=>/^\d+,\d+$/.test(key)&&el.classList.contains('letter-selected')).map(([key])=>key);},get renders(){return renders;},ink(){return dom.get('selection-line')?.attributes;},outline(){return dom.get('active-stroke-outline')?.attributes;},
+  selected(){return [...dom].filter(([key,el])=>/^\d+,\d+$/.test(key)&&el.classList.contains('letter-selected')).map(([key])=>key);},get renders(){return renders;},ink(){return dom.get('active-line')?.attributes;},outline(){return dom.get('active-stroke-outline')?.attributes;},
   setProps(next:Partial<typeof props>,commit=true){Object.assign(props,next);dirty=true;paint(commit);},
   resize(changed=true){if(changed){width+=10;height+=10;(windowTarget as any).innerWidth+=10;}windowTarget.dispatchEvent(new Event('resize'));paint();},
   unmount(){mounted=false;for(const slot of slots)slot.cleanup?.();},
@@ -81,6 +83,14 @@ const cells=(a:Cell,b:Cell)=>snapLine(a,b,TUTORIAL.size).map(([r,c])=>`${r},${c}
 const a:Cell=[0,0],b:Cell=[2,2];
 function drag(h:ReturnType<typeof harness>,start=a,end=b){h.send('onPointerDown',start);h.send('onPointerMove',end);}
 
+describe('The letters under a drawing finger',()=>{
+ it('follow a touch, and are gone once the finger lifts; a mouse or keys keep the topic band only',()=>{
+  const h=harness();h.send('onPointerDown',a);h.send('onPointerMove',[1,1]);h.flush();
+  assert.equal(h.bubbles.at(-1)?.length,2);h.send('onPointerUp',[1,1]);assert.equal(h.bubbles.at(-1),'');
+  const m=harness();m.send('onPointerDown',a,{pointerType:'mouse'});m.send('onPointerMove',[1,1],{pointerType:'mouse'});m.flush();
+  assert(m.bubbles.every(word=>!word));m.focus();m.key('Enter');m.key('ArrowRight');assert(m.bubbles.every(word=>!word));
+ });
+});
 describe('Board window lifecycle cancels only unfinished input',()=>{
  for(const event of ['window blur','hidden visibility'] as const)it('drops a pending drag and stale release on '+event,()=>{
   const h=harness({strokes:[TUTORIAL.placements[0]!]});drag(h);if(event==='window blur')h.globalBlur();else h.visibility(true);h.flush();

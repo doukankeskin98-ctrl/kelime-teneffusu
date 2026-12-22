@@ -1,19 +1,20 @@
 'use client';
 import {GAME_TERMS} from '@/lib/game/glossary';
 import {LIVING_STORIES} from '@/lib/game/story-content';
-import {BookOpen,CalendarDays,Gamepad2,Gift,Swords} from 'lucide-react';
 import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
-import {rewardStatus} from '@/lib/game/reward-calendar';
+import {CALENDAR_CHESTS,rewardStatus} from '@/lib/game/reward-calendar';
+import {sceneFocus,sceneForRoute} from '@/lib/game/scene';
 import {AUTHORED_JOURNEY,isAuthoredRevision} from '@/lib/game/authored-journey';
 import {streak,type Progress} from '@/lib/game/progress';
 import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
 import {istanbulDay} from '@/lib/game/engine';
 import {worldChapter} from '@/lib/game/world-presentation';
 import {journeyGoal} from '@/lib/game/achievement-view';
-import {ringArc} from '@/lib/game/world-ring';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
+import type {CSSProperties} from 'react';
 import type {SoloConfig} from './Solo';
 import {SceneArt} from './SceneArt';
+import {Bird,ItemArt,StickerArt,WorldAir,type ItemKind} from './GameArt';
 
 export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewards,onArena,onAlbums,initialView='journey',onViewChange,lastStoryId}:{progress:Progress;onPlay:(config:SoloConfig)=>void;onExplore:()=>void;onDetails:()=>void;onDaily?:()=>void;onRewards?:()=>void;onArena:()=>void;onAlbums:()=>void;initialView?:'stories'|'journey';onViewChange?:(view:'stories'|'journey')=>void;lastStoryId?:string}){
 
@@ -28,32 +29,39 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const finished=goal?.state.finished??Array.from({length:world.chapterIds.length+1},()=>!current),completed=finished.filter(Boolean).length;
  const today=istanbulDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
  const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined,hard=tier==='zor'||tier==='final';
- const shortcuts:{label:string;name:string;icon:typeof Gift;action?:()=>void;fresh?:boolean;count?:number}[]=[
+ const theme=expeditionTheme(world),scene=story?.scene??sceneForRoute(world.id,theme),chest=CALENDAR_CHESTS.find(c=>c.at>reward.stamps);
+ const shortcuts:{label:string;name:string;item:ItemKind;action?:()=>void;badge?:string;ready?:boolean}[]=[
   DAILY_PUZZLE_ENABLED
-   ?{label:'Günlük',name:'Günlük bulmaca',icon:CalendarDays,action:onDaily,fresh:!progress.days.includes(istanbulDay()),count:run}
-   :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),icon:Gift,action:onRewards,fresh:reward.ready>0,count:reward.ready?0:reward.stamps},
-  {label:'Albüm',name:'Albümlerim',icon:BookOpen,action:onAlbums},
-  {label:'Arena',name:'Arena',icon:Swords,action:onArena},
-  {label:GAME_TERMS.games,name:'Oyunlar',icon:Gamepad2,action:onExplore},
+   ?{label:'Günlük',name:'Günlük bulmaca',item:'suitcase',action:onDaily,badge:progress.days.includes(today)?(run?`${run} gün`:undefined):'Yeni',ready:!progress.days.includes(today)}
+   :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),item:reward.ready?'suitcase-open':'suitcase',action:onRewards,badge:reward.ready?'Aç':chest&&reward.stamps?`${reward.stamps}/${chest.at}`:undefined,ready:reward.ready>0},
+  {label:'Albüm',name:'Albümlerim'+(goal?` · ${goal.state.expedition.title}: ${goal.state.pieces} / 6 parça`:''),item:'album',action:onAlbums,badge:goal?.state.pieces?`${goal.state.pieces}/6`:undefined},
+  {label:'Arena',name:'Arena',item:'trophy',action:onArena},
+  {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks',action:onExplore},
  ];
+ // What the next chapter brings: the album piece on its way and how far along it is.
+ const steps=world.pieceSteps,from=goal&&steps?steps[goal.pieceIndex-1]??0:0,to=goal&&steps?steps[goal.pieceIndex]!:6;
+ const near=goal&&!goal.earned?steps?{text:`${goal.piece} ${goal.untilPiece} bölüm uzakta`,fill:(completed-from)/(to-from)}:{text:`Bu bölümde: ${goal.piece}`,fill:goal.state.pieces/6}:null;
  return <section className="berrak-landing" aria-labelledby="journey-home-title">
-  <div className="berrak-landscape" aria-hidden="true"><SceneArt theme={expeditionTheme(world)} scene={story?.scene} worldId={world.id} eager/></div>
-  <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title" style={!story&&world.pieceSteps?{fontSize:'clamp(22px,7vw,32px)',textWrap:'balance'}:undefined}>{story?.title??world.title}</h1></div>
+  <div className="berrak-landscape" aria-hidden="true"><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/><WorldAir scene={scene}/></div>
+  <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title">{story?.title??world.title}</h1></div>
   <div className="berrak-places">
    <button type="button" className="berrak-orbit" onClick={onDetails} aria-label="Yolculuğum: bölümler ve albümler" aria-haspopup="dialog">
-    <svg viewBox="0 0 156 156" aria-hidden="true">{finished.map((filled,i)=>{const arc=ringArc(i,finished.length,47,6);return <circle key={i} cx="78" cy="78" r="71" pathLength="360" strokeDasharray={arc.strokeDasharray} transform={`rotate(${arc.angle} 78 78)`} className={filled?'earned':''}/>;})}</svg>
-    <b style={finished.length>9?{scale:'.78'}:undefined}>{completed}/{finished.length}</b><small>Bölüm</small>
+    <span className="ring-scene" style={{'--focus':sceneFocus(scene)+'%'} as CSSProperties}><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/></span>
+    <svg viewBox="0 0 202 202" aria-hidden="true"><defs><linearGradient id="ring-gold" x1="0" y1="0" x2="1" y2="1"><stop className="gold-1"/><stop className="gold-2" offset="1"/></linearGradient></defs><circle cx="101" cy="101" r="88"/>{completed>0&&<circle className="earned" cx="101" cy="101" r="88" pathLength="360" strokeDasharray={`${completed===finished.length?360:Math.max(1,360*completed/finished.length-6)} 360`} transform="rotate(-87 101 101)" stroke="url(#ring-gold)"/>}</svg>
+    <span className="ring-count"><b>{completed}/{finished.length}</b><small>Bölüm</small></span>
    </button>
-   {shortcuts.map(({label,name,icon:Icon,action,fresh,count})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
-    <span><Icon aria-hidden="true"/>{count?<em className="kt-day-count" aria-hidden="true">{count} gün</em>:fresh&&<i aria-hidden="true"/>}</span><b>{label}</b>
+   {shortcuts.map(({label,name,item,action,badge,ready})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
+    <span><ItemArt item={item}/>{badge&&<em className="kt-day-count" data-ready={ready||undefined} aria-hidden="true">{badge}</em>}</span><b>{label}</b>
    </button>)}
   </div>
+  <div className="home-bird" aria-hidden="true"><Bird pose="fly"/></div>
   <div className="berrak-enter">
    {story?<><button className="stage-play" onClick={playStory}>{storySave?'Devam et':'Oyna'}</button><button className="berrak-story-return" onClick={()=>onViewChange?.('journey')}>Bölüm yolculuğuna dön</button></>
     :current&&goal?<button className="stage-play" aria-label={`Bölüm ${current.number}${hard?' · Zor':''}${current.chapter.clues?' · Bilmece':''} · ${worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title} · ${state.continuing?'Devam et':'Oyna'}`} onClick={()=>play(chapters.find(c=>c.chapter.id===current.chapter.id)!)}>
       {(hard||current.chapter.clues)&&<span className="berrak-tags" aria-hidden="true">{hard&&<small className="berrak-tag" data-tone="hard">Zor</small>}{current.chapter.clues&&<small className="berrak-tag">Bilmece</small>}</span>}Bölüm {current.number}
      </button>
     :<><p>{state.total} bölüm tamamlandı</p><button className="stage-play" onClick={onDetails}>Bölümleri aç</button></>}
+   {!story&&near&&<button type="button" className="home-next" onClick={onAlbums} aria-label={`${near.text} · Albümü aç`}><StickerArt worldId={world.id} theme={theme} index={goal!.pieceIndex}/><span><b>{near.text}</b><i><u style={{width:Math.round(Math.max(.04,Math.min(1,near.fill))*100)+'%'}}/></i></span></button>}
   </div>
  </section>;
 }

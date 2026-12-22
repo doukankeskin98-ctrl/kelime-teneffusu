@@ -1,5 +1,6 @@
 import type {ChainTier} from '@/lib/game/play-praise';
 import {CRACK_GROW_MS,FLASH_MS,RING_MS,crackLines,shardPose,sheetPieces,seededRandom,wordShards,MAX_WORD_SHARDS,type Point,type Shard} from '@/lib/game/shatter';
+import {AIR_PATHS,airPieces,airPose,type WorldAir} from '@/lib/game/world-air';
 
 /** One canvas over the play screen for every breaking effect. It draws only while something is
  * breaking, never takes a touch, and is emptied at once when the caller stops. */
@@ -15,6 +16,8 @@ export interface WordBreak {
 export interface SheetBreak {x:number;y:number;width:number;height:number;radius:number;color:string;start:number;breakAfter:number;seed:string;onBreak?:()=>void;
  /** The letters still printed on the sheet, relative to its corner: they ride down on the pieces. */
  letters:readonly {text:string;x:number;y:number}[];font:string;ink:string}
+/** Petals, snow, bubbles or star dust leaving a found word: the air of the world being played. */
+export interface AirBurst {cells:readonly Point[];cell:number;air:WorldAir;count:number;seed:string;start:number}
 type Rgb=readonly [number,number,number];
 const parse=(color:string):Rgb=>{const n=color.match(/[\d.]+/g)?.map(Number)??[];return n.length>=3?[n[0]!,n[1]!,n[2]!]:[122,76,255];};
 const mix=(a:Rgb,b:Rgb,amount:number)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]!-v)*amount)).join(',')})`;
@@ -25,6 +28,8 @@ const rounded=(c:CanvasRenderingContext2D,x:number,y:number,w:number,h:number,ra
  const r=Math.max(0,Math.min(radius,w/2,h/2));
  c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
 };
+/** Snow and clouds are white in the sky; on the white board they take a cool shade to be seen. */
+const onPaper=(hex:string)=>{const n=parseInt(hex.slice(1),16),c:Rgb=[n>>16,n>>8&255,n&255];return Math.min(...c)>205?mix(c,[104,140,214],.5):Math.min(c[0],c[1])>225?mix(c,[222,150,20],.35):hex;};
 const SHEET_LIFE_MS=620,SHEET_CRACK_MS=130;
 
 export function shatterCanvas(screen:HTMLElement){
@@ -99,6 +104,22 @@ export function shatterCanvas(screen:HTMLElement){
      c.globalAlpha=pose.alpha*.85;c.strokeStyle=LIT;c.lineWidth=1.1;c.beginPath();c.moveTo(pose.x+a[0]*cos-a[1]*sin,pose.y+a[0]*sin+a[1]*cos);c.lineTo(pose.x+b[0]*cos-b[1]*sin,pose.y+b[0]*sin+b[1]*cos);c.stroke();
     }
     c.globalAlpha=1;return alive;
+   }});
+  },
+  air(job:AirBurst){
+   const pieces=airPieces({...job,air:{...job.air,colors:job.air.colors.map(onPaper)}}),shape=typeof Path2D==='function'?new Path2D(AIR_PATHS[job.air.shape]):null;
+   if(!pieces.length||!shape)return ()=>{};
+   return add({draw(now){
+    const c=context!,at=now-job.start;if(at<0)return true;
+    let alive=false;
+    for(const piece of pieces){
+     const pose=airPose(piece,job.air,at,job.cell);if(!pose)continue;
+     alive=true;const k=piece.size/24*pose.scale,cos=Math.cos(pose.angle)*k,sin=Math.sin(pose.angle)*k;
+     // The shapes live in a 24-unit box: turn round its middle, at the screen's own pixel ratio.
+     c.setTransform(cos*ratio,sin*ratio,-sin*ratio,cos*ratio,(pose.x-12*cos+12*sin)*ratio,(pose.y-12*sin-12*cos)*ratio);
+     c.globalAlpha=pose.alpha;c.fillStyle=piece.color;c.fill(shape,'evenodd');
+    }
+    c.setTransform(ratio,0,0,ratio,0,0);c.globalAlpha=1;return alive;
    }});
   },
   sheet(job:SheetBreak){

@@ -72,10 +72,8 @@ svg{flex-shrink:0}html,body{overscroll-behavior:none}
 }
 
 :root{--berrak-plate:rgba(18,14,44,.82);--berrak-gold-ink:#7a4e00;--berrak-danger:#ad2034}
-.native-shell :is(.berrak-shortcut>b,.subpage-heading){color:white;background:var(--berrak-plate);text-shadow:none}
-.native-shell .berrak-shortcut>b{padding:3px 8px;border-radius:12px}
+.native-shell .subpage-heading{color:white;background:var(--berrak-plate);text-shadow:none}
 .native-shell .subpage-heading{max-width:100%;padding:8px 12px;border-radius:14px}
-.native-shell .berrak-world{padding:8px 18px;border-radius:18px;background:rgba(20,16,40,.62)}
 .native-shell .native-topbar{background:linear-gradient(#0b293bd9,transparent)}
 .play-title{position:relative}
 .play-chapter-number small{color:inherit}

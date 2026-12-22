@@ -24,7 +24,9 @@ const files=styles(root).map(file=>{
 // 0.9.6 word celebration (sparks, list stamp, ink shine; praise stars moved into the flex row): 171 KB.
 // 0.9.8 Arena lobby seats (arena-lobby.css ~9.6 KB; the old lobby rules in five files deleted, a dead-class
 // scan found nothing else to remove): 180 KB.
-const MAX_BYTES=180000;
+// 0.14.0 premium look (living home, sticker album, postcards, world map, league): the old home rules in
+// five files were deleted first; what is left buys new screens, not repeats. 250 KB while it is built.
+const MAX_BYTES=250000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
 console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));

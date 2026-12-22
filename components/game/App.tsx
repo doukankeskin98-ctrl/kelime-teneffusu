@@ -5,7 +5,7 @@ import {takeGameCenterAdopt,setGameCenterBusy,releaseGameCenterRefresh,gameCente
 import {Button,Window,Row,RowGroup,EmptyState} from '../ui/GameUI';
 
 import {completedWorldCount} from '@/lib/game/discovery';
-import {WifiOff,CloudOff,RefreshCw,ShieldCheck,Trophy,UserRound} from 'lucide-react';
+import {WifiOff,CloudOff,RefreshCw,ShieldCheck,Trophy} from 'lucide-react';
 import {RULES_COPY} from '@/lib/game/rules-copy';
 import {encodeProgress} from '@/lib/game/progress-codec';
 import {readStoredProgress,writeStoredProgress} from '@/lib/game/progress-storage';
@@ -26,6 +26,7 @@ import {attachMenuFeedback} from '@/lib/game/menu-feedback';
 import {EXPEDITIONS,discoveryState,expeditionForChapter,expeditionBonusId,expeditionTheme,nextJourneyAfter} from '@/lib/game/discovery';
 import {worldNeedsWelcome,wordTrail} from '@/lib/game/journey-flow';
 import {TrailBadge} from './WordTrail';
+import {Bird} from './GameArt';
 import {livingStory} from '@/lib/game/story-content';
 import {isRiddleChapter} from '@/lib/game/riddle-content';
 import '@/lib/game/browser-compat';
@@ -249,7 +250,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   <Platform consent={progress.analytics} playing={playing} installTarget={installTarget}/>
   {!playing&&(nav==='arsiv'||nav==='gunluk'||nav==='arena'&&arenaTab!=='live')&&<div className="subpage-scenery" aria-hidden="true"><SceneArt theme={nav==='arena'?'futbol':progress.last?.themeId??'uzay'} journeyId={nav==='arena'?undefined:progress.last?.journey} eager/><div/></div>}
   <div className="main-area" inert={!ready}>{!playing&&<header className="native-topbar">
-   {nav==='kesfet'?<button className="berrak-profile" style={{'--album-fill':`${discoveryState(progress).filter(s=>s.complete).length/EXPEDITIONS.length*100}%`} as React.CSSProperties} onClick={()=>{selectNav('profil');setProfileOpen(true);}} aria-label="Oyuncu profilini aç"><span>{progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?<TrailBadge id={progress.trailBadge}/>:account.profile?.nickname.slice(0,1)||<UserRound aria-hidden="true"/>}</span></button>:<button className="berrak-round" onClick={()=>selectNav('kesfet')} aria-label="Yolculuğa dön"><ArrowLeft size={22}/></button>}
+   {nav==='kesfet'?<button className="berrak-profile" style={{'--album-fill':`${discoveryState(progress).filter(s=>s.complete).length/EXPEDITIONS.length*100}%`} as React.CSSProperties} onClick={()=>{selectNav('profil');setProfileOpen(true);}} aria-label="Oyuncu profilini aç"><span>{progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?<TrailBadge id={progress.trailBadge}/>:<Bird pose="wave"/>}</span></button>:<button className="berrak-round" onClick={()=>selectNav('kesfet')} aria-label="Yolculuğa dön"><ArrowLeft size={22}/></button>}
    <button className="berrak-stars" data-star-total={stars} onClick={()=>setRewardsInfo(true)} aria-label={`${stars} yıldız. Başarı bilgisi`} aria-haspopup="dialog"><Star size={21} fill="currentColor" aria-hidden="true"/>{stars}</button>
    <button className="berrak-round settings-trigger" onClick={()=>setSettings(true)} aria-label="Ayarları aç"><Settings size={23}/></button>
   </header>}

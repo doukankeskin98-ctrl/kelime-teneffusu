@@ -23,3 +23,7 @@ export function sceneForTheme(theme?:string):SceneKind {
 export const sceneForRoute=(worldId:string|undefined,theme?:string):SceneKind=>ROUTE_SCENES[worldId??'']??sceneForTheme(theme);
 export const sceneForJourney=(id:string|undefined,theme?:string):SceneKind=>sceneForRoute(id?.replace(/-\d+$/,''),theme);
 export const sceneImage=(scene:SceneKind)=>`/art/scenes/${scene}-v1.webp`;
+/** Height (object-position y%) of each scene's landmark, for square and round crops. */
+const SCENE_FOCUS:Partial<Record<SceneKind,number>>={amsterdam:38,orbit:30,paris:30,rio:32,sahara:32,jaipur:30,kyoto:28,bali:28,london:26,newyork:26,istanbul:22,
+ observatory:0,temple:0,valley:0,'winter-room':0,harbor:2,cinema:4,square:4,court:4,school:4,stadium:6,bosphorus:4};
+export const sceneFocus=(scene:SceneKind)=>SCENE_FOCUS[scene]??14;

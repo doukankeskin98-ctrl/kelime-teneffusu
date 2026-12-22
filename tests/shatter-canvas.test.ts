@@ -4,8 +4,9 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import * as shatter from '../lib/game/shatter.ts';
+import * as air from '../lib/game/world-air.ts';
 
-type Layer={word(job:Record<string,unknown>):()=>void;sheet(job:Record<string,unknown>):()=>void;clear():void;remove():void};
+type Layer={word(job:Record<string,unknown>):()=>void;sheet(job:Record<string,unknown>):()=>void;air(job:Record<string,unknown>):()=>void;clear():void;remove():void};
 /** Runs the real canvas layer on a fake 2D context that, like Safari on iOS 15, has no roundRect. */
 function harness({fail=0,context=true}={}){
  const calls:string[]=[];let frames:((now:number)=>void)[]=[],drawn=0;
@@ -19,7 +20,7 @@ function harness({fail=0,context=true}={}){
  }});
  const canvases:ReturnType<typeof make>[]=[],screen={clientWidth:393,clientHeight:852,children:[] as unknown[],appendChild(node:unknown){this.children.push(node);}};
  const exports:{shatterCanvas?:(screen:unknown)=>Layer}={};
- vm.runInNewContext(ts.transpileModule(readFileSync('components/game/shatterCanvas.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:()=>shatter,window:{devicePixelRatio:3},DOMMatrix:class{},document:{createElement:()=>{const c=make();canvases.push(c);return c;}},requestAnimationFrame:(fn:(now:number)=>void)=>frames.push(fn),cancelAnimationFrame:()=>{frames=[];}});
+ vm.runInNewContext(ts.transpileModule(readFileSync('components/game/shatterCanvas.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>name.endsWith('world-air')?air:shatter,Path2D:class{},window:{devicePixelRatio:3},DOMMatrix:class{},document:{createElement:()=>{const c=make();canvases.push(c);return c;}},requestAnimationFrame:(fn:(now:number)=>void)=>frames.push(fn),cancelAnimationFrame:()=>{frames=[];}});
  const layer=exports.shatterCanvas!(screen);
  return {layer,calls,screen,canvases,get waiting(){return frames.length;},frame(now:number){const due=frames;frames=[];for(const fn of due)fn(now);},
   play(from:number,to:number){let n=0;for(let now=from;now<=to&&frames.length;now+=16){this.frame(now);n++;}return n;}};

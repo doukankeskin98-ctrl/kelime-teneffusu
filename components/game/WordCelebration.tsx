@@ -8,6 +8,8 @@ import {inkColor,type WordInk} from '@/lib/game/stroke-color';
 import {gameIsActive} from '@/lib/platform/runtime';
 import {shatterCanvas} from './shatterCanvas';
 import type {ChainTier} from '@/lib/game/play-praise';
+import type {SceneKind} from '@/lib/game/scene';
+import {worldAir} from '@/lib/game/world-air';
 import {finaleDelays,MAX_FINALE_SHARDS,type Point} from '@/lib/game/shatter';
 import {boardPopFrames,boardWaveDelay,letterPopFrames,starLetters,starsLandAt,thunkAt,waveStep,wordAccent,BOARD_WAVE_POP_MS,LETTER_POP_MS,LAST_STAR_FLIGHT_MS,LAST_STAR_STAGGER_MS,STAR_FLIGHT_MS,STAR_STAGGER_MS} from '@/lib/game/word-celebration';
 
@@ -25,7 +27,7 @@ const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').ma
  * after a hard chapter, the board itself comes apart.
  * Observes the same confirmed words as WordFeedback; never grants a word, points or rewards.
  * Haptics are played by the caller on the same rhythm (word-celebration.ts). */
-export function WordCelebration({root,scope,board,confirmed,ink,veils,preview,turned,paused,finale,dismissed=false}:{finale?:'words'|'board';/** The finished board is being looked at: nothing may break any more. */dismissed?:boolean;root:RefObject<HTMLElement|null>;scope:string;board:Pick<Puzzle,'size'|'targets'|'grid'>;confirmed:Stroke[];ink?:WordInk;veils?:Readonly<Record<number,string>>;preview?:Stroke|null;turned:boolean;paused:boolean}){
+export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,veils,preview,turned,paused,finale,dismissed=false}:{/** The world being played decides what flies up: petals, snow, bubbles… */scene?:SceneKind;finale?:'words'|'board';/** The finished board is being looked at: nothing may break any more. */dismissed?:boolean;root:RefObject<HTMLElement|null>;scope:string;board:Pick<Puzzle,'size'|'targets'|'grid'>;confirmed:Stroke[];ink?:WordInk;veils?:Readonly<Record<number,string>>;preview?:Stroke|null;turned:boolean;paused:boolean}){
  const ledger=useRef(wordFeedbackLedger(scope,confirmed.map(s=>s.id)));
  const live=useRef(new Map<string,{stop:()=>void}>()),previousTurn=useRef(turned);
  const breaker=useRef<ReturnType<typeof shatterCanvas>|null>(null);
@@ -111,6 +113,8 @@ export function WordCelebration({root,scope,board,confirmed,ink,veils,preview,tu
     // 3. The shell over the word cracks with the wave and breaks on the thunk.
     const glass=breaker.current??=shatterCanvas(screen),begin=performance.now();
     halts.push(glass.word({cells:plan.rects.map(middle),cell:plan.rects[0]!.width,color:colors.get(plan.id)!,seed:plan.target.id+':'+scope,special:!!plan.accent,start:begin,step,breakAfter:thunk,tier}));
+    // The world's own air bursts out with it: more for a long or hidden word, most for the last one.
+    halts.push(glass.air({cells:plan.rects.map(middle),cell:plan.rects[0]!.width,air:worldAir(scene),count:plan.last?34:n+(plan.accent?9:4),seed:plan.target.id+':'+scope,start:begin+thunk}));
     // 4. Last word: the rest of the board answers at once, spreading from the word's middle, and
     // settles before the chapter's own letter fade begins (interactions.css board-letter-out).
     if(plan.last){
@@ -171,10 +175,10 @@ export function WordCelebration({root,scope,board,confirmed,ink,veils,preview,tu
       };
      });
     }
-    const longest=Math.max(thunk+820,WORD_FLIGHT_MS+440,stars.length?starsLandAt(n,plan.last)+40:0,plan.last&&closing.length?FINALE_HOLD_MS:0);
+    const longest=Math.max(thunk+1820,WORD_FLIGHT_MS+440,stars.length?starsLandAt(n,plan.last)+40:0,plan.last&&closing.length?FINALE_HOLD_MS:0);
     timers.push(setTimeout(()=>work.stop(),longest));
    }catch{work.stop();}
   }
- },[root,scope,confirmed,preview,turned,paused,board,ink,veils,finale]);
+ },[root,scope,confirmed,preview,turned,paused,board,ink,veils,finale,scene]);
  return null;
 }

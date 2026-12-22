@@ -31,43 +31,8 @@
 .berrak-stars>svg{box-sizing:content-box;width:16px;height:16px;padding:5px;border-radius:50%;background:var(--berrak-gold);color:#fff}
 .native-shell.native-kesfet .main-content{padding:0;max-width:none}
 .native-shell.native-kesfet .main-area{position:relative;isolation:isolate}
-.berrak-landing {
- --orbit:clamp(114px,39vw,156px);--shortcut:clamp(48px,14.5vw,62px);
- position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(60px,.95fr) minmax(145px,1.5fr) minmax(90px,1.45fr);
- justify-items:center;width:100%;max-width:640px;margin:0 auto;
- min-height:calc(100vh - var(--shell-bar-height,60px) - var(--shell-safe-top,0px));
- min-height:calc(100svh - var(--shell-bar-height,60px) - var(--shell-safe-top,0px));
- padding:0 max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
- color:#fff;text-align:center;font-family:var(--berrak-font);
-}
-.berrak-landscape{position:fixed;z-index:-1;inset:0;overflow:hidden;background:#1a2341;pointer-events:none}
-.berrak-landscape img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.berrak-landscape::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,#0b17267d,transparent 34%,transparent 65%,#0b172687)}
-.berrak-world{align-self:center;padding:8px 0;text-shadow:0 2px 6px #131326d9}
-.berrak-world span,.berrak-orbit small,.berrak-tag{text-transform:uppercase;font-weight:800;letter-spacing:.12em}
-.berrak-world span{font-size:13px}.berrak-world h1{margin:2px 0 0;font-size:clamp(27px,9vw,36px);line-height:1.14;font-weight:800;color:white;letter-spacing:-.025em}
-.berrak-places{align-self:center;display:grid;grid-template-columns:1fr var(--orbit) 1fr;grid-template-rows:auto auto;align-items:center;gap:10px 6px;width:100%}
-.berrak-orbit{grid-column:2;grid-row:1/3;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;width:var(--orbit);height:var(--orbit);padding:0;border:none;border-radius:50%;background:radial-gradient(#ffffff36,#ffffff17);backdrop-filter:blur(3px);color:white;text-shadow:0 2px 4px #111b35;font:800 16px/1.15 var(--berrak-font)}
-.berrak-orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffffff6b;stroke-width:8;stroke-linecap:round}
-.berrak-orbit circle.earned{stroke:var(--berrak-gold)}.berrak-orbit b{font-size:clamp(33px,10vw,44px)}.berrak-orbit small{font-size:13px}
-.berrak-shortcut{grid-column:1;justify-self:start;display:grid;justify-items:center;gap:4px;min-width:var(--shortcut);padding:0;border:0;background:none;color:#fff;font:800 13px/1.25 var(--berrak-font);text-shadow:0 1px 4px #101229}
-.berrak-shortcut:nth-last-child(-n+2){grid-column:3;justify-self:end}
-.berrak-shortcut:nth-child(2),.berrak-shortcut:nth-child(4){grid-row:1}.berrak-shortcut:nth-child(3),.berrak-shortcut:nth-child(5){grid-row:2}
-.berrak-shortcut>span{position:relative;display:grid;place-items:center;width:var(--shortcut);height:var(--shortcut);border-radius:19px;background:var(--berrak-hud);box-shadow:0 4px 0 #19112e42}
-.berrak-shortcut svg{width:29px;height:29px;color:var(--berrak-ui);stroke-width:2.35}
-.berrak-shortcut i{position:absolute;right:-2px;top:-2px;width:14px;height:14px;border:2px solid white;border-radius:50%;background:#208b49}
-.berrak-enter{align-self:center;display:grid;justify-items:center;gap:10px;width:100%}
-.berrak-landing .stage-play{position:relative;display:grid;grid-template-columns:1fr;place-items:center;text-align:center;margin:0;min-width:min(250px,100%);width:auto;min-height:clamp(54px,8.7svh,74px);padding:8px 24px;border:none;border-radius:40px;background:var(--berrak-cta);box-shadow:var(--berrak-cta-shadow);color:white;font:800 clamp(26px,7.7vw,32px)/1.12 var(--berrak-font);text-transform:uppercase;text-shadow:0 2px 0 #074822;animation:berrak-invite 2.4s ease-in-out infinite}
-.berrak-tags{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
-.berrak-tag{padding:3px 10px;border:2px solid #fff;border-radius:20px;background:var(--berrak-ui);box-shadow:0 2px 0 #0003;color:#fff;font-size:13px;line-height:1.2;text-shadow:none;white-space:nowrap}.berrak-tag[data-tone=hard]{background:#c8283d}
-.berrak-story-return{min-height:44px;border-radius:22px;border:0;background:var(--berrak-hud);color:var(--berrak-ink);padding:0 16px;font-weight:750}
-.berrak-enter p{margin:0;text-shadow:0 1px 3px #000}
-@keyframes berrak-invite{0%,65%,100%{transform:scale(1)}80%{transform:scale(1.025)}}
-.berrak-landing .stage-play:active,.berrak-shortcut:active>span,.berrak-round:active,.berrak-profile:active{animation:none;transform:translateY(2px)}
-html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dialog[open]) .berrak-landing .stage-play{animation:none}
-@media(prefers-reduced-motion:reduce){.berrak-landing .stage-play{animation:none}}
+.berrak-round:active,.berrak-profile:active{transform:translateY(2px)}
 @media(min-height:750px) and (max-width:759px){.native-shell.native-kesfet{--shell-safe-top:max(42px,env(safe-area-inset-top))}}
-@media(max-height:610px){.berrak-landing{--shortcut:48px;--orbit:118px}.berrak-places{gap:6px}.berrak-shortcut svg{width:25px;height:25px}}
 .native-shell {
 & .main-content{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 &.scene-subpage .main-content{padding-bottom:max(20px,env(safe-area-inset-bottom))}
@@ -108,8 +73,6 @@ html[data-reduce-motion=true] .berrak-landing .stage-play,.native-shell:has(dial
 .chapter-picker-grid>button[data-chapter-state=complete]>span{background:var(--berrak-ui);color:white}
 .daily-ranking-join{padding:16px;border-radius:16px;background:var(--berrak-surface);color:var(--berrak-ink);text-align:left}.daily-ranking-join p{font-size:15px}.daily-ranking-join form{display:grid;gap:10px}.daily-ranking-join input{width:100%;font-size:16px;min-height:44px}
 .sound-options>div{padding:0 16px 16px}.sound-options .sound-slider-row{font-size:16px}.sound-options>div>small{font-size:13px;color:var(--berrak-muted)}
-.berrak-shortcut[aria-label="Oyunlar"]{width:max(var(--shortcut),51px);min-width:var(--shortcut);grid-template-columns:minmax(0,1fr)}
-.berrak-shortcut>b{white-space:nowrap}
 .native-shell .option-picker-trigger:disabled{opacity:1;color:var(--berrak-muted);background:var(--berrak-wash)}
 /* Ses düzeyi: label and value on one line, the preview and the note on lines of their own. */
 .sound-options .sound-slider-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}

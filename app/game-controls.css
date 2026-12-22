@@ -47,17 +47,13 @@
   border-radius:50%;
 }
   & :is(.kt-row,.game-disclosure-trigger,.text-button,.kt-text,.kt-foot-links button,
- .target-focus-button,.berrak-shortcut,.berrak-stars) {
+ .target-focus-button,.berrak-stars) {
   background:transparent;
   border-radius:0;
   color:var(--control-ui);
 }
   & .journey-skip-reward {background:var(--berrak-ui);color:white}
-  & .berrak-shortcut {color:white}
   & .berrak-stars {color:var(--control-ink)}
-  & .berrak-orbit {border-radius:50%;background:rgba(35,26,55,.78);color:white;text-shadow:none}
-  & .berrak-orbit small {color:inherit}
-  & .berrak-orbit circle:not(.earned) {stroke:var(--control-line)}
   & .kt-hero :is(b,small,i), & .stage-play :is(b,strong,span) {color:inherit}
   & .berrak-profile {isolation:isolate}
   & .berrak-profile::before {

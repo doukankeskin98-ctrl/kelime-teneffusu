@@ -6,7 +6,7 @@ export async function seedProgress(page, url, progress, settleMs = 350) {
   await page.freshContext();
   const origin = new URL(url).origin;
   const source = `if (window === top && location.origin === ${JSON.stringify(origin)}) {
-    localStorage.setItem('kelime-teneffusu-v2', ${JSON.stringify(JSON.stringify(progress))});
+    localStorage.setItem('kelime-teneffusu-v${progress.v===3?3:2}', ${JSON.stringify(JSON.stringify(progress))});
     window.__ktFixtureLoaded = true;
   }`;
   const {identifier} = await page.send('Page.addScriptToEvaluateOnNewDocument', {source});

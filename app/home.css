@@ -1,0 +1,97 @@
+/* Home: the living world behind, its picture inside the progress ring, painted shortcuts,
+ * one green button. Every control keeps the centre it had since 0.58.3. */
+#kelime-oyunu .berrak-landing{
+ --ring:min(51.4vw,28svh,222px);--tile:clamp(50px,16.6vw,72px);--rounded:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+ position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;gap:clamp(14px,4svh,40px);width:100%;max-width:640px;margin:0 auto;
+ min-height:calc(100svh - var(--shell-bar-height,60px) - var(--shell-safe-top,0px));
+ padding:0 max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+ color:#fff;text-align:center;font-family:var(--rounded);
+ & .berrak-landscape{position:fixed;z-index:-1;inset:0;overflow:hidden;background:#1a2341;pointer-events:none;
+  &>img{display:block;width:100%;height:100%;object-fit:cover}
+  &::after{content:'';position:absolute;inset:0;background:linear-gradient(#0b17268c,transparent 32%,transparent 62%,#0b172699)}
+  /* Slow light: one wide beam that breathes. Opacity only. */
+  &::before{content:'';position:absolute;z-index:1;inset:-20% -40%;background:linear-gradient(112deg,transparent 38%,#fff6d63d 47%,#fff6d61a 53%,transparent 62%);animation:home-light 13s ease-in-out infinite alternate}
+ }
+ & .berrak-world{padding:0;
+  & span{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(24,14,60,.66);font:800 13px/1.2 var(--rounded);letter-spacing:.12em;text-transform:uppercase}
+  & h1{margin:5px 0 0;font:900 clamp(27px,8.9vw,38px)/1.03 var(--rounded);letter-spacing:-.01em;color:#fff;text-wrap:balance;paint-order:stroke fill;-webkit-text-stroke:7px #2a1763;text-shadow:0 4px 0 #2a1763,0 9px 18px #0009}
+ }
+ & .berrak-places{display:grid;grid-template-columns:1fr var(--ring) 1fr;align-items:center;gap:18px 10px;width:100%}
+ & .berrak-orbit{grid-column:2;grid-row:1/3;position:relative;width:var(--ring);height:var(--ring);padding:0;border-radius:50%;background:#fff;color:#fff;box-shadow:0 7px 0 #2a176366,0 18px 34px #0c062a80;
+  &>svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:17;stroke-linecap:round;pointer-events:none}
+  & circle:not(.earned){stroke:#ddd1ff}& .gold-1{stop-color:#ffd45e}& .gold-2{stop-color:#ffa91f}
+ }
+ & .ring-scene{position:absolute;inset:11.4%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 3px #fff;
+  & img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% var(--focus,14%)}
+ }
+ & .ring-count{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);display:grid;justify-items:center;padding:4px 14px 6px;border-radius:16px;background:rgba(24,14,60,.84);
+  & b{font:900 clamp(20px,6.6vw,28px)/1 var(--rounded)}
+  & small{margin-top:2px;font:800 12px/1 var(--rounded);letter-spacing:.12em;text-transform:uppercase;color:#e6dcff}
+ }
+ & .berrak-shortcut{grid-column:1;justify-self:start;display:grid;justify-items:center;gap:5px;min-width:44px;padding:0;border-radius:0;background:none;color:#fff;
+  &:nth-last-child(-n+2){grid-column:3;justify-self:end}
+  &:nth-child(2),&:nth-child(4){grid-row:1}&:nth-child(3),&:nth-child(5){grid-row:2}
+  &>span{position:relative;display:grid;place-items:center;width:var(--tile);height:var(--tile);border-radius:30%;background:linear-gradient(#fff,#ebe3ff);box-shadow:0 5px 0 #b9a5ee,0 11px 20px #0c062a66}
+  & .kt-item{width:88%;height:88%;object-fit:contain}
+  &>b{padding:3px 9px;border-radius:99px;background:rgba(24,14,60,.84);font:800 13px/1.2 var(--rounded);white-space:nowrap}
+  &:active>span{transform:translateY(3px);box-shadow:0 2px 0 #b9a5ee}
+ }
+ & .home-bird{position:absolute;pointer-events:none;width:clamp(76px,22vw,104px);animation:home-bird 9s ease-in-out infinite;
+  & img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px #0c062a73)}
+ }
+ & .berrak-enter{display:grid;justify-items:center;gap:clamp(12px,2.2svh,20px);width:100%;& p{text-shadow:0 1px 3px #000}}
+ & .stage-play{position:relative;display:grid;place-items:center;width:min(68.45vw,340px);height:clamp(54px,18.7vw,80px);padding:0 24px;border-radius:40px;background:linear-gradient(#1a8549,#0c6a3a);box-shadow:inset 0 3px 0 #ffffff59,0 7px 0 #095529,0 16px 26px #0c062a73;color:#fff;font:900 clamp(26px,7.9vw,33px)/1.1 var(--rounded);text-transform:uppercase;text-shadow:0 2px 0 #074822;animation:home-invite 2.6s ease-in-out infinite;
+  &:active{animation:none;transform:translateY(4px)}
+ }
+ & .berrak-tags{position:absolute;top:-14px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+ & .berrak-tag{padding:3px 11px;border:2px solid #fff;border-radius:20px;background:#7445ee;color:#fff;font:800 13px/1.2 var(--rounded);letter-spacing:.1em;text-shadow:none;white-space:nowrap;&[data-tone=hard]{background:#c8283d}}
+ & .berrak-story-return{min-height:44px;border-radius:22px;padding:0 16px;font:700 15px var(--rounded)}
+ & .home-next{display:flex;align-items:center;gap:9px;width:min(76vw,330px);min-height:52px;padding:4px 16px 4px 6px;border-radius:26px;background:#fff8e6;color:#3b2508;text-align:left;box-shadow:0 5px 0 #d9c08a,0 14px 24px #0c062a5c;
+  & .kt-sticker{flex:none;width:44px;height:44px}
+  &>span:last-child{flex:1;min-width:0;display:grid;gap:6px}
+  & b{font:800 14px/1.15 var(--rounded)}
+  &>span:last-child>i{display:block;height:8px;border-radius:9px;background:#ecdcb4;overflow:hidden}
+  & u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb52e,#ffd45e)}
+  &:active{transform:translateY(3px)}
+ }
+}
+.kt-day-count{position:absolute;top:-9px;right:-11px;min-width:24px;padding:3px 7px;border:2px solid #fff;border-radius:14px;background:#6a3fe6;box-shadow:0 2px 0 #0003;color:#fff;font:800 12px/1.15 ui-rounded,-apple-system,system-ui,sans-serif;font-style:normal;white-space:nowrap;
+ &[data-ready=true]{background:#b34700}}
+.kt-sticker{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #3a24104d);
+ /* Not painted yet: a die-cut circle of the world's own scene, white sticker edge included. */
+ &.is-cut{box-sizing:border-box;border:3px solid #fff;border-radius:50%;background:#fff;& i{display:block;width:100%;height:100%;border-radius:50%;background-size:300% auto}}}
+#kelime-oyunu .berrak-profile>span:has(.kt-bird){background:linear-gradient(#cfe9ff,#fff);& .kt-bird{width:112%;height:112%;object-fit:contain;transform:translateY(6%)}}
+/* The world's own air: each piece loops on its own clock; transform and opacity only. */
+.world-air{position:absolute;inset:0;overflow:hidden;
+ & i{position:absolute;left:var(--x);top:-8%;width:var(--size);height:var(--size);animation:air-fall var(--time) linear var(--late) infinite;& svg{display:block;width:100%;height:100%}}
+ &[data-motion=rise] i{top:auto;bottom:-8%;animation-name:air-rise}
+ &[data-motion=float] i{top:var(--y);animation:air-float calc(var(--time)*.4) ease-in-out var(--late) infinite alternate}
+}
+@keyframes air-fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}8%{opacity:.95}50%{transform:translate3d(var(--sway),56svh,0) rotate(calc(var(--turn)*.5))}92%{opacity:.95}100%{opacity:0;transform:translate3d(0,116svh,0) rotate(var(--turn))}}
+@keyframes air-rise{0%{opacity:0;transform:translate3d(0,0,0)}10%{opacity:.85}50%{transform:translate3d(var(--sway),-56svh,0)}90%{opacity:.85}100%{opacity:0;transform:translate3d(0,-116svh,0)}}
+@keyframes air-float{from{opacity:.15;transform:scale(.55)}to{opacity:1;transform:scale(1.05) rotate(24deg)}}
+@keyframes home-light{from{opacity:.35;transform:translateX(-5%)}to{opacity:1;transform:translateX(5%)}}
+@keyframes home-bird{0%,100%{transform:translate3d(-26vw,4px,0) rotate(-4deg)}50%{transform:translate3d(22vw,-10px,0) rotate(5deg)}}
+@keyframes home-invite{0%,65%,100%{transform:scale(1)}80%{transform:scale(1.025)}}
+@media(orientation:portrait) and (max-width:759px){
+ #kelime-oyunu .berrak-landing{
+  & .berrak-world{position:fixed;top:15.2svh;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw}
+  & .berrak-places{position:fixed;inset:0;display:block;pointer-events:none;& button{pointer-events:auto;position:absolute}}
+  & .berrak-orbit{left:50%;top:calc(33.1svh + min(19.08vw,85px));transform:translate(-50%,-50%)}
+  & .berrak-shortcut{left:2.54vw;top:31.46svh;width:18.32vw;
+   &:nth-child(3),&:nth-child(5){top:calc(31.46svh + max(11.97svh,var(--tile) + 34px))}
+   &:nth-last-child(-n+2){right:2.54vw;left:auto}
+  }
+  & .home-bird{position:fixed;left:50%;margin-left:calc(clamp(76px,22vw,104px)*-.5);top:calc(33.1svh + min(19.08vw,85px) + var(--ring)*.5 + 4svh)}
+  & .berrak-enter{position:fixed;inset:72.535svh 0 auto}
+ }
+}
+@media(orientation:portrait) and (max-width:759px) and (max-height:700px){
+ #kelime-oyunu .berrak-landing{& .berrak-world h1{font-size:clamp(23px,7vw,28px);-webkit-text-stroke-width:6px}& .home-bird{width:68px;margin-left:-34px;margin-top:-2svh}& .home-next{min-height:48px;& .kt-sticker{width:38px;height:38px}}}
+}
+@media(max-width:340px){#kelime-oyunu .berrak-landing{& .berrak-shortcut>b{padding-inline:7px;font-size:12px}& .home-next b{font-size:13px}}}
+@media(orientation:landscape) and (max-height:560px){#kelime-oyunu .berrak-landing{--ring:38svh;& .home-bird{display:none}}}
+/* Stillness: the player's setting, the system's, or a window on top. */
+@media(prefers-reduced-motion:reduce){.world-air{display:none}#kelime-oyunu .berrak-landing :is(.home-bird,.stage-play,.berrak-landscape)::before,#kelime-oyunu .berrak-landing :is(.home-bird,.stage-play){animation:none}}
+html[data-reduce-motion=true]{& .world-air{display:none}& #kelime-oyunu .berrak-landing :is(.home-bird,.stage-play),& #kelime-oyunu .berrak-landscape::before{animation:none}}
+.native-shell:has(dialog[open]){& .world-air i,& .berrak-landscape::before,& .home-bird,& .stage-play{animation-play-state:paused}}

@@ -1,4 +1,6 @@
 import {TRAVEL_CHAPTERS} from '../lib/game/travel-content.ts';
+import * as worldAir from '../lib/game/world-air.ts';
+import * as stickers from '../lib/game/stickers.ts';
 import * as worldRing from '../lib/game/world-ring.ts';
 import * as rewardCalendar from '../lib/game/reward-calendar.ts';
 import * as gameFeatures from '../lib/game/features.ts';
@@ -111,12 +113,18 @@ describe('real home and victory markup',()=>{
 const riddleShelf=component('components/game/RiddleShelf.tsx',{});
 const scene=component('components/game/JourneyScene.tsx',{});
 const ui=component('components/ui/GameUI.tsx',{});
-const numberedHome=component('components/game/JourneyHome.tsx',{'../ui/GameUI':ui,'@/lib/game/progress':progressModule,'@/lib/game/authored-journey':authoredModule,'./JourneyScene':scene,'./WorldArt':art,'./AchievementLoop':loop,'./RiddleShelf':riddleShelf,'./StoryExperience':{StoryShelf:()=>null}});
+const gameArt=component('components/game/GameArt.tsx',{'@/lib/game/world-air':worldAir,'@/lib/game/stickers':stickers});
+const numberedHome=component('components/game/JourneyHome.tsx',{'./GameArt':gameArt,'../ui/GameUI':ui,'@/lib/game/progress':progressModule,'@/lib/game/authored-journey':authoredModule,'./JourneyScene':scene,'./WorldArt':art,'./AchievementLoop':loop,'./RiddleShelf':riddleShelf,'./StoryExperience':{StoryShelf:()=>null}});
 const numberedResult=component('components/game/JourneyResult.tsx',{'./Discovery':collection,'./AchievementLoop':loop});
 describe('numbered journey home and real result',()=>{
  it('shows one primary action and chapter access without duplicate menu shortcuts',()=>{
   const html=render(numberedHome['JourneyHome'],{progress:emptyProgress(),onPlay(){},onExplore(){}});
   assert.match(html,/Oyna/);assert.match(html,/Bölüm 1/);assert.doesNotMatch(html,/stage-reward|stage-trail/);assert.match(html,/Yolculuğum: bölümler ve albümler/);assert.match(html,/Oyunlar/);assert.doesNotMatch(html,/stage-milestone|stage-wordmark/);assert.equal((html.match(/class="stage-play/g)??[]).length,1);assert.doesNotMatch(html,/theme-grid|play-modes|atlas-adventure/);
+ });
+ it('names the real piece on its way, with its own sticker once that is painted, and never promises an earned one',()=>{
+  let html=render(numberedHome['JourneyHome'],{progress:first(2),onPlay(){},onExplore(){}});assert.match(html,/2\/6/);assert.match(html,/Bu bölümde: /);assert.match(html,/kt-sticker is-cut/);
+  const p=emptyProgress();for(const item of mainJourney.MAIN_JOURNEY.slice(0,324))finish(p,item.chapter.id);
+  html=render(numberedHome['JourneyHome'],{progress:p,onPlay(){},onExplore(){}});assert.match(html,/12\/20/);assert.match(html,/Peynir tekeri 1 bölüm uzakta/);assert.match(html,/stickers\/amsterdam\/4-v1\.webp/);assert.match(html,/3 \/ 6 parça/);
  });
  it('continues an existing route and shows a truthful complete-catalogue state',()=>{
   const p=emptyProgress(),b=journeyBoard(journeyById('uzay-2')!);p.saves['route:uzay-2']=cleanSave({strokes:[b.placements[0]!],hints:0,elapsed:10,complete:false,stars:0},b);p.last={themeId:'uzay',level:0,journey:'uzay-2'};

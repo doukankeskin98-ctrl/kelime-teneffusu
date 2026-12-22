@@ -103,7 +103,6 @@ dialog.kt-small{margin:auto}
 .kt-guide-copy p,.guide-window p{font:var(--t-body);color:var(--ink-2)}
 .kt-guide-actions{grid-template-columns:1fr 1.6fr}
 .kt-world-progress{position:absolute;color:white;background:var(--plate);border-radius:14px;display:flex;align-items:center;gap:8px;pointer-events:none;box-sizing:border-box;font:var(--t-caption)}
-.kt-day-count{position:absolute;top:-9px;right:-9px;padding:2px 7px;border:2px solid #fff;border-radius:14px;background:var(--gold);box-shadow:0 2px 0 #0003;color:#5a3900;font:800 12px/1.2 var(--berrak-font,inherit);letter-spacing:0;text-shadow:none;white-space:nowrap}
 .kt-world-progress {left:50%;transform:translateX(-50%);height:26px;padding:2px 8px;max-width:calc(100% - 20px);white-space:nowrap;
   & .scene-art{position:static;width:22px;height:22px;border-radius:5px;object-fit:cover}
   & span:last-child{display:flex;gap:3px}
@@ -192,19 +191,6 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
  .native-shell:has(.berrak-landing) .native-topbar .settings-trigger{
   position:fixed;top:max(env(safe-area-inset-top),calc(12.68svh - 48px));right:max(3.56vw,env(safe-area-inset-right));width:44px;height:44px;margin:0;z-index:2;
  }
- .berrak-landing {
-  & .berrak-enter{position:fixed;inset:72.535svh 0 auto;align-self:auto}
-  & .berrak-enter .stage-play{width:68.45vw;min-width:0;max-width:340px;height:clamp(54px,18.7vw,80px);min-height:0}
-  & .berrak-world{position:fixed;top:15.49svh;left:50%;transform:translateX(-50%);width:max-content;max-width:84vw}
-  & .berrak-places{position:fixed;inset:0;height:100svh;align-self:stretch;display:block;pointer-events:none}
-}
- .berrak-places {
-  & button{pointer-events:auto;position:absolute}
-  & .berrak-orbit{left:50%;top:33.10svh;transform:translateX(-50%);width:min(38.17vw,170px);height:min(38.17vw,170px)}
-  & .berrak-shortcut{left:2.54vw;top:31.46svh;width:18.32vw;justify-items:center}
-  & .berrak-shortcut:nth-child(3), & .berrak-shortcut:nth-child(5){top:calc(31.46svh + max(11.97svh,var(--shortcut) + 40px))}
-  & .berrak-shortcut:nth-last-child(-n+2){right:2.54vw;left:auto}
-}
  .game-app .scenic-play[data-design-layout] {
   & .play-controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5.6vw,24px)}
   & .play-controls:has(.journey-skip-reward){display:grid;grid-template-columns:repeat(2,var(--tool-size))}
@@ -248,7 +234,6 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 .kt-guide-actions button:last-child{flex:1.6}
 .kt-tile,.kt-row,.kt-btn{box-sizing:border-box}
 @media(orientation:portrait) and (max-width:759px){
- .berrak-places .berrak-shortcut{gap:8px}
  .game-app .scenic-play[data-design-layout] {
   & .kt-world-progress{padding:0 8px 0 18px;gap:6px;border-radius:26px}
   & .kt-world-progress .scene-art{order:3;width:38px;height:38px;flex:none;border-radius:10px;outline:2px solid var(--gold)}
@@ -261,10 +246,6 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 @media(max-width:340px){
  .kt-window:not(.kt-small)>.kt-foot{padding:8px 10px}
  .kt-window .kt-row,.kt-window .kt-group :is(.game-disclosure-trigger,.comfort-setting){padding:8px;gap:8px}
- .berrak-places {
-  & .berrak-shortcut{--shortcut:44px;gap:4px}
-  & .berrak-shortcut svg{width:28px;height:28px}
-}
  .game-app .scenic-play[data-design-layout] {
   & .kt-world-progress{padding:0 6px 0 12px}
   & .kt-world-name{min-width:0;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.05}

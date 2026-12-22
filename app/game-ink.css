@@ -41,3 +41,15 @@ html[data-reduce-motion=true] :is(.word-end-flash,.play-praise>i,.word-chain i,.
 .word-chain{position:absolute;inset:0;z-index:2;pointer-events:none;--c:#ffc43d}.word-chain[data-tier="3"]{--c:#ff9a3d}.word-chain[data-tier="4"]{--c:#ff5f9e}
 .word-chain b{left:6px;background:var(--c);color:#2a1200}.word-chain i{position:absolute;inset:auto 0 0;height:3px;background:var(--c);transform-origin:0}
 .word-star{position:absolute;z-index:17;width:18px;height:18px;margin:-9px 0 0 -9px;fill:#ffc83d;stroke:#fff;stroke-width:2;pointer-events:none;overflow:visible}
+/* Wet ink: a light along the upper edge of every bar, and a ring round the letter under the finger. */
+.board-ink .stroke-gloss{stroke:#fff;opacity:.5;pointer-events:none}
+.board-ink .is-pending~.stroke-gloss{opacity:.2}
+.board-ink .active-tip{fill:#6c3bcf;stroke:#fff}
+.finger-word{position:absolute;left:0;top:0;z-index:8;display:flex;gap:3px;padding:7px;border-radius:15px;background:#fff;box-shadow:0 0 0 3px #5b2ee0,0 8px 18px #1c0d5566;pointer-events:none;will-change:transform;
+ &[hidden]{display:none}
+ & b{display:grid;place-items:center;width:var(--tile,24px);height:calc(var(--tile,24px)*1.18);border-radius:7px;background:linear-gradient(#8a5bff,#5b2ee0);box-shadow:inset 0 -2px 0 #3d18a8;color:#fff;font:800 calc(var(--tile,24px)*.72)/1 var(--sans);animation:finger-letter 150ms cubic-bezier(.2,.9,.3,1.6) both;&[hidden]{display:none}}
+ & b.is-last{background:linear-gradient(#ffd766,#ffbd2e);box-shadow:inset 0 -2px 0 #c98a0b;color:#3a2400}
+}
+@keyframes finger-letter{from{transform:scale(.5)}to{transform:none}}
+.scenic-play.has-finger-word .selection-bubble{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.finger-word b{animation:none}}html[data-reduce-motion=true] .finger-word b{animation:none}

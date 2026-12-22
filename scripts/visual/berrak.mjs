@@ -150,7 +150,7 @@ async function recordPlayMoments(width){
     if(step===0&&i===2&&!baseline)assert(await page.evaluate("!!document.querySelector('.word-flight-tile')"),'previous flight still visible');
     if(step===5){
      const colors=await page.evaluate(`(()=>{
-      const cell=document.querySelector('.letter-selected'),line=document.querySelector('.active-selection line:last-child');
+      const cell=document.querySelector('.letter-selected'),line=document.querySelector('.active-selection .active-line');
       const css=getComputedStyle(line),rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
       const lum=values=>values.map(c=>c/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((a,v,k)=>a+v*[.2126,.7152,.0722][k],0);
       const foreground=lum(rgb(getComputedStyle(cell).color)),ink=rgb(css.stroke);

@@ -10,6 +10,7 @@ import * as feedback from '../lib/game/word-feedback.ts';
 import * as colors from '../lib/game/stroke-color.ts';
 import * as celebration from '../lib/game/word-celebration.ts';
 import * as shatter from '../lib/game/shatter.ts';
+import * as air from '../lib/game/world-air.ts';
 
 type Anim={target:{dataset?:{cell?:string}};cancelled:boolean;cancel():void;onfinish?:(()=>void)|null};
 type Slot={current?:unknown;deps?:unknown[];cleanup?:(()=>void)|void};
@@ -19,7 +20,7 @@ type Break={cells:readonly (readonly [number,number])[];seed:string;start:number
 /** Runs the real WordCelebration component against a small fake DOM: 6×6 board, word i on row i. */
 function harness({initial=[] as string[],targets=2,mine=(id:string)=>id.length>0,counter=false}={}){
  const slots:Slot[]=[],effects:(()=>void)[]=[],timers=new Map<number,()=>void>(),animations:Anim[]=[],nodes=new Set<object>();
- const breaks:Break[]=[];let cursor=0,time=0,reduced=false,removed=0;
+ const breaks:Break[]=[],bursts:Record<string,unknown>[]=[];let cursor=0,time=0,reduced=false,removed=0;
  const active=true;
  const animate=function(this:Anim['target']){const a:Anim={target:this,cancelled:false,cancel(){this.cancelled=true;}};animations.push(a);return a;};
  const rect=(r:number,c:number)=>({left:c*50,top:150+r*50,width:50,height:50});
@@ -37,7 +38,7 @@ function harness({initial=[] as string[],targets=2,mine=(id:string)=>id.length>0
  const motion=Object.defineProperty(new EventTarget(),'matches',{get:()=>reduced});
  const win=Object.assign(new EventTarget(),{matchMedia:()=>motion});
  const hooks={useLayoutEffect:(fn:()=>(()=>void)|void,deps:unknown[])=>hooks.useEffect(fn,deps),useRef(value:unknown){return slots[cursor++]??={current:value};},useEffect(fn:()=>(()=>void)|void,deps:unknown[]){const i=cursor++,slot=slots[i];if(!slot||deps.some((d,j)=>!Object.is(d,slot.deps?.[j]))){slots[i]={deps,cleanup:slot?.cleanup};effects.push(()=>{slots[i]!.cleanup?.();slots[i]!.cleanup=fn();});}}};
- const modules:Record<string,unknown>={react:hooks,'@/lib/game/engine':engine,'@/lib/game/board-projection':projection,'@/lib/game/board-view':view,'@/lib/game/word-feedback':feedback,'@/lib/game/stroke-color':colors,'@/lib/game/word-celebration':celebration,'@/lib/game/shatter':shatter,'./shatterCanvas':{shatterCanvas:()=>({word(job:Break){const b={...job,sheet:false,live:true};breaks.push(b);return ()=>{b.live=false;};},sheet(job:Break){const b={...job,sheet:true,live:true};breaks.push(b);return ()=>{b.live=false;};},clear(){for(const b of breaks)b.live=false;},remove(){this.clear();removed++;}})},'@/lib/platform/runtime':{gameIsActive:()=>active}};
+ const modules:Record<string,unknown>={react:hooks,'@/lib/game/engine':engine,'@/lib/game/board-projection':projection,'@/lib/game/board-view':view,'@/lib/game/word-feedback':feedback,'@/lib/game/stroke-color':colors,'@/lib/game/word-celebration':celebration,'@/lib/game/shatter':shatter,'@/lib/game/world-air':air,'./shatterCanvas':{shatterCanvas:()=>({word(job:Break){const b={...job,sheet:false,live:true};breaks.push(b);return ()=>{b.live=false;};},sheet(job:Break){const b={...job,sheet:true,live:true};breaks.push(b);return ()=>{b.live=false;};},air(job:Record<string,unknown>){bursts.push(job);return ()=>{};},clear(){for(const b of breaks)b.live=false;},remove(){this.clear();removed++;}})},'@/lib/platform/runtime':{gameIsActive:()=>active}};
  const exports:{WordCelebration?:(props:Props)=>unknown}={};
  vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordCelebration.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>{if(!(name in modules))throw new Error('unmapped '+name);return modules[name];},window:win,document:doc,performance:{now:()=>1000},getComputedStyle:(node:object,pseudo?:string)=>pseudo?{borderTopLeftRadius:'20px',backgroundColor:'rgb(255, 255, 255)'}:{stroke:'rgb(1, 2, 3)',fontWeight:'700',fontSize:'26px',fontFamily:'Manrope',color:'rgb(23, 25, 36)'},MutationObserver:undefined,CustomEvent,CSS:{escape:(s:string)=>s},setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
  const stroke=(id:string):Stroke=>({id,a:[Number(id),0],b:[Number(id),3]});
