@@ -1,0 +1,22 @@
+# 61. dünya · Rio'da Karnaval. Uçaktan inişten geçit gecesine: kumsal, dans dersi, kostüm atölyesi. 20. bölüm şampiyon okulun açıklanması.
+@dunya 61 rio-karnaval | Rio'da Karnaval
+01 | Rio'ya inerken | UÇAK PASAPORT PİLOT KEMER HOSTES PİST GÜMRÜK VALİZ BULUT KÖRFEZ KANAT TERMİNAL KABİN KOKPİT YOLCU UYDU PENCERE KULE
+02 | Copacabana sahilinde | ŞEZLONG HAVLU KUM KOVA GÜNEŞ BÜFE KABUK SÖRF TERLİK DENİZ GÖZLÜK KREM VOLEYBOL PALMİYE TENTE KÜREK YOSUN
+03 | Plajda maç var | KALECİ GOL PAS ÇALIM KORNER FORMA PENALTI ŞUT TARAFTAR RÖVEŞATA FORVET DEFANS KAPTAN KAFA TOP HAKEM TRİBÜN
+04 | Brezilya bilmecesi | LAGÜN=Denizden kumla ayrılmış göl; STADYUM=Binlerce kişi maçı burada izler; PLAJ=Havlu serilip uzanılan kıyı; TELEFERİK=Dağa çelik telle çıkar; KAKAO=Çikolatanın ana malzemesi; ORMAN=Ağaçlardan oluşur; GÜNEY=Kuzeyin tam karşısı; MAYMUN=Muz seven ağaç cambazı; PAPAĞAN=Duyduğunu tekrar eden kuş; KAHVE=Brezilya'nın en ünlü çekirdeği; HEYKEL=Rio'nun tepesinde kollarını açar; TİMSAH=Pullu, uzun çeneli sürüngen; ANANAS=Tepesi taçlı, dikenli meyve
+05 | Teleferikten bakınca | KABLO DORUK KAYA MANZARA YÜKSEKLİK SEYİR DÜRBÜN ADA ZİRVE GÖKDELEN KABİN GÜVENLİK FOTOĞRAF HALAT KÖRFEZ BULUT CAM ORMAN GÖKYÜZÜ KUMSAL
+06 | Renkli merdivenler | FAYANS MOZAİK SERAMİK KARO DESEN BASAMAK TURİST SARI MAVİ YEŞİL MOTİF PARÇA HARÇ YOKUŞ RESSAM KIRMIZI ÇİMENTO DUVAR
+07 | Samba dersi | RİTİM ADIM FİGÜR TOPUK AYAK DÖNÜŞ PARTNER ESNEKLİK KIVRAK ETEK NEFES TERLEME ISINMA PİST AYNA MÜZİK GÜLÜMSEME SALON
+08 | Kostümler dikilirken | PAYET BONCUK TÜY SİM TÜL PELERİN SATEN DANTEL PÜSKÜL TASARIM FİYONK MODEL ELDİVEN YALDIZ TUTKAL KANAT KEMER RENK SÜS
+09 | Dansların bilmecesi | TANGO=Arjantin'in tutkulu çift dansı; BALE=Parmak ucunda yapılır; HALAY=El ele, mendilli halk dansı; HORON=Karadeniz'in titreyen dansı; ZEYBEK=Ege'de efelerin ağır oyunu; SALSA=Küba'dan yayılan çift dansı; FLAMENKO=İspanya'nın topuk vuruşlu dansı; SİRTAKİ=Yunanların kol kola dansı; KOLBASTI=Trabzon'un hareketli dansı; RUMBA=Küba'nın ağır, romantik dansı; FOLKLOR=Halk oyunları ve türküler bilimi; KOREOGRAF=Adımları tasarlayan kişi
+10 | Davulcuların provası | TRAMPET MARAKAS TEF SOPA KASNAK ÇINGIRAK HOPARLÖR GÜRÜLTÜ ŞEF NOTA TİTREŞİM KULAK DÜDÜK YANKI GÜMBÜRTÜ KAYIŞ ZİL TOKMAK
+11 | Izgara ziyafeti | PİRZOLA KÖFTE MANGAL KÖZ MAŞA KÖMÜR SALATA MARUL BAHARAT DUMAN ŞİŞ KABAK MISIR KEKİK ÖNLÜK SOS BİFTEK KABURGA PİLAV ATEŞ LİMON ANANAS KANAT
+12 | Duvarı boyayan gençler | GRAFİTİ SPREY RULO ESKİZ İMZA FIRÇA İSKELE HARF GÖLGE PORTRE TUĞLA KONTUR MASKE KUTU MERDİVEN RENK KOVA AFİŞ
+13 | Kuyumcunun tezgâhı | ZÜMRÜT YAKUT SAFİR AMETİST TOPAZ PIRLANTA KUVARS OPAL AKİK KÜPE KOLYE GERDANLIK BROŞ BİLEZİK KRİSTAL KARAT SEDEF ALTIN TERAZİ
+14 | Karnaval bilmecesi | KOSTÜM=Kılık değiştirmek için giyilir; MASKE=Yüzü gizler; KONFETİ=Havaya saçılan renkli kâğıtlar; TROMPET=Üç pistonlu üflemeli çalgı; BALON=Şişer, bırakınca uçar; PALYAÇO=Kırmızı burunlu güldürücü; KORTEJ=Yürüyerek geçen tören alayı; SERPANTİN=Fırlatınca açılan kâğıt şerit; AKROBAT=Havada takla atan gösterici; MEŞALE=Elde taşınan ateş; FENER=Karanlıkta yol gösterir; SİHİRBAZ=Şapkadan tavşan çıkarır
+15 | Geçit arabasının süsü | KAMYON ÇİVİ ÇEKİÇ AMPUL VİDA TEL MOTOR FİGÜR IŞIK İSKELET KAYNAKÇI PLATFORM ÇİÇEK YALDIZ KAĞIT TEKERLEK KABLO TUTKAL BOYA TÜY PAYET TAÇ BALON
+16 | Makyaj aynasında | RUJ ALLIK PUDRA KİRPİK RİMEL OJE SÜNGER TARAK TOKA SAÇ PARILTI YILDIZ TIRNAK YANAK DUDAK FAR PARFÜM ÇİZGİ KAŞ LAMBA SPREY
+17 | Kayalıkta gün batarken | UFUK GİTAR TURUNCU SÖRFÇÜ AKŞAM DALGA SİLÜET KIZIL LACİVERT PEMBE ROMANTİK MARTI BALIKÇI ESİNTİ ADA DENİZ BULUT MANZARA
+18 | Tribünde yer ararken | NUMARA GÖREVLİ MİNDER YELPAZE KUYRUK BLOK KALABALIK GÜVENLİK SOHBET TEZAHÜRAT BÜFE DÜRBÜN SICAK LEVHA MERDİVEN KOLTUK HOPARLÖR BAYRAK KORİDOR TABELA GİŞE BİLET REHBER ÇIĞLIK FLAMA DÜDÜK KAPI MEŞALE ISLIK
+19 | Karnaval gecesi | !SAMBA COŞKU EĞLENCE KAHKAHA GEÇİT NEŞE IŞILTI ENERJİ GÖSTERİ HAYRANLIK UĞULTU PARLAK ALKIŞ SOKAK DAVUL TEMPO RENKLİ JÜRİ KRALİÇE KOSTÜM KONFETİ PAYET TÜY
+20 | Şampiyon belli oldu! | MADALYA ZAFER ÖDÜL PUAN BİRİNCİ GURUR KÜRSÜ TAKIM SARILMA GÖZYAŞI ÇIĞLIK HEYECAN JÜRİ TEBRİK ALKIŞ

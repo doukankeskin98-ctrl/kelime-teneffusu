@@ -1,0 +1,22 @@
+# 62. dünya · Alpler'de İlk Kar. Dağ treni, köy, kayak pisti, tipi ve zirve. 20. bölüm kar festivali.
+@dunya 62 alpler-ilk-kar | Alpler'de İlk Kar
+01 | Dağ treniyle yukarı | LOKOMOTİF VİYADÜK TÜNEL RAMPA KIVRIM UÇURUM VADİ KÖY DİŞLİ YAMAÇ BİLETÇİ GÖL TIRMANIŞ KÖPRÜ VİRAJ DÜDÜK VAGON MAKİNİST
+02 | İlk kar düşünce | KARTOPU KIZAK ELDİVEN BERE ATKI BEYAZ SAÇAK HAVUÇ LAPA ÜŞÜME BUZ ÇATI PAMUK ÇİZME SEVİNÇ SOĞUK
+03 | Kayak dersi | BATON KASK GÖZLÜK EĞİM FREN DENGE LİFT DÜŞME BOT HOCA TULUM MONT DİZ KAYMA BAĞLAMA KAR
+04 | Dağın bilmecesi | ÇIĞ=Yamaçtan kopup inen beyaz yığın; ZİRVE=Dağın tepesi, liderler toplantısı; BUZUL=Dağdan ağır ağır akan donmuş su; KOZALAK=Ladinin pullu meyvesi; KARTAL=Yüksekte yuva yapan avcı kuş; TAVŞAN=Kışın tüyü beyaza döner; TELESİYEJ=Havada otura otura tepeye gidiş; YANKI=Bağırınca geri dönen ses; ŞÖMİNE=Odunla ısıtan salon ocağı; EDELVAYS=Alplerin beyaz, tüylü çiçeği; AYI=Kışı ininde uyuyarak geçirir; ÇAM=Kışın yaprağını dökmeyen ağaç
+05 | Ahşap dağ evi | BALKON KÜTÜK BATTANİYE ODUN PANJUR BACA YORGAN SOBA RAF KİLİM TAVAN PERDE HALI MİNDER ÇATI ANAHTAR AVİZE KİRİŞ
+06 | Eriyen peynirin başında | TENCERE OCAK RENDE KIVAM KASE SARIMSAK HARDAL PATATES KÜP ÇATAL EKMEK TURŞU BUHAR MANTAR İNEK SOFRA TAHTA
+07 | Saat ustası | ÇARK DİŞLİ CIMBIZ TORNAVİDA MERCEK TAMİR KORDON GUGUKLU YAY MİL KAPAK SANİYE TİTİZLİK CAM ATÖLYE PİL KURMA SABIR
+08 | Çikolatacının vitrini | KARAMEL PRALİN BONBON TRÜF BİTTER FINDIK BADEM NUGA KUTU KALIP SPATULA KREMA TABLET LEZZET FISTIK AROMA ERİTME DOLGU KAKAO VANİLYA
+09 | Kış sporu bilmecesi | HOKEY=Sopalarla buz üstünde oynanır; ANTRENÖR=Takımı çalıştıran kişi; SLALOM=Kapılar arasından zikzak iniş; TRAMPLEN=Atlayanın havalandığı rampa; OLİMPİYAT=Dört yılda bir yapılan oyunlar; FİNİŞ=Yarışın bittiği çizgi; REKOR=Aşılması zor en iyi derece; PARKUR=Yarışçının izlediği yol; DAĞCI=Zirvelere tırmanan kişi; KAYAK=Karda ayağa takılan uzun tahta; MADALYA=Boyna asılan ödül; HAKEM=Kuralları uygulatan kişi; SEYİRCİ=Tribünde alkış tutar
+10 | Buz pistinde | PATEN PİRUET BAĞCIK KAYGAN HIZ FİGÜR ALKIŞ MÜZİK IŞIK ATLAYIŞ ZARAFET PARLAK TUTUNMA KORKULUK DENGE DÜŞME KOSTÜM ELDİVEN ÇİZGİ
+11 | Karlı köyde sabah | HOROZ SAMAN ÇOBAN SÜPÜRGE ÇEŞME DUMAN MANDIRA FIRIN İNEK KÜREK ÇAN AHIR OKUL AVLU KEDİ SÜT ÇİT FENER KÖPEK EKMEK BACA YUMURTA KİLER
+12 | Kafede ısınırken | IHLAMUR TARÇIN KUPA KAŞIK GARSON PEÇETE BUĞU KESTANE ZENCEFİL SICACIK KARANFİL TEPSİ BAL TURTA SOHBET KREMA YUDUM MASA KAKAO
+13 | Kurtarma köpekleri | TASMA PATİ BURUN KOKU HAVLAMA SEDYE TELSİZ EĞİTİM SADAKAT DOSTLUK CESARET EKİP ARAMA KUYRUK DÜDÜK FENER PUSULA ÖDÜL KAZMA BATTANİYE KAR
+14 | İsviçre bilmecesi | ÇAKI=Cebe giren çok işlevli bıçak; BANKA=Paranın yatırıldığı yer; FRANK=İsviçre'nin parası; ELMA=Giyom Tell'in okla vurduğu; KEÇİ=Heidi'nin arkadaşı Peter otlatır; DEDE=Heidi'nin dağda yaşayan yakını; İNEK=Möö diyen, süt veren hayvan; TREN=Raylar üstünde gider; ÇİKOLATA=Kakaoyla yapılan tatlı; PEYNİR=Bazısı delik deşik olur; TÜNEL=Dağın içinden geçen yol; GÖL=Etrafı karayla çevrili su; ECZANE=İlaç satılan yer; BAYRAK=İsviçre'ninki kare biçimindedir
+15 | Zirveden aşağı kayarken | HIZ YARIŞ PÜRÜZSÜZ ADRENALİN REFLEKS SAVRULMA RÜZGAR YOKUŞ CESUR KEYİF ÖZGÜRLÜK UÇURUM TEPE EĞİM ZIPLAMA TOZ VİRAJ ÇAM DENGE KUVVET HEYECAN UĞULTU ATLAYIŞ
+16 | Kış ormanında | LADİN KÖKNAR GEYİK TİLKİ SİNCAP TAVŞAN KURT KARACA KARGA KOZALAK REÇİNE ODUNCU BAYKUŞ YUVA MEŞE DAL SESSİZLİK PATİKA KABUK
+17 | Tipiye yakalanınca | SIĞINAK KULÜBE FIRTINA KONSERVE DONMA TİTREME KİBRİT RADYO MUM TELAŞ ATEŞ UĞULTU ZİNCİR KAYIP BEKLEYİŞ ÇORBA BATARYA YEDEK KAPI BATTANİYE
+18 | Atlı kızakla gece turu | DOLUNAY KOŞUM DİZGİN NAL YELE AYAZ KÜRK KIVILCIM ŞARKI ZİL YILDIZ ORMAN GÖLGE KAHKAHA FENER PATİKA ÇAN SICAK ŞAL SÜRÜCÜ ESİNTİ
+19 | Zirveye son metreler | KRAMPON İRADE AZİM NEFES PANORAMA ÇATLAK KANCA EMNİYET KAZMA BAŞARI YORGUNLUK HALAT CESARET BULUT SOĞUK DORUK SABIR TIRMANIŞ RÜZGAR OKSİJEN BAYRAK ÇADIR
+20 | Kar festivali | HEYKEL LABİRENT ŞENLİK KONSER YARIŞMA IŞIK DANS ŞATO KUPA GÖSTERİ KESTANE MÜZİK MEŞALE KIZAK KAHKAHA ÇOCUK NEŞE DAVUL BALON KOSTÜM KALABALIK TURTA

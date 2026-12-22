@@ -3,3 +3,6 @@ YAKAMOZ: deniz ışıltısıdır, kanalda olmaz · BALMUMU: TDK "bal mumu" · Ç
 
 # 54–59. dünyalarda çıkarılanlar (22 Aralık 2026, editör denetimi + TDK)
 DEVEKUŞU, GÖKTAŞI, ÖZSU: TDK iki sözcük · DEF: çalgı "tef" · TRİPOD: TDK "tripot" · GONG: TDK "gonk" · İNDİGO: çivit · SKUTER, MÜREN: TDK'de yok · MIZRAK, KALKAN, ZIPLAMA (Masai), TÜY, BOYA, YAY, TÖREN (Amazon köyü), KABİLE: basmakalıp · SİMİT, POĞAÇA, BAGET: Toskana fırınında olmaz · HALAY, TÜRKÜ: Anadolu'ya özgü · ERGUVAN, MEŞE: Amazon'da yok · LAVANTA, DEFNE: Bali'de yok · KAMIŞ: ikinci anlamı uygunsuz · KAZIMA: ikinci anlamı uygunsuz · ŞADIRVAN: cami avlusu
+
+# 60–66. dünyalarda çıkarılanlar (22 Aralık 2026, bağımsız editör denetimi)
+ÖNSÖZ: TDK iki sözcük · RİBAUNT, MARMOT, TSUNAMİ (felaket) · PELUŞ → PELÜŞ, TANBUR → TAMBUR · KAŞAR, SPİRAL: ikinci anlamı uygunsuz · SALEP: Alp kafesinde ve New York'ta olmaz · DİVİT: Japon kaligrafisi fırçayladır · TUĞLA: Brooklyn Köprüsü granit · KEMER, KAİDE: Mısır tapınağı · KEHRİBAR, YAY: Tutankhamun · BOYNUZ: Nara'da sonbaharda kesilir · GÖKKUŞAĞI: gece olmaz · SUCUK: New York pizzacısı · JETON: vapurda artık kart · KRALİÇE: bugün kral var · BİATLON: atış · HOKKABAZ → SİHİRBAZ · KUŞBAKIŞI, KURUYEMİŞ, BALKABAĞI: bitişik/ayrı yazımı doğrulanamadı · KOBRA, KERPİÇ, LOKMA, ZAMK: oyun engel dizisi

@@ -1,0 +1,22 @@
+# 66. dünya · New York'ta Yılbaşı. Yılın son günleri: gökdelenler, caz, Broadway, alışveriş ve geri sayım. 20. bölüm yeni yıl. Alkol yok.
+@dunya 66 newyork-yilbasi | New York'ta Yılbaşı
+01 | Gökdelenler arasında | ASANSÖR OFİS PLAZA CAM KULE CADDE KALDIRIM ANTEN TERAS REKLAM KAT GÖLGE YÜKSEKLİK BETON ÇATI ÇELİK BULUT
+02 | Ayaküstü kahvaltı | SANDVİÇ KARTON PAKET ACELE KREP OMLET BARDAK KASA SÜT BİSKÜVİ TARÇIN BOZUKLUK GAZETE KUYRUK ŞEKER ÇÖREK REÇEL KAPAK
+03 | Parkta kış günü | PATEN SİNCAP KIZAK BANK KÖPEK GÖLET FAYTON KOŞUCU KARTOPU TERMOS AĞAÇ ATKI KOZALAK ELDİVEN KESTANE KUĞU HEYKEL
+04 | New York bilmecesi | !TAKSİ=New York'ta sarısı ünlüdür; METRO=Kentin altından geçen tren; GÖKDELEN=Bulutlara uzanan bina; DOLAR=Amerika'nın parası; BORSA=Hisse alınıp satılan yer; ELMA=New York'un takma adındaki meyve; CAZ=Saksafonla özdeşleşen tür; ADA=Manhattan aslında budur; GORİL=King Kong bunun devidir; EYALET=Amerika'da elli tanedir; HAMBURGER=İki ekmek arasında köfte; HEYKEL=Elinde meşaleyle limanda durur; MÜZİKAL=Broadway'in şarkılı oyunu
+05 | Vitrinler süslenirken | AMPUL YILDIZ OYUNCAK GEYİK ÇELENK KUKLA ZİL İNDİRİM FİYONK MANKEN PAMUK PARILTI IŞIK KURDELE TREN ÇAN MELEK YALDIZ
+06 | Caz kulübünde | SAKSAFON PİYANO KONTRBAS TROMBON GİTAR NOTA RİTİM SAHNE MELODİ AKORT PLAK LOŞ TROMPET MİKROFON DAVUL ŞAPKA BAGET
+07 | Işıklı meydanda | NEON PANO KAMERA PİKSEL LOGO MODA HABER ÖZÇEKİM TİYATRO TURİST EKRAN KOSTÜM GÜRÜLTÜ RENK GECE KALABALIK
+08 | Pizzacının tezgâhı | HAMUR OKLAVA SOS DİLİM SİPARİŞ KURYE BAHŞİŞ FIRIN PEYNİR MANTAR KENAR ÇITIR ÖNLÜK BİBER DOMATES KUTU FESLEĞEN ZEYTİN SOĞAN
+09 | Meslekler bilmecesi | AŞÇI=Mutfağın ustasıdır; İTFAİYECİ=Hortumla yangın söndürür; GAZETECİ=Haber peşinde koşar; GARSON=Siparişi masaya getirir; DOKTOR=Muayene eder, reçete yazar; PİLOT=Kokpitte oturur; AVUKAT=Mahkemede savunur; ÖĞRETMEN=Sınıfta ders anlatır; ECZACI=İlacı ondan alırız; VETERİNER=Hayvanların hekimi; SPİKER=Maçı radyodan anlatan kişi; KUAFÖR=Gelin saçını yapan kişi; KASAP=Kıymayı ondan alırız
+10 | Asma köprüde yürüyüş | NEHİR KABLO BİSİKLET FERİBOT KORKULUK RÜZGAR KEMER ŞERİT MANZARA SALLANMA KULE ADIM TAHTA SİLÜET AYAK HALAT ESİNTİ MARTI TRAFİK GÖKYÜZÜ YOLCU GRANİT YAYA FOTOĞRAF
+11 | Broadway'de sahne | DEKOR MAKYAJ OYUNCU REPLİK PROVA YÖNETMEN KULİS PERDE ORKESTRA SENARYO GALA ROL LOCA KORO DANSÇI BİLET AFİŞ ŞARKI KOLTUK
+12 | Basketbol maçı | SMAÇ ÇEMBER ÜÇLÜK PARKE ASİST FAUL MASKOT PİVOT FORMA TRİBÜN SKOR PAS HAKEM TURNİKE SAYI MOLA KAPTAN DÜDÜK BLOK POTA ZIPLAMA
+13 | Yeni yıl alışverişi | HEDİYE POŞET LİSTE MAĞAZA FİYAT SÜRPRİZ CÜZDAN PARFÜM ÇİKOLATA İADE BEDEN TELAŞ KAZAK ÇANTA ETİKET SAAT KASA KUYRUK OYUNCAK VİTRİN
+14 | Yılbaşı bilmecesi | TOMBALA=Numarası çekilen aile oyunu; HİNDİ=Kabaran iri kümes hayvanı; OCAK=Yılın ilk ayı; ARALIK=Yılın son ayı; ÇAM=Yılbaşında süslenen ağaç; AJANDA=Randevuların yazıldığı defter; TAKVİM=Yeni yılda duvarda değişir; KART=Üstüne kutlama yazılır; NAR=Kabuğunun içi tane tane kırmızı; DİLEK=Yıldız kayınca tutulur; KIŞ=Yılın en soğuk mevsimi; YARIN=Bugünün ertesi; MUM=Pastada üflenir
+15 | Kar şehri durdurunca | TATİL KESİNTİ ELEKTRİK BATTANİYE ÇORBA SESSİZLİK BOT KÜREK UÇUŞ İPTAL FIRTINA PENCERE RADYO ZİNCİR HABER KAPI BUZ KALORİFER TRAFİK KARTOPU
+16 | Haber merkezinde | MUHABİR MANŞET EDİTÖR RÖPORTAJ YAYIN STÜDYO BASIN FLAŞ AJANS GÜNDEM KÖŞE SÜTUN KAYNAK KALEM BASKI KAMERA MATBAA TELEFON DAKTİLO NOT
+17 | Parti hazırlığı | DAVETİYE ÇEREZ LİMONATA PASTA MASA ÖRTÜ BALON KANEPE MEŞRUBAT SERPANTİN TABAK SÜS SANDALYE MÜZİK KURABİYE TEPSİ PİPET MİSAFİR HOPARLÖR KOLTUK LAMBA LİSTE KEK ŞEKERLEME BARDAK
+18 | Eski yıla bakarken | ALBÜM GÜNLÜK TEŞEKKÜR BAŞARI SEYAHAT HEDEF KARAR BÜYÜME DOST PİŞMANLIK ANI DEFTER HAYAL KAHKAHA AİLE GÖZYAŞI ÖZLEM MEKTUP DERS FOTOĞRAF
+19 | On, dokuz, sekiz... | SANİYE HEYECAN KADRAN RAKAM KALP SABIRSIZ BEKLEYİŞ ÇIĞLIK SOĞUK YELKOVAN TİTREME COŞKU TEMPO DAKİKA NEFES MEYDAN UĞULTU KALABALIK EKRAN PANO GÖKYÜZÜ
+20 | Mutlu yıllar! | !KONFETİ UMUT BARIŞ SARILMA GÜLÜMSEME SEVİNÇ TEBRİK NEŞE KUTLAMA DANS ALKIŞ YENİLİK SAĞLIK ŞARKI IŞIK ÇAN

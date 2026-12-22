@@ -1,0 +1,22 @@
+# 60. dünya · Londra'da Beş Çayı. Yağmurlu bir sabahtan saat beşe, oradan sahneye: tek bir Londra günü (1–19). 20. bölüm ayrı bir gün: kraliyet düğünü. Alkol yok.
+@dunya 60 londra-bes-cayi | Londra'da Beş Çayı
+01 | Yağmura çıkarken | PALTO TRENÇKOT ATKI SAÇAK ÇİSENTİ BOT BERE YAKA BULUTLU HIRKA KAZAK ÇORAP ELDİVEN CEP GRİ SİS ESİNTİ
+02 | İngiliz kahvaltısı | FASULYE TOST SOSİS DOMATES REÇEL TEREYAĞI ÇATAL TABAK MARMELAT SAHAN YULAF PEÇETE KIZARTMA YUMURTA EKMEK BIÇAK
+03 | Kırmızı otobüste | ŞOFÖR DURAK YOLCU TEKERLEK KAVŞAK KOLTUK PENCERE GÜZERGAH FAR İNİŞ BİLET CADDE KAPI SIRA MERDİVEN TUTAMAK
+04 | Londra bilmecesi | !SAAT=Big Ben'in gösterdiği; METRO=Yer altından giden tren; TAKSİ=Londra'da siyahı ünlüdür; STERLİN=İngiltere'nin parası; FUTBOL=İngiltere'de doğan top oyunu; SARAY=Buckingham bir örnektir; MÜZE=Eski eserler burada sergilenir; BÜYÜCÜ=Harry Potter böyle biridir; MECLİS=Milletvekillerinin toplandığı yer; SİNCAP=Parkta fındık toplayan kuyruklu; KULE=Yüksek, dar yapı; KRAL=Taç takan hükümdar; ŞAPKA=Kibarlar selam verirken çıkarır
+05 | Thames kıyısında | MARTI RIHTIM NEHİR TEKNE KUĞU ŞAMANDIRA BANK KARABATAK KÜREKÇİ FERİBOT GEMİ ÇAKIL KOŞUCU DUBA YÜRÜYÜŞ FLAMA KAYIKHANE
+06 | Dinozorlu müze | FOSİL İSKELET MAMUT ÇENE SALON KEMİK MİNERAL ÖĞRENCİ OMURGA BALİNA VİTRİN METEOR KAFATASI DİŞ MAKET TARİH MİLYON
+07 | Yerin altında yolculuk | VAGON PERON TURNİKE RAY MAKİNİST AKTARMA KALABALIK HAT ANONS İSTASYON KART LEVHA TÜNEL BİLET FREN KAPI
+08 | Dedektifin masasında | İPUCU BÜYÜTEÇ TANIK ŞÜPHELİ GİZEM DOSYA KANIT DAKTİLO TAKİP KİLİT ÇEKMECE MANTIK SORU LAMBA DELİL FOTOĞRAF NOT KASA GAZETE
+09 | Kitapçının bilmecesi | ROMAN=Sayfalarca süren uzun öykü; ŞİİR=Dizelerden oluşur; SÖZLÜK=Kelimelerin anlamını verir; ATLAS=İçi harita dolu kitap; AYRAÇ=Kalınan sayfayı gösterir; RAF=Kitaplar bunun üstünde durur; KAPAK=Kitabın sert dış yüzü; YAZAR=Kitabı kaleme alan kişi; DERGİ=Her ay yenisi çıkan yayın; ÇEVİRMEN=Metni başka dile aktarır; İMZA=Okur için ilk sayfaya atılır; GÖZLÜK=Yakını göremeyenin yardımcısı; TOZ=Eski kitaplarda birikir
+10 | Nöbet değişimi | ÜNİFORMA SÜVARİ SANCAK BANDO TÖREN DÜĞME ARMA MARŞ SELAM ASKER KOMUT APOLET BAYRAK SEYİRCİ TABUR MEYDAN SARAY
+11 | Oyuncakçı dükkânında | PELÜŞ YAPBOZ TOPAÇ BİLYE SATRANÇ ROBOT TREN BEBEK KUMANDA ZAR ARABA BLOK KURMALI PİL AYICIK KURDELE HEDİYE
+12 | Kırmızı posta kutusu | MEKTUP PUL ZARF ADRES DAMGA KOLİ GİŞE TELGRAF HABER ÖZLEM TARTI MÜREKKEP GÖNDERİ TESLİMAT BİSİKLET KUYRUK ROZET KIRTASİYE AÇACAK KARTON
+13 | Terzinin atölyesinde | KUMAŞ MAKAS İĞNE İPLİK ASTAR PROVA TEBEŞİR YÜKSÜK KRAVAT MANKEN EKOSE PANTOLON DİKİŞ PAÇA KALIP YELEK FERMUAR AYNA PAPYON KOL ÜTÜ MEZURA
+14 | Zamanın bilmecesi | DAKİKA=Bir saatte altmış tane vardır; YELKOVAN=Kadranın uzun ibresi; AKREP=Kadranın kısa ibresi; SARKAÇ=Sağa sola sallanan ağırlık; TAKVİM=Yaprak yaprak duvarda asılı; YÜZYIL=Asır da denen uzun süre; MERİDYEN=Greenwich'ten geçen hayalî çizgi; ALARM=Sabah uyandıran ses; ÇEYREK=Dörtte birin öteki adı; MEVSİM=Yılda dört tane vardır; GECE=Güneş batınca başlar; ÇAN=Kulede asılıdır, vurunca öter; SANİYE=Kalbin bir atışı kadar sürer; HAFTA=Pazartesiyle başlar; KUM=İki cam arasında akıp süre tutar
+15 | Dev seranın içinde | PALMİYE KAKTÜS SAKSI SULAMA TOMURCUK FİLİZ GÜBRE BAHÇIVAN EĞRELTİ ETİKET SICAKLIK HORTUM GONCA POLEN KELEBEK CAM KÜREK ORKİDE NEM DEMİR TOHUM MUZ
+16 | Wimbledon'da tenis | RAKET FİLE HAKEM SERVİS ÇİZGİ SKOR ÇİLEK TURNUVA AVANTAJ VURUŞ SMAÇ ŞAMPİYON TRİBÜN HAVLU FİNAL ÇİMEN KUPA BİLEKLİK SET TOP EŞİTLİK
+17 | Perili köşkte tur | HAYALET GICIRTI ŞAMDAN MAHZEN TABLO ZİNCİR KORİDOR KARANLIK ÜRPERTİ FISILTI ÖRÜMCEK YARASA KORKU MUM PORTRE ESİNTİ TOZ KAPI SANDIK GİZEM ÇIĞLIK
+18 | Müzikal gecesi | ORKESTRA KULİS LOCA SOLİST DEKOR KORO MİKROFON MAKYAJ PERUK OYUNCU KADİFE DANSÇI KEMAN PİYANO FUAYE ŞARKI PROGRAM BİLET SUFLÖR
+19 | Saat tam beş! | !DEMLİK ŞEKER SANDVİÇ KURABİYE PASTA ÖRTÜ SOHBET PORSELEN NEZAKET TURTA SÜZGEÇ MİSAFİR GELENEK KREMA ÇÖREK DİLİM SANDALYE GÜMÜŞ BERGAMOT ZARAFET KEK MASA YUDUM
+20 | Kraliyet düğünü | !GELİNLİK DAMAT DUVAK FAYTON BUKET YÜZÜK NEDİME BALO VALS KATEDRAL PRENSES KONVOY ORG PAPATYA MÜCEVHER ÇİÇEKÇİ
