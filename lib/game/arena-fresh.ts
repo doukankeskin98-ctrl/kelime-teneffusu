@@ -1,4 +1,5 @@
 import {ARENA_CLUES,ARENA_LIBRARY,type ArenaEntry} from './arena-library.ts';
+import {ARENA_TOPICS} from './arena-topics.ts';
 import {arenaWordKey,arenaGridKey} from './arena-content.ts';
 import {hash,makeCustomPuzzle,match} from './engine.ts';
 import {safeSnapshot,PRESENTATION_RULES,SHARED_RULES} from './board-quality.ts';
@@ -35,20 +36,46 @@ export function freshEntries(ordinal:number,{group,clue=false,history=[],usedRid
 }
 export function freshArenaPuzzle(ordinal:number,options:FreshOptions){
  if(!Number.isSafeInteger(ordinal)||ordinal<0||ordinal>=FRESH_POOL_LIMIT)return null;
- const entries=freshEntries(ordinal,options),count=options.group?7:6,size=options.group?9:8;
+ const entries=freshEntries(ordinal,options),count=options.group?7:6;
  if(entries.length!==count)return null;
  const words=entries.map(e=>e.word),pool=options.group?(options.clue?FRESH_CLUE_POOL:FRESH_GROUP_POOL):FRESH_DUEL_POOL;
+ const placed=freshLayout(words,ordinal,pool,options);if(!placed)return null;
+ return {themeId:entries[0]!.themeId,words,...placed,
+  clues:options.clue?Object.fromEntries(entries.map(e=>[e.word,e.clue!])):undefined,
+  riddleIds:options.clue?entries.map(e=>e.riddleId!):[]};
+}
+/** A new board for these words: every answer placed exactly once, with both diagonal slopes. */
+function freshLayout(words:readonly string[],ordinal:number,pool:string,{group,safety}:Pick<FreshOptions,'group'|'safety'>){
+ const size=group?9:8;
  for(let attempt=0;attempt<8;attempt++){
   const seed=hash(pool+':'+ordinal+':'+words.join('|')+':'+attempt);
   try{
-   const board=safeSnapshot(makeCustomPuzzle(words,seed,size),seed,{size,bothDiagonals:true},options.safety==='wide-v1'?PRESENTATION_RULES:SHARED_RULES);
-   if(board.size!==size||board.targets.length!==count||board.placements.some(p=>match(board,p.a,p.b)?.id!==p.id))continue;
+   const board=safeSnapshot(makeCustomPuzzle([...words],seed,size),seed,{size,bothDiagonals:true},safety==='wide-v1'?PRESENTATION_RULES:SHARED_RULES);
+   if(board.size!==size||board.targets.length!==words.length||board.placements.some(p=>match(board,p.a,p.b)?.id!==p.id))continue;
    const slopes=new Set(board.placements.filter(p=>p.a[0]!==p.b[0]&&p.a[1]!==p.b[1]).map(p=>Math.sign((p.b[0]-p.a[0])*(p.b[1]-p.a[1]))));
    if(!slopes.has(1)||!slopes.has(-1))continue;
-   return {themeId:entries[0]!.themeId,words,seed,board,wordsKey:arenaWordKey(board),gridKey:arenaGridKey(board),
-    clues:options.clue?Object.fromEntries(entries.map(e=>[e.word,e.clue!])):undefined,
-    riddleIds:options.clue?entries.map(e=>e.riddleId!):[]};
+   return {seed,board,wordsKey:arenaWordKey(board),gridKey:arenaGridKey(board)};
   }catch{/* Try a different deterministic layout, never silently omit an answer. */}
+ }
+ return null;
+}
+
+/** Every other word round is about one thing: the topic of a chapter from the newer worlds, with a
+ * board made for this match, so nobody has met it on the journey. The rest stay library mixes. */
+export const isTopicRound=(ordinal:number)=>ordinal%2===1;
+/** The topic whose words this group has met least: seven (six in a duel) of them, never one from a
+ * participant's last twelve rounds. */
+export function topicArenaPuzzle(ordinal:number,{group,safety,history=[],variation=0}:FreshOptions){
+ if(!Number.isSafeInteger(ordinal)||ordinal<0||ordinal>=FRESH_POOL_LIMIT)return null;
+ const count=group?7:6,seen=new Map(history.map(h=>[h.word,h])),key=`topic:${group?'group':'duel'}:${ordinal}:${variation}:`;
+ const ranked=ARENA_TOPICS.flatMap(topic=>{
+  const words=topic.words.filter(w=>!seen.get(w)?.recent).sort((a,b)=>(seen.get(a)?.uses??0)-(seen.get(b)?.uses??0)||hash(key+a)-hash(key+b)||a.localeCompare(b,'tr')).slice(0,count);
+  return words.length===count?[{topic,words,uses:words.reduce((sum,w)=>sum+(seen.get(w)?.uses??0),0)}]:[];
+ }).sort((a,b)=>a.uses-b.uses||hash(key+a.topic.id)-hash(key+b.topic.id)||a.topic.id.localeCompare(b.topic.id));
+ // A set that cannot be laid out safely gives way to the next topic, not to a weaker board.
+ for(const {topic,words} of ranked.slice(0,4)){
+  const placed=freshLayout(words,ordinal,(group?FRESH_GROUP_POOL:FRESH_DUEL_POOL)+':'+topic.id,{group,safety});
+  if(placed)return {themeId:topic.themeId,topic:topic.title,words,...placed,clues:undefined,riddleIds:[] as string[]};
  }
  return null;
 }

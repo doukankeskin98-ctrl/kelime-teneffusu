@@ -12,7 +12,8 @@ const HIDDEN=['Saklıyı buldun!','Saklı kelime!'] as const;
 export const streakLabel=(count:number)=>`×${Number.isFinite(count)?Math.min(99,Math.max(0,Math.floor(count))):0}`;
 const longPraise=(letters:number,shown:number)=>shown%2===0?'Uzun kelime!':`${letters} harf!`;
 /** tier 1 = a single word, 2 = ×2 (Harika), 3 = ×3 (Muhteşem), 4 = ×4 and up (Efsane). Size and colour only, never points. */
-export const chainTier=(count:number):1|2|3|4=>count>=4?4:count>=3?3:count>=2?2:1;
+export type ChainTier=1|2|3|4;
+export const chainTier=(count:number):ChainTier=>count>=4?4:count>=3?3:count>=2?2:1;
 export interface PraiseMoment {text:string;streak:number;tier:1|2|3|4;
  /** performance.now() time after which the next selection no longer extends the chain. */
  deadline:number}

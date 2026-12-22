@@ -14,7 +14,6 @@
 .world-welcome-art>div {position:absolute;inset:0;background:linear-gradient(#1d163c99,transparent 45%,#19172bcc)}
 .world-welcome-copy {padding-top:8svh;text-shadow:0 2px 4px #17132c}
 .world-welcome-dock {margin-top:24px}
-.atlas-adventure {position:relative;height:clamp(320px,62svh,490px);isolation:isolate;overflow:hidden}
 .achievement-modal .modal-content,.celebration-outcome .modal-content {overscroll-behavior:contain}
 .arena-result .modal-content,.victory-keepsake,.victory-mastery,.victory-stats,.story-result,.challenge-code {text-align:center}
 .arena-series ol,.arena-roster ol,.rankings ol {display:grid;gap:4px;list-style:none;padding:0}

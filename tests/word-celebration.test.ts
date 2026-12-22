@@ -1,7 +1,7 @@
 import {it} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {boardWaveDelay,sparkPlan,thunkAt,waveStep,wordAccent,BOARD_WAVE_MAX_DELAY_MS,BOARD_WAVE_POP_MS,CHAPTER_FADE_MS,LONG_WORD,MAX_SPARKS,THUNK_AFTER_WAVE_MS} from '../lib/game/word-celebration.ts';
+import {boardWaveDelay,thunkAt,waveStep,wordAccent,BOARD_WAVE_MAX_DELAY_MS,BOARD_WAVE_POP_MS,CHAPTER_FADE_MS,LONG_WORD,THUNK_AFTER_WAVE_MS} from '../lib/game/word-celebration.ts';
 import {nativeHaptics,type NativeHapticDriver} from '../lib/platform/native-haptics.ts';
 
 it('a concealed word is "hidden" whatever its length; otherwise 7+ letters is "long"',()=>{
@@ -31,14 +31,6 @@ it('the final ripple starts at the word and reaches the far corner before the bo
  assert.ok(css,'board-letter-out rule not found');
  assert.equal(Number(css[1]),CHAPTER_FADE_MS);
  assert.ok(BOARD_WAVE_MAX_DELAY_MS+BOARD_WAVE_POP_MS<=CHAPTER_FADE_MS);
-});
-
-it('sparks are bounded, deterministic per word, and fly upward',()=>{
- for(let n=2;n<=13;n++){const plan=sparkPlan(n,'x');assert.ok(plan.length<=MAX_SPARKS&&plan.length>=n);assert.ok(plan.every(s=>s.letter<n));}
- assert.deepEqual(sparkPlan(7,'kelime'),sparkPlan(7,'kelime'));
- assert.notDeepEqual(sparkPlan(7,'kelime'),sparkPlan(7,'kalem'));
- assert.ok(sparkPlan(9,'k').every(s=>s.angle>=-150&&s.angle<=-30&&s.distance>=22&&s.distance<=44));
- assert.deepEqual(sparkPlan(0,'k'),[]);
 });
 
 it('the iOS ripple uses the same rhythm as the screen (Swift waveStep mirrors waveStep)',()=>{

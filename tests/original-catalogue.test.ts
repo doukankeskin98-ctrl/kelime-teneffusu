@@ -1,4 +1,4 @@
-import {isAuthoredOnly} from '../lib/game/authored-journey.ts';
+import {AUTHORED_JOURNEY,isAuthoredOnly} from '../lib/game/authored-journey.ts';
 import {presentationBoard} from '../lib/game/journey-presentation.ts';
 import {worldChapter} from '../lib/game/world-presentation.ts';
 import assert from 'node:assert/strict';
@@ -86,7 +86,7 @@ describe('chapter challenges use shared immutable content',()=>{
   }finally{f.sqlite.close();}
  });
  it('lists all active main and optional chapters and all eligible source releases, beyond the shelf page',async()=>{
-  const f=fixture(Date.parse('2026-11-06T12:00:00Z'));try{const choices=await challengeCatalogue(f.db,f.clock());assert.equal(choices.length,380);assert(!choices.some(c=>c.id.startsWith('mystery:')),'Gizli tema is hidden');assert.equal((await challengeContent(f.db,'mystery:raylar',f.clock())).chapterId,'mystery:raylar','old Gizli tema challenge links still open');assert.equal(new Set(choices.map(c=>c.id)).size,choices.length);for(const j of ACTIVE_JOURNEYS)assert.equal(choices.some(c=>c.id===j.id),!isAuthoredOnly(j.id),j.id);await assert.rejects(challengeContent(f.db,'amsterdam-bahar-1',f.clock()));assert(!choices.some(c=>c.id==='20261027-0002-4000-8000-000000000001'));assert(choices.filter(c=>c.kind==='extra').length>24);}finally{f.sqlite.close();}
+  const f=fixture(Date.parse('2026-11-06T12:00:00Z'));try{const choices=await challengeCatalogue(f.db,f.clock());assert.equal(choices.length,660);assert(!choices.some(c=>c.id.startsWith('mystery:')),'Gizli tema is hidden');assert.equal((await challengeContent(f.db,'mystery:raylar',f.clock())).chapterId,'mystery:raylar','old Gizli tema challenge links still open');assert.equal(new Set(choices.map(c=>c.id)).size,choices.length);for(const j of ACTIVE_JOURNEYS)assert(choices.some(c=>c.id===j.id),j.id);const travel=choices.filter(c=>isAuthoredOnly(c.id));assert.equal(travel.length,280);assert.equal(travel[0]!.world,"Amsterdam'da Bahar");for(const c of travel){const played=await challengeContent(f.db,c.id,f.clock()),level=AUTHORED_JOURNEY[c.id]!;assert.equal(played.title,level.band);assert.deepEqual(played.board.placements.map(p=>p.text).sort(),level.placements.map(p=>p[0]).sort(),c.id);assert.equal(!!played.clues,!!level.clues);assert(ACTIVE_THEMES.some(t=>t.id===played.themeId),'a theme every released client knows');}assert(!choices.some(c=>c.id==='20261027-0002-4000-8000-000000000001'));assert(choices.filter(c=>c.kind==='extra').length>24);}finally{f.sqlite.close();}
  });
  it('shares one canonical clue board, validates both directions and keeps every participant path private',async()=>{
   const f=fixture(),service=new SocialService(f.db,f.clock);try{

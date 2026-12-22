@@ -16,17 +16,16 @@
 .bonus-dashboard .bonus-target{min-width:0;flex:1}
 .bonus-session .screen-load-state{color:#fffbed;background:transparent}
 .game-app.journey-session>.screen-load-state{position:relative;color:#fffbed;background:transparent;min-height:70svh;justify-content:center}
-@media(prefers-reduced-motion:reduce){.board-ink .found-stroke,.word-end-flash,.play-praise *{animation:none}.word-end-flash,.play-praise>i,.word-chain i{display:none}}
-html[data-reduce-motion=true] :is(.board-ink .found-stroke,.word-end-flash,.play-praise *){animation:none}
-html[data-reduce-motion=true] :is(.word-end-flash,.play-praise>i,.word-chain i){display:none}
-.word-spark,.word-stamp-ring{position:absolute;z-index:16;pointer-events:none}.word-spark{width:9px;height:9px;border-radius:2px;background:#ffbf2e;box-shadow:0 0 0 1px #fff}.word-stamp-ring{z-index:14;border:2px solid;border-radius:12px}
+@media(prefers-reduced-motion:reduce){.board-ink .found-stroke,.play-praise *,.world-arrival{animation:none}:is(.word-end-flash,.play-praise>i,.word-chain i,.shatter-layer,.word-stamp-ring,.word-shine,.celebration-particles){display:none}}
+html[data-reduce-motion=true] :is(.board-ink .found-stroke,.play-praise *,.world-arrival){animation:none}
+html[data-reduce-motion=true] :is(.word-end-flash,.play-praise>i,.word-chain i,.shatter-layer,.word-stamp-ring,.word-shine,.celebration-particles){display:none}
+.word-stamp-ring{position:absolute;pointer-events:none;z-index:14;border:2px solid;border-radius:12px}
+.shatter-layer{position:absolute;inset:0;width:100%;height:100%;z-index:14;pointer-events:none}
+.play-screen[data-shattered] .board-stage::before,.play-screen[data-shattered] .letter-board{opacity:0!important;animation:none!important}
 .board-ink .word-shine{stroke:#fff;stroke-width:.3;stroke-linecap:round;pointer-events:none}
-@media(prefers-reduced-motion:reduce){:is(.word-spark,.word-stamp-ring,.word-shine){display:none}}html[data-reduce-motion=true] :is(.word-spark,.word-stamp-ring,.word-shine){display:none}
 .world-arrival{position:fixed;z-index:45;top:calc(64px + env(safe-area-inset-top,0px));left:20px;right:20px;padding:22px 18px;background:#194b47;color:#fffbed;border-radius:16px;text-align:center;pointer-events:none;animation:world-arrival 1800ms ease-out both}
 .world-arrival span{display:block;font-size:15px;color:#ffe08b;margin-bottom:6px}.world-arrival strong{display:block;font-size:28px;line-height:1.2}
 @keyframes world-arrival{0%{opacity:0;transform:translateY(-12px)}15%,80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.world-arrival{animation:none}}
-html[data-reduce-motion=true] .world-arrival{animation:none}
 .board-ink :is(.hint-guide,.hint-ring){stroke:#a94d2e}
 .board-ink .keyboard-cursor{stroke:#21574b}
 .play-praise{position:absolute;inset:38% 0 auto;z-index:15;display:grid;justify-items:center;pointer-events:none;--p:#fff;--pi:#3b1f8f}

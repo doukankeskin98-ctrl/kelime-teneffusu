@@ -1,5 +1,4 @@
-/* Arena lobby: the result podium's pre-match twin (stadium, gold title, green action,
-   white leave pill). Seats carry the shared-board ink color. */
+/* Arena lobby. Seats carry the shared-board ink color. */
 .arena-lobby{--al-soft:#d8d0f5;position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;min-height:calc(100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;padding:6px max(10px,3vw) 18px;color:#fff;font-family:var(--berrak-font);text-align:center}
 .game-scenery:has(+.arena-lobby)::after{content:'';position:absolute;inset:0;background:linear-gradient(#120b26e6 0,#120b2699 22%,#120b2659 48%,#120b26b3 76%,#120b26f2 100%)}
 .arena-lobby-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}

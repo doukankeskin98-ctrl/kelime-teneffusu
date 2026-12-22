@@ -23,6 +23,9 @@ try{
  const paint=await page.evaluate('('+paintAudit.toString()+')()');
  if(!paint.some(x=>x.kind==='örtülü yazı'&&x.text.includes('Gizlenen'))){bad++;console.log('✗ boyama: tam ekran katmandaki düğmenin örttüğü yazı yakalanmadı');}else console.log('✓ boyama: örtülen yazı yakalandı');
  if(paint.some(x=>x.text.includes('Sayaç altında'))){bad++;console.log('✗ boyama: geri sayımın altı yanlış alarm');}else console.log('✓ boyama: geri sayım istisnası');
+ // A label that takes no touches is judged like any other: seen on top it is fine, covered it is not.
+ if(paint.some(x=>x.text.includes('Dokunmasız sayaç'))){bad++;console.log('✗ boyama: üstte duran dokunmasız yazı yanlış alarm');}else console.log('✓ boyama: üstte duran dokunmasız yazı');
+ if(!paint.some(x=>x.kind==='örtülü yazı'&&x.text.includes('Dokunmasız gizli'))){bad++;console.log('✗ boyama: örtülen dokunmasız yazı yakalanmadı');}else console.log('✓ boyama: örtülen dokunmasız yazı yakalandı');
  await page.goto(pathToFileURL(path.join(here,'temiz.html')).href,400);
  const clean=await page.evaluate(`(${ratioAudit})({top:47,bottom:34})`);
  if(clean.length){bad++;console.log('✗ temiz girdide yanlış alarm:',JSON.stringify(clean,null,1));}else console.log('✓ temiz girdi: 0');

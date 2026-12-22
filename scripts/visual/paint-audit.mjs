@@ -21,7 +21,12 @@ export function paintAudit(){
   if(r.bottom<0||r.top>vh)continue;
   // Only text the player can see. Text under an open window is skipped; text covered by
   // another element of its own layer (a chip on a label) is a violation.
+  // A label that takes no touches (the word counter on the title band) is invisible to
+  // elementFromPoint, so it is made hittable for this one question and then put back.
+  const passive=getComputedStyle(el).pointerEvents==='none',inline=passive?[el.style.getPropertyValue('pointer-events'),el.style.getPropertyPriority('pointer-events')]:null;
+  if(passive)el.style.setProperty('pointer-events','auto','important');
   const hit=document.elementFromPoint(Math.min(vw-1,Math.max(0,r.left+r.width/2)),Math.min(vh-1,Math.max(0,r.top+r.height/2)));
+  if(inline){if(inline[0])el.style.setProperty('pointer-events',inline[0],inline[1]);else el.style.removeProperty('pointer-events');}
   if(!hit)continue;
   if(!(hit===el||el.contains(hit)||hit.contains(el))){
    const top=[...document.querySelectorAll('dialog[open]')].at(-1);

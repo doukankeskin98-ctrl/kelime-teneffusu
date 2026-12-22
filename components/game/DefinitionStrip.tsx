@@ -26,7 +26,8 @@ export function DefinitionStrip({words,state,unavailable}:{words:WordListData;st
   return {group,answer:parts.map(p=>p.text).join(''),clue:words.clues?.[first.text]??first.label,done:parts.every(t=>found.has(t.id))};
  });
  const active=state.success??words.activeOnly??state.selected;
- const current=groups.find(t=>t.group===active)??groups.find(t=>!t.done)??groups[0];
+ // Once every word is found the strip rests on the last answer instead of jumping back to the first.
+ const current=groups.find(t=>t.group===active)??groups.find(t=>!t.done)??groups.find(t=>t.group===words.board.targets.find(target=>target.id===words.strokes.at(-1)?.id)?.group)??groups[0];
  const count=groups.filter(t=>t.done).length;
  const locked=(group:number)=>words.activeOnly!==undefined&&group!==words.activeOnly;
  useEffect(()=>{if(!unavailable||!list)return;const frame=requestAnimationFrame(()=>setList(false));return()=>cancelAnimationFrame(frame);},[unavailable,list]);

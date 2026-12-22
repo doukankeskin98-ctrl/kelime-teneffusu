@@ -4,7 +4,7 @@ import {gameIsActive} from '@/lib/platform/runtime';
 import {WORD_RESULT_DELAY_MS,RESULT_EXIT_MS} from '@/lib/game/word-feedback';
 
 /** Decorative only: official completion and progress never wait for this clock. */
-export function useResultPresentation(done:boolean,scope:string,tapToFinish=false){
+export function useResultPresentation(done:boolean,scope:string,tapToFinish=false,extraMs=0){
  const [presentation,setPresentation]=useState({scope,startedAt:null as number|null,exiting:false,animateReward:false});
  const latest=useRef(presentation),preparedScope=useRef<string|null>(null);latest.current=presentation;
  const waiting=presentation.scope===scope&&presentation.startedAt!==null;
@@ -37,17 +37,17 @@ export function useResultPresentation(done:boolean,scope:string,tapToFinish=fals
   }
   if(done){
    // A slow server ACK must not restart an already running local flight.
-   const remaining=Math.max(0,presentation.startedAt!+WORD_RESULT_DELAY_MS-performance.now());
+   const remaining=Math.max(0,presentation.startedAt!+WORD_RESULT_DELAY_MS+extraMs-performance.now());
    const withdraw=()=>setPresentation(p=>p.scope===scope&&p.startedAt!==null?{...p,exiting:true}:p);
    if(remaining===0)withdraw();else exitTimer=setTimeout(withdraw,remaining);
    timer=setTimeout(()=>finish(true),remaining+RESULT_EXIT_MS);
   }
   return ()=>{window.removeEventListener('pointerdown',down);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel);clearTimeout(timer);clearTimeout(exitTimer);document.removeEventListener('visibilitychange',hide);window.removeEventListener('pagehide',interrupt);motion.removeEventListener?.('change',changed);};
- },[done,waiting,scope,presentation.startedAt,tapToFinish]);
+ },[done,waiting,scope,presentation.startedAt,tapToFinish,extraMs]);
  const prepare=(flight=true)=>{
   preparedScope.current=scope;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset['reduceMotion']==='true';
-  latest.current={scope,startedAt:!reduce&&!document.hidden&&gameIsActive()?performance.now()-(flight?0:WORD_RESULT_DELAY_MS):null,exiting:false,animateReward:false};setPresentation(latest.current);
+  latest.current={scope,startedAt:!reduce&&!document.hidden&&gameIsActive()?performance.now()-(flight?0:WORD_RESULT_DELAY_MS+extraMs):null,exiting:false,animateReward:false};setPresentation(latest.current);
  };
  const skip=()=>{latest.current={scope,startedAt:null,exiting:false,animateReward:false};setPresentation(latest.current);};
  const isPending=()=>latest.current.scope===scope&&latest.current.startedAt!==null;

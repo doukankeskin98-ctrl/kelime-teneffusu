@@ -236,8 +236,12 @@ export async function launch({port = 0} = {}) {
       else return data;
     },
     async close() {
-      try { await send('Browser.close'); } catch { /* already closed */ }
+      // Chrome may drop the socket before it answers; an unanswered close must not hold the tool open.
+      try { await Promise.race([send('Browser.close'), sleep(1500)]); } catch { /* already closed */ }
       if(child.exitCode===null){const exited=new Promise(resolve=>child.once('exit',resolve));child.kill();await Promise.race([exited,sleep(2000)]);}
+      // Helpers such as the crash reporter inherit these pipes and can outlive the browser: let go of
+      // them, or a finished tool waits for a process it does not own.
+      for(const stream of child.stdio)stream?.destroy?.();child.unref();try{socket.close?.();}catch{/* already closed */}
       // Chrome may finish writing preferences just after its main process exits.
       for(let attempt=0;attempt<4;attempt++){try{rmSync(profile,{recursive:true,force:true});break;}catch(error){if(attempt===3)throw error;await sleep(150);}}
     },

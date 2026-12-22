@@ -1,6 +1,5 @@
 :root{--kt-round:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
-/* Arena result: the main game's result frame (gold title, green replay) with a
-   head-to-head card for duels and a podium for groups. */
+/* Arena result: a head-to-head card for duels, a podium for groups. */
 .arena-outcome{--ao-soft:#d8d0f5;display:grid;gap:clamp(10px,2svh,18px);padding:2px 2px 26px;color:#fff;font-family:var(--berrak-font)}
 .arena-outcome-kicker{justify-self:center;margin:0;padding:5px 14px;border-radius:99px;background:#130e2bc2;font:800 13px/1.25 var(--berrak-font);letter-spacing:.06em;text-transform:uppercase}
 .arena-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:4px;padding:22px 10px 14px;border:1px solid #ffffff2e;border-radius:24px;background:linear-gradient(#2c1f62f2,#191236f2);box-shadow:0 6px 0 #0c081d8c}

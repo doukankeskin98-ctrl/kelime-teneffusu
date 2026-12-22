@@ -4,6 +4,8 @@ import {viewCell} from './board-view.ts';
 
 export const WORD_FLIGHT_MS=720,WORD_LANDING_MS=180,WORD_RESULT_DELAY_MS=1040;
 export const RESULT_EXIT_MS=170;
+/** A hard chapter's board breaks after its words do; the result waits this much longer to show it. */
+export const BOARD_FINALE_EXTRA_MS=220;
 type FlightRect={left:number;top:number;width:number;height:number};
 
 /** A confirmed part travels from its real (possibly turned) stroke to its rack slot. */

@@ -12,7 +12,6 @@ export const LETTER_POP_MS=300,THUNK_AFTER_WAVE_MS=50;
 /** Final-word ripple across the rest of the board. It starts with the word and every letter has
  * settled by CHAPTER_FADE_MS, when the chapter's own letter fade begins (interactions.css). */
 export const BOARD_WAVE_CELL_MS=30,BOARD_WAVE_MAX_DELAY_MS=180,BOARD_WAVE_POP_MS=240,CHAPTER_FADE_MS=420;
-export const MAX_SPARKS=18;
 const letterCount=(letters:number)=>Number.isFinite(letters)?Math.max(0,Math.min(13,Math.floor(letters))):0;
 
 /** Same formula on the native side (GameHapticsPlugin.waveStep). */
@@ -47,21 +46,10 @@ export function boardWaveDelay(cell:Cell,center:readonly [number,number]){
  return Math.min(BOARD_WAVE_MAX_DELAY_MS,Math.round(distance*BOARD_WAVE_CELL_MS));
 }
 
-/** A small, deterministic spread of diamond sparks above a word (no Math.random: replays look the same). */
-export function sparkPlan(letters:number,seed:string){
- const n=letterCount(letters);if(!n)return [];
- const perLetter=Math.max(1,Math.min(3,Math.floor(MAX_SPARKS/n)));
- let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;
- const next=()=>{h=(h*1103515245+12345)>>>0;return (h>>>8)/0xffffff;};
- const sparks:{letter:number;angle:number;distance:number;duration:number;gold:boolean}[]=[];
- for(let letter=0;letter<n;letter++)for(let k=0;k<perLetter&&sparks.length<MAX_SPARKS;k++){
-  sparks.push({letter,angle:-150+next()*120,distance:22+Math.round(next()*22),duration:520+Math.round(next()*160),gold:k%2===0});
- }
- return sparks;
-}
-
 /** Stars fly from the word into the word counter: at most five, launched on the thunk one after another. */
 export const STAR_MAX=5,STAR_STAGGER_MS=70,STAR_FLIGHT_MS=640;
+/** The last word's stars must land before the result opens (WORD_RESULT_DELAY_MS), even on a 13-letter word. */
+export const LAST_STAR_STAGGER_MS=35,LAST_STAR_FLIGHT_MS=360;
 export const starCount=(letters:number)=>Math.min(STAR_MAX,letterCount(letters));
 /** Which letters launch a star: spread evenly from the first letter to the last. */
 export function starLetters(letters:number){
@@ -70,4 +58,4 @@ export function starLetters(letters:number){
  return Array.from({length:k},(_,i)=>Math.round(i*(n-1)/(k-1)));
 }
 /** When the last star has landed in the counter (ms from the word's confirmation). */
-export const starsLandAt=(letters:number)=>{const k=starCount(letters);return k?thunkAt(letters)+(k-1)*STAR_STAGGER_MS+STAR_FLIGHT_MS:0;};
+export const starsLandAt=(letters:number,last=false)=>{const k=starCount(letters);return k?thunkAt(letters)+(k-1)*(last?LAST_STAR_STAGGER_MS:STAR_STAGGER_MS)+(last?LAST_STAR_FLIGHT_MS:STAR_FLIGHT_MS):0;};

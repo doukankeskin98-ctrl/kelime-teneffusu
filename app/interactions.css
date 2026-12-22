@@ -13,15 +13,19 @@
 @keyframes board-card-in{from{transform:translate(-50%,9px);opacity:.6}to{transform:translate(-50%,0);opacity:1}}
 @keyframes board-fade-in{from{opacity:.6}to{opacity:1}}
 .chapter-play[data-finishing] .letter-grid span{animation:board-letter-out 580ms calc(420ms + var(--letter-enter-delay)) ease-in both}
-@keyframes board-letter-out{to{opacity:0}}
+/* Letters drop; a hard chapter's board breaks with its letters on. */
+.letter-grid span:nth-child(3n){--loose:-24deg}.letter-grid span:nth-child(5n+2){--loose:32deg}
+.chapter-play[data-finishing][data-finale=board] .letter-grid span{animation:none}
+.chapter-play[data-finishing][data-finale=words] .board-stage::before{animation:board-paper-out 260ms 900ms ease-in both}
+@keyframes board-paper-out{to{opacity:0;translate:0 18px}}
+@keyframes board-letter-out{35%{opacity:1}to{opacity:0;transform:translateY(58px) rotate(var(--loose,10deg))}}
 .chapter-play[data-finishing] .board-ink{animation:board-ink-settle 480ms 440ms ease-out both}
 @keyframes board-ink-settle{to{opacity:.42}}
 .board-turning{animation:board-turn var(--motion-turn) var(--game-ease) both}
 .board-turning .letter-grid span{animation:board-counter-turn var(--motion-turn) var(--game-ease) both}
-@media(prefers-reduced-motion:reduce){.word-flight-tile{display:none}.board-turning,.board-turning .letter-grid span,.board-entering .letter-grid span{animation:none}}
+@media(prefers-reduced-motion:reduce){.word-flight-tile{display:none}.board-turning,.board-turning .letter-grid span,.board-entering .letter-grid span{animation:none}.board-entering{animation:board-fade-in 140ms ease-out both}}
 html[data-reduce-motion=true] .word-flight-tile{display:none}
 html[data-reduce-motion=true] :is(.board-turning,.board-turning .letter-grid span,.board-entering .letter-grid span){animation:none}
-@media(prefers-reduced-motion:reduce){.board-entering{animation:board-fade-in 140ms ease-out both}}
 html[data-reduce-motion=true] .board-entering{animation:board-fade-in 140ms ease-out both}
 .draw-guide{position:absolute;inset:0;z-index:5;pointer-events:none;--guide-loop:2600ms}
 .draw-guide[hidden],.letter-board[data-selecting=true] .draw-guide{display:none}
