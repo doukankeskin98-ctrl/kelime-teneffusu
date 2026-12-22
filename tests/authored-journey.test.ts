@@ -48,6 +48,6 @@ it('keeps published, started and completed boards pinned while opting only fresh
   assert.deepEqual(revisionSave(merged,key,1),older.saves[key]);
   assert.deepEqual(revisionSave(merged,key,rev),p.saves[key]);
  }
- assert.equal(count,6057);
+ assert.equal(count,7506);
 
 });

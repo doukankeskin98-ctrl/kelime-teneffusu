@@ -14,6 +14,7 @@ import {playableJourney} from '../lib/game/journey-revisions.ts';
 import {MAIN_JOURNEY,mainJourneyChapters,mainJourneyState,nextMainMilestone} from '../lib/game/main-journey.ts';
 import {furthestWorld,LAST_WORLD,needsLaterWorlds,worldReach} from '../lib/game/progress-catalogue.ts';
 import {encodeProgress,ProgressFormatError} from '../lib/game/progress-codec.ts';
+import {PROGRESS_MAX_BOARDS} from '../lib/game/progress-limits.ts';
 import {readStoredProgress,writeStoredProgress} from '../lib/game/progress-storage.ts';
 import {cleanSave,emptyProgress,mergeProgress,normalizeProgress,progressBoard,readProgress,type Progress} from '../lib/game/progress.ts';
 import {sceneForJourney,sceneImage} from '../lib/game/scene.ts';
@@ -53,7 +54,7 @@ describe('twenty-chapter worlds after chapter 312',()=>{
  it('never changes a published board: saves point at its words and cells',()=>{
   // Add a line for each new batch. If an old line fails, the board needs a new revision, not a new hash.
   const print=(from:number,to:number)=>createHash('sha256').update(JSON.stringify(TRAVEL_ROUTES.filter(r=>r.number>=from&&r.number<=to).flatMap(r=>r.chapters.map(c=>[c.id,AUTHORED_JOURNEY[c.id]!.grid,AUTHORED_JOURNEY[c.id]!.placements])))).digest('hex').slice(0,24);
-  assert.deepEqual([print(53,59),print(60,66)],['5219326139bcdb21f198bb19','b6c964b247262ac791eaada9']);
+  assert.deepEqual([print(53,59),print(60,66),print(67,73)],['5219326139bcdb21f198bb19','b6c964b247262ac791eaada9','b9e396fe683badb738fbc11f']);
  });
  it('gives six pieces over twenty chapters, opens the next world at twelve and the celebration at nineteen',()=>{
   const p=veteran(),ids=first.chapters.map(c=>c.id),last=mainJourneyState(p);
@@ -123,6 +124,10 @@ describe('saves across the new worlds',()=>{
    await cloud.save('a',JSON.parse(encodeProgress(w60)),3,2,LAST_WORLD);const row=rows();
    await assert.rejects(cloud.read('a',3,2,59),ProgressUpgradeRequired);await assert.rejects(cloud.save('a',JSON.parse(encodeProgress(w59)),3,2,59),ProgressUpgradeRequired);
    assert.equal(rows(),row);assert.deepEqual((await cloud.read('a',3,2,LAST_WORLD)).progress,w60);
+   // 0.12.0 stops at 66: world 60 opens there, world 67 asks for an update and stays untouched.
+   assert.deepEqual((await cloud.read('a',3,2,66)).progress,w60);const w67=structuredClone(w60);finish(w67,TRAVEL_ROUTES[14]!.chapters[0]!.id);assert.equal(furthestWorld(w67),67);
+   await cloud.save('a',JSON.parse(encodeProgress(w67)),3,2,LAST_WORLD);const newest=rows();
+   await assert.rejects(cloud.read('a',3,2,66),ProgressUpgradeRequired);await assert.rejects(cloud.save('a',JSON.parse(encodeProgress(w60)),3,2,66),ProgressUpgradeRequired);assert.equal(rows(),newest);
   }finally{f.sqlite.close();}
  });
  it('stores finished chapters short once world 60 is reached, without losing order, direction or odd paths',()=>{
@@ -147,6 +152,8 @@ describe('saves across the new worlds',()=>{
  it('round-trips every playable board short, including both revisions and the older extras',()=>{
   const p=normalizeProgress(capacityProbe(true).progress),raw=encodeProgress(p);assert.deepEqual(readProgress(raw),p);
   const rows=Object.values(JSON.parse(raw).saves) as unknown[][];assert(rows.filter(row=>typeof row[0]==='string').length/rows.length>.95);
+  // The board limit must stay well ahead of the fullest player: a server refuses the whole save above it.
+  assert(rows.length*2<PROGRESS_MAX_BOARDS,`${rows.length} saved boards`);
  });
  it('writes later worlds as v3 only, so an older build can neither read nor replace them',async()=>{
   const p=veteran(),store=memory();writeStoredProgress(store,'x',p);assert.equal(store.getItem('kelime-teneffusu-v3:x'),null);

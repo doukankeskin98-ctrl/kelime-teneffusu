@@ -11,6 +11,8 @@ describe('Arena rounds about one topic of the newer worlds',()=>{
   assert.equal(ARENA_TOPICS.length,Object.keys(AUTHORED_JOURNEY).filter(isAuthoredOnly).length);
   assert.equal(new Set(ARENA_TOPICS.map(t=>t.title)).size,ARENA_TOPICS.length);
   assert(!ARENA_TOPICS.some(t=>/bilmece/iu.test(t.title)),'a topic round lists its words, so it is not called a riddle');
+  // 'Güneşin bilmecesi' must become 'Güneş', not the half title 'Güneşin'. Add new ones to RIDDLE_TOPIC.
+  for(const t of ARENA_TOPICS)if(/ bilmecesi$/u.test(AUTHORED_JOURNEY[t.id]!.band))assert(!/[ıiuü]n$/u.test(t.title),t.title);
   for(const t of ARENA_TOPICS){assert(t.words.length>=7,t.title);assert.equal(new Set(t.words).size,t.words.length);for(const w of t.words)assert(/^[A-ZÇĞİÖŞÜ]{3,8}$/u.test(w),w);}
  });
  it('lays every topic out for a duel and for a group: whole words of that topic, each found once, never the chapter board',()=>{

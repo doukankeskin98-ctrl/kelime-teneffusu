@@ -4,7 +4,7 @@ import {MAIN_JOURNEY} from './main-journey.ts';
 /** Chapter topics of the newer worlds, for Arena rounds: the title and the words, never the board.
  * Words are three to eight letters so any set fits the smaller duel board. */
 /** Riddle chapters lend their words, not their name: an Arena topic round lists its words openly. */
-const RIDDLE_TOPIC:Record<string,string>={'Kutup':'Kutuplar','Yerin':'Yeryüzü','Nehrin':'Nehir','Ormanın':'Orman','Kitapçının':'Kitapçı','Zamanın':'Zaman','Dansların':'Danslar','Dağın':'Dağ','Kış sporu':'Kış sporları','Boğaz\'ın':'Boğaz','Sokak lezzeti':'Sokak lezzetleri','Sonbaharın':'Sonbahar','Buluşların':'Buluşlar'};
+const RIDDLE_TOPIC:Record<string,string>={'Kutup':'Kutuplar','Yerin':'Yeryüzü','Nehrin':'Nehir','Ormanın':'Orman','Kitapçının':'Kitapçı','Zamanın':'Zaman','Dansların':'Danslar','Dağın':'Dağ','Kış sporu':'Kış sporları','Boğaz\'ın':'Boğaz','Sokak lezzeti':'Sokak lezzetleri','Sonbaharın':'Sonbahar','Buluşların':'Buluşlar','Taşların':'Taş ve toprak','Renklerin':'Renkler','Kâşiflerin':'Kâşifler','Sayıların':'Sayılar','Güneşin':'Güneş','Burçların':'Burçlar'};
 const topicTitle=(band:string)=>{const name=band.match(/^(.+) bilmecesi$/u)?.[1];return name?RIDDLE_TOPIC[name]??name:band;};
 export interface ArenaTopic {id:string;title:string;themeId:string;words:readonly string[]}
 export const ARENA_TOPICS:readonly ArenaTopic[]=MAIN_JOURNEY.filter(x=>isAuthoredOnly(x.chapter.id)).map(({chapter})=>{

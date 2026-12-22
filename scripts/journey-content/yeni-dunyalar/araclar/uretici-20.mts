@@ -14,7 +14,7 @@ type Candidate={r:number;c:number;d:Cell;dg:boolean;rv:boolean;key:string;s:numb
 const [root,bankPath,outDir,...prevPaths]=process.argv.slice(2);
 const {hash,random}=await import(root+'/lib/game/engine.ts');
 const {boardIssues,PRESENTATION_RULES}=await import(root+'/lib/game/board-quality.ts');
-const {puan,SINIR}=await import(root+'/scripts/journey-content/araclar/zorluk-tablosu.mjs');const {hedef20,bolumNo}=await import('./zorluk-20.mjs' as string);const {hassasDiziler}=await import('./hassas.mjs' as string);
+const {puan,SINIR}=await import(root+'/scripts/journey-content/araclar/zorluk-tablosu.mjs');const {hedef20,bolumNo}=await import('./zorluk-20.mjs' as string);const {hassasDiziler}=await import('./hassas.mjs' as string);const {gizlenemez}=await import('./gizli.mjs' as string);
 const {uygunsuzDiziler}=await import(root+'/scripts/journey-content/araclar/uygunsuz-tarama.mjs');
 
 const RANK=new Map<string,number>();
@@ -40,6 +40,10 @@ for(const c of cats)if(c.world>53){const sonra=(w:string)=>cats.filter(o=>o.lv>c
 // --- tekrar kuralı: önceki dilimlerin çıktıları + bu dilim
 const lastUse=new Map<string,number>();
 for(const p of prevPaths)for(const o of JSON.parse(readFileSync(p,'utf8')).levels??[])for(const w of o.words)lastUse.set(w,o.n);
+// TABAN=<tablo.json> YENILE=649,684: yalnız listedeki bölümlerin tahtası AYNI kelimelerle yeniden kurulur; öbürleri tablodan aynen gelir, yalnız gizli kelimeleri bugünkü kurala göre yeniden seçilir. Tabloda olmayan bölümün kelimeleri bankadan seçilir.
+// Henüz yayımlanmamış bir partide tek tahtayı düzeltirken komşu bölümler değişmesin diye. Yayımlanan tahtada kullanılmaz (dondurma testi yakalar).
+const TABAN=process.env['TABAN']?new Map<number,Layout>(JSON.parse(readFileSync(process.env['TABAN'],'utf8')).levels.map((o:Layout)=>[o.n,o])):null,YENILE=new Set((process.env['YENILE']??'').split(',').filter(Boolean).map(Number));
+const gizliSec=(chosen:string[],cat:Cat,adet:number)=>chosen.filter(w=>[...w].length>3&&!gizlenemez(w,cat.band,cat.lv,cat.world)).sort((a,b)=>(RANK.get(low(a))??9e9)-(RANK.get(low(b))??9e9)).slice(0,adet);
 const out:(Layout|Failed)[]=[];const prevScore=new Map<number,number>();let fails=0;
 for(const cat of cats){
  const band={id:cat.id};const clue=Object.keys(cat.clues).length>0;const H=hedef20(cat.n,clue,cat.world);const zincir=H.zincir;
@@ -57,7 +61,9 @@ for(const cat of cats){
    if([...w].length>Math.min(H.R,H.C)){if(dar>=1)continue;dar++;}
    ch.push(w);}return ch;};
  if(clue&&cat.words.some(w=>!cat.clues[w])){fails++;out.push({n:cat.lv,id:band.id,band:cat.band,fail:'bilmece bölümünde tanımı olmayan kelime'});continue;}
- let chosen=pick(120);if(chosen.length<H.words)chosen=pick(40);
+ if(TABAN&&!YENILE.has(cat.lv)){const o=TABAN.get(cat.lv);if(!o)throw new Error('tabanda yok: '+cat.lv);const hid=gizliSec(o.words,cat,H.hidden);
+  out.push({...o,hidden:hid.length,hiddenIds:hid.map(w=>`${o.words.indexOf(w)}.0`),hiddenWords:hid});if(H.zincir)prevScore.set(cat.world,o.score);for(const w of o.words)lastUse.set(w,cat.lv);continue;}
+ const tabanKelime=TABAN?.get(cat.lv)?.words;let chosen=tabanKelime?[...tabanKelime]:pick(120);if(chosen.length<H.words)chosen=pick(40);
  if(chosen.length<H.words){fails++;out.push({n:cat.lv,id:band.id,band:cat.band,fail:'kelime yetmedi '+chosen.length+'/'+H.words});continue;}
  if(process.env['SECIM']){ // yalnız kelime seçimi: tahta kurmadan hangi bölümün yedeği az, onu gösterir
   const bos=cat.words.filter(w=>fits(w)&&cat.lv-(lastUse.get(w)??-1e9)>(cat.must.has(w)?40:40)).length;
@@ -70,7 +76,7 @@ for(const cat of cats){
  const dirs=DIRSET[H.dirs]!;const order=[...chosen].sort((a,b)=>[...b].length-[...a].length);
  const N=chosen.length,Y=H.yon,need={diag:Y.caprazAz,rev:Y.tersAz},cap={diag:Y.caprazCok,rev:Y.tersCok,dir:Y.yonCok};
  const valid:Layout[]=[];const why={place:0,diag:0,rev:0,cross:0,dirs:0,clean:0};
- for(let attempt=0;attempt<600&&valid.length<40;attempt++){
+ for(let attempt=0;attempt<(TABAN?6000:600)&&valid.length<(TABAN?300:40);attempt++){
   const rand=random(hash(`yolculuk-v3:${band.id}:${attempt}`));
   const grid:string[][]=Array.from({length:H.R},()=>Array(H.C).fill(''));const placed:Positioned[]=[];let nodes=0;
   const dc=new Map<string,number>(),st={diag:0,rev:0};
@@ -109,10 +115,10 @@ for(const cat of cats){
   let clean=false,board:Puzzle|undefined;
   for(let f=0;f<80&&!clean;f++){for(let r=0;r<H.R;r++)for(let c=0;c<H.C;c++)if(!use.has(r+','+c))grid[r]![c]=FILLER[Math.floor(rand()*FILLER.length)]!;
    board={version:2,size:Math.max(H.R,H.C),grid:grid.map(r=>[...r]),targets,placements};
-   clean=boardIssues(board,PRESENTATION_RULES).length===0&&uygunsuzDiziler(board.grid.map((r:string[])=>r.join('')),placements.map(p=>[p.text,...p.a,...p.b])).length===0&&hassasDiziler(board.grid.map((r:string[])=>r.join('')),placements.map(p=>[p.text,...p.a,...p.b])).length===0;}
+   clean=boardIssues(board,PRESENTATION_RULES).length===0&&uygunsuzDiziler(board.grid.map((r:string[])=>r.join('')),placements.map(p=>[p.text,...p.a,...p.b])).length===0&&hassasDiziler(board.grid.map((r:string[])=>r.join('')),placements.map(p=>[p.text,...p.a,...p.b]),cat.world).length===0;}
   if(!clean||!board){why.clean++;continue;}
   // gizli kelimeler: en tanıdık (sıklığı en yüksek), 3 harften uzun olanlar
-  const hid=[...chosen].filter(w=>[...w].length>3&&!(cat.world>=67&&cat.band.toLocaleUpperCase('tr-TR').includes(w))).sort((a,b)=>(RANK.get(low(a))??9e9)-(RANK.get(low(b))??9e9)).slice(0,H.hidden);
+  const hid=gizliSec(chosen,cat,H.hidden);
   const m={words:N,letters:chosen.reduce((s,w)=>s+[...w].length,0),diag:st.diag,rev:st.rev,crossings,R:H.R,C:H.C,long:chosen.filter(w=>[...w].length>=8).length,hidden:hid.length};
   valid.push({n:cat.lv,id:band.id,world:cat.world,pos:cat.n,tier:H.tier,band:cat.band,clue,...m,dirs:ndirs,filled:+(use.size/(H.R*H.C)).toFixed(2),score:+puan(m).toFixed(1),attempt,
    words:chosen,...(clue?{clues:Object.fromEntries(chosen.map(w=>[w,cat.clues[w]!]))}:{}),hiddenIds:hid.map(w=>`${chosen.indexOf(w)}.0`),hiddenWords:hid,grid:board.grid.map((r:string[])=>r.join('')),placements:placements.map((p):WordPath=>[p.text,...p.a,...p.b])});}
@@ -121,7 +127,7 @@ for(const cat of cats){
  { // 4. dünyadan sonra: tahta kurulamazsa ya da bir önceki bölümden zor olamazsa, kelimeleri tek tek yedekle değiştirip yeniden dene
   const prevS=!zincir?undefined:prevScore.get(cat.world);
   const ok=(v:Layout[])=>v.length>0&&(prevS===undefined||v.some(x=>x.score>=prevS+1));
-  if(cat.world>3&&!ok(valid)){
+  if(cat.world>3&&!TABAN&&!ok(valid)){
    const order2=[...chosen].sort((a,b)=>[...a].length-[...b].length); // önce en kısa kelimeyi değiştir (zorluk payı artar)
    for(const w of order2){if(cat.must.has(w))continue;const ex=new Set([w]);let alt=pick(120,ex);if(alt.length<H.words)alt=pick(40,ex);if(alt.length<H.words)continue;
     const r=build(alt);if(ok(r.valid)){valid=r.valid;why=r.why;chosen=alt;break;}if(!valid.length&&r.valid.length){valid=r.valid;why=r.why;chosen=alt;}}

@@ -76,7 +76,7 @@ describe('actual cloud hook guards requests and preserves retry semantics',()=>{
   assert.equal(puts(h).length,0);assert.equal(Object.keys(h.value.saves).length,1);assert.notEqual(h.status,'saved');h.unmount();
   h=hook('ok',false,older);await h.settle();h.change(travelSave(6,19));h.retry();await h.settle();assert.equal(puts(h).length,1);h.unmount();
   h=hook('ok',false,{...older,lastWorld:progressCatalogue.LAST_WORLD});await h.settle();h.change(travelSave(7,0));h.retry();await h.settle();
-  assert.equal(puts(h).length,1);assert.equal(JSON.parse(String(puts(h)[0]!.init.body)).lastWorld,progressCatalogue.LAST_WORLD);assert.match(h.requests[0]!.url,/worlds=1&lastWorld=66/);h.unmount();
+  assert.equal(puts(h).length,1);assert.equal(JSON.parse(String(puts(h)[0]!.init.body)).lastWorld,progressCatalogue.LAST_WORLD);assert.match(h.requests[0]!.url,/worlds=1&lastWorld=73/);h.unmount();
  });
  it('sends its owner in GET and PUT, then blocks that channel only on explicit owner mismatch',async()=>{
   const h=hook('owner-save');await h.settle();h.change(changed());h.retry();await h.settle();assert.equal(new URL(h.requests[0]!.url,'https://test').searchParams.get('expectedOwnerId'),'alice');

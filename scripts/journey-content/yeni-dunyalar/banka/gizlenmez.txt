@@ -1,0 +1,5 @@
+# Tahtada kalır ama gizlenmez: başlıkla bağı gizliyken tahmin edilemeyecek kadar zayıf. BÖLÜM | KELİMELER | gerekçe
+617 | ZAMAN | Peri bacalarını zaman oyar; gizliyken akla gelmez
+659 | KENAR RİTİM | Kalıp basarken geçer ama kumaş baskısını çağrıştırmaz
+680 | KULAK CEVİZ | Akort kulakla, gövde ceviz ağacından; gizliyken dolaylı
+705 | HALK GRUP | Halk ezgisi / çalgı grubu; tek başına genel kelimeler

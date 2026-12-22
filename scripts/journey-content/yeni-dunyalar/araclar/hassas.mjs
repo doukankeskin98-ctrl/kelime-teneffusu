@@ -11,11 +11,14 @@ export function hassas(kelime,baslik){
  return k;}
 const D=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
 const TARA=LISTE.filter(k=>k.karar==='yasak'&&[...k.kok].length>=4).map(k=>k.kok);
+/** 67. dünyadan sonra ayrıca taranır (yayımlanan tahtalar donmuştur, geriye dönük uygulanmaz). */
+const TARA_67=['PKK','ANAL'];
 /** Tahtada 8 yönde rastgele oluşan yasak kelime. Tek bir hedefin kendi yolunda kalan eşleşme sayılmaz. */
-export function hassasDiziler(grid,placements){
+export function hassasDiziler(grid,placements,dunya){
+ if(!Number.isInteger(dunya))throw new Error('hassasDiziler: dünya numarası gerekli');
  const g=grid.map(r=>[...r]),out=[];
  const paths=placements.map(([t,r1,c1,r2,c2])=>{const dr=Math.sign(r2-r1),dc=Math.sign(c2-c1);return new Set([...t].map((_,k)=>(r1+dr*k)+','+(c1+dc*k)));});
- for(const b of TARA){const w=[...b];for(let r=0;r<g.length;r++)for(let c=0;c<g[0].length;c++)for(const [dr,dc] of D){
+ for(const b of dunya>=67?[...TARA,...TARA_67]:TARA){const w=[...b];for(let r=0;r<g.length;r++)for(let c=0;c<g[0].length;c++)for(const [dr,dc] of D){
   if(!w.every((x,i)=>g[r+dr*i]?.[c+dc*i]===x))continue;const cells=w.map((_,i)=>(r+dr*i)+','+(c+dc*i));
   if(!paths.some(p=>cells.every(x=>p.has(x))))out.push(b);}}
  return out;}

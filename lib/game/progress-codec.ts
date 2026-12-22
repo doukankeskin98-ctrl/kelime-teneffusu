@@ -1,5 +1,5 @@
 import type {Progress,SavedLevel} from './progress.ts';
-import {PROGRESS_MAX_BYTES} from './progress-limits.ts';
+import {PROGRESS_MAX_BOARDS,PROGRESS_MAX_BYTES} from './progress-limits.ts';
 import {furthestWorld} from './progress-catalogue.ts';
 import {progressBoard} from './progress.ts';
 
@@ -42,12 +42,12 @@ export function parseProgressEnvelope(raw:string):Record<string,unknown>{
  if(progressBytes(raw)>PROGRESS_MAX_BYTES)return fail();
  let data:unknown;try{data=JSON.parse(raw);}catch{return fail();}
  if(!object(data)||![2,3].includes(data['v'] as number)||!object(data['saves']))return fail();
- if(Object.keys(data['saves']).length>1024)return fail();
+ if(Object.keys(data['saves']).length>PROGRESS_MAX_BOARDS)return fail();
  if(data['v']===2)return data;
  const saves=Object.fromEntries(Object.entries(data['saves']).map(([key,value])=>[key,unpackSave(value,key)]));
  let revisionSaves:Record<string,unknown>|undefined;
  if(data['revisionSaves']!==undefined){
-  if(!object(data['revisionSaves'])||Object.keys(data['revisionSaves']).length>1024)return fail();
+  if(!object(data['revisionSaves'])||Object.keys(data['revisionSaves']).length>PROGRESS_MAX_BOARDS)return fail();
   revisionSaves=Object.fromEntries(Object.entries(data['revisionSaves']).map(([key,versions])=>{
    if(!object(versions)||Object.keys(versions).some(v=>!['1','2','3'].includes(v)))return fail();
    return [key,Object.fromEntries(Object.entries(versions).map(([version,save])=>[version,unpackSave(save,key)]))];

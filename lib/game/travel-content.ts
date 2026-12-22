@@ -23,6 +23,13 @@ const DETAILS:Record<string,TravelDetail>={
  'kyoto-sonbahar':{themeId:'dunya',accent:'#c97b5a',bonus:'TURNA',pieces:'Çay kâsesi|Kâğıt turna|Geyik bisküvisi|Kil vazo|Siyah oyun taşı|Kâğıt fener'},
  'nil-gun-batimi':{themeId:'dunya',accent:'#d0a05c',bonus:'LOTUS',pieces:'Papirüs rulosu|Keten yelken|Altın maske|Parfüm şişesi|Tapınak taşı|Renkli yumurta'},
  'newyork-yilbasi':{themeId:'dunya',accent:'#6f86b8',bonus:'ŞEHİR',pieces:'Kestane külahı|Caz plağı|Pizza küreği|Basketbol forması|Muhabir kartı|Geri sayım saati'},
+ 'paris-aksamustu':{themeId:'dunya',accent:'#b99a6b',bonus:'RESSAM',pieces:'Gümüş şekerlik|Eski gravür|Ressam paleti|Bale pabucu|Vitray parçası|Sokak akordeonu'},
+ 'kapadokya-balon':{themeId:'turkiye',accent:'#d39a86',bonus:'BALON',pieces:'Gezi dürbünü|Kapı tokmağı|Gümüş üzengi|Güvercin tüyü|Üzüm küfesi|Uçurtma kuyruğu'},
+ 'mercan-denizi':{themeId:'hayvanlar',accent:'#4fb3b8',bonus:'MERCAN',pieces:'Dalış maskesi|Parlak balık pulu|Paslı çapa|Sörf bilekliği|Periskop merceği|Mercan fidanı'},
+ 'jaipur-renk-bayrami':{themeId:'dunya',accent:'#d98a9c',bonus:'BAYRAM',pieces:'Baharat kaşığı|Banyo fırçası|Cep güneş saati|Ayna parçası|Kına tülbendi|Kil kandil'},
+ 'endulus-yaz-gecesi':{themeId:'muzik',accent:'#7f93c9',bonus:'GİTAR',pieces:'Portakal reçeli|Çini fırçası|Boyalı tabak|Bronz usturlap|Ahşap kastanyet|Tombala taşı'},
+ 'peru-gunes-senligi':{themeId:'dunya',accent:'#86ab6c',bonus:'GÜNEŞ',pieces:'Lama püskülü|Örgü şişi|Saz kayık|Kamış flüt|Can yeleği|Gelin duvağı'},
+ 'yorunge-safak':{themeId:'uzay',accent:'#7fa3d6',bonus:'ROKET',pieces:'Modül etiketi|Uyku tulumu|Astronot eldiveni|Robot vidası|Kapsül düğmesi|Paraşüt ipi'},
 };
 export interface TravelRoute {id:string;number:number;title:string;themeId:string;accent:string;pieces:string[];chapters:Journey[]}
 export const TRAVEL_ROUTES:readonly TravelRoute[]=AUTHORED_WORLDS.map(({id,number,title})=>{

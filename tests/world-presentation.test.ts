@@ -10,7 +10,7 @@ import {wordCardCopy} from '../lib/game/word-card.ts';
 
 describe('complete world presentation without changing authored puzzles',()=>{
  it('covers 52 routes over 16 shipped worlds and all 312 chapters with meaningful topics',()=>{
-  const six=EXPEDITIONS.filter(w=>!w.pieceSteps);assert.equal(EXPEDITIONS.length,66);assert.equal(six.length,52);assert.equal(new Set(Object.values(WORLD_SCENES)).size,16);
+  const six=EXPEDITIONS.filter(w=>!w.pieceSteps);assert.equal(EXPEDITIONS.length,73);assert.equal(six.length,52);assert.equal(new Set(Object.values(WORLD_SCENES)).size,16);
   for(const w of six){assert(existsSync('public'+sceneImage(sceneForTheme(expeditionTheme(w)))),w.id);const chapters=ALL_JOURNEYS.map(j=>journeyById(replacementChapterId(j.id))!).filter(j=>expeditionForChapter(j.id)?.id===w.id);assert.equal(chapters.length,6);assert.deepEqual(chapters.map(j=>worldChapter(j.id)!.position).sort(),[0,1,2,3,4,5]);assert.equal(new Set(chapters.map(j=>worldChapter(j.id)!.topic)).size,6);}
  });
  it('keeps most words open with at most one hidden target, retains clues and reveals confirmed answers',()=>{

@@ -1,7 +1,7 @@
 /** 20 bölümlük dünyaların tahta denetimi. Üreticiden bağımsız yeniden sayar. Hata varsa çıkış 1.
  * node --experimental-strip-types tahta-denetimi-20.mjs <oyun-kök> <banka.txt> <yerlesim.json> */
 import {readFileSync} from 'node:fs';
-import {hedef20,bolumNo} from './zorluk-20.mjs';import {hassas,hassasDiziler} from './hassas.mjs';
+import {hedef20,bolumNo} from './zorluk-20.mjs';import {hassas,hassasDiziler} from './hassas.mjs';import {gizlenemez} from './gizli.mjs';
 const [root,bankPath,file]=process.argv.slice(2);
 const {boardIssues,PRESENTATION_RULES}=await import(root+'/lib/game/board-quality.ts');
 const {uygunsuzDiziler}=await import(root+'/scripts/journey-content/araclar/uygunsuz-tarama.mjs');
@@ -37,9 +37,10 @@ for(const [i,o] of levels.entries()){const b=banka.get(o.n);if(!b||b.id!==o.id){
  if(diag<Y.caprazAz||diag>Y.caprazCok)E(o.n,'çapraz '+diag);if(rev<Y.tersAz||rev>Y.tersCok)E(o.n,'ters '+rev);if(yon.size<Y.yonAz||Math.max(...yon.values())>Y.yonCok)E(o.n,'yön dağılımı');if(cross<H.crossMin)E(o.n,'kesişme '+cross);
  const hid=(o.hiddenIds??[]).map(x=>o.words[parseInt(x)]);if(hid.length!==H.hidden||new Set(hid).size!==hid.length||hid.some(x=>!x||[...x].length<4))E(o.n,'gizli kelime sayısı/kimliği');
  for(const x of o.words)if((hid.includes(x)||b.clue)&&o.band.toLocaleUpperCase('tr-TR').includes(x))E(o.n,'başlık '+x+' kelimesini ele veriyor');
+ for(const x of hid){const neden=x&&gizlenemez(x,o.band,o.n,b.w);if(neden)E(o.n,`gizli ${x}: ${neden}`);}
  const tg=o.words.map((x,i)=>({id:i+'.0',label:x,text:x,group:i}));
  for(const s of boardIssues({version:2,size:Math.max(R,C),grid:g,targets:tg,placements:o.placements.map(([,a,b,c,d],i)=>({...tg[i],a:[a,b],b:[c,d]}))},PRESENTATION_RULES))E(o.n,'oyun denetimi: '+s.kind+' '+s.text);
- for(const s of uygunsuzDiziler(o.grid,o.placements))E(o.n,'uygunsuz dizi '+s.dizi);for(const s of hassasDiziler(o.grid,o.placements))E(o.n,'hassas dizi '+s);
+ for(const s of uygunsuzDiziler(o.grid,o.placements))E(o.n,'uygunsuz dizi '+s.dizi);for(const s of hassasDiziler(o.grid,o.placements,b.w))E(o.n,'hassas dizi '+s);
  if(b.w!==pw){prev=null;pw=b.w;}
  if(H.zincir){const s=puan({words:o.words.length,letters:o.words.reduce((a,x)=>a+[...x].length,0),diag,rev,crossings:cross,R,C,long:o.words.filter(x=>[...x].length>=8).length,hidden:hid.length});if(prev!==null&&s<prev+1)E(o.n,`zorluk ${s.toFixed(1)}, önceki ${prev.toFixed(1)}`);prev=s;}}
 console.log(`Tahta denetimi: ${levels.length} bölüm · HATA ${errs.length}`);for(const e of errs)console.log('  '+e);process.exit(errs.length?1:0);

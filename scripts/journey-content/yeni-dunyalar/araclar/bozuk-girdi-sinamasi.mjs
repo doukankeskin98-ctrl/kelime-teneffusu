@@ -15,7 +15,12 @@ const bozuk={
   const r=o.grid.findIndex((_,r)=>!yol.some(p=>[0,1,2,3,4].every(c=>p.has(r+','+c))));koy(o.grid,'ŞARAP',r,0,0,1);},
  'eski bölümden kelime (KIZAK)':L=>{L[1].words[1]='KIZAK';L[1].placements[1][0]='KIZAK';},
  'zorluk etiketi':L=>{L[18].tier='kolay';},
+ 'tahtada PKK (67+)':L=>{// 67. dünyada, hiçbir hedefin yolunda olmayan üç hücre yan yana aranır
+  const i=(67-53)*20;for(const o of L.slice(i)){const dolu=new Set(o.placements.flatMap(([t,r1,c1,r2,c2])=>[...t].map((_,k)=>(r1+Math.sign(r2-r1)*k)+','+(c1+Math.sign(c2-c1)*k))));
+   for(let r=0;r<o.grid.length;r++)for(let c=0;c+2<[...o.grid[0]].length;c++)if([0,1,2].every(k=>!dolu.has(r+','+(c+k)))){koy(o.grid,'PKK',r,c,0,1);return;}}throw new Error('boş üçlü yok');},
+ 'gizli kelimeyi başlık ele veriyor (67+)':L=>{const o=L.find(o=>o.n===667);o.hiddenIds[0]=o.words.indexOf('DANSÇI')+'.0';},
+ 'gizlenmez listesindeki kelime gizli (67+)':L=>{const o=L.find(o=>o.n===680);o.hiddenIds[0]=o.words.indexOf('KULAK')+'.0';},
 };
 let kotu=0;const t=run(file);console.log('temiz tablo →',t.status===0?'geçti':'GEÇMEDİ');if(t.status)kotu++;
-for(const [ad,f] of Object.entries(bozuk)){const j=JSON.parse(src);f(j.levels);const p=join(dir,'x.json');writeFileSync(p,JSON.stringify(j));const s=run(p);const aranan=ad==='tahtada ŞARAP'?/hassas dizi ŞARAP/.test(s.stdout):true;const ok=s.status===1&&aranan;if(!ok)kotu++;console.log(ad,'→',ok?'yakalandı':'KAÇTI');}
+for(const [ad,f] of Object.entries(bozuk)){const j=JSON.parse(src);f(j.levels);const p=join(dir,'x.json');writeFileSync(p,JSON.stringify(j));const s=run(p);const ARA={'tahtada ŞARAP':/hassas dizi ŞARAP/,'tahtada PKK (67+)':/hassas dizi PKK/,'gizli kelimeyi başlık ele veriyor (67+)':/gizli DANSÇI: başlıktaki DANS/,'gizlenmez listesindeki kelime gizli (67+)':/gizli KULAK: gizlenmez/};const aranan=ARA[ad]?ARA[ad].test(s.stdout):true;const ok=s.status===1&&aranan;if(!ok)kotu++;console.log(ad,'→',ok?'yakalandı':'KAÇTI');}
 process.exit(kotu?1:0);
