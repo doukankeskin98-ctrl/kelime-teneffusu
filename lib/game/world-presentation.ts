@@ -38,7 +38,7 @@ export function worldChapter(id?:string,revision=1){
  const world=expeditionForChapter(chapter.id);if(!world)return null;
  const index=world.chapterIds.indexOf(chapter.id),bonus=chapter.id===expeditionBonusId(world);
  if(index<0&&!bonus)return null;
- const position=bonus?5:index;
+ const position=bonus?world.chapterIds.length:index;
  return {world,position,topic:revision>1||chapter.id.startsWith('ozgun-')?chapter.title:TOPICS[world.id]?.[position]??chapter.title,chapter};
 }
 

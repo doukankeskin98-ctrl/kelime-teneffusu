@@ -12,8 +12,9 @@ import path from 'node:path';
 import {launch} from './chrome.mjs';
 
 const out=path.resolve(process.env.OUT??'tahta-olcum');
+const MAX_LEVEL=452;
 const all=process.env.LEVELS==='hepsi';
-const levels=all?Array.from({length:312},(_,i)=>i+1):(process.env.LEVELS??'1,4,5,28,69,70,118,12,60,93').split(',').map(Number);
+const levels=all?Array.from({length:MAX_LEVEL},(_,i)=>i+1):(process.env.LEVELS??'1,4,5,28,69,70,118,12,60,93').split(',').map(Number);
 
 // Safari boyları: iPhone 14/15/16 Pro Max ve 6,1" Safari'de alt sekme çubuğu açıkken görünen alan.
 export const VIEWS=[
@@ -50,7 +51,7 @@ const measure=`(()=>{const f=document.querySelector('[data-journey-frame]');if(!
  return {chapter:Number(heading?.textContent.match(/\\d+/)?.[0]),authored:f.hasAttribute('data-authored-board'),riddle:!!f.querySelector('.definition-strip'),shape,cell:c0?.w,font:px(getComputedStyle(cells[0]).fontSize),board:gx,paper,boardSurface,list,
   badgeTop,stars:R(f.querySelector('.board-stars')),gear:R(f.querySelector('.game-settings-trigger')),
   controls:R(f.querySelector('.play-controls')),progress:R(document.querySelector('.kt-world-progress')),
-  dots:R(dots),dotSize:R(dots?.querySelector('i')),dotPieces:pieces(dots),stripPieces:pieces(strip),
+  dots:R(dots),dotSize:R(dots?.querySelector('i')),dotPieces:pieces(dots),stripPieces:pieces(strip),bars:[dots,strip].map(node=>{const bar=node?.querySelector('.world-bar');return bar?bar.dataset.value+'/'+bar.dataset.total+(bar.getBoundingClientRect().width>0?'':' gizli'):null;}),
   clueFont:clues?px(getComputedStyle(clues).fontSize):null,clueLines:new Set(clueLines).size,
   listRows:new Set(tags.map(t=>Math.round(t.getBoundingClientRect().y))).size,listFont:tags[0]?px(getComputedStyle(tags[0]).fontSize):null,
   vw:innerWidth,vh:innerHeight}})()`;
@@ -74,8 +75,10 @@ function check(m,v){const e=[];if(m.error)return [m.error];
  if ('dotPieces' in m) {
   const compact=v.h<800, dotsVisible=m.dots?.w>0;
   if(compact===!!strip || compact!==dotsVisible)e.push('ilerleme yeri ekran yüksekliğine uymuyor');
-  if(m.dotPieces.length!==6 || m.dotPieces.join()!==m.stripPieces.join())e.push('başlık ilerlemesi altı doğru parçayı göstermiyor');
-  if(compact && (!near(m.dotSize?.w,6,.1)||!near(m.dots?.w,56,.1)))e.push('ilerleme noktası ölçüsü veya aralığı hatalı');
+  // Yirmi bölümlük dünyalarda altı nokta yerine çubuk vardır; sayı bölüm sırasından bilinir.
+  const long=m.chapter>312,expected=long?(m.chapter-313)%20+'/20':null;
+  if(long?m.bars.some(bar=>!bar?.startsWith(expected)):m.dotPieces.length!==6 || m.dotPieces.join()!==m.stripPieces.join())e.push('başlık ilerlemesi altı doğru parçayı göstermiyor');
+  if(compact && (long?!near(m.dots?.w,64,.1):!near(m.dotSize?.w,6,.1)||!near(m.dots?.w,56,.1)))e.push('ilerleme noktası ölçüsü veya aralığı hatalı');
   if(compact && dotsVisible && m.list && m.dots.y+m.dots.h>m.list.y)e.push('ilerleme noktaları hedef paneline biniyor');
   if(v.w===320 && m.riddle && (m.clueFont<15 || !m.clueLines || m.clueLines>2))e.push('320 bilmece tanımı okunaklı iki satıra sığmıyor');
  }
@@ -90,7 +93,7 @@ const views=names.map(name=>{
  if(!view)throw new Error('Bilinmeyen boy: '+name);
  return view;
 });
-if(new Set(names).size!==names.length || !levels.every(n=>Number.isInteger(n)&&n>=1&&n<=312) || new Set(levels).size!==levels.length) throw new Error('Geçersiz veya tekrarlı ölçüm seçimi.');
+if(new Set(names).size!==names.length || !levels.every(n=>Number.isInteger(n)&&n>=1&&n<=MAX_LEVEL) || new Set(levels).size!==levels.length) throw new Error('Geçersiz veya tekrarlı ölçüm seçimi.');
 function validate(rows,expectedViews=views,expectedLevels=levels,archived=false){
  const seen=new Set(),anchors=new Map();
  for(const row of rows){
@@ -126,7 +129,7 @@ if(process.env.YALNIZ_DEGERLENDIR){
 }else{
  mkdirSync(out,{recursive:true});
  const fx=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings','scripts/visual/tahta-fixture.ts','hepsi'],{encoding:'utf8',maxBuffer:8e6}));
- if(fx.ids.length!==312)throw new Error('Beklenen 312 bölüm bulunamadı.');
+ if(fx.ids.length!==MAX_LEVEL)throw new Error('Beklenen '+MAX_LEVEL+' bölüm bulunamadı.');
  const host=process.env.URL;
  if(host && !['localhost','127.0.0.1','[::1]'].includes(new URL(host).hostname))throw new Error('Bu denetim yalnız yerel deneme kopyasında çalışır.');
  const root=path.resolve(process.env.KT_LAYOUT_BUILD??'dist-pilot');

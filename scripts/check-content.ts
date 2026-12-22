@@ -8,6 +8,7 @@ import {freshArenaPuzzle} from '../lib/game/arena-fresh.ts';
 import {ARENA_CLUES,ARENA_LIBRARY} from '../lib/game/arena-library.ts';
 import {groupPuzzle,groupRiddlePuzzle} from '../lib/game/group-content.ts';
 import assert from 'node:assert/strict';
+import {isAuthoredOnly} from '../lib/game/authored-journey.ts';
 import {ACTIVE_JOURNEYS,PLAYABLE_JOURNEYS,MYSTERIES,journeyBoard,mysteryBoard} from '../lib/game/content.ts';
 import {exactLine,makeCustomPuzzle} from '../lib/game/engine.ts';
 import {RELEASE_BATCHES} from '../lib/studio/releases.ts';
@@ -15,7 +16,7 @@ import {checkChapter} from '../lib/studio/content.ts';
 import {assertOriginalReleases,assertReleaseManifest} from '../lib/studio/release-audit.ts';
 await assertReleaseManifest(RELEASE_BATCHES);
 assertOriginalReleases(RELEASE_BATCHES.flatMap(batch=>batch.chapters.map(item=>item.chapter)));
-let count=0;
+let count=0,fixed=0;
 for(const entry of [...PLAYABLE_JOURNEYS,...MYSTERIES]){
  const board='answer' in entry?mysteryBoard(entry):journeyBoard(entry);
  if('answer' in entry||ACTIVE_JOURNEYS.some(c=>c.id===entry.id)){
@@ -25,12 +26,15 @@ for(const entry of [...PLAYABLE_JOURNEYS,...MYSTERIES]){
   assert.deepEqual(boardIssues(display,PRESENTATION_RULES),[],entry.id+' display safety');
  }
  for(const target of board.placements){const cells=exactLine(target.a,target.b,board.size);assert(cells);assert.equal(cells.map(([r,c])=>board.grid[r]![c]).join(''),target.text);}
+ // Authored-only worlds are fixed boards; direction rules live in their own table audit.
+ if('id' in entry&&isAuthoredOnly(entry.id)){fixed++;continue;}
  const slopes=new Set(board.placements.filter(p=>p.a[0]!==p.b[0]&&p.a[1]!==p.b[1]).map(p=>Math.sign((p.b[0]-p.a[0])*(p.b[1]-p.a[1]))));assert(slopes.has(1)&&slopes.has(-1));
  // A content edit must remain placeable outside its launch seed too.
  for(let seed=1;seed<=20;seed++)makeCustomPuzzle('answer' in entry?[...entry.words,entry.bonus]:entry.words,seed,entry.size);
  count++;
 }
 for(const batch of RELEASE_BATCHES)for(const {chapter} of batch.chapters){assert.deepEqual(checkChapter(chapter.spec).board,chapter.board);count++;}
+console.log(`${fixed} fixed boards in later worlds passed.`);
 console.log(`${count} authored boards and ${count*20} alternate layouts passed.`);
 
 const groupWords=new Set<string>(),groupGrids=new Set<string>();

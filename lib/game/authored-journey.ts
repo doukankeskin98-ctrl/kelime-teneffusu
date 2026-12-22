@@ -1,13 +1,17 @@
-import {AUTHORED_JOURNEY} from './authored-journey-data.ts';
+import {AUTHORED_JOURNEY as FIRST_CATALOGUE,type AuthoredLevel} from './authored-journey-data.ts';
+import {AUTHORED_WORLD_LEVELS} from './authored-worlds-data.ts';
 import type {Puzzle,Target,Placement} from './engine.ts';
 import {RULES_COPY} from './rules-copy.ts';
 
-export {AUTHORED_JOURNEY};
+/** Chapters 1–312 plus the twenty-chapter worlds that follow them. */
+export const AUTHORED_JOURNEY:Readonly<Record<string,AuthoredLevel>>={...FIRST_CATALOGUE,...AUTHORED_WORLD_LEVELS};
+/** These chapters never had a generated revision 1; the authored board is their only board. */
+export const isAuthoredOnly=(id:string)=>Object.hasOwn(AUTHORED_WORLD_LEVELS,id);
 // These six revision-2 boards were already saved by the earlier pilot. A revision
 // identifies one immutable board; the full catalogue must never replace them.
 export const LEGACY_REVISION_TWO_IDS=new Set(['ufuk-gok-1','ufuk-gok-2','ufuk-gok-3','ufuk-gok-4','ufuk-gok-5','ufuk-gok-6']);
 export const authoredRevision=(id:string):2|3=>LEGACY_REVISION_TWO_IDS.has(id)?3:2;
-export const isAuthoredRevision=(id:string,revision=1)=>!!AUTHORED_JOURNEY[id]&&revision===authoredRevision(id);
+export const isAuthoredRevision=(id:string,revision=1)=>!!AUTHORED_JOURNEY[id]&&(revision===authoredRevision(id)||revision===1&&isAuthoredOnly(id));
 export function authoredBoard(id:string):Puzzle|undefined {
  const level=AUTHORED_JOURNEY[id];
  if(!level)return;

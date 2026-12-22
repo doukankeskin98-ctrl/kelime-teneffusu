@@ -1,3 +1,4 @@
+import {TRAVEL_CHAPTERS} from '../lib/game/travel-content.ts';
 import assert from 'node:assert/strict';
 import {describe,it} from 'node:test';
 import {ALL_JOURNEYS,MYSTERIES,journeyById} from '../lib/game/content.ts';
@@ -143,7 +144,7 @@ describe('honest next-step guidance and personal results',()=>{
  });
  it('does not call an untouched board a resumed game',()=>{const p=discover({...emptyProgress(),last:{themeId:'uzay',level:0}},'uzay.0',0);assert.equal(nextDiscovery(p).mode,'next');});
  it('offers an unfinished standard board when the discovery map is complete, then a true replay',()=>{
-  let p=emptyProgress();for(const j of ALL_JOURNEYS)p=discover(p,'route:'+j.id,100);const next=nextDiscovery(p);assert.equal(next.mode,'next');assert.equal(next.config.journey,undefined);assert.equal(next.config.practice,undefined);
+  let p=emptyProgress();for(const j of [...ALL_JOURNEYS,...TRAVEL_CHAPTERS])p=discover(p,'route:'+j.id,100);const next=nextDiscovery(p);assert.equal(next.mode,'next');assert.equal(next.config.journey,undefined);assert.equal(next.config.practice,undefined);
   for(const theme of THEMES)for(let level=0;level<6;level++)p=discover(p,`${theme.id}.${level}`,100);
   assert.equal(nextDiscovery(p).mode,'replay');assert.equal(nextDiscovery(p).config.practice,true);
  });

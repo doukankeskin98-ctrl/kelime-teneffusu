@@ -1,0 +1,22 @@
+# 54. dünya · Serengeti'de Büyük Göç. Hazırlıktan nehir geçişine kadar göçün izinde bir safari; 20. bölüm yağmurun gelişi.
+@dunya 54 serengeti-goc | Serengeti'de Büyük Göç
+01 | Safari çantası | DÜRBÜN MATARA GÖMLEK ŞORT YAĞMURLUK FENER HARİTA PASAPORT YELEK KAMERA PİL MENDİL SÖZLÜK BOT DEFTER BANDANA ŞİŞE CÜZDAN PEÇETE
+02 | Kampta uyanmak | ÇADIR CİBİNLİK ÇAYDANLIK KİBRİT FERMUAR TULUM SANDALYE TENTE LEĞEN TABURE ATEŞ KÜL ÇAKI KAHVE ODUN TERLİK HAMAK
+03 | Cip yola çıkıyor | VİTES ŞOFÖR TELSİZ BAGAJ KORNA YAKIT KRİKO MOTOR DEPO KASİS PATİKA ÇUKUR ÇAMUR TOZ FAR TEKERLEK
+04 | Savanda kim yaşar? | !ASLAN=Yelesiyle tanınan büyük kedi; !FİL=Hortumuyla su püskürtür; !ZÜRAFA=En yüksek yaprağa boyu yeter; !ZEBRA=Pijama giymiş gibi çizgilidir; LEOPAR=Avını ağaca çıkaran benekli; ÇİTA=Karada en hızlı koşan hayvan; GERGEDAN=Burnunun üstünde boynuz taşır; SIRTLAN=Sesi kahkahaya benzer; CEYLAN=Güzel gözleriyle ünlüdür; ANTİLOP=Göç eden, kıvrık boynuzlu otçul; BABUN=Burnu köpeğe benzeyen maymun; ÇAKAL=Kurdun küçük akrabası
+05 | Göç başlıyor | SÜRÜ TOYNAK YAVRU BOYNUZ OTLAK YOLCULUK LİDER UFUK MEVSİM ADIM GÜRÜLTÜ TOPLULUK ANNE KOŞU YELE BÖĞÜRME
+06 | Otların arasında | ÇEKİRGE KARINCA TERMİT BUKALEMUN AKREP KİRPİ YILAN TAVŞAN ÖRÜMCEK SİNEK FARE TIRTIL SOLUCAN ENGEREK BILDIRCIN KELEBEK
+07 | Akasyanın gölgesinde | DİKEN DAL GÖVDE YUVA KOVUK REÇİNE SERİNLİK MOLA MEYVE BUDAK DİNLENME ESNEME ÇİÇEK UYKU HUZUR MİNDER TERMOS HASIR
+08 | Masai köyünde | BONCUK KULÜBE SIĞIR ÇOBAN KOLYE KUMAŞ DEĞNEK ÇİT KEÇİ HALKA KIRMIZI SÜT ŞARKI KÜPE PELERİN DAM DANS BİLEKLİK MİSAFİR AİLE ÇOCUK SANDALET KOYUN
+09 | Kuş gözleminde | !FLAMİNGO=Tek ayakta durur, tüyleri pembe; AKBABA=Tepede daire çizen kel leşçi; KARTAL=Uçan avcıların en heybetlisi; PELİKAN=Gagasının altı kese gibidir; LEYLEK=Bacada yuva yapar; PAPAĞAN=Duyduğu sözü tekrar eder; TURNA=Türkülerde selam götürür; ŞAHİN=Avcının kolunda taşıdığı yırtıcı; BAYKUŞ=Başını arkaya kadar çevirir; KIRLANGIÇ=Çatal kuyruklu bahar habercisi; İBİBİK=Başında tarak gibi sorguç taşır; KARGA=Peynirini tilkiye kaptırdı
+10 | Kurak mevsim | KURAKLIK SUSUZLUK ÇATLAK SERAP ÇALI TOPRAK GÜNEŞ BEKLEYİŞ YANGIN HORTUM SARARMA TERLEME BULUTSUZ SICAK KURU DUMAN YAPRAK DİKEN
+11 | Su başında | BATAKLIK KURBAĞA ÇAMUR PINAR SUSAMIŞ KIYI BALIK YANSIMA SAZLIK PUSU DAMLA SIRA YUDUM NÖBET SERİN GÖLET BALÇIK
+12 | Aslanın bir günü | YELE PENÇE KÜKREME ESNEME ŞEKERLEME AVCI PATİ BIYIK TIRNAK AİLE KAYALIK HÜKÜMDAR YAVRU GÖLGE UYKU KRAL OYUN TEMBELLİK
+13 | Ayak izlerinin peşinde | TAKİP İPUCU TAHMİN PENÇE TOYNAK TÜY KEMİK KOKU UZMAN DERİNLİK ÖLÇÜ PATİKA SESSİZCE KUM ÇİZİM DİKKAT MERAK REHBER BÜYÜTEÇ KANIT
+14 | Safari sözlüğü | SAVAN=Ağacı seyrek, geniş otlak; OTÇUL=Yalnız bitkiyle beslenen; ETÇİL=Başka hayvanlarla beslenen; PUSU=Gizlenip avı bekleme; KAMUFLAJ=Çevrenin rengine bürünme; HORTUM=Filin uzun burnu; KRATER=Yanardağın tepesindeki çukur; EKVATOR=Dünyayı ikiye bölen çizgi; KORUCU=Parkın bekçisidir; TERMİT=Topraktan kule yapan böcek; MEVSİM=Yılda dört tane vardır; GÖÇMEN=Kışı sıcak ülkede geçiren kuş; SÜRÜNGEN=Yılan da kertenkele de böyledir; KUYRUK=Köpek sevinince sallar; REHBER=Yolu bilir, gezdirir
+15 | Savanda gün batarken | KIZILLIK SİLÜET UFUK ALTIN KEHRİBAR SESSİZLİK MANZARA HUZUR PARILTI BAKIR BULUT TEPE VEDA GÖLGE AKASYA KARANLIK ZÜRAFA SERİNLİK FOTOĞRAF HAYRANLIK LACİVERT SAKİNLİK DUYGU RENK
+16 | Çadırın dışındaki sesler | ULUMA HIŞIRTI FISILTI ÇITIRTI HOMURTU UĞULTU VIZILTI KÜKREME ISLIK YANKI TIKIRTI ÇIĞLIK KAHKAHA HAVLAMA GÜMBÜRTÜ ÖTÜŞ ŞIRILTI GICIRTI TISLAMA
+17 | Balonla savanın üstünde | PİLOT ALEV SEPET YÜKSEKLİK HEYECAN GÖKYÜZÜ KALKIŞ İNİŞ HALAT NEHİR SÜRÜ KUBBE BULUT MANZARA SÜZÜLME KUMAŞ RÜZGAR ŞAFAK TEPE HAFİFLİK ESİNTİ YOLCU MACERA
+18 | Fotoğraf avında | OBJEKTİF KADRAJ NETLİK DEKLANŞÖR SABIR FLAŞ ODAK LENS IŞIK KARE POZ BULANIK YAKINLIK ALBÜM AÇI PORTRE HAREKET SESSİZCE SEHPA
+19 | Nehri geçerken | AKINTI ATLAYIŞ CESARET TEHLİKE KÖPÜK TELAŞ MÜCADELE KURTULUŞ TIRMANIŞ PANİK NEFES DALGA KIYI YÜZME GÜRÜLTÜ ZAFER KALABALIK ÇAMUR UÇURUM !TİMSAH
+20 | Yağmur geldi! | !GÖKKUŞAĞI !ŞİMŞEK DAMLA BEREKET SEVİNÇ ÇİMEN YEŞİL FİLİZ DERE ÇİÇEK BULUT ŞIRILTI KURBAĞA OTLAK ISLAK HAYAT TAZE

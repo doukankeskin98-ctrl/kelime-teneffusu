@@ -1,3 +1,4 @@
+import {TRAVEL_CHAPTERS} from './travel-content.ts';
 import {HORIZON_CHAPTERS} from './horizons-content.ts';
 import {DISCOVERIES_CHAPTERS} from './discoveries-content.ts';
 import {ORIGINAL_CHAPTERS,CHAPTER_REPLACEMENTS} from './original-content.ts';
@@ -56,11 +57,13 @@ JOURNEYS.push(...DISCOVERIES_CHAPTERS.filter((_,i)=>i%6!==5));
 JOURNEY_BONUSES.push(...DISCOVERIES_CHAPTERS.filter((_,i)=>i%6===5));
 JOURNEYS.push(...HORIZON_CHAPTERS.filter((_,i)=>i%6!==5));
 JOURNEY_BONUSES.push(...HORIZON_CHAPTERS.filter((_,i)=>i%6===5));
+/** The first 52 worlds, six chapters each. Later worlds live in TRAVEL_ROUTES. */
 export const ALL_JOURNEYS=[...JOURNEYS,...JOURNEY_BONUSES];
 /** Optional clue chapters never grow the fixed main path or its earned album gates. */
-export const PLAYABLE_JOURNEYS=[...ALL_JOURNEYS,...RIDDLE_CHAPTERS,...LIVING_STORIES,...ORIGINAL_CHAPTERS];
+export const PLAYABLE_JOURNEYS=[...ALL_JOURNEYS,...TRAVEL_CHAPTERS,...RIDDLE_CHAPTERS,...LIVING_STORIES,...ORIGINAL_CHAPTERS];
 export const ACTIVE_JOURNEYS=PLAYABLE_JOURNEYS.filter(j=>!CHAPTER_REPLACEMENTS[j.id]);
-export const journeyById=(id:string)=>PLAYABLE_JOURNEYS.find(j=>j.id===id);
+const JOURNEY_BY_ID=new Map(PLAYABLE_JOURNEYS.map(j=>[j.id,j]));
+export const journeyById=(id:string)=>JOURNEY_BY_ID.get(id);
 export const journeyBoard=(j:Journey)=>(isAuthoredRevision(j.id,j.revision)?authoredBoard(j.id):undefined)??makeCustomPuzzle(j.words,hash((j.revision===2?'journey-v2:':'journey-v1:')+j.id),j.size);
 
 export interface Mystery {id:string;title:string;themeId:string;words:string[];answer:string;options:string[];bonus:string;size:number;note:string}

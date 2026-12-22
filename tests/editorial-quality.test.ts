@@ -1,3 +1,4 @@
+import {TRAVEL_ROUTES} from '../lib/game/travel-content.ts';
 import assert from 'node:assert/strict';
 import {it} from 'node:test';
 import {reviewNovelty,difficultyIssues,type ChapterLoad} from '../lib/game/editorial-quality.ts';
@@ -32,8 +33,8 @@ it('does not label a four-open-word finale as mastery merely because of its posi
  assert.equal(chapterPace('ufuk-kis-6')?.kind,'normal');assert.equal(chapterPace('ufuk-kis-6')?.label,'Keşif');
 });
 it('resolves route artwork independently from immutable puzzle theme and packages every chosen asset',()=>{
- assert.deepEqual(Object.keys(ROUTE_SCENES).sort(),HORIZON_ROUTES.map(r=>r.id).sort());
- for(const route of HORIZON_ROUTES)for(const chapter of route.chapters){const before=JSON.stringify(chapter);const scene=sceneForJourney(chapter.id,chapter.themeId);assert.equal(scene,sceneForRoute(route.id,chapter.themeId));assert(existsSync('public'+sceneImage(scene)));assert.equal(JSON.stringify(chapter),before);}
+ assert.deepEqual(Object.keys(ROUTE_SCENES).sort(),[...HORIZON_ROUTES,...TRAVEL_ROUTES].map(r=>r.id).sort());
+ for(const route of [...HORIZON_ROUTES,...TRAVEL_ROUTES])for(const chapter of route.chapters){const before=JSON.stringify(chapter);const scene=sceneForJourney(chapter.id,chapter.themeId);assert.equal(scene,sceneForRoute(route.id,chapter.themeId));assert(existsSync('public'+sceneImage(scene)));assert.equal(JSON.stringify(chapter),before);}
  assert.equal(sceneForJourney('ufuk-kis-6','turkiye'),'winter-room');assert.equal(sceneForJourney('ufuk-ciftlik-1','hayvanlar'),'farmstead');
  assert.equal(sceneForJourney('uzay-gozlemevi','uzay'),sceneForTheme('uzay'));assert.equal(sceneForTheme('futbol'),'stadium');
 });

@@ -1,4 +1,4 @@
-import {needsFullCatalogue} from './progress-catalogue.ts';
+import {needsFullCatalogue,needsLaterWorlds} from './progress-catalogue.ts';
 import {emptyProgress,readProgress,mergeProgress,type Progress} from './progress.ts';
 import {encodeProgress,progressBytes,sameProgress,ProgressFormatError} from './progress-codec.ts';
 import {COMPACT_PROGRESS_WRITES} from './progress-rollout.ts';
@@ -13,20 +13,22 @@ export class CloudProgress {
   if(!this.fits(data))throw new GameError('Bulut kaydın korunuyor ancak şu an açılamıyor. Lütfen destek bölümünden bildir.',503);
   try{return readProgress(data);}catch{throw new GameError('Bulut kaydın okunamadı. Kaydın değiştirilmedi; lütfen destek bölümünden bildir.',503);}
  }
- private legacyGuard(progress:Progress,format:2|3,catalogue:number){if(catalogue<2&&needsFullCatalogue(progress))throw new ProgressUpgradeRequired();if(format===2&&(needsModern(progress)||progressBytes(JSON.stringify(progress))>PROGRESS_MAX_BYTES))throw new ProgressUpgradeRequired();}
- async read(userId:string,format:2|3=2,catalogue=1){
+ private legacyGuard(progress:Progress,format:2|3,catalogue:number,worlds:boolean){if(!worlds&&needsLaterWorlds(progress)||catalogue<2&&needsFullCatalogue(progress))throw new ProgressUpgradeRequired();if(format===2&&(needsModern(progress)||progressBytes(JSON.stringify(progress))>PROGRESS_MAX_BYTES))throw new ProgressUpgradeRequired();}
+ async read(userId:string,format:2|3=2,catalogue=1,worlds=false){
   const row=await this.db.prepare('SELECT data,revision FROM campaign_saves WHERE user_id=?').bind(userId).first<{data:string;revision:number}>();
-  const progress=row?this.stored(row.data):emptyProgress();this.legacyGuard(progress,format,catalogue);return {progress,revision:row?.revision??0};
+  const progress=row?this.stored(row.data):emptyProgress();this.legacyGuard(progress,format,catalogue,worlds);return {progress,revision:row?.revision??0};
  }
- async save(userId:string,raw:unknown,format:2|3=2,catalogue=1){
+ async save(userId:string,raw:unknown,format:2|3=2,catalogue=1,worlds=false){
   const serialized=JSON.stringify(raw)??'null';
   if(!this.fits(serialized))throw new GameError('Kayıt eşitleme sınırına ulaşıldı. Mevcut bulut kaydın değiştirilmedi.',413);
   let incoming:Progress;try{incoming=readProgress(serialized);}catch{throw new GameError('Kayıt biçimi doğrulanamadı. Mevcut kayıt değiştirilmedi.',400);}
-  this.legacyGuard(incoming,format,catalogue);
+  this.legacyGuard(incoming,format,catalogue,worlds);
+  // Later worlds are always stored as v3: a rolled-back 0.9.x server refuses that row,
+  // while it would silently drop the unknown chapters from a v2 one.
   for(let attempt=0;attempt<6;attempt++){
    const row=await this.db.prepare('SELECT data,revision FROM campaign_saves WHERE user_id=?').bind(userId).first<{data:string;revision:number}>();
-   const previous=row?this.stored(row.data):emptyProgress();this.legacyGuard(previous,format,catalogue);
-   const progress=mergeProgress(previous,incoming),useCompact=this.compactWrites||needsFullCatalogue(progress)&&progressBytes(JSON.stringify(progress))>this.maximumBytes||!!row&&JSON.parse(row.data).v===3;
+   const previous=row?this.stored(row.data):emptyProgress();this.legacyGuard(previous,format,catalogue,worlds);
+   const progress=mergeProgress(previous,incoming),useCompact=this.compactWrites||needsLaterWorlds(progress)||needsFullCatalogue(progress)&&progressBytes(JSON.stringify(progress))>this.maximumBytes||!!row&&JSON.parse(row.data).v===3;
    let compact:string,data:string;
    try{compact=encodeProgress(progress);if(!sameProgress(readProgress(compact),progress))throw new ProgressFormatError('lossy');data=useCompact?compact:encodeProgress(progress,2);}catch{throw new GameError('Kayıt dönüşümü doğrulanamadı veya kapasite doldu. Mevcut kayıt korunuyor.',413);}
    if(!this.fits(data))throw new GameError('Kayıtlar birleştirilirken eşitleme sınırına ulaşıldı. Mevcut bulut kaydın değiştirilmedi.',413);

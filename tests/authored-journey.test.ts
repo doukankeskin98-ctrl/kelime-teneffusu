@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {it} from 'node:test';
-import {AUTHORED_JOURNEY,authoredRevision} from '../lib/game/authored-journey.ts';
+import {AUTHORED_JOURNEY,authoredRevision,isAuthoredOnly} from '../lib/game/authored-journey.ts';
 import {MAIN_JOURNEY} from '../lib/game/main-journey.ts';
 import {playableJourney,revisionSave} from '../lib/game/journey-revisions.ts';
 import {projectBoard} from '../lib/game/board-projection.ts';
@@ -17,7 +17,7 @@ it('keeps published, started and completed boards pinned while opting only fresh
  let count=0;
  for(const id of ids){
   const key='route:'+id,p=emptyProgress(),level=AUTHORED_JOURNEY[id]!,rev=authoredRevision(id);
-  assert.equal(playableJourney(id,p)?.revision,undefined);
+  assert.equal(playableJourney(id,p)?.revision,isAuthoredOnly(id)?rev:undefined);
   assert.equal(playableJourney(id,p,true)?.revision,rev);
   const board=progressBoard(key,rev)!;
   assert.deepEqual(board.grid.map(r=>r.join('')),level.grid);
@@ -48,6 +48,6 @@ it('keeps published, started and completed boards pinned while opting only fresh
   assert.deepEqual(revisionSave(merged,key,1),older.saves[key]);
   assert.deepEqual(revisionSave(merged,key,rev),p.saves[key]);
  }
- assert.equal(count,3159);
+ assert.equal(count,4608);
 
 });

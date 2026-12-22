@@ -14,13 +14,13 @@ export function PieceTrail({earned,current}:{earned:boolean[];current?:number}){
 }
 export function JourneyObjective({goal,complete}:{goal:Goal;complete:boolean}){
  if(!goal)return null;
- return <div className="flex items-center gap-3"><span className="kt-icon" aria-hidden="true">{goal.earned?<Check size={18}/>:<Gift size={18}/>}</span><div><small>{goal.earned?'ALBÜMÜNDEKİ PARÇAN':complete?'KEŞFİNİN PARÇASI':'BU KEŞFİN ÖDÜLÜ'}</small><strong>{goal.piece}</strong></div><span className="font-bold tabular-nums">{goal.position+1}<small>/6</small></span></div>;
+ return <div className="flex items-center gap-3"><span className="kt-icon" aria-hidden="true">{goal.earned?<Check size={18}/>:<Gift size={18}/>}</span><div><small>{goal.earned?'ALBÜMÜNDEKİ PARÇAN':complete?'KEŞFİNİN PARÇASI':'BU KEŞFİN ÖDÜLÜ'}</small><strong>{goal.piece}</strong></div><span className="font-bold tabular-nums">{goal.position+1}<small>/{goal.state.total}</small></span></div>;
 }
 /** Presentation only: the collection and unlocks come from existing validated saves. */
 export function VictorySummary({goal,rewards,stars,hints,seconds,total,improved,best,tutorial=false,daily=false}:{
  goal:Goal;rewards:DiscoveryReward[];stars:number;hints:number;seconds:number;total:number;improved?:boolean;best?:SavedLevel;tutorial?:boolean;daily?:boolean;
 }){
- const piece=goal?rewards.find(r=>r.id===`piece:${goal.state.expedition.id}:${goal.position}`):undefined;
+ const piece=goal?rewards.find(r=>r.id===`piece:${goal.state.expedition.id}:${goal.pieceIndex}`):undefined;
  const milestones=rewards.filter(r=>r.kind!=='piece'),mastery=masteryCopy(hints);
  return <div className="victory-summary">
   {goal?<div className={'victory-keepsake'+(piece?' is-new':'')}>

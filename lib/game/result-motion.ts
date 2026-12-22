@@ -35,8 +35,8 @@ export function playResultSequence(root:HTMLElement,traceBoard=false){
   const ink=line?.getScreenCTM(),ring=piece.ownerSVGElement,sector=piece.getScreenCTM();
   if(!dialog.open||!line||!ink||!ring||!sector||reduced()||!gameIsActive())return;
   const start=new DOMPoint(line.x2.baseVal.value,line.y2.baseVal.value).matrixTransform(ink);
-  // The SVG has six 60-degree arcs. Fly the awarded arc to its own midpoint.
-  const end=piece.getPointAtLength(piece.getTotalLength()*25.5/360).matrixTransform(sector);
+  // One arc per chapter. Fly the awarded arc to its own midpoint.
+  const end=piece.getPointAtLength(piece.getTotalLength()*(Number(piece.dataset['arc'])||51)/2/360).matrixTransform(sector);
   const dest=ring.getBoundingClientRect(),layer=ring.cloneNode(false) as SVGSVGElement;
   const arc=piece.cloneNode(false) as SVGCircleElement;
   arc.removeAttribute('style');layer.appendChild(arc);

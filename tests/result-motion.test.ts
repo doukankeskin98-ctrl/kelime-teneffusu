@@ -1,3 +1,4 @@
+import * as worldRing from '../lib/game/world-ring.ts';
 import assert from 'node:assert/strict';
 import {it} from 'node:test';
 import {readFileSync} from 'node:fs';
@@ -60,7 +61,7 @@ it('actual result view shows saved stars and six earned segments; replay never c
  const save=value.saves['route:'+chapter.id]!,after=achievement.journeyGoal(value,chapter.id)!;
  type Node={type:unknown;props:Record<string,unknown>};const nodes=(n:unknown):Node[]=>{if(Array.isArray(n))return n.flatMap(nodes);if(!n||typeof n!=='object'||!('props' in n))return [];const node=n as Node;return [node,...nodes(node.props?.['children'])];};
  const exports:Record<string,(props:unknown)=>Node>={};const jsx=(type:unknown,props:Node['props'])=>({type,props});
- const modules:Record<string,unknown>={'react':{useRef:()=>({current:null}),useLayoutEffect:()=>{}},'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{Star:'Star',Check:'Check'},'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':main,'@/lib/game/world-presentation':worlds,'@/lib/game/engine':engine,'./SceneArt':{SceneArt:'SceneArt'},'@/lib/game/result-motion':{playResultSequence(){throw Error('SSR must not animate');}}};
+ const modules:Record<string,unknown>={'react':{useRef:()=>({current:null}),useLayoutEffect:()=>{}},'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{Star:'Star',Check:'Check'},'@/lib/game/world-ring':worldRing,'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':main,'@/lib/game/world-presentation':worlds,'@/lib/game/engine':engine,'./SceneArt':{SceneArt:'SceneArt'},'@/lib/game/result-motion':{playResultSequence(){throw Error('SSR must not animate');}}};
  vm.runInNewContext(ts.transpileModule(readFileSync('components/game/JourneyResult.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:(n:string)=>modules[n]});
  for(const fresh of [true,false]){
   const tree=exports['JourneyResult']!({before,after,save,rewards:fresh?[{id:`piece:${after.state.expedition.id}:${after.position}`,kind:'piece'}]:[]}),all=nodes(tree);

@@ -5,6 +5,7 @@ import {keepBestSave} from '../game/discovery.ts';
 import {istanbulDay,type Puzzle} from '../game/engine.ts';
 import {THEMES} from '../game/catalog.ts';
 import {ALL_JOURNEYS,MYSTERIES} from '../game/content.ts';
+import {TRAVEL_CHAPTERS} from '../game/travel-content.ts';
 import {checkNewChapter,validChapterId,StudioError,type AdminChapter,type ChapterSpec,type PublishedChapter,type PlayableChapter} from './content.ts';
 import {HEALTH_AREAS} from './health.ts';
 import {releasedChapter,reservedReleaseId,releaseCatalogue} from './releases.ts';
@@ -114,7 +115,7 @@ export class AdminStore extends ChapterStore {
    this.q("SELECT strftime('%Y-%m-%d',created/1000,'unixepoch','+3 hours') day,COUNT(DISTINCT room_id) count FROM results WHERE created>=? GROUP BY day",Date.parse(start+'T00:00:00+03:00')).all<{day:string;count:number}>(),this.q('SELECT day,COUNT(*) count FROM dailies WHERE completed=1 AND day>=? GROUP BY day',start).all<{day:string;count:number}>(),this.q("SELECT strftime('%Y-%m-%d',completed_at/1000,'unixepoch','+3 hours') day,COUNT(*) count FROM chapter_saves WHERE completed_at>=? GROUP BY day",Date.parse(start+'T00:00:00+03:00')).all<{day:string;count:number}>(),
   ]);
   const trend=Array.from({length:7},(_,i)=>{const d=new Date(start+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);const day=d.toISOString().slice(0,10);return {day,duels:duelTrend.results.find(r=>r.day===day)?.count??0,dailies:dailyTrend.results.find(r=>r.day===day)?.count??0,extras:extraTrend.results.find(r=>r.day===day)?.count??0};});
-  return {now,profiles,newProfiles,finishedDuels,duelPlayers,finishedDailies,extraCompletions,published,drafts,archived,unreviewedFaults,fixedLevels:THEMES.length*6+ALL_JOURNEYS.length+MYSTERIES.length+releaseCatalogue(0,now).total,trend};
+  return {now,profiles,newProfiles,finishedDuels,duelPlayers,finishedDailies,extraCompletions,published,drafts,archived,unreviewedFaults,fixedLevels:THEMES.length*6+ALL_JOURNEYS.length+TRAVEL_CHAPTERS.length+MYSTERIES.length+releaseCatalogue(0,now).total,trend};
  }
  async metrics(actor:string|null,days=7){await this.authorize(actor);const length=days===30?30:7;return {days:length,from:firstDay(this.clock(),length),to:istanbulDay(this.clock()),rows:(await this.q('SELECT day,event,bucket,count FROM metrics WHERE day>=? AND day<=? ORDER BY day,event,bucket',firstDay(this.clock(),length),istanbulDay(this.clock())).all<{day:string;event:string;bucket:string;count:number}>()).results};}
  async faults(actor:string|null){await this.authorize(actor);return {rows:(await this.q('SELECT day,area,code,count,reviewed_count,first_seen,last_seen FROM operational_faults WHERE day>=? ORDER BY last_seen DESC LIMIT 100',firstDay(this.clock(),30)).all<OperationalFault>()).results};}

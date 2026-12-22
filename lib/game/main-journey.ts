@@ -1,5 +1,6 @@
 import {playableJourney} from './journey-revisions.ts';
 import {HORIZON_CHAPTERS} from './horizons-content.ts';
+import {TRAVEL_CHAPTERS} from './travel-content.ts';
 import {DISCOVERIES_CHAPTERS} from './discoveries-content.ts';
 import {chapterCredit,replacementChapterId} from './original-content.ts';
 import {EVERYDAY_CHAPTERS} from './everyday-content.ts';
@@ -19,19 +20,21 @@ export const MAIN_JOURNEY_IDS:readonly string[]=[
  ...EVERYDAY_CHAPTERS.map(c=>c.id),
  ...DISCOVERIES_CHAPTERS.map(c=>c.id),
  ...HORIZON_CHAPTERS.map(c=>c.id),
+ ...TRAVEL_CHAPTERS.map(c=>c.id),
 ].map(replacementChapterId);
 /** Display order follows the authored worlds, never the historical release order. */
 export const MAIN_JOURNEY_ORDER=EXPEDITIONS.flatMap(world=>[...world.chapterIds,expeditionBonusId(world)]).map(replacementChapterId).filter(id=>MAIN_JOURNEY_IDS.includes(id));
 export const MAIN_JOURNEY=MAIN_JOURNEY_ORDER.map((id,i)=>({number:i+1,chapter:journeyById(id)!}));
-export const mainChapter=(id?:string)=>MAIN_JOURNEY.find(item=>item.chapter.id===replacementChapterId(id??''))??null;
+const MAIN_BY_ID=new Map(MAIN_JOURNEY.map(item=>[item.chapter.id,item]));
+export const mainChapter=(id?:string)=>MAIN_BY_ID.get(replacementChapterId(id??''))??null;
 const done=(p:Pick<Progress,'saves'>,id:string)=>chapterCredit(p,id)?.complete===true;
 const started=(save:Progress['saves'][string]|undefined)=>!!save&&(save.complete||save.strokes.length>0||save.elapsed>0||save.hints>0);
 
 /** Picker access follows real world gates, never the presentation number. */
 export function mainJourneyChapters(progress:Pick<Progress,'saves'>){
- const states=discoveryState(progress);
+ const states=new Map(discoveryState(progress).map(s=>[s.expedition.id,s]));
  return MAIN_JOURNEY.map(item=>{
-  const world=states.find(s=>s.expedition.id===expeditionForChapter(item.chapter.id)?.id)!;
+  const world=states.get(expeditionForChapter(item.chapter.id)!.id)!;
   const save=chapterCredit(progress,item.chapter.id);
   const unlocked=world.unlocked&&(world.bonus.id!==item.chapter.id||world.bonusUnlocked||started(save));
   return {...item,chapter:playableJourney(item.chapter.id,progress)??item.chapter,world,unlocked,complete:save?.complete===true,stars:save?.stars??0,
@@ -45,8 +48,7 @@ export function mainJourneyState(progress:Pick<Progress,'saves'|'last'>){
  const last=mainChapter(progress.last?.journey),saved=last?chapterCredit(progress,last.chapter.id):undefined;
  const resume=last&&saved&&!saved.complete&&started(saved)&&available.has(last.chapter.id)?last:null;
  const following=last?nextJourneyAfter(progress,last.chapter.id):null;
- const worldOrder=EXPEDITIONS.flatMap(world=>MAIN_JOURNEY.filter(item=>expeditionForChapter(item.chapter.id)?.id===world.id));
- const current=resume??(following?mainChapter(following.id):null)??worldOrder.find(item=>!done(progress,item.chapter.id)&&available.has(item.chapter.id))??null;
+ const current=resume??(following?mainChapter(following.id):null)??MAIN_JOURNEY.find(item=>!done(progress,item.chapter.id)&&available.has(item.chapter.id))??null;
  const currentSave=current?chapterCredit(progress,current.chapter.id):undefined;
  return {current:current?{...current,chapter:playableJourney(current.chapter.id,progress)??current.chapter}:null,continuing:!!(currentSave&&!currentSave.complete&&(currentSave.strokes.length||currentSave.elapsed||currentSave.hints)),completed:MAIN_JOURNEY.filter(item=>done(progress,item.chapter.id)).length,total:MAIN_JOURNEY.length};
 }

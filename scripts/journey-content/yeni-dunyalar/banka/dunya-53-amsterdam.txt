@@ -1,0 +1,23 @@
+# 53. dünya · Amsterdam'da Bahar. Bölümler tek bir bahar gününü sabahtan geceye anlatır (1–19); 20. bölüm ayrı bir gündür: 27 Nisan Kral Günü.
+# Biçim: sıra | başlık | kelimeler (öncelik sırasıyla; başında ! olan bölümün simgesidir, 40 bölüm kuralı izin veriyorsa mutlaka girer) ya da KELİME=tanım; ...
+@dunya 53 amsterdam-bahar | Amsterdam'da Bahar
+01 | Otelde ilk sabah | PERDE YASTIK HAVLU BORNOZ ÇARŞAF ASANSÖR ŞAMPUAN AYNA KOMODİN DUŞ KORİDOR LOBİ DOLAP ASKI SABUN NEVRESİM
+02 | Kahvaltıda ne var? | OMLET KREP REÇEL TEREYAĞI KRUVASAN BAL YOĞURT YUMURTA EKMEK SÜT ÇİLEK YULAF TOST DOMATES MARMELAT
+03 | Lale tarlasında | SOĞAN GONCA YAPRAK POLEN KELEBEK TOPRAK TRAKTÖR HASAT ARI TOMURCUK ÇİFTÇİ SAP KÖK SULAMA FİLİZ ÇİY DEMET
+04 | Yüzen çiçek pazarı | LALE=Hollanda'nın simgesi olan çiçek; NERGİS=Kendine âşık gencin çiçeği; AYÇİÇEĞİ=Van Gogh'un vazoya koyduğu çiçek; PAPATYA=Yaprağıyla sevgi falı bakılır; KAKTÜS=Az su isteyen dikenli bitki; ORKİDE=Salep bunun yumrusundan yapılır; KARANFİL=Yakaya takılan katmerli çiçek; SÜMBÜL=Salkım açan, kokulu bahar çiçeği; MENEKŞE=Mor açan küçük saksı çiçeği; LAVANTA=Kesesi çekmeceye konan mor bitki; KASIMPATI=Adında ay var, sonbaharda açar; ŞAKAYIK=Kat kat açan iri pembe çiçek; ZAMBAK=Beyazı saflığın simgesidir; YASEMİN=Beyaz çiçeği çaya koku verir
+05 | Kanal boyunda | TEKNE RIHTIM ÖRDEK KUĞU YANSIMA BANK KORKULUK KAYIK BİSİKLET SÖĞÜT KARABATAK MARTI BALIKÇIL KARAAĞAÇ ÇINAR İSKELE DUBA NİLÜFER
+06 | Bisiklete atla! | PEDAL GİDON ZİNCİR SELE FREN SEPET VİTES KİLİT LASTİK ZİL JANT DİNAMO TEKERLEK KADRO ÇAMURLUK REFLEKTÖR
+07 | Eski yel değirmeni | ÇARK DİŞLİ !KANAT BUĞDAY ÇUVAL MİL MERDİVEN TAHIL RÜZGAR KEPEK AMBAR ELEK YELKEN ÖĞÜTME ARPA ÇAVDAR KİRİŞ KASNAK
+08 | Peynircinin tezgâhı | GOUDA EDAM TEKER KALIP TERAZİ DİLİM TADIM KİMYON İNEK BIÇAK KEÇİ KABUK MAYA MANDIRA KANTAR SALAMURA TUZ PAZARLIK ÖNLÜK RENDE
+09 | Müze gezisi | !TABLO=Müze duvarındaki boyalı eser; RESSAM=Fırçasıyla tanınan sanatçı; ÇERÇEVE=Resmi dört yandan saran kenarlık; REHBER=Eserleri gruba anlatan kişi; VİTRİN=Eserin korunduğu camlı dolap; PORTRE=Bir kişinin yüzünü gösteren resim; İMZA=Sanatçının köşeye yazdığı ad; SERGİ=Eserlerin halka gösterilmesi; KULAKLIK=Sesli anlatım bununla dinlenir; KUYRUK=Kapıdaki uzun bekleyiş sırası; MANZARA=Doğayı gösteren resim türü; KOPYA=Aslına bakarak yapılan benzeri; MUMYA=Mısır salonunda sargılı yatar; KATALOG=Eserleri sıralayan kitap; GALERİ=Eserlerin satıldığı salon
+10 | Nisan havası | YAĞMUR GÜNEŞ SAĞANAK ŞEMSİYE ESİNTİ ÇİSENTİ SERİN ILIK BULUTLU DAMLA NEM ISLAK YAĞIŞ BAROMETRE DERECE SICAKLIK RÜZGARLI TAHMİN
+11 | Kanal evleri | CEPHE TUĞLA PANJUR KANCA BACA ÇATI ALINLIK PENCERE BODRUM BASAMAK EŞİK PERVAZ KEMER TOKMAK KAPI SAKSI OLUK MAHZEN KİREMİT
+12 | Gezerken atıştırmak | PATATES GOFRET KROKET RİNGA SOSİS DONDURMA SANDVİÇ TURTA DÖNER FALAFEL MİDYE KARİDES KURABİYE PİZZA KÜLAH CİPS FISTIK HAMBURGER
+13 | Parkta öğleden sonra | UÇURTMA GİTAR ÇİMEN GÖLET KÖPEK SALINCAK TOP SİNCAP PİKNİK KOŞU ÇOCUK YOGA GÜVERCİN KAYDIRAK AĞAÇ FISKİYE LİMONATA FRİZBİ PUSET
+14 | Tekne turunda | KAPTAN=Gemiyi yöneten kişi; DÜMEN=Yönü değiştiren düzenek; GÜVERTE=Teknenin üstü açık katı; ANONS=Hoparlörden gelen duyuru; DALGA=Rüzgârla kabaran su; KÖPÜK=Suyun üstünde biriken beyazlık; LİMAN=Gemilerin sığındığı yer; HALAT=Gemiyi kıyıya bağlayan kalın ip; DÜRBÜN=Uzağı yakın gösterir; KÜREK=Kayığı kol gücüyle yürütür; ÇAPA=Gemiyi olduğu yerde tutar; PUSULA=İğnesi hep kuzeyi gösterir; KAMARA=Gemideki küçük oda; PRUVA=Geminin en ön ucu; FLAMA=Direğin ucundaki üçgen bayrak
+15 | Denizi durduran ülke | BENT SET POMPA BARAJ KUMUL KAPAK HENDEK GELGİT VİNÇ BETON KAYA KAZIK DOLGU KEPÇE MÜHENDİS VANA TAŞKIN KANAL SAVAK MENDİREK
+16 | Bitpazarında | PLAK GRAMOFON ŞAMDAN DAKTİLO RADYO BROŞ BİBLO MADALYON SAAT AVİZE SANDIK KOLYE TABAK GÜMÜŞ PORSELEN KASET VAZO SİKKE OYUNCAK
+17 | Lale renkleri | !KIRMIZI !SARI BEYAZ !PEMBE MOR SİYAH EFLATUN SOMON KREM FUŞYA BORDO ŞEFTALİ MERCAN KAYISI VİŞNE YAVRUAĞZI FİLDİŞİ NARÇİÇEĞİ
+18 | Eve ne götürsem? | TAKUNYA MAGNET ÇİKOLATA PEYNİR KUPA POSTER ŞAPKA TİŞÖRT ÇORAP FİNCAN KÜPE ÇANTA BİLEKLİK SERAMİK YAPBOZ FULAR KUKLA PARFÜM
+19 | Şehirde gece | IŞILTI GÖLGE SESSİZLİK KARANLIK TRAMVAY SOKAK LAMBA MÜZİK TAKSİ SİNEMA TİYATRO NEON RESTORAN CADDE KEDİ SİS MEYDAN IŞIK
+20 | Kral Günü | !TURUNCU !BAYRAK KONFETİ BALON BANDO TAÇ DANS ŞARKI KONSER KALABALIK PASTA DAVUL PELERİN EĞLENCE TROMPET ŞENLİK

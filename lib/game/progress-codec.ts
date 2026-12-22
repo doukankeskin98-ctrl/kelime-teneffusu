@@ -23,7 +23,7 @@ export function parseProgressEnvelope(raw:string):Record<string,unknown>{
  const saves=Object.fromEntries(Object.entries(data['saves']).map(([key,value])=>[key,unpackSave(value)]));
  let revisionSaves:Record<string,unknown>|undefined;
  if(data['revisionSaves']!==undefined){
-  if(!object(data['revisionSaves'])||Object.keys(data['revisionSaves']).length>312)return fail();
+  if(!object(data['revisionSaves'])||Object.keys(data['revisionSaves']).length>1024)return fail();
   revisionSaves=Object.fromEntries(Object.entries(data['revisionSaves']).map(([key,versions])=>{
    if(!object(versions)||Object.keys(versions).some(v=>!['1','2','3'].includes(v)))return fail();
    return [key,Object.fromEntries(Object.entries(versions).map(([version,save])=>[version,unpackSave(save)]))];

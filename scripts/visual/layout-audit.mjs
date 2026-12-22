@@ -51,7 +51,7 @@ const open = chapter => `(async () => {
   const all=await until(()=>document.querySelector('.journey-map-all'));
   if(!all)return 'dünya listesi yok';
   all.click();
-  const world=await until(()=>document.querySelectorAll('.journey-map-world').length===${fixture.chapters.length/6} && document.querySelectorAll('.journey-map-world')[${chapter.world}]);
+  const world=await until(()=>document.querySelectorAll('.journey-map-world').length===${fixture.worlds} && document.querySelectorAll('.journey-map-world')[${chapter.world}]);
   if(!world) return 'dünya seçimi yok';
   world.click();
   const button = await until(()=>document.querySelector('.chapter-picker-grid button[aria-label^="Bölüm ${chapter.number}:"]'));

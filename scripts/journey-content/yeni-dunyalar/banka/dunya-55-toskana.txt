@@ -1,0 +1,22 @@
+# 55. dünya · Toskana'da Hasat. Eylül ve ekimde taş bir çiftlik evinde geçen günler; bağdan zeytinliğe, kasabadan uzun masaya. 20. bölüm hasat şenliği. Alkol yok.
+@dunya 55 toskana-hasat | Toskana'da Hasat
+01 | Taş evde sabah | HOROZ AVLU SARMAŞIK YORGAN TERAS KEPENK SÜRAHİ BADANA TAVAN ŞÖMİNE YATAK DUVAR ANAHTAR KOLTUK HALI RAF
+02 | Kafede ilk kahve | KAPUÇİNO ESPRESSO FİNCAN GARSON ŞEKER TEPSİ GAZETE BİSKÜVİ PEÇETE KAŞIK MASA AROMA KAKAO ÇEKİRDEK KÖPÜK TABELA
+03 | Servili yolda | VİRAJ ÇAKIL TARLA YAMAÇ KIVRIM TEPE ÇEŞME ÇAYIR TOZ TRAKTÖR MANZARA KÖY GÖLGE UFUK ÇİT HENDEK BİSİKLET RAMPA MOLA ŞERİT DÖNEMEÇ AYÇİÇEĞİ KIRLANGIÇ
+04 | Sonbahar sepeti | !İNCİR=Kurusu lokum kıvamındadır; !NAR=İçi kırmızı tanelerle doludur; AYVA=Reçeli pişerken kızarır; KESTANE=Çizilir, közde pişirilir; CEVİZ=İçi beyne benzeyen yemiş; FINDIK=Giresun'un ünlü yemişi; ARMUT=İyisini ayılar yer derler; ELMA=Newton'ı düşündüren meyve; BADEM=Ezmesi beyaz olan yemiş; ZEYTİN=Hem yeşili hem siyahı yenir; MANTAR=Ormanda biten şapkalı; MUŞMULA=Buruşunca tatlanan meyve; KIZILCIK=Ekşi, kırmızı ve tarhanası ünlüdür
+05 | Bağ bozumu | !ÜZÜM SALKIM ASMA KÜFE MAKAS ELDİVEN ŞIRA PEKMEZ SİRKE TRAKTÖR ÇEKİRDEK İŞÇİ KASA HASIR TANE YAPRAK KÜTÜK SEPET
+06 | Zeytinlikte | SIRIK TARAK BRANDA ÇUVAL BUDAMA MERDİVEN GÖVDE FİDAN KOVUK SİLKELEME YAPRAK SEPET DAL KASA ÇEKİRDEK KÖK ASIRLIK TOPRAK GÖLGELİK EŞEK BEREKET
+07 | Zeytinyağı olurken | PRES SIZMA HAMUR ŞİŞE TENEKE HUNİ SÜZGEÇ POSA MUSLUK ETİKET BİDON KOKU TADIM DAMLA ÇARK TORTU DEĞİRMEN KÜP KAPAK
+08 | Makarna yaparken | OKLAVA MERDANE İRMİK YUMURTA TENCERE ERİŞTE SPAGETTİ TUZ RENDE SOS BUHAR SÜZGEÇ TEZGAH ÖNLÜK YOĞURMA KURUTMA ÇATAL HAMUR KARIŞIM
+09 | İtalyan sofrası | !PİZZA=Taş fırında pişer, dilimlenir; LAZANYA=Kat kat dizilip fırınlanır; FESLEĞEN=Pesto sosunun kokulu yaprağı; DOMATES=Salçanın ana malzemesi; SARIMSAK=Dişleri var ama ısıramaz; PARMESAN=Rendelenen sert peynir; TİRAMİSU=Kahveli, kakaolu tatlı; BİBERİYE=İğne yapraklı kokulu ot; ENGİNAR=Çanağı doldurulan sebze; ROKA=Balığın yanındaki acımsı yeşil; KEKİK=Dağda toplanan kokulu ot; KAPARİ=Turşusu yapılan tomurcuk; DONDURMA=Külahta erimeden yenir
+10 | Köy fırınında | SOMUN MAYA KÜREK ODUN ÇÖREK GALETA KIRINTI TEPSİ ATEŞ KABUK BUHAR TAZE KUYRUK KÜL SEPET EKMEK TEZGAH ÖNLÜK KEPEK
+11 | Dar sokaklarda | YOKUŞ KEMER BALKON ÇAMAŞIR SAKSI KALDIRIM FENER ATÖLYE ÇEŞME GÖLGE KULE MERDİVEN AVLU KEDİ TABELA GEÇİT KEPENK DUVAR TAŞ KAPI
+12 | Trüf mantarı peşinde | KÖPEK BURUN MEŞE YOSUN KAZMA KOKU TASMA HAVLAMA ÖDÜL SABIR KÜTÜK SİS ORMAN ÇİZME BASTON SEPET TOPRAK FINDIK HAZİNE
+13 | Rönesans atölyesinde | MERMER HEYKEL KESKİ FRESK ÇIRAK ESKİZ YALDIZ PERGEL ANATOMİ BRONZ FIRÇA TUVAL ÇEKİÇ ALÇI MODEL OYMA İSKELE USTA BOYA
+14 | İtalya bilmecesi | !GONDOL=Venedik'in ince uzun kayığı; KULE=Pisa'daki eğik durur; ÇİZME=İtalya haritada buna benzer; PİNOKYO=Yalan söyleyince burnu uzar; VOLKAN=Vezüv ve Etna birer örnektir; OPERA=Şarkıyla oynanan sahne eseri; MASKE=Venedik'te yüze takılır; KOLEZYUM=Roma'nın dev taş arenası; KARNAVAL=Kılık değiştirilen sokak eğlencesi; MOZAİK=Küçük taşlarla yapılan resim; KEMAN=Cremona'nın ünlü yaylı çalgısı; LİRET=Avrodan önceki İtalyan parası; MAKARNA=Burgu, kelebek, boru biçimi olur
+15 | Tepedeki eski şato | ŞÖVALYE ZIRH MAZGAL HENDEK BURÇ SANCAK NÖBETÇİ MEŞALE KALKAN DEHLİZ SARNIÇ ARMA MAHZEN AVLU KÖPRÜ KULE ZİNCİR KAPI MERDİVEN
+16 | Kaplıca molası | KÜKÜRT BUHAR HAVUZ MİNERAL MASAJ ŞİFA TRAVERTEN HAVLU TERLİK KAYNAK DİNLENME ISI ŞELALE ÇAMUR HUZUR SICAKLIK BASAMAK KÖPÜK BUĞU
+17 | Köy düğününde | GELİNLİK DUVAK DAMAT YÜZÜK BUKET NİKAH ŞAHİT PAPYON MANDOLİN DAVETLİ KURDELE PASTA ALKIŞ DANS ÇİÇEK SOFRA GÖZYAŞI AKORDİYON
+18 | Villanın bahçesinde | FISKİYE LABİRENT LAVANTA ÇARDAK HEYKEL KAMERİYE ŞİMŞİR ORTANCA LİMONLUK HAVUZ BANK SERA GÜL TESTİ SARMAŞIK TERAS BUDAMA ÇİMEN KEMER SARDUNYA ZAMBAK YASEMİN SERVİ
+19 | Uzun masada akşam | SOHBET KAHKAHA ŞAMDAN MİSAFİR SÜRAHİ EKMEK PEYNİR BEREKET ÇORBA İKRAM ÇATAL TABAK ÖRTÜ FENER KOMŞU AFİYET MUM BARDAK SANDALYE LEZZET
+20 | Hasat şenliği | ÇELENK YARIŞMA KORO MÜZİK KOSTÜM PALYAÇO AKROBAT ÖDÜL SAMAN KESTANE TEZGAH TATLI DANS FENER GÖSTERİ ÇOCUK KUPA

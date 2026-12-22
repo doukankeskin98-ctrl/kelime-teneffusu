@@ -45,9 +45,9 @@ it('stores a full authored catalogue losslessly within the existing compact cap 
  const fixtureDb=fixture();
  try{
   const cloud=new CloudProgress(fixtureDb.db,fixtureDb.clock);
-  const saved=await cloud.save('full',JSON.parse(raw),3,2);
+  const saved=await cloud.save('full',JSON.parse(raw),3,2,true);
   assert.deepEqual(saved.progress,p);
-  assert.deepEqual((await cloud.read('full',3,2)).progress,p);
+  assert.deepEqual((await cloud.read('full',3,2,true)).progress,p);
   const ordinary=emptyProgress(),key='route:'+MAIN_JOURNEY[18]!.chapter.id;
   ordinary.saves[key]=p.saves[key]!;
   await cloud.save('new-rev-two',JSON.parse(encodeProgress(ordinary)),3,2);

@@ -1,5 +1,5 @@
 // Generated from reviewed yerlesim.json. SHA-256 799556ca62b80c7c22c1f9ddc5470bf8e8f18a90fc94711757a07f74c5d15c45
-interface AuthoredLevel {band:string;grid:string[];placements:[string,number,number,number,number][];hiddenIds:string[];tier:string;clues?:Record<string,string>}
+export interface AuthoredLevel {band:string;grid:string[];placements:[string,number,number,number,number][];hiddenIds:string[];tier:string;clues?:Record<string,string>}
 export const AUTHORED_JOURNEY:Readonly<Record<string,AuthoredLevel>>={
  "uzay-1":{"band":"Gökyüzüne bak","grid":["UBYGNLB","SKIÜKIU","ANLNIZL","GRDEEŞU","APIŞITT","RIZSKUŞ","RŞUÇAKL","AHİLALL"],"placements":[["GÜNEŞ",0,3,4,3],["YILDIZ",0,2,5,2],["BULUT",0,6,4,6],["HİLAL",7,1,7,5],["KUŞ",5,4,5,6],["UÇAK",6,2,6,5]],"hiddenIds":[],"tier":"kolay"},
  "uzay-2":{"band":"Güneş sistemi","grid":["UNEPTÜN","JRLÜLCS","MÜAEPAA","EEPNKET","RSYİÜFÜ","KSAATSR","ÜJZBCEN","RVENÜSR"],"placements":[["VENÜS",7,1,7,5],["SATÜRN",1,6,6,6],["NEPTÜN",0,1,0,6],["MERKÜR",2,0,7,0],["JÜPİTER",1,0,7,6],["URANÜS",0,0,5,5]],"hiddenIds":[],"tier":"kolay"},

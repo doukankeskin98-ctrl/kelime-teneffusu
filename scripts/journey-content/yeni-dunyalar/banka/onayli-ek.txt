@@ -1,0 +1,29 @@
+# Sözlük kaynaklarında olmayan ama doğru ve tanınır kelimeler. KELİME | gerekçe
+GOUDA | Hollanda peyniri (Gouda kentinden); Türkiye'de bu adla satılır
+EDAM | Hollanda peyniri (Edam kentinden); Türkiye'de bu adla satılır
+KROKET | Kızartılmış atıştırmalık; Hollanda sokak yemeği
+FLAMA | Direğe çekilen ince uzun, üçgen bayrak
+MAGNET | Buzdolabı süsü; günlük dilde yaygın hediyelik adı
+FULAR | Boyna bağlanan ince kumaş
+FALAFEL | Nohut köftesi; Amsterdam'da yaygın sokak yemeği
+# 1. parti (54–59. dünyalar), 22 Aralık 2026
+BABUN | Afrika'da yaşayan, köpek yüzlü maymun
+KAVURUCU | kavurmak fiilinden; kavurucu sıcak
+BEKLEYİŞ | beklemek fiilinden isim
+SESSİZCE | yaygın belirteç
+ATLAYIŞ | atlamak fiilinden isim
+TELAŞ | TDK 'telaş'
+PARMESAN | İtalyan peyniri; Türkiye'de bu adla satılır
+PİNOKYO | Ünlü masal kahramanı
+KOLEZYUM | Roma'daki arenanın Türkçe adı
+NİKAH | TDK 'nikâh'; oyunda şapkasız yazılır (RÜZGAR gibi)
+ORKA | Siyah beyaz deniz memelisi
+HALSİZLİK | halsiz + -lik
+ŞEHRAZAT | Binbir Gece Masalları'nın anlatıcısı
+SALLANMA | sallanmak fiilinden isim
+PANÇO | Baştan geçirilen yağmurluk/örtü
+TUKAN | İri gagalı Güney Amerika kuşu
+UÇUŞ | uçmak fiilinden isim
+KAŞİF | TDK 'kâşif'; oyunda şapkasız
+MARAKAS | Sallanarak çalınan çalgı
+MÜREN | Müren balığı

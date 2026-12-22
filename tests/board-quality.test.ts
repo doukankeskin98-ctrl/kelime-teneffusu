@@ -1,3 +1,4 @@
+import {isAuthoredOnly} from '../lib/game/authored-journey.ts';
 import {fixture} from './fixtures.ts';
 import {dailyBoard,SAFE_DAILY_FROM} from '../lib/game/daily-board.ts';
 import {BONUS_WORDS,bonusBoard,cleanBonusSave,selectBonus,freshBonus} from '../lib/game/journey-bonus.ts';
@@ -20,7 +21,8 @@ describe('safe layouts preserve historical player credit',()=>{
  it('shows every authored answer exactly once with no unintended blocked segment',()=>{
   for(const j of ACTIVE_JOURNEYS){
    const old=journeyBoard(j),b=presentationBoard(old,'route:'+j.id);
-   assert.notEqual(b,old,j.id);assert.deepEqual(b.targets,old.targets);
+   if(old.authored)assert.equal(b,old,j.id);else assert.notEqual(b,old,j.id);
+   assert.deepEqual(b.targets,old.targets);
    assert.deepEqual(boardIssues(b),[],j.id);
    for(const p of b.placements)assert.equal(match(b,p.a,p.b)?.id,p.id,j.id);
   }
@@ -60,7 +62,8 @@ describe('safe layouts preserve historical player credit',()=>{
   assert.equal(saved.elapsed,12);assert.equal(saved.hints,2);
  });
  it('teaches forward straight lines before diagonals and bounds reversed answers',()=>{
-  for(const {number,chapter} of MAIN_JOURNEY){
+  // Authored-only worlds have their own table audit (scripts/journey-content/yeni-dunyalar).
+  for(const {number,chapter} of MAIN_JOURNEY.filter(item=>!isAuthoredOnly(item.chapter.id))){
    const original=journeyBoard(chapter),p=presentationBoard(original,'route:'+chapter.id),policy=journeyPolicy(chapter.id,original);
    assert.equal(p.size,policy.size);
    const reverse=p.placements.filter(x=>x.b[0]<x.a[0]||(x.b[0]===x.a[0]&&x.b[1]<x.a[1])).length;

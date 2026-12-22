@@ -3,6 +3,8 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {catalogueQuality,capacityProbe,revisionCatalogueQuality} from './content-quality-model.ts';
 import {JOURNEY_REVISION_TWO,journeyRevision,journeyPresentationKey} from '../lib/game/journey-revisions.ts';
 import {MAIN_JOURNEY} from '../lib/game/main-journey.ts';
+import {AUTHORED_JOURNEY,isAuthoredOnly} from '../lib/game/authored-journey.ts';
+import {encodeProgress,progressBytes} from '../lib/game/progress-codec.ts';
 import {reviewNovelty,difficultyIssues} from '../lib/game/editorial-quality.ts';
 import {journeyBoard} from '../lib/game/content.ts';
 import {presentationBoard} from '../lib/game/journey-presentation.ts';
@@ -16,13 +18,23 @@ for(const old of baseline.rows){
  const current=rows[old.number-1];assert(current,'Released chapter removed: '+old.id);
  for(const key of ['id','number','contentHash','boardHash','displayHash'] as const)assert.equal(current[key],old[key],`${old.id}: released ${key} changed; use an approved versioned-content migration`);
 }
-const existing=new Set(baseline.rows.map(r=>r.id)),added=rows.filter(r=>!existing.has(r.id));
+const existing=new Set(baseline.rows.map(r=>r.id)),added=rows.filter(r=>!existing.has(r.id)&&!isAuthoredOnly(r.id)),travel=rows.filter(r=>isAuthoredOnly(r.id));
+// Worlds from 53 on are stored in the compact format; the saturated save must keep room for growth.
+const COMPACT_HEADROOM=48_000,full=capacityProbe(true),compactBytes=progressBytes(encodeProgress(full.progress));
+assert(full.limit-compactBytes>=COMPACT_HEADROOM,`Compact save ${compactBytes}/${full.limit}: shrink completed records before adding more worlds`);
 // Debt is tied to exact catalogue hashes above and the exact issue below. It is
 // reported, not silently waived for every chapter whose ID happens to be old.
 for(const row of rows){
  const matches=row.novelty.nearCopies.map(p=>p.id);
  if(existing.has(row.id))assert.deepEqual(matches,baseline.knownDebt.nearCopies.find(r=>r.id===row.id)?.matches??[],row.id+' changed near-copy debt');
- else {assert.equal(matches.length,0,row.id+' near-copy');assert(row.novelty.repeatRatio<=.5,row.id+' more than half the targets were seen before');assert(row.novelty.nearestRepeat===null||row.novelty.nearestRepeat>12,row.id+' target reused within twelve chapters');}
+ else if(isAuthoredOnly(row.id)){
+  // Compare with the word lists players actually see, not the retired four-word drafts.
+  const seen=reviewNovelty(AUTHORED_JOURNEY[row.id]!.placements.map(p=>p[0]),MAIN_JOURNEY.slice(0,row.number-1).map(c=>({id:c.chapter.id,title:c.chapter.title,words:AUTHORED_JOURNEY[c.chapter.id]!.placements.map(p=>p[0])})));
+  // Owner-approved: the Amsterdam flower market shares flowers with chapter 112, as clues this time.
+  if(row.id!=='amsterdam-bahar-4')assert.equal(seen.nearCopies.length,0,row.id+' near-copy');assert(seen.nearestRepeat===null||seen.nearestRepeat>40,row.id+' target reused within forty chapters');
+ }else {
+  assert.equal(matches.length,0,row.id+' near-copy');assert(row.novelty.repeatRatio<=.5,row.id+' more than half the targets were seen before');assert(row.novelty.nearestRepeat===null||row.novelty.nearestRepeat>12,row.id+' target reused within twelve chapters');
+ }
 }
 for(const route of routes){
  const old=baseline.knownDebt.routes.find(r=>r.id===route.id);
@@ -37,7 +49,8 @@ const report={releaseGate:'passed-with-explicit-existing-debt',publishedChapters
  existingNearCopies:rows.filter(r=>r.novelty.nearCopies.length).map(r=>({id:r.id,number:r.number,nearCopies:r.novelty.nearCopies})),
  difficultyDebt:routes.filter(r=>r.issues.length),chapters:rows};
 const output=process.argv.indexOf('--report');if(output>=0&&process.argv[output+1])writeFileSync(process.argv[output+1]!,JSON.stringify(report,null,2)+'\n');
-console.log(`Editorial gate: ${rows.length} immutable published chapters; ${report.existingNearCopies.length} known near-copy chapters; ${report.difficultyDebt.length} routes need authored curve review (NOT fixed).`);
+console.log(`Editorial gate: ${rows.length-travel.length} immutable published chapters; ${report.existingNearCopies.length} known near-copy chapters; ${report.difficultyDebt.length} routes need authored curve review (NOT fixed).`);
+console.log(`${travel.length} chapters in later worlds; saturated compact save ${compactBytes}/${full.limit} bytes, ${full.limit-compactBytes} bytes headroom.`);
 console.log(`Combined synthetic save: ${capacity.bytes}/${capacity.limit} bytes; ${capacity.headroom} bytes headroom. Content expansion requires the compact-save rollout.`);
 
 // Inactive candidates are held to word novelty/safety independently of the

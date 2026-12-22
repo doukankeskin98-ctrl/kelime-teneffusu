@@ -30,7 +30,7 @@ const records=levels.map(({n,id,band,grid,placements,words,hiddenIds,tier,clues}
 });
 const text=[
  '// Generated from reviewed yerlesim.json. SHA-256 '+createHash('sha256').update(source).digest('hex'),
- 'interface AuthoredLevel {band:string;grid:string[];placements:[string,number,number,number,number][];hiddenIds:string[];tier:string;clues?:Record<string,string>}',
+ 'export interface AuthoredLevel {band:string;grid:string[];placements:[string,number,number,number,number][];hiddenIds:string[];tier:string;clues?:Record<string,string>}',
  'export const AUTHORED_JOURNEY:Readonly<Record<string,AuthoredLevel>>={',
  ...records,'};',''
 ].join('\n');

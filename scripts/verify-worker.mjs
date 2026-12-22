@@ -46,7 +46,7 @@ try{
  check(/<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/.test(home),'production HTML declares a real device viewport and safe areas');
  check(home.includes('id="journey-home-title"')&&home.includes('stage-play')&&home.includes('Bölüm 1')&&!home.includes('theme-grid')&&!home.includes('play-modes'),'home has one numbered main journey without competing mode grids');
  check(['Yolculuk','Arena','Yolculuğum','aria-label="Oyunlar"'].every(label=>home.includes(label)),'main navigation preserves Journey, Arena and secondary games with on-demand journey details');
- check(home.includes('Yıldız İskelesi')&&!home.includes('stage-trail')&&EXPEDITIONS.length===52,'numbered journey exposes fifty-two independently registered routes');
+ check(home.includes('Yıldız İskelesi')&&!home.includes('stage-trail')&&EXPEDITIONS.length===59,'numbered journey exposes fifty-nine independently registered routes');
  check(home.includes('Gökyüzüne bak')&&home.includes('Yolculuğum: bölümler ve albümler')&&!home.includes('stage-milestone'),'home preserves the actual next chapter and chapter map without duplicate shortcuts');
  const released=releaseCatalogue();check(home.includes('aria-label="Oyunlar"'),'secondary exploration and archive entry remains visible');
  check(!home.includes('stage-reward')&&!home.includes('YENİ ALBÜM PARÇASI'),'home does not award an unauthenticated visitor a collection piece');
@@ -121,7 +121,7 @@ try{
  for(const target of challenge.board.targets)await json('/api/social',{cookie:aCookie,method:'POST',body:{action:'claim',code:challenge.code,...solution(challenge.board,target)}});
  const ghost=await json('/api/social',{cookie:bCookie,method:'POST',body:{action:'start',code:challenge.code}});check(ghost.ghost.nickname==='Alice'&&ghost.ghost.timeline.length===challenge.board.targets.length,'actual recorded opponent timeline');
  const competitiveCatalogue=await json('/api/social?action=catalogue');
- check(competitiveCatalogue.chapters.length>=242&&competitiveCatalogue.chapters.some(c=>c.id==='ozgun-okul-6')&&competitiveCatalogue.chapters.some(c=>c.id.startsWith('mystery:')),'challenge catalogue exposes original chapters, modern chapters, all source pages and mystery boards');
+ check(competitiveCatalogue.chapters.length>=242&&competitiveCatalogue.chapters.some(c=>c.id==='ozgun-okul-6')&&!competitiveCatalogue.chapters.some(c=>c.id.startsWith('mystery:')||c.id.startsWith('amsterdam-bahar')),'challenge catalogue exposes original chapters, modern chapters and all source pages, without hidden modes or later worlds');
  check(competitiveCatalogue.chapters.every(c=>!['hababam','yesilcam','diziler','sinema','doksanlar'].includes(c.themeId)&&!('board' in c)),'retired themes and solution data are absent from new challenge choices');
  await request('/api/social',{cookie:aCookie,method:'POST',body:{action:'create',chapterId:'hababam-1'},expected:404});
  const authoredChallenge=await json('/api/social',{cookie:aCookie,method:'POST',body:{action:'create',chapterId:'ozgun-okul-1'}});
@@ -348,6 +348,16 @@ try{
  const upgradeRead=await json('/api/progress',{cookie:safetyCookies[0],expected:409});check(upgradeRead.code==='PROGRESS_UPGRADE_REQUIRED','unsupported old reader receives an explicit upgrade response');
  await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{progress:emptyProgress()},expected:409});
  check((await json('/api/progress?format=3',{cookie:safetyCookies[0]})).progress.saves['route:ufuk-gok-1'][0].length===1,'old client cannot erase a modern partial run');
+ // Chapters from world 53 on: a reader that does not announce them is refused and the row stays untouched.
+ const travelProgress=structuredClone(revisionProgress),travelBoard=journeyBoard(journeyRevision('amsterdam-bahar-1',2));
+ travelProgress.saves['route:amsterdam-bahar-1']=cleanSave({strokes:travelBoard.placements,elapsed:30,hints:0,complete:false,stars:0,revision:2},travelBoard);
+ const travelSaved=await json('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,progress:JSON.parse(encodeProgress(travelProgress))}});
+ check(travelSaved.capabilities.worlds===1&&travelSaved.progress.saves['route:amsterdam-bahar-1'][3]===1,'later worlds persist through the real Worker');
+ const travelRow=JSON.stringify(await db.prepare('SELECT data,revision FROM campaign_saves WHERE user_id=?').bind(reporter).first());check(JSON.parse(JSON.parse(travelRow).data).v===3,'later worlds are always stored as v3');
+ check((await json('/api/progress?format=3&catalogue=2',{cookie:safetyCookies[0],expected:409})).code==='PROGRESS_UPGRADE_REQUIRED','a 0.9.x reader is asked to update');
+ await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,progress:JSON.parse(encodeProgress(revisionProgress))},expected:409});
+ check(JSON.stringify(await db.prepare('SELECT data,revision FROM campaign_saves WHERE user_id=?').bind(reporter).first())===travelRow,'a refused 0.9.x write leaves the row unchanged');
+ await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,progress:JSON.parse(encodeProgress(revisionProgress))}});
  await db.prepare('UPDATE campaign_save_migrations SET backup_data=source_data,backup_revision=source_revision WHERE user_id=?').bind(reporter).run();
  const otherShadow=await db.prepare('SELECT compact_data FROM campaign_save_migrations WHERE user_id=?').bind(a.profile.id).first();
  const receipt='7'.repeat(64),eraseBody={receipt,expectedOwner:reporter,confirm:'DELETE'};

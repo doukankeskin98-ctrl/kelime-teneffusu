@@ -50,13 +50,13 @@ describe('journey progression stays compatible',()=>{
   const q=emptyProgress(),item=MAIN_JOURNEY[0]!,b=progressBoard('route:'+item.chapter.id)!;q.saves['route:'+item.chapter.id]=cleanSave({strokes:[b.placements[0]!],hints:0,elapsed:1,complete:false,stars:0},b);assert.equal(wordTrail(q).words,1);finish(q,item.chapter.id);assert.equal(wordTrail(q).words,item.chapter.words.length);
  });
  it('first steps remain open and short; honest pace labels reflect existing authored load',()=>{
-  for(const w of EXPEDITIONS){const first=journeyById(w.chapterIds[0]!)!;assert.equal(chapterPace(first.id)?.kind,'easy');assert(first.words.length<=5);assert.equal(first.clues,undefined);}
+  for(const w of EXPEDITIONS){const first=journeyById(w.chapterIds[0]!)!;assert.equal(chapterPace(first.id)?.kind,'easy');assert(first.words.length<=(w.pieceSteps?9:5));assert.equal(first.clues,undefined);}
   assert.doesNotMatch(chapterPace('renkler-bahce-6')?.detail??'',/saklı/);
  });
  it('round-trips the maximum existing catalogue plus all new state below the API limit',()=>{
   const p=emptyProgress(),keys=[...ALL_THEMES.flatMap(t=>Array.from({length:6},(_,i)=>t.id+'.'+i)),...ALL_JOURNEYS.map(j=>'route:'+j.id),...MYSTERIES.map(m=>'mystery:'+m.id)];
   for(const key of keys){const b=progressBoard(key);if(b)p.saves[key]=cleanSave({strokes:b.placements,hints:3,elapsed:604800,complete:false,stars:0},b);}
   p.days=Array.from({length:3660},(_,i)=>new Date(Date.UTC(2030,0,i+1)).toISOString().slice(0,10));p.bonuses=Object.fromEntries(EXPEDITIONS.map(w=>[w.id,cleanBonusSave(w.id,{attempt:1000000,found:bonusBoard(w.id).targets.map(t=>t.id),elapsed:60000})!]));p.welcomedWorlds=EXPEDITIONS.map(w=>w.id);p.mechanicGuides=['daily','mystery','concealed','riddle'];p.trailBadge='crown';
-  assert(Buffer.byteLength(JSON.stringify({progress:p}))<PROGRESS_REQUEST_MAX_BYTES);const restored=loadProgress(JSON.stringify(p));assert.equal(Object.keys(restored.saves).length,Object.keys(p.saves).length);assert.equal(Object.keys(restored.bonuses!).length,52);assert.equal(wordTrail(restored).earned.length,8);assert.equal(mergeProgress(restored,emptyProgress()).bonuses?.['uzay']?.best,p.bonuses['uzay']!.best);assert.deepEqual(loadProgress(JSON.stringify(emptyProgress())),emptyProgress());
+  assert(Buffer.byteLength(JSON.stringify({progress:p}))<PROGRESS_REQUEST_MAX_BYTES);const restored=loadProgress(JSON.stringify(p));assert.equal(Object.keys(restored.saves).length,Object.keys(p.saves).length);assert.equal(Object.keys(restored.bonuses!).length,59);assert.equal(wordTrail(restored).earned.length,8);assert.equal(mergeProgress(restored,emptyProgress()).bonuses?.['uzay']?.best,p.bonuses['uzay']!.best);assert.deepEqual(loadProgress(JSON.stringify(emptyProgress())),emptyProgress());
  });
 });

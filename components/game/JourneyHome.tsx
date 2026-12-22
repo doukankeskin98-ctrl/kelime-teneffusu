@@ -10,6 +10,7 @@ import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
 import {istanbulDay} from '@/lib/game/engine';
 import {worldChapter} from '@/lib/game/world-presentation';
 import {journeyGoal} from '@/lib/game/achievement-view';
+import {ringArc} from '@/lib/game/world-ring';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
 import type {SoloConfig} from './Solo';
 import {SceneArt} from './SceneArt';
@@ -24,8 +25,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const playStory=()=>{if(story)onPlay({themeId:story.themeId,level:0,journey:story.id});};
  const world=goal?.state.expedition??EXPEDITIONS[current?0:EXPEDITIONS.length-1]!;
  const play=(item:typeof chapters[number])=>{if(!item.unlocked)return;onPlay({themeId:item.chapter.themeId,level:0,journey:item.chapter.id,campaign:true,...(item.complete?{practice:true}:{})});};
- const earned=goal?.state.earned??Array.from({length:6},()=>!current);
- const pieces=earned.filter(Boolean).length;
+ const finished=goal?.state.finished??Array.from({length:world.chapterIds.length+1},()=>!current),completed=finished.filter(Boolean).length;
  const today=istanbulDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
  const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined,hard=tier==='zor'||tier==='final';
  const shortcuts:{label:string;name:string;icon:typeof Gift;action?:()=>void;fresh?:boolean;count?:number}[]=[
@@ -38,11 +38,11 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  ];
  return <section className="berrak-landing" aria-labelledby="journey-home-title">
   <div className="berrak-landscape" aria-hidden="true"><SceneArt theme={expeditionTheme(world)} scene={story?.scene} worldId={world.id} eager/></div>
-  <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title">{story?.title??world.title}</h1></div>
+  <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title" style={!story&&world.pieceSteps?{fontSize:'clamp(22px,7vw,32px)',textWrap:'balance'}:undefined}>{story?.title??world.title}</h1></div>
   <div className="berrak-places">
    <button type="button" className="berrak-orbit" onClick={onDetails} aria-label="Yolculuğum: bölümler ve albümler" aria-haspopup="dialog">
-    <svg viewBox="0 0 156 156" aria-hidden="true">{earned.map((filled,i)=><circle key={i} cx="78" cy="78" r="71" pathLength="360" strokeDasharray="47 313" transform={`rotate(${i*60-84} 78 78)`} className={filled?'earned':''}/>)}</svg>
-    <b>{pieces}/6</b><small>Bölüm</small>
+    <svg viewBox="0 0 156 156" aria-hidden="true">{finished.map((filled,i)=>{const arc=ringArc(i,finished.length,47,6);return <circle key={i} cx="78" cy="78" r="71" pathLength="360" strokeDasharray={arc.strokeDasharray} transform={`rotate(${arc.angle} 78 78)`} className={filled?'earned':''}/>;})}</svg>
+    <b style={finished.length>9?{scale:'.78'}:undefined}>{completed}/{finished.length}</b><small>Bölüm</small>
    </button>
    {shortcuts.map(({label,name,icon:Icon,action,fresh,count})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
     <span><Icon aria-hidden="true"/>{count?<em className="kt-day-count" aria-hidden="true">{count} gün</em>:fresh&&<i aria-hidden="true"/>}</span><b>{label}</b>

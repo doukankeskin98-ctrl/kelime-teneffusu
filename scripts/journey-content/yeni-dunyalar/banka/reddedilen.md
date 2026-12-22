@@ -1,0 +1,5 @@
+# 53. dünyada editör denetimiyle çıkarılanlar (21 Aralık 2026)
+YAKAMOZ: deniz ışıltısıdır, kanalda olmaz · BALMUMU: TDK "bal mumu" · ÇALARSAAT, AYIŞIĞI: TDK iki sözcük · MELTEM: yaz rüzgârı · TOHUM: Hollanda'dan lale soğanı götürülür · EKİM: soğan dikilir · TARH: az bilinir · LİLA: eflatunla aynı renk · GEÇİT: bugünkü Kral Günü'nde doğrulanamadı · BAYKUŞ, UYKU, SAKSAFON, SERİNLİK: "Şehirde gece" ile zorlama · KALDIRIM: bisiklet parçası değil · GÜNEŞLİ, KUM: başka kelimenin içinde
+
+# 54–59. dünyalarda çıkarılanlar (22 Aralık 2026, editör denetimi + TDK)
+DEVEKUŞU, GÖKTAŞI, ÖZSU: TDK iki sözcük · DEF: çalgı "tef" · TRİPOD: TDK "tripot" · GONG: TDK "gonk" · İNDİGO: çivit · SKUTER, MÜREN: TDK'de yok · MIZRAK, KALKAN, ZIPLAMA (Masai), TÜY, BOYA, YAY, TÖREN (Amazon köyü), KABİLE: basmakalıp · SİMİT, POĞAÇA, BAGET: Toskana fırınında olmaz · HALAY, TÜRKÜ: Anadolu'ya özgü · ERGUVAN, MEŞE: Amazon'da yok · LAVANTA, DEFNE: Bali'de yok · KAMIŞ: ikinci anlamı uygunsuz · KAZIMA: ikinci anlamı uygunsuz · ŞADIRVAN: cami avlusu
