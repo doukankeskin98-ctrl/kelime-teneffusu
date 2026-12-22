@@ -103,7 +103,7 @@ export function attachPlayFit(screen:HTMLElement,stage:HTMLElement,cells:BoardSh
   screen.setAttribute('data-fit',result.overflow?'scroll':'contained');if(changed)view.dispatchEvent(new view.Event('kt-board-layout'));
  });};
  const released=()=>{if(deferred)fit();};view.addEventListener('kt-board-drawing-end',released);
- const watch=[screen,...Array.from(screen.querySelectorAll<HTMLElement>('.play-heading,.play-hud,.targets-panel,.selection-preview,.play-controls,.duel-controls,.sprint-footer,.board-word-access,.board-input-tools'))];
+ const watch=[screen,...Array.from(screen.querySelectorAll<HTMLElement>('.play-heading,.play-hud,.targets-panel,.selection-preview,.play-controls,.sprint-footer,.board-word-access,.board-input-tools'))];
  const observer=typeof view.ResizeObserver==='function'?new view.ResizeObserver(fit):null;
  watch.forEach(element=>observer?.observe(element));if(screen.parentElement)observer?.observe(screen.parentElement);
  const mutation=typeof view.MutationObserver==='function'?new view.MutationObserver(records=>{

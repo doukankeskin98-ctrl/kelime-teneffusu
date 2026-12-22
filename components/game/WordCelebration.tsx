@@ -25,7 +25,7 @@ const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').ma
  * after a hard chapter, the board itself comes apart.
  * Observes the same confirmed words as WordFeedback; never grants a word, points or rewards.
  * Haptics are played by the caller on the same rhythm (word-celebration.ts). */
-export function WordCelebration({root,scope,board,confirmed,ink,veils,preview,turned,paused,finale}:{finale?:'words'|'board';root:RefObject<HTMLElement|null>;scope:string;board:Pick<Puzzle,'size'|'targets'|'grid'>;confirmed:Stroke[];ink?:WordInk;veils?:Readonly<Record<number,string>>;preview?:Stroke|null;turned:boolean;paused:boolean}){
+export function WordCelebration({root,scope,board,confirmed,ink,veils,preview,turned,paused,finale,dismissed=false}:{finale?:'words'|'board';/** The finished board is being looked at: nothing may break any more. */dismissed?:boolean;root:RefObject<HTMLElement|null>;scope:string;board:Pick<Puzzle,'size'|'targets'|'grid'>;confirmed:Stroke[];ink?:WordInk;veils?:Readonly<Record<number,string>>;preview?:Stroke|null;turned:boolean;paused:boolean}){
  const ledger=useRef(wordFeedbackLedger(scope,confirmed.map(s=>s.id)));
  const live=useRef(new Map<string,{stop:()=>void}>()),previousTurn=useRef(turned);
  const breaker=useRef<ReturnType<typeof shatterCanvas>|null>(null);
@@ -40,6 +40,7 @@ export function WordCelebration({root,scope,board,confirmed,ink,veils,preview,tu
   document.addEventListener('visibilitychange',hide);window.addEventListener('blur',blur);window.addEventListener('pagehide',blur);window.addEventListener('orientationchange',blur);window.addEventListener('resize',blur);
   return ()=>{clear();breaker.current?.remove();breaker.current=null;motion.removeEventListener?.('change',preference);observer?.disconnect();document.removeEventListener('visibilitychange',hide);window.removeEventListener('blur',blur);window.removeEventListener('pagehide',blur);window.removeEventListener('orientationchange',blur);window.removeEventListener('resize',blur);};
  },[]);
+ useEffect(()=>{if(dismissed)clear();},[dismissed]);
  useLayoutEffect(()=>{
   const changedTurn=previousTurn.current!==turned;previousTurn.current=turned;
   const interrupted=changedTurn||document.hidden||!gameIsActive(),visible=!paused&&!interrupted;

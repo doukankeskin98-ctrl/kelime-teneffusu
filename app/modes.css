@@ -11,7 +11,7 @@
 .game-dialog.scenic-outcome>.modal-content{text-align:center}
 .sprint-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:14px;color:#252139;background:white;font-variant-numeric:tabular-nums}
 .sprint-intro-art{display:grid;place-items:center;min-height:108px;border-radius:16px;background:#f2ebff;color:#5629bc}
-.sprint-rules,.duel-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.sprint-rules{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
 .game-notices:empty,.board-access-note,.scenic-play .game-note{display:none}
 :where(.native-shell,.game-app) :is(button,a):active:not(:disabled){filter:brightness(.97)}
 /* Gizli tema clue card: icon and question on one line, the note and the action span the card. */

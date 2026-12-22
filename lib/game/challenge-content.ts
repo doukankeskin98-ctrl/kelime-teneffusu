@@ -18,8 +18,10 @@ export interface ChallengeChoice {id:string;title:string;themeId:string;world:st
 export interface ChallengeContent {version:1;chapterId:string;title:string;themeId:string;board:Puzzle;clues?:Record<string,string>}
 const ordered=[...MAIN_JOURNEY.map(x=>x.chapter),...ACTIVE_JOURNEYS.filter(j=>!MAIN_JOURNEY.some(x=>x.chapter.id===j.id))];
 const coreChoices=ordered.map((j):ChallengeChoice=>({id:j.id,title:worldChapter(j.id)?.topic??j.title,themeId:originalThemeId(j.themeId),world:isAuthoredOnly(j.id)?expeditionForChapter(j.id)?.title??findTheme(originalThemeId(j.themeId)).title:findTheme(originalThemeId(j.themeId)).title,words:j.words.length,kind:'journey',number:MAIN_JOURNEY.find(x=>x.chapter.id===j.id)?.number}));
-export async function challengeCatalogue(db:Database,now:number):Promise<ChallengeChoice[]>{
- const entries:ChallengeChoice[]=[...coreChoices,...(MYSTERY_ENABLED?MYSTERIES:[]).map(m=>({id:'mystery:'+m.id,title:m.answer,themeId:originalThemeId(m.themeId),world:'Gizli Tema',words:m.words.length+1,kind:'journey' as const}))],store=new ChapterStore(db,()=>now);
+/** `framed`: the client draws challenges in the journey frame. Older ones do not, and the newer
+ * worlds' 12-word boards would be tiny there, so those chapters are not offered to them. */
+export async function challengeCatalogue(db:Database,now:number,framed=true):Promise<ChallengeChoice[]>{
+ const entries:ChallengeChoice[]=[...coreChoices.filter(c=>framed||!isAuthoredOnly(c.id)),...(MYSTERY_ENABLED?MYSTERIES:[]).map(m=>({id:'mystery:'+m.id,title:m.answer,themeId:originalThemeId(m.themeId),world:'Gizli Tema',words:m.words.length+1,kind:'journey' as const}))],store=new ChapterStore(db,()=>now);
  // Source releases are immutable. Traverse every batch, not the 24-card shelf page.
  for(const batch of RELEASE_BATCHES)for(const {chapter} of batch.chapters){
   if(batch.date>new Date(now).toISOString().slice(0,10)||chapter.publishedAt>now||RETIRED_RELEASE_IDS.has(chapter.id))continue;

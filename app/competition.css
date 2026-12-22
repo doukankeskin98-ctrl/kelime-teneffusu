@@ -38,17 +38,15 @@
 .competition-meta {min-height:20px;padding:2px 8px;text-align:center;color:white;font-size:11px}
 .viewport-play>.play-hud:has(>.competition-hud,>.game-status,>.bonus-dashboard) {display:block;position:relative;flex:none}
 .scenic-play .game-status {display:flex;gap:12px;min-height:33px;padding:5px 10px;background:var(--berrak-deep);color:white}
-.game-status span,.scenic-play .duel-controls>.text-button {display:inline-flex;align-items:center;gap:5px}
+.game-status span {display:inline-flex;align-items:center;gap:5px}
 .game-status .progress-track {flex:1;overflow:hidden;border-radius:8px;height:5px;background:var(--berrak-wash)}
 .game-status .progress-track i {display:block;height:100%;background:var(--berrak-gold)}
-#kelime-oyunu .scenic-play .duel-controls>.text-button {max-width:100%;min-height:44px;padding:4px 12px;background:white;color:var(--berrak-ink);border-radius:24px}
 .scene-result .result-continue {min-width:min(250px,100%);align-self:center}
 @media(max-width:700px){
  .scenic-play:not([data-journey-frame]):has(.competition-hud,.game-status,.bonus-dashboard)>.play-heading {padding:4px 8px;min-height:54px}
 }
 @media(max-width:780px) and (orientation:portrait){
  .arena-is-playing .scenic-play .targets-panel>.golden-note {display:none}
- .arena-is-playing .scenic-play .duel-controls {width:100%;justify-content:flex-start}
 }
 .native-shell.arena-session .main-content.arena-is-playing:has(>.arena-match) {max-width:none;padding:0}
 .arena-clock {font-variant-numeric:tabular-nums}
@@ -56,3 +54,5 @@
 .arena-frame-error {position:absolute;left:12px;right:12px;bottom:calc(100% + 8px);z-index:3;margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .competition-play[data-journey-frame]>.play-hud{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .arena-control-dock{position:relative}
+.rival-pill{display:none;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:22px;background:var(--plate);color:white;font:700 15px var(--sans)}
+@media(max-height:799px){.rival-pill{display:flex}}

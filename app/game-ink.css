@@ -16,7 +16,7 @@
 .bonus-dashboard .bonus-target{min-width:0;flex:1}
 .bonus-session .screen-load-state{color:#fffbed;background:transparent}
 .game-app.journey-session>.screen-load-state{position:relative;color:#fffbed;background:transparent;min-height:70svh;justify-content:center}
-@media(prefers-reduced-motion:reduce){.board-ink .found-stroke,.play-praise *,.world-arrival{animation:none}:is(.word-end-flash,.play-praise>i,.word-chain i,.shatter-layer,.word-stamp-ring,.word-shine,.celebration-particles){display:none}}
+@media(prefers-reduced-motion:reduce){html :is(.board-ink .found-stroke,.play-praise *,.world-arrival){animation:none}:is(.word-end-flash,.play-praise>i,.word-chain i,.shatter-layer,.word-stamp-ring,.word-shine,.celebration-particles){display:none}}
 html[data-reduce-motion=true] :is(.board-ink .found-stroke,.play-praise *,.world-arrival){animation:none}
 html[data-reduce-motion=true] :is(.word-end-flash,.play-praise>i,.word-chain i,.shatter-layer,.word-stamp-ring,.word-shine,.celebration-particles){display:none}
 .word-stamp-ring{position:absolute;pointer-events:none;z-index:14;border:2px solid;border-radius:12px}

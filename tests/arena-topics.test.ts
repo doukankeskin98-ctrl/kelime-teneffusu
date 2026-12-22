@@ -10,6 +10,7 @@ describe('Arena rounds about one topic of the newer worlds',()=>{
  it('offers every chapter of the newer worlds once, by title and short words only',()=>{
   assert.equal(ARENA_TOPICS.length,Object.keys(AUTHORED_JOURNEY).filter(isAuthoredOnly).length);
   assert.equal(new Set(ARENA_TOPICS.map(t=>t.title)).size,ARENA_TOPICS.length);
+  assert(!ARENA_TOPICS.some(t=>/bilmece/iu.test(t.title)),'a topic round lists its words, so it is not called a riddle');
   for(const t of ARENA_TOPICS){assert(t.words.length>=7,t.title);assert.equal(new Set(t.words).size,t.words.length);for(const w of t.words)assert(/^[A-ZÇĞİÖŞÜ]{3,8}$/u.test(w),w);}
  });
  it('lays every topic out for a duel and for a group: whole words of that topic, each found once, never the chapter board',()=>{
@@ -43,17 +44,20 @@ describe('Arena rounds about one topic of the newer worlds',()=>{
     if(round>1){f.advance(1000);const lobby=await f.game.state('a');assert.equal(lobby!.topic,undefined,'a new lobby does not give the next topic away');}
     const stored=f.room(room.id);stored.roundKind='words';stored.roundPolicy='words';f.sqlite.prepare('UPDATE rooms SET data=? WHERE id=?').run(JSON.stringify(stored),room.id);
     for(const u of ['a','b'])await f.game.ready(u,room.id,round);
-    const active=await f.game.start('a',room.id,round);const topical=isTopicRound(active.contentOrdinal!);seen.push(active.topic);
+    const active=await f.game.start('a',room.id,round);const previous=stored.topical,topical=isTopicRound(active.contentOrdinal!,previous);assert(round===1||typeof previous==='boolean');seen.push(active.topic);
     assert.equal(!!active.topic,topical);
     const words=active.board!.targets.map(t=>t.text);
     if(topical)assert(words.every(w=>ARENA_TOPICS.find(t=>t.title===active.topic)!.words.includes(w)));
     else assert.equal(words.length,7);
     assert.equal((await f.game.state('b'))!.topic,active.topic,'both players read the same title');
+    if(topical){const other=f.room(room.id);other.contentOrdinal!++;f.sqlite.prepare('UPDATE rooms SET data=? WHERE id=?').run(JSON.stringify(other),room.id);assert.equal((await f.game.state('b'))!.topic,undefined,'a title left over from another board is not shown');other.contentOrdinal!--;f.sqlite.prepare('UPDATE rooms SET data=? WHERE id=?').run(JSON.stringify(other),room.id);}
+    // Another room takes the next place in the shared pool; this room still alternates.
+    f.sqlite.exec('UPDATE arena_pool SET next=next+1');
     f.advance(active.starts!-f.clock());for(const p of f.puzzle(room.id).placements){f.advance(900);await f.game.claim('a',room.id,p.a,p.b,round);}
     const done=await f.game.state('a');assert.equal(done!.phase,'finished');assert.equal(done!.topic,active.topic,'kept for the review');
     await f.game.nextGame('a',room.id,round);
    }
-   assert.equal(seen.filter(Boolean).length,2);
+   assert.equal(seen.filter(Boolean).length,2);assert(seen.every((topic,i)=>i===0||!!topic!==!!seen[i-1]),'every second round of the room');
   }finally{f.sqlite.close();}
  });
 });

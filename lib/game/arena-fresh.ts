@@ -62,7 +62,7 @@ function freshLayout(words:readonly string[],ordinal:number,pool:string,{group,s
 
 /** Every other word round is about one thing: the topic of a chapter from the newer worlds, with a
  * board made for this match, so nobody has met it on the journey. The rest stay library mixes. */
-export const isTopicRound=(ordinal:number)=>ordinal%2===1;
+export const isTopicRound=(ordinal:number,last?:boolean)=>last===undefined?ordinal%2===1:!last;
 /** The topic whose words this group has met least: seven (six in a duel) of them, never one from a
  * participant's last twelve rounds. */
 export function topicArenaPuzzle(ordinal:number,{group,safety,history=[],variation=0}:FreshOptions){

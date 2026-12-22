@@ -13,7 +13,7 @@ export type ArenaRoundPolicy='words'|'mixed';
 /** The host's board choice. A room without `board` is a shared-board room (older rooms included). */
 export type ArenaBoardMode='shared'|'separate';
 const boardOf=(room:Room):ArenaBoardMode=>room.board??'shared';
-export interface Room {roundPolicy?:ArenaRoundPolicy;id:string;code:string;kind:'quick'|'friend';phase:'waiting'|'ready'|'active'|'finished'|'cancelled';themeId:string;level:number;seed:number;starts:number|null;ends:number|null;winner:string|null;reason:string;players:DuelPlayer[];round:number;queuedAt?:number;mode?:'group';protocol?:2;puzzle?:Puzzle;roundKind?:ArenaRoundKind;clues?:Record<string,string>;usedRiddleIds?:string[];contentOrdinal?:number;topic?:string;writeToken?:string;ranks?:Record<string,number>;lastResult?:ArenaResult;shared?:boolean;board?:'separate'}
+export interface Room {roundPolicy?:ArenaRoundPolicy;id:string;code:string;kind:'quick'|'friend';phase:'waiting'|'ready'|'active'|'finished'|'cancelled';themeId:string;level:number;seed:number;starts:number|null;ends:number|null;winner:string|null;reason:string;players:DuelPlayer[];round:number;queuedAt?:number;mode?:'group';protocol?:2;puzzle?:Puzzle;roundKind?:ArenaRoundKind;clues?:Record<string,string>;usedRiddleIds?:string[];contentOrdinal?:number;/** Title of a topic round; another board (a server without topics) leaves it unused. */topic?:{title:string;ordinal:number};/** Whether this room's last word round had a topic. */topical?:boolean;writeToken?:string;ranks?:Record<string,number>;lastResult?:ArenaResult;shared?:boolean;board?:'separate'}
 interface RoomRow {id:string;data:string;revision:number;expires:number}
 interface Daily {id:string;day:string;starts:number;strokes:Stroke[];hints:number;finished:number|null;duration:number}
 interface DailyRow {id:string;data:string;revision:number}
@@ -115,7 +115,7 @@ export class GameService {
    const roundUnavailable=room.mode==='group'&&roundKind==='clue'&&['waiting','ready'].includes(room.phase)&&!hasFreshRiddles(room.usedRiddleIds??[])?'Bu odadaki yeni bilmeceler tamamlandı. Önceki bilmece yeniden açılmadı.':'',clues=roundKind==='clue'?room.clues:undefined;
    // Older clients already render target.label. Mask answers there too, until confirmed.
    const board=puzzle?{...publicBoard(puzzle),targets:puzzle.targets.map(t=>({...t,label:clues?.[t.text]&&!(claims??you.strokes).some(s=>s.id===t.id)?clues[t.text]!:t.label}))}:null;
-   return {...(room.shared?{shared:true,claims}:{}),...(room.mode==='group'?{boardMode:boardOf(room)}:{}),roundPolicy:room.roundPolicy,roundKind,nextRoundKind,clues:clues?{...clues}:undefined,roundUnavailable:roundUnavailable||undefined,lastResult:room.lastResult,revision,id:room.id,code:room.code,kind:room.kind,mode:room.mode??'duel',hostId:starters[0]?.id,canStart:!roundUnavailable&&starters.length>=2&&starters.every(p=>p.ready),players:participants,contentOrdinal:room.contentOrdinal,...(room.topic&&puzzle?{topic:room.topic}:{}),phase:room.phase,themeId:room.themeId,starts:room.starts,ends:room.ends,winner:room.winner,reason:room.reason,round:room.round,serverNow:now,board,golden:puzzle&&room.starts!==null?goldenId(puzzle.targets,room.starts,now):null,you:{id:you.id,name:you.name,ready:you.ready,strokes:you.strokes,score:you.score,rematch:you.rematch},opponent:other?{name:other.name,ready:other.ready,count:other.strokes.length,score:other.score,online:!other.left&&now-other.seen<15000,rematch:other.rematch}:null};
+   return {...(room.shared?{shared:true,claims}:{}),...(room.mode==='group'?{boardMode:boardOf(room)}:{}),roundPolicy:room.roundPolicy,roundKind,nextRoundKind,clues:clues?{...clues}:undefined,roundUnavailable:roundUnavailable||undefined,lastResult:room.lastResult,revision,id:room.id,code:room.code,kind:room.kind,mode:room.mode??'duel',hostId:starters[0]?.id,canStart:!roundUnavailable&&starters.length>=2&&starters.every(p=>p.ready),players:participants,contentOrdinal:room.contentOrdinal,...(puzzle&&room.topic?.ordinal===room.contentOrdinal&&room.topic?{topic:room.topic.title}:{}),phase:room.phase,themeId:room.themeId,starts:room.starts,ends:room.ends,winner:room.winner,reason:room.reason,round:room.round,serverNow:now,board,golden:puzzle&&room.starts!==null?goldenId(puzzle.targets,room.starts,now):null,you:{id:you.id,name:you.name,ready:you.ready,strokes:you.strokes,score:you.score,rematch:you.rematch},opponent:other?{name:other.name,ready:other.ready,count:other.strokes.length,score:other.score,online:!other.left&&now-other.seen<15000,rematch:other.rematch}:null};
  }
  private fence(room:Room,expectedRound?:unknown){if(expectedRound===undefined&&!room.mode&&!room.protocol)return;if(!Number.isSafeInteger(expectedRound)||expectedRound!==room.round)throw new GameError('Maç değişti. Güncel odayı yeniden kontrol et.',409,'ARENA_ROUND_CHANGED');}
  private async publicView(room:Room,userId:string,revision=0):Promise<RoomView>{
@@ -156,13 +156,14 @@ export class GameService {
     FROM receipts r,json_each(CASE WHEN json_valid(r.words_key) THEN CASE WHEN json_type(r.words_key)='array' THEN r.words_key ELSE '[]' END ELSE '[]' END) j
     WHERE j.type='text' GROUP BY j.value`,participants).all<WordHistory>()).results;
    for(let ordinal=from;ordinal<Math.min(from+128,limit);ordinal++){
-    const options={safety:'wide-v1' as const,group,clue,history,usedRiddleIds:used,variation:ordinal-from},topical=!clue&&isTopicRound(ordinal)?topicArenaPuzzle(ordinal,options):null;
+    const options={safety:'wide-v1' as const,group,clue,history,usedRiddleIds:used,variation:ordinal-from},topical=!clue&&isTopicRound(ordinal,room.topical)?topicArenaPuzzle(ordinal,options):null;
     const candidate=topical??freshArenaPuzzle(ordinal,options);if(!candidate)continue;
     const riddle=clue?candidate:null;
     const seen=await this.q('SELECT 1 AS seen FROM arena_seen WHERE user_id IN (SELECT value FROM json_each(?)) AND (words_key=? OR grid_key=?) LIMIT 1',participants,candidate.wordsKey,candidate.gridKey).first();
     if(seen)continue;
     if(riddle){room.clues=riddle.clues;room.usedRiddleIds=[...new Set([...used,...riddle.riddleIds])];}else delete room.clues;
-    if(topical)room.topic=topical.topic;else delete room.topic;
+    if(!clue)room.topical=!!topical;
+    if(topical)room.topic={title:topical.topic,ordinal};else delete room.topic;
     room.puzzle=candidate.board;room.themeId=candidate.themeId;room.seed=candidate.seed;room.contentOrdinal=ordinal;return {poolId,from,next:ordinal+1};
    }
    // A bounded scan must make progress even when every candidate is invalid or previously seen.
