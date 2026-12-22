@@ -18,7 +18,7 @@ const last=new Map(),titles=new Set(eski.map(l=>l.band));for(const l of eski)for
 let prev=null,pw=0;
 for(const [i,o] of levels.entries()){const b=banka.get(o.n);if(!b||b.id!==o.id){E(o.n,'kimlik bankada yok: '+o.id);continue;}if(o.fail){E(o.n,o.fail);continue;}
  if(o.n!==[...banka.keys()][i])E(o.n,'sıra bozuk');
- const H=hedef20(b.pos,b.clue),R=o.grid.length,C=[...o.grid[0]].length,g=o.grid.map(r=>[...r]);
+ const H=hedef20(b.pos,b.clue,b.w),R=o.grid.length,C=[...o.grid[0]].length,g=o.grid.map(r=>[...r]);
  if(o.band!==b.t)E(o.n,'başlık bankadakinden farklı');if(titles.has(o.band))E(o.n,'başlık tekrar: '+o.band);titles.add(o.band);
  if(R!==H.R||C!==H.C||g.some(r=>r.length!==C))E(o.n,`tahta ${C}×${R}, ${H.C}×${H.R} olmalı`);
  if(g.flat().some(x=>!/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]$/.test(x)))E(o.n,'alfabe dışı harf');

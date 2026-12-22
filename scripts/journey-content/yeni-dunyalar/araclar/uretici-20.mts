@@ -42,7 +42,7 @@ const lastUse=new Map<string,number>();
 for(const p of prevPaths)for(const o of JSON.parse(readFileSync(p,'utf8')).levels??[])for(const w of o.words)lastUse.set(w,o.n);
 const out:(Layout|Failed)[]=[];const prevScore=new Map<number,number>();let fails=0;
 for(const cat of cats){
- const band={id:cat.id};const clue=Object.keys(cat.clues).length>0;const H=hedef20(cat.n,clue);const zincir=H.zincir;
+ const band={id:cat.id};const clue=Object.keys(cat.clues).length>0;const H=hedef20(cat.n,clue,cat.world);const zincir=H.zincir;
  const near=new Set<string>();
  const fits=(w:string)=>{const n=[...w].length;return n>=SINIR.minHarf&&n<=SINIR.maxHarf&&(n<=H.C||n<=H.R);};
  const tersi=(w:string)=>[...w].reverse().join('');
@@ -63,6 +63,8 @@ for(const cat of cats){
   const bos=cat.words.filter(w=>fits(w)&&cat.lv-(lastUse.get(w)??-1e9)>(cat.must.has(w)?40:40)).length;
   console.log(`${cat.lv} ${cat.world}-${cat.n} ${cat.band}: ${H.words} gerekli, ${bos} uygun${bos<H.words+3?'  << AZ':''} | kapalı: ${cat.words.filter(w=>cat.lv-(lastUse.get(w)??-1e9)<=40).map(w=>w+'@'+lastUse.get(w)).join(' ')}`);
   for(const w of chosen)lastUse.set(w,cat.lv);continue;}
+ // DUNYA=67: yalnız bu dünyanın tahtaları kurulur, öbürlerinin ilk kelime seçimi tekrar hesabına katılır (paralel üretim; birleşimi uret-paralel.mjs yapar)
+ if(process.env['DUNYA']&&+process.env['DUNYA']!==cat.world){for(const w of chosen)lastUse.set(w,cat.lv);continue;}
  const yeni=cat.world>53;
  const build=(chosen:string[])=>{
  const dirs=DIRSET[H.dirs]!;const order=[...chosen].sort((a,b)=>[...b].length-[...a].length);
@@ -110,7 +112,7 @@ for(const cat of cats){
    clean=boardIssues(board,PRESENTATION_RULES).length===0&&uygunsuzDiziler(board.grid.map((r:string[])=>r.join('')),placements.map(p=>[p.text,...p.a,...p.b])).length===0&&hassasDiziler(board.grid.map((r:string[])=>r.join('')),placements.map(p=>[p.text,...p.a,...p.b])).length===0;}
   if(!clean||!board){why.clean++;continue;}
   // gizli kelimeler: en tanıdık (sıklığı en yüksek), 3 harften uzun olanlar
-  const hid=[...chosen].filter(w=>[...w].length>3).sort((a,b)=>(RANK.get(low(a))??9e9)-(RANK.get(low(b))??9e9)).slice(0,H.hidden);
+  const hid=[...chosen].filter(w=>[...w].length>3&&!(cat.world>=67&&cat.band.toLocaleUpperCase('tr-TR').includes(w))).sort((a,b)=>(RANK.get(low(a))??9e9)-(RANK.get(low(b))??9e9)).slice(0,H.hidden);
   const m={words:N,letters:chosen.reduce((s,w)=>s+[...w].length,0),diag:st.diag,rev:st.rev,crossings,R:H.R,C:H.C,long:chosen.filter(w=>[...w].length>=8).length,hidden:hid.length};
   valid.push({n:cat.lv,id:band.id,world:cat.world,pos:cat.n,tier:H.tier,band:cat.band,clue,...m,dirs:ndirs,filled:+(use.size/(H.R*H.C)).toFixed(2),score:+puan(m).toFixed(1),attempt,
    words:chosen,...(clue?{clues:Object.fromEntries(chosen.map(w=>[w,cat.clues[w]!]))}:{}),hiddenIds:hid.map(w=>`${chosen.indexOf(w)}.0`),hiddenWords:hid,grid:board.grid.map((r:string[])=>r.join('')),placements:placements.map((p):WordPath=>[p.text,...p.a,...p.b])});}

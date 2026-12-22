@@ -6,3 +6,6 @@ DEVEKUŞU, GÖKTAŞI, ÖZSU: TDK iki sözcük · DEF: çalgı "tef" · TRİPOD: 
 
 # 60–66. dünyalarda çıkarılanlar (22 Aralık 2026, bağımsız editör denetimi)
 ÖNSÖZ: TDK iki sözcük · RİBAUNT, MARMOT, TSUNAMİ (felaket) · PELUŞ → PELÜŞ, TANBUR → TAMBUR · KAŞAR, SPİRAL: ikinci anlamı uygunsuz · SALEP: Alp kafesinde ve New York'ta olmaz · DİVİT: Japon kaligrafisi fırçayladır · TUĞLA: Brooklyn Köprüsü granit · KEMER, KAİDE: Mısır tapınağı · KEHRİBAR, YAY: Tutankhamun · BOYNUZ: Nara'da sonbaharda kesilir · GÖKKUŞAĞI: gece olmaz · SUCUK: New York pizzacısı · JETON: vapurda artık kart · KRALİÇE: bugün kral var · BİATLON: atış · HOKKABAZ → SİHİRBAZ · KUŞBAKIŞI, KURUYEMİŞ, BALKABAĞI: bitişik/ayrı yazımı doğrulanamadı · KOBRA, KERPİÇ, LOKMA, ZAMK: oyun engel dizisi
+
+# 67–73. dünyalarda çıkarılanlar (22 Aralık 2026, bağımsız editör denetimi)
+MÜREN: TDK'de yok (ikinci kez yakalandı) · TEMBEL, TEMBELLİK: halka yönelik klişe · HALAY: Peru düğününde olmaz · ZORRO: Kaliforniya'da geçer · DÖRTNAL: NAL ile aynı kök · BAMYA, SAP: argo anlamı var · AĞIT: ölüm çağrışımı · SINIR: uzaydan görünmez · BAKIR: taş değil metal · KAKADU: oyun engel dizisi · TİRBUŞON: alkol çağrışımı · KISRAK, SIÇRAMA: oyun engel dizisi · FESLEĞEN: klasik gazpaçoda yok · HOROZ (katedral), ÇAYIR (deniz), MUM (sörf), SUSAM (uçurtma), BÖCEK ve KÖK (yün boyası): doğru ama oyuncu bağı kuramaz · Tanımda DEVRİM: siyaset

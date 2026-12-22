@@ -48,3 +48,29 @@ REZERVE | Yer ayırma
 KLEOPATRA | Mısır kraliçesi
 REKLAM | TDK 'reklam'
 PİKSEL | Ekrandaki en küçük nokta
+# 3. parti (67–73. dünyalar), 22 Aralık 2026
+EYFEL | Paris'teki kulenin Türkçe adı
+NAPOLYON | Fransız imparatorunun Türkçe adı
+MAKARON | Badem unlu, içi kremalı küçük Fransız kurabiyesi
+MERSİ | Fransızcadan geçmiş teşekkür sözü
+OYMACI | oyma + -cı; taş ve ağaç oyma ustası
+TELLAL | Eskiden haberi bağırarak duyuran kişi
+BİLEYİCİ | Bıçak bileyen kişi
+TRİPOT | TDK 'tripot'; fotoğraf sehpası
+RENGARENK | TDK 'rengârenk'; oyunda şapkasız
+REGÜLATÖR | Dalgıcın soluk aldığı basınç düzenleyici
+TAZMANYA | Avustralya'nın güneyindeki ada
+EMU | Avustralya'nın uçamayan iri kuşu
+GANJ | Hindistan'ın kutsal nehri
+GANDİ | Hindistan'ın bağımsızlık önderi
+PARLATMA | parlatmak fiilinden isim
+PAELLA | Safranlı İspanyol pilavı; Türkçede bu adla bilinir
+KOLOMB | Kristof Kolomb
+MACELLAN | Portekizli denizci; boğaza adını verdi
+İLAÇ | TDK 'ilaç'
+İNKA | Güney Amerika'nın eski halkı
+ŞİLİ | Güney Amerika ülkesi
+DEVRİLME | devrilmek fiilinden isim
+GAGARİN | Uzaya çıkan ilk insan
+LAYKA | Uzaya giden köpek
+PARÇACIK | parça + -cık; fizik terimi

@@ -59,7 +59,7 @@ function run(){
  const rows=[],lastSeen=new Map();let hata=0,uyari=0;
  const add=(sev,lv,word,kod,msg)=>{rows.push({sev,lv,word,kod,msg});if(sev==='HATA')hata++;else uyari++;};
  for(const c of cats){
-  const isClue=Object.keys(c.clues).length>0;const H=hedef20(c.n,isClue);if(basliklar.has(c.band))add('HATA',c.lv,'','başlık','bu başlık '+basliklar.get(c.band)+'. bölümde var');basliklar.set(c.band,c.lv);if([...c.band].length>24)add('HATA',c.lv,'','başlık boyu',[...c.band].length+' karakter, en çok 24');const need=Math.ceil(H.words*KURAL.yedekOran);
+  const isClue=Object.keys(c.clues).length>0;const H=hedef20(c.n,isClue,c.world);if(basliklar.has(c.band))add('HATA',c.lv,'','başlık','bu başlık '+basliklar.get(c.band)+'. bölümde var');basliklar.set(c.band,c.lv);if([...c.band].length>24)add('HATA',c.lv,'','başlık boyu',[...c.band].length+' karakter, en çok 24');const need=Math.ceil(H.words*KURAL.yedekOran);
   if(ESKI[c.lv-1]&&c.lv!==ESKI[c.lv-1].n)add('HATA',c.lv,'','sıra','bölüm sırası mevcut tabloyla uyuşmuyor');
   if(isClue)for(const word of c.words){const cl=c.clues[word];if(!cl){add('HATA',c.lv,word,'tanım','bilmece bölümünde tanımı yok');continue;}
    if([...cl].length>34)add('HATA',c.lv,word,'tanım boyu',[...cl].length+' karakter; en çok 34 (320 pikselde iki satır)');

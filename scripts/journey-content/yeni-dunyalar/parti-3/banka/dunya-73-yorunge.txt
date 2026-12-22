@@ -1,0 +1,22 @@
+# 73. dünya · Yörüngede On Altı Şafak. Uluslararası Uzay İstasyonu'nda bir gün: istasyon günde yaklaşık 16 kez gün doğumu görür. 1. bölüm fırlatma, 20. bölüm bozkıra iniş.
+@dunya 73 yorunge-safak | Yörüngede On Altı Şafak
+01 | Geri sayım | !ROKET KONSOL YAKIT KASK SAYIM RAMPA TULUM KEMER ONAY TELSİZ MOTOR DUMAN KOMUT HEYECAN KULE KOLTUK EKRAN KALP
+02 | Ağırlıksız ilk dakika | TAKLA SÜZÜLME TUTAMAK HAFİF KALEM DENGE BULANTI MİDE ŞAŞKIN DAMLA TAVAN ZEMİN GÜLÜŞ TERS SAÇ ÇORAP DUVAR
+03 | İstasyonda ev turu | MODÜL KABLO DOLAP KAPAK ETİKET BANT KORİDOR HORTUM PANEL KANCA POSTER DÜĞME LAMBA RAF ÇANTA PENCERE KABİN TÜNEL
+04 | Uzay bilmecesi | SATÜRN=Halkalarıyla ünlü gezegen; JÜPİTER=En büyük gezegen; ASTRONOT=NASA'nın uzaya gönderdiği kişi; KRATER=Gök taşının açtığı çukur; GALAKSİ=Samanyolu bunlardan biri; UYDU=Dünya'nınki Ay'dır; MERKÜR=Güneş'e en yakın gezegen; VENÜS=Çoban Yıldızı da denir; NEPTÜN=Güneş'e en uzak gezegen; GAGARİN=Uzaya çıkan ilk insan; LAYKA=Uzaya giden ünlü köpek; TELESKOP=Yıldızları yaklaştıran alet
+05 | Kahvaltı havada uçarken | POŞET KIRINTI LAVAŞ KAŞIK MIKNATIS PİPET KETÇAP KRAKER PAKET MEYVE BAL FINDIK OMLET İÇECEK ÇORBA TEPSİ KONSERVE MENÜ
+06 | Duvarda uyumak | TULUM RÜYA MASKE PİJAMA TIKAÇ NİNNİ ALARM ESNEME DİNLENME FERMUAR KİTAP HORLAMA SAAT KEMER KARANLIK GECE FAN KABİN SESSİZ BATTANİYE MÜZİK
+07 | Uzayda spor saati | KOŞU PEDAL KAS KEMİK NABIZ HAVLU DİRENÇ LASTİK BACAK OMUZ EGZERSİZ TEMPO GÜÇ SAĞLIK DOKTOR ŞORT TER BİSİKLET NEFES DİZ
+08 | Dünya'ya bakan pencere | KITA OKYANUS KASIRGA BUZUL KUTUP ATMOSFER NEHİR KIYI ORMAN ŞİMŞEK KÜRE YANARDAĞ KÖRFEZ KAMERA MAVİ ADA ÇÖL BULUT ŞEHİR HAYRANLIK
+09 | Dünya'da özlenenler | YAĞMUR=Buluttan düşen damlalar; DUŞ=Başlığından su akar; PİZZA=Dilimlenen yuvarlak hamur işi; RÜZGAR=Görünmez ama yaprağı oynatır; KÖPEK=Eve gelince kuyruk sallar; SİMİT=Susamlı sokak halkası; YATAK=Üstünde yorgan, altında baza; SALINCAK=Parkta çocukları ileri geri uçurur; ÇİMEN=Yalınayak basılan yeşillik; TOPRAK=Tohum bunun içinde büyür; ANNE='Üstüne bir şey al' diyen; BAHÇE=Domates de gül de burada yetişir; DENİZ=Tuzlu, dalgalı, serin
+10 | Uzay yürüyüşü | HALAT KANCA VİZÖR BOŞLUK OKSİJEN ALET TORNAVİDA ONARIM EMNİYET BASINÇ SOĞUK ELDİVEN TELSİZ SESSİZLİK GÖLGE CESARET SABIR KAPAK PANEL KASK KABLO
+11 | Uzay marulu yetişiyor | MARUL TOHUM FİLİZ KÖK SULAMA FİDE TURP NEM GÜBRE LAMBA HASAT DOMATES YAPRAK DENEY BİBER ÖLÇÜM SALATA POLEN DAMLA IŞIK SAKSI VİTAMİN BAHÇIVAN BİTKİ BESİN
+12 | Yörünge laboratuvarı | MİKROSKOP HÜCRE KRİSTAL NUMUNE FORMÜL VERİ SONUÇ TÜP PİPET ALEV METAL SICAKLIK GÖZLÜK TEKRAR KÖPÜK MIKNATIS DAMLA ETİKET NOT ISI
+13 | Robot kol iş başında | EKLEM DİRSEK KUMANDA SENSÖR OPERATÖR KAMERA YAZILIM EKSEN YAKALAMA HASSAS PARÇA VİDA BİLEK MOTOR DÖNÜŞ KARGO YAVAŞ KABLO METAL PİL HAREKET AÇI
+14 | Burçların bilmecesi | KOÇ=Kıvrık boynuzlu erkek koyun; BOĞA=İneğin iri, güçlü eşi; İKİZLER=Aynı gün doğan kardeşler; YENGEÇ=Yan yan yürür, kıskacı var; ASLAN=Yeleli orman kralı; BAŞAK=Buğdayın tanesini taşır; TERAZİ=Manavın iki kefeli aleti; AKREP=Zehri kuyruğundadır; YAY=Oku fırlatır; OĞLAK=Keçinin yavrusu; KOVA=Kuyudan su bununla çekilir; BALIK=Solungacıyla nefes alır
+15 | Kargo gemisi yanaşıyor | PAKET MEKTUP YEDEK RADAR MESAFE YAKLAŞMA LİSTE FİLTRE ELMA SÜRPRİZ GİYSİ DEPO AÇILIŞ TAZE ÇORAP KUTU SAYIM TEŞEKKÜR ÇÖP BANT HEDİYE KARGO KAPAK
+16 | Acil durum tatbikatı | SİREN TATBİKAT ALARM DUMAN KAPSÜL ÖNLEM MASKE KILAVUZ TAHLİYE GÖREV KOMUTAN EKİP SAKİN YANGIN HIZLI SÜRE FENER LİSTE KONTROL DÜĞME TÜP
+17 | Kuzey ışıkları altımızda | PERDE MANYETİK PARÇACIK BÜYÜLÜ IŞILTI YEŞİL FIRTINA KUTUP HAYRET TİTREŞİM KAYIT DALGA KIZIL HALKA GECE KUZEY RENK MOR DANS PENCERE KAMERA GÖKYÜZÜ
+18 | Dünya'dan gelen ses | ARAMA AİLE ÖZLEM MÜJDE TORUN HABER ŞAKA GECİKME ANTEN RADYO ÖĞRENCİ SOHBET SORU OKUL GÖZYAŞI SELAM KULAKLIK FOTOĞRAF DOST RESİM EKRAN GÜLÜŞ
+19 | On altıncı şafak | !ŞAFAK UFUK TURUNCU KAVİS GEZEGEN YÖRÜNGE SONSUZLUK KIZIL MİNNET HUZUR ALTIN DÖNGÜ MUCİZE GÜNEŞ PARILTI HATIRA YUVA VEDA ÇİZGİ MAVİ HAYRANLIK SESSİZLİK
+20 | Dünya'ya dönüş | !PARAŞÜT KAPSÜL BOZKIR İNİŞ SARILMA KAHRAMAN ÇİÇEK TOPRAK GURUR SEVİNÇ BAYRAK AİLE KUTLAMA MADALYA GÜLÜMSEME ALKIŞ BATTANİYE KOKU
