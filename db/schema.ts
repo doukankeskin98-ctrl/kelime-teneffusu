@@ -20,6 +20,10 @@ export const friendInvites=sqliteTable('friend_invites',{code:text('code').prima
 export const friendships=sqliteTable('friendships',{userId:text('user_id').notNull(),friendId:text('friend_id').notNull(),created:integer('created').notNull()},t=>[primaryKey({columns:[t.userId,t.friendId]})]);
 export const ratings=sqliteTable('ratings',{userId:text('user_id').primaryKey(),value:integer('value').notNull().default(1000),played:integer('played').notNull().default(0),updated:integer('updated').notNull()});
 export const ratingEvents=sqliteTable('rating_events',{roomId:text('room_id').primaryKey(),created:integer('created').notNull()});
+/** One receipt per counted match and player; the weekly table is always summed from these. */
+export const leaguePoints=sqliteTable('league_points',{matchId:text('match_id').notNull(),userId:text('user_id').notNull(),points:integer('points').notNull(),created:integer('created').notNull()},t=>[primaryKey({columns:[t.matchId,t.userId]}),index('league_points_player').on(t.userId,t.created),index('league_points_week').on(t.created,t.userId)]);
+/** Which league group a player races in, one row a week. Kept, because next week's league follows from it. */
+export const leagueSeats=sqliteTable('league_seats',{week:integer('week').notNull(),userId:text('user_id').notNull(),tier:integer('tier').notNull(),bracket:integer('bracket').notNull()},t=>[primaryKey({columns:[t.week,t.userId]}),index('league_seat_group').on(t.week,t.tier,t.bracket),index('league_seat_player').on(t.userId,t.week)]);
 export const rateLimits=sqliteTable('rate_limits',{key:text('key').notNull(),window:integer('window').notNull(),count:integer('count').notNull().default(0)},t=>[primaryKey({columns:[t.key,t.window]}),index('rate_window').on(t.window)]);
 export const metrics=sqliteTable('metrics',{day:text('day').notNull(),event:text('event').notNull(),bucket:text('bucket').notNull(),count:integer('count').notNull().default(0)},t=>[primaryKey({columns:[t.day,t.event,t.bucket]})]);
 

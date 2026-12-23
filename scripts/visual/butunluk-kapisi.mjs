@@ -52,10 +52,11 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
  // Odak halkası: yalnız odaktaki öğe sayılır (tasarım gereği çerçeveli öğeler halka değildir).
  const rings=[...root.querySelectorAll(':focus')].filter(e=>vis(e)&&ring(e)).map(e=>e.tagName+' '+${LABEL}(e).slice(0,24));
  const buttonControls=[...root.querySelectorAll('button,a.button,[role=button]')].filter(vis);
- // Pictures one can tap (a map pin, a sticker, a stamp, a medal, a door, the passport photo) are objects
+ // Pictures one can tap (a map pin, a sticker, a stamp, a medal, a door, the passport photo,
+ // a world to challenge, the sheet with this week's places) are objects
  // of their own page, not control looks.
- const picture=b=>b.matches('.map-pin,.game-door,.album-card,.album-grid>button,.passport-photo,.stamp-grid>button,.medal-strip>button,.word-card-mini,.notebook-slot');
- const buttons=buttonControls.filter(b=>!picture(b)).map(b=>{const c=getComputedStyle(b);return [c.backgroundImage!=='none'?c.backgroundImage.slice(0,40):c.backgroundColor,c.borderTopWidth+' '+c.borderTopColor,c.borderRadius].join('|')});
+ const picture=b=>b.matches('.map-pin,.game-door,.album-card,.album-grid>button,.passport-photo,.stamp-grid>button,.medal-strip>button,.word-card-mini,.notebook-slot,.challenge-worlds>button,.entrance-card');
+ const buttons=buttonControls.filter(b=>!picture(b)).map(b=>{const c=getComputedStyle(b);return [c.backgroundImage!=='none'?c.backgroundImage.slice(0,40):c.backgroundColor,px(c.borderTopWidth)?c.borderTopWidth+' '+c.borderTopColor:'0',c.borderRadius].join('|')});
  const buttonSamples=Object.fromEntries([...new Set(buttons)].map(signature=>{
   const controls=buttonControls.filter(b=>!picture(b)),index=buttons.indexOf(signature),b=controls[index];return [signature,{label:${LABEL}(b).slice(0,45),classes:b.className,role:b.getAttribute('role')||b.tagName.toLowerCase()}];
  }));
@@ -66,7 +67,9 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
  const typeSamples=Object.fromEntries(sizes.map(size=>[size,texts.filter(e=>getComputedStyle(e).fontSize===size).slice(0,4).map(e=>e.textContent.trim().slice(0,30))]));
  // A page the player pans (the map) lies inside its own scroller, which itself must stay on the screen.
  const panned=e=>{for(let p=e.parentElement;p&&p!==root;p=p.parentElement)if(/auto|scroll/.test(getComputedStyle(p).overflowX)&&p.scrollWidth>p.clientWidth+1){const r=p.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}return false;};
- const overflowX=[...root.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&r.width>0&&(r.right>innerWidth+1||r.left<-1)&&!panned(e)}).map(e=>e.tagName+'.'+e.className.toString().slice(0,20)).slice(0,5);
+ // A wordless ornament (light rays, clouds) may swing past the edge when an on-screen frame clips it. Anything with words or a control still counts.
+ const ornament=e=>{if(e.textContent.trim()||e.matches('button,a,input,img,[role]')||!e.closest('[aria-hidden="true"]'))return false;for(let p=e.parentElement;p&&p!==root;p=p.parentElement)if(/hidden|clip/.test(getComputedStyle(p).overflowX)){const r=p.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}return false;};
+ const overflowX=[...root.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&r.width>0&&(r.right>innerWidth+1||r.left<-1)&&!panned(e)&&!ornament(e)}).map(e=>e.tagName+'.'+e.className.toString().slice(0,20)).slice(0,5);
  const settings=root.dataset.ktSurface==='settings'?{
   sections:[...root.querySelectorAll('.kt-section')].map(section=>({
    title:section.querySelector('h3')?.textContent,
@@ -102,7 +105,7 @@ for(const v of VIEWS)for(const s of SCREENS){
  if(!ok){errors.push(`${tag}: AÇILAMADI`);console.log('✗',tag,'açılamadı');continue;}
  await sleep(300);
  if(s.challengeForm){
-  const settled="!!document.querySelector('.challenge-create-card #challenge-chapter:enabled,.challenge-create-card [role=alert]')";
+  const settled="!!document.querySelector('.challenge-window .challenge-numbers button,.challenge-window .bird-state')";
   for(let attempt=0;attempt<30&&!await page.evaluate(settled);attempt++)await sleep(100);
  }
  // Safari, dokunmayla açılan pencerede kodla odaklanan başlığın halkasını gösterir; Chrome göstermez.
@@ -116,17 +119,12 @@ for(const v of VIEWS)for(const s of SCREENS){
  a.oran=await page.evaluate(`(${ratioAudit})(${JSON.stringify(v.insets)})`);
  if(s.challengeForm){
   a.challengeForm=await page.evaluate(`(()=>{
-   const card=document.querySelector('.challenge-create-card');
-   const art=card?.querySelector(':scope > .scene-art');
-   const topic=card?.querySelector('#challenge-theme')?.getBoundingClientRect();
-   const chapter=card?.querySelector('#challenge-chapter');
-   const chapterCount=Number(card?.querySelector('#challenge-chapter-label')?.textContent.match(/[0-9]+/)?.[0]??0);
-   const selectedChapter=card?.querySelector('#challenge-chapter-value')?.textContent.trim()??'';
-   const play=card?.querySelector('.challenge-create-copy button.primary');
-   return {artHeight:art?.getBoundingClientRect().height??0,artLoaded:!!art?.naturalWidth,
-    topicVisible:!!topic&&topic.width>0&&topic.height>0&&topic.top>=0&&topic.bottom<=innerHeight,
-    topicBottom:topic?.bottom??null,viewportHeight:innerHeight,chapterCount,selectedChapter,
-    playable:!!chapter&&!chapter.disabled&&!!play&&!play.disabled&&play.getBoundingClientRect().width>0};
+   const box=document.querySelector('.challenge-window'),shelf=box?.querySelector('.challenge-worlds'),chosen=shelf?.querySelector('[aria-pressed=true]');
+   const picture=chosen?.querySelector('img'),r=chosen?.getBoundingClientRect(),play=box?.querySelector('.kt-foot .kt-play'),pr=play?.getBoundingClientRect();
+   return {worlds:shelf?.children.length??0,artLoaded:!!picture?.naturalWidth,
+    chosenVisible:!!r&&r.width>60&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,
+    chapters:box?.querySelectorAll('.challenge-numbers button').length??0,picked:box?.querySelectorAll('.challenge-numbers [aria-pressed=true]').length??0,
+    playable:!!play&&!play.disabled&&pr.width>0&&pr.bottom<=innerHeight};
   })()`);
  }
  if(s.heading && (!a.dialog||a.heads[0]?.t!==s.heading))errors.push(tag+': beklenen başlık açılmadı ('+s.heading+')');
@@ -148,12 +146,10 @@ for(const v of VIEWS)for(const s of SCREENS){
  const row={view:v.name,ad:s.ad,file,safariRing,...a,toggles:[...a.toggles,...flipped],keyboard:kb};rows.push(row);
  const e=[];
  if(a.challengeForm){
-  const {artHeight,artLoaded,topicVisible}=a.challengeForm;
-  if(!artLoaded || Math.abs(artHeight-88)>1)e.push(`meydan okuma görseli yüklenmeli ve 88 px olmalı (ölçülen ${artHeight} px)`);
-  if(!topicVisible)e.push('meydan okuma konu seçimi açılışta kaydırmadan görünmeli');
-  if(!(a.challengeForm.chapterCount>0&&a.challengeForm.selectedChapter&&a.challengeForm.playable)){
-   e.push('meydan okuma bölüm kataloğu yüklenmeli ve seçili bölümün oyna düğmesi etkin olmalı');
-  }
+  const f=a.challengeForm;
+  if(!(f.worlds>1&&f.artLoaded))e.push('meydan okuma dünyaları resimleriyle görünmeli');
+  if(!f.chosenVisible)e.push('seçili dünya açılışta kaydırmadan görünmeli');
+  if(!(f.chapters>0&&f.picked===1&&f.playable))e.push('seçili dünyanın bölümleri ve etkin oyna düğmesi görünmeli');
  }
  if(a.rings.length)e.push(`dokunmayla açılışta görünen odak halkası: ${a.rings.join(', ')}`);
  if(safariRing)e.push(`Safari'de başlıkta odak halkası: ${safariRing}`);

@@ -1,0 +1,61 @@
+/* The Arena gate: a full stadium, your place this week and one big way in. Everything else waits below. */
+#kelime-oyunu .arena-entrance.kt-window[data-kt-surface]{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;color:#fff;box-shadow:none;
+ background:linear-gradient(#1d163899,#1d163800 30%,#1d163833 50%,#1d1638f2 86%,#1d1638),var(--panel-art) top center/cover #1d1638;
+ &>.kt-head{height:calc(88px + env(safe-area-inset-top));flex-basis:calc(88px + env(safe-area-inset-top));padding-top:calc(env(safe-area-inset-top) + 16px);background:none;box-shadow:none;
+  & h2{translate:0 6px;text-shadow:0 2px 0 #0e0826b3,0 2px 12px #0e0826b3}
+  & button{top:calc(env(safe-area-inset-top) + 30px);right:26px;transform:none}}
+ &>.kt-body{flex:1;gap:20px;padding:0 16px calc(env(safe-area-inset-bottom) + 22px);-webkit-mask-image:linear-gradient(#0000,#000 12px);mask-image:linear-gradient(#0000,#000 12px)}
+ & .kt-section>h3{color:#e2dbff}
+ & .entrance-pair .kt-btn{min-height:52px;border:0;border-radius:18px;background:#fff;color:#5b2ee0;box-shadow:0 4px 0 #c5b6f5;font:800 var(--f3)/1.15 var(--rounded);&:disabled{background:#e2dbff;color:#4d4766;box-shadow:none}}}
+.entrance-stage{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;min-height:calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 62px);isolation:isolate}
+#kelime-oyunu .entrance-cup{flex:1 1 0;min-height:70px;max-height:210px;width:auto;margin:auto auto -22px;object-fit:contain;filter:drop-shadow(0 14px 16px #0b053e99)}
+#kelime-oyunu .entrance-league{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:#fff;font:900 var(--f6)/1.1 var(--rounded);letter-spacing:0;text-transform:none;text-shadow:0 3px 0 #2a1763,0 0 3px #2a1763,0 0 14px #2a1763;
+ & .league-badge{width:38px;height:38px;object-fit:contain}}
+.entrance-beams{position:absolute;z-index:-1;inset:-88px -16px 34%;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000);
+ &>i{position:absolute;top:-4%;left:0;width:100%;height:120%;background:conic-gradient(from 146deg at 12% 0,#fff0 0,#fff6dcb0 9deg,#fff0 20deg);transform-origin:12% 0;
+  &+i{scale:-1 1}}}
+/* Your place this week */
+#kelime-oyunu .entrance-card{display:grid;gap:7px;width:100%;min-height:0;padding:13px 14px 12px;border:0;border-radius:24px;color:#15131f;background:#fffffff5;box-shadow:0 5px 0 #0e082680;text-align:start;
+ &.is-note{grid-template-columns:62px minmax(0,1fr) 22px;align-items:center;gap:12px;color:#3b2508;background:linear-gradient(105deg,#fffbed,#fff3d1);
+  & .kt-bird{width:62px;height:62px;object-fit:contain}& b{display:block;font:800 var(--f4)/1.2 var(--rounded);text-wrap:balance}& small{display:block;margin-top:3px;text-wrap:balance;font:600 var(--f2)/1.35 var(--sans);color:#6b4a10}&>svg{width:20px;height:20px;color:#7a4e00}}
+ &.is-waiting{padding-block:17px;&>i{height:36px;border-radius:14px;background:#ece7fb;&:first-child{width:60%;height:20px}}}}
+.entrance-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 1px;& b{font:800 var(--f4)/1.2 var(--rounded)}& small{flex:none;font:800 var(--f2)/1.2 var(--rounded);color:#5d5a75;&[data-late]{color:#aa2030}}}
+.entrance-card-foot{display:flex;align-items:center;justify-content:center;gap:3px;padding-top:2px;font:700 var(--f2)/1.25 var(--sans);color:#5d5a75;& svg{width:14px;height:14px}}
+.entrance-card .league-row.is-you{position:static;box-shadow:none}
+.league-row{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;padding:4px 12px 4px 8px;border-radius:15px;background:#f3f0ff;color:#15131f;
+ & em{font:800 var(--f3)/1 var(--rounded);text-align:center;color:#5d5a75}
+ & b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:750 var(--f3)/1.2 var(--sans)}
+ & strong{font:800 var(--f3)/1 var(--rounded);font-variant-numeric:tabular-nums}
+ & .match-face{box-shadow:none}
+ &.is-you{position:sticky;z-index:1;top:-10px;bottom:-12px;box-shadow:0 0 0 6px #fff,0 0 16px 6px #1b123040;background:linear-gradient(100deg,#6b3df0,#8b5cff);color:#fff;& em{color:#fff}& .match-face{box-shadow:0 0 0 2px #fff}}}
+/* One way in */
+#kelime-oyunu .entrance-go{position:relative;grid-template-columns:minmax(0,1fr);justify-items:center;min-height:76px;margin-top:6px;padding:12px 18px;border-radius:18px;text-align:center;
+ & b{font-size:var(--f6)}& small{margin-top:4px}
+ & em{position:absolute;top:-13px;left:50%;translate:-50% 0;padding:5px 12px;border:2px solid #fff;border-radius:99px;background:#c9184a;color:#fff;font:800 var(--f1)/1.1 var(--rounded);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;text-shadow:none}}
+.entrance-pair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.entrance-notice{margin:0;text-align:center;font:600 var(--f2)/1.4 var(--sans);color:#fff}
+#kelime-oyunu .entrance-notice .text-button{color:#ffe08b}
+.entrance-more{display:grid;gap:18px}
+
+/* The full list */
+#kelime-oyunu .league-window.kt-window[data-kt-surface]>.kt-body{padding-bottom:18px}
+#kelime-oyunu .league-badges{display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,1.6vw,10px);margin:-4px 0 0;padding:0;list-style:none;text-align:center;
+ & li{display:grid;justify-items:center;gap:3px;min-width:0;opacity:.62}
+ & .league-badge{width:clamp(34px,10.6vw,44px);height:auto}
+ & span{font:700 var(--f1)/1.2 var(--sans);color:#e2dbff}
+ & [aria-current]{opacity:1;& .league-badge{width:clamp(72px,22vw,92px);filter:drop-shadow(0 6px 10px #0b053e99)}& span{color:#fff;font:800 var(--f3)/1.2 var(--rounded)}}
+ &[data-closed] li{filter:grayscale(.75);opacity:.5}}
+.league-sheet{display:grid;gap:8px;padding:12px;border-radius:24px;background:#fff;box-shadow:0 5px 0 #0e082680}
+#kelime-oyunu .league-list{display:grid;gap:7px;margin:0;padding:0;list-style:none;&.is-up .league-row:not(.is-you){background:#e9f8ee}}
+.league-line{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding-top:7px;border-top:2px dashed #7cc79a;color:#126733;font:800 var(--f2)/1.25 var(--rounded);& svg{width:15px;height:15px}}
+.league-gap{margin:0;padding:3px 0 2px;text-align:center;color:#5d5a75;font:700 var(--f2)/1.3 var(--sans)}
+.league-empty{display:grid;justify-items:center;gap:4px;padding:18px 20px 22px;border-radius:24px;color:#3b2508;background:linear-gradient(105deg,#fffbed,#fff3d1);box-shadow:0 5px 0 #0e082680;text-align:center;& .kt-bird{width:150px;height:150px;object-fit:contain}& b{font:800 var(--f5)/1.2 var(--rounded);text-wrap:balance}& small{font:600 var(--f3)/1.4 var(--sans);color:#6b4a10;text-wrap:balance}}
+.league-rise{position:relative;display:grid;place-items:center;padding-top:6px;& .league-badge{width:168px;height:168px;filter:drop-shadow(0 10px 12px #0b053e99)}& .kt-bird{position:absolute;right:calc(50% - 132px);bottom:-8px;width:96px;height:96px;object-fit:contain}}
+.league-rise-text{margin:0;text-align:center;& b{display:block;font:900 var(--f6)/1.15 var(--rounded);color:#fff}& small{display:block;margin-top:6px;font:600 var(--f3)/1.4 var(--sans);color:#e2dbff}}
+@media(prefers-reduced-motion:no-preference){html:not([data-reduce-motion=true]){& .entrance-cup{animation:cup-in .5s cubic-bezier(.3,1.5,.5,1) both}& .entrance-beams>i{animation:beam-sway 7s ease-in-out infinite alternate}& .entrance-beams>i+i{animation-delay:-3.5s}& .league-rise .league-badge{animation:cup-in .6s cubic-bezier(.3,1.6,.5,1) both}}}
+@keyframes cup-in{0%{opacity:0;transform:translateY(16px) scale(.86)}}
+@keyframes beam-sway{0%{transform:rotate(-3deg)}100%{transform:rotate(4deg)}}
+/* Short screens: the race card gives up height first, the way in never does. */
+@media(max-height:640px){.entrance-stage{gap:9px;min-height:calc(100dvh - 82px - env(safe-area-inset-top) - 30px)}#kelime-oyunu .entrance-cup{min-height:62px;margin-bottom:-14px}#kelime-oyunu .entrance-card{gap:5px;padding:10px 11px}.entrance-card .league-row{min-height:37px;padding-block:1px;& .match-face{width:30px;height:30px}}#kelime-oyunu .entrance-go{min-height:64px;padding-block:9px}}
+@media(max-width:340px){#kelime-oyunu .arena-entrance.kt-window[data-kt-surface]{&>.kt-head{height:82px;flex-basis:82px;padding-top:10px;& button{top:24px;right:22px}}&>.kt-body{padding-inline:12px}}.league-row{gap:8px;padding-inline:6px 10px}}
+@media(min-width:700px){#kelime-oyunu .arena-entrance.kt-window[data-kt-surface]{inset:16px 0 auto;width:min(540px,calc(100% - 24px));height:min(920px,calc(100dvh - 32px));border-radius:30px}.entrance-stage{min-height:min(740px,calc(100dvh - 190px))}}

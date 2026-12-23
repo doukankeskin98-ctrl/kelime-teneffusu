@@ -16,7 +16,7 @@
   color: var(--control-ink);
 }
   & :is(.kt-tile,.journey-map-world,.story-card,.published-chapter-card,
- .free-level-list button,.option-picker-list button,.free-theme-list button,
+ .free-level-list button,.free-theme-list button,
  .chapter-source-switch button,.kt-segments button,.support-kinds button,
  .palette-options button,.board-color-options button) {
   background: var(--control-soft);
@@ -91,5 +91,4 @@
 .kt-body .support-kinds button {padding:0 16px;font-weight:600}
 #kelime-oyunu {
   & .settings-window .palette-options b {color:var(--control-ink)}
-  & .arena-back.text-button {background:white;color:var(--control-ui);border-radius:18px}
 }

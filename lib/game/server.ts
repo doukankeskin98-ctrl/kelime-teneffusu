@@ -1,3 +1,4 @@
+import {leaguePoints} from './league-rules.ts';
 import {dailyBoard} from './daily-board.ts';
 import {acceptablePlayerName,blockedRoom,safetyFailure} from './player-safety.ts';
 import { goldenId, hash, istanbulDay, makePuzzle, match, pointsFor, type Cell, type Puzzle, type Stroke } from './engine.ts';
@@ -8,7 +9,10 @@ import {nextArenaKind,arenaWordKey,arenaGridKey,type ArenaRoundKind} from './are
 export interface Statement { bind(...values: unknown[]): Statement; first<T=Record<string,unknown>>(): Promise<T|null>; all<T=Record<string,unknown>>(): Promise<{results:T[]}>; run():Promise<{meta:{changes:number}}> }
 export interface Database {prepare(sql:string):Statement;batch(statements:Statement[]):Promise<{meta:{changes:number}}[]>}
 export class GameError extends Error {constructor(message:string,public status=400,public code?:string){super(message);}}
-export interface DuelPlayer { id:string; name:string; ready:boolean; strokes:Stroke[]; score:number; seen:number; lastFind:number; rematch:boolean;left?:boolean;shared?:boolean }
+export interface DuelPlayer { id:string; name:string; ready:boolean; strokes:Stroke[]; score:number; seen:number; lastFind:number; rematch:boolean;left?:boolean;shared?:boolean;react?:ArenaReaction }
+/** Four fixed faces and no text, so nothing here needs moderation. `at` is server time. */
+export interface ArenaReaction {kind:number;at:number}
+export const ARENA_REACTIONS=4;
 export type ArenaRoundPolicy='words'|'mixed';
 /** The host's board choice. A room without `board` is a shared-board room (older rooms included). */
 export type ArenaBoardMode='shared'|'separate';
@@ -17,7 +21,7 @@ export interface Room {roundPolicy?:ArenaRoundPolicy;id:string;code:string;kind:
 interface RoomRow {id:string;data:string;revision:number;expires:number}
 interface Daily {id:string;day:string;starts:number;strokes:Stroke[];hints:number;finished:number|null;duration:number}
 interface DailyRow {id:string;data:string;revision:number}
-export interface ArenaParticipant {id:string;name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean;left:boolean;rank:number;seat?:number}
+export interface ArenaParticipant {id:string;name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean;left:boolean;rank:number;seat?:number;react?:ArenaReaction}
 /** Shared board: one word, one owner. `seat` picks the owner's color on every device. */
 export interface ArenaClaim extends Stroke {by:string;seat:number}
 /** In a shared-board room, 2–4 players who all run a shared-board client play one board; 5+ keep separate boards. */
@@ -27,7 +31,7 @@ export interface ArenaSeriesPlayer {id:string;name:string;played:number;wins:num
 export interface ArenaSeries {rounds:number;players:ArenaSeriesPlayer[]}
 export interface RoomUnchanged {unchanged:true;id:string;revision:number;serverNow:number}
 export type RoomPoll=RoomView|RoomUnchanged;
-export interface RoomView {shared?:boolean;boardMode?:ArenaBoardMode;claims?:ArenaClaim[];roundPolicy?:ArenaRoundPolicy;roundKind?:ArenaRoundKind;nextRoundKind?:ArenaRoundKind;clues?:Record<string,string>;roundUnavailable?:string;series?:ArenaSeries;lastResult?:ArenaResult;mode?:'group'|'duel';hostId?:string;canStart?:boolean;players?:ArenaParticipant[];contentOrdinal?:number;/** What the words of this round are about; absent in mixed and riddle rounds. */topic?:string;revision:number;id:string;code:string;kind:string;phase:Room['phase'];themeId:string;starts:number|null;ends:number|null;winner:string|null;reason:string;round:number;serverNow:number;board:Omit<Puzzle,'placements'>|null;golden:string|null;you:{id:string;name:string;ready:boolean;strokes:Stroke[];score:number;rematch:boolean};opponent:{name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean}|null}
+export interface RoomView {/** What this finished match added to your weekly race. */weekly?:number;shared?:boolean;boardMode?:ArenaBoardMode;claims?:ArenaClaim[];roundPolicy?:ArenaRoundPolicy;roundKind?:ArenaRoundKind;nextRoundKind?:ArenaRoundKind;clues?:Record<string,string>;roundUnavailable?:string;series?:ArenaSeries;lastResult?:ArenaResult;mode?:'group'|'duel';hostId?:string;canStart?:boolean;players?:ArenaParticipant[];contentOrdinal?:number;/** What the words of this round are about; absent in mixed and riddle rounds. */topic?:string;revision:number;id:string;code:string;kind:string;phase:Room['phase'];themeId:string;starts:number|null;ends:number|null;winner:string|null;reason:string;round:number;serverNow:number;board:Omit<Puzzle,'placements'>|null;golden:string|null;you:{id:string;name:string;ready:boolean;strokes:Stroke[];score:number;rematch:boolean};opponent:{name:string;ready:boolean;count:number;score:number;online:boolean;rematch:boolean}|null}
 interface ArenaAllocation {poolId:string;from:number;next:number}
 export interface DailyView extends Daily {serverNow:number;board:Omit<Puzzle,'placements'>}
 export const publicBoard=({placements:_placements,...board}:Puzzle)=>board;
@@ -74,6 +78,8 @@ export class GameService {
    const removed=previous.players.filter(p=>!room.players.some(current=>current.id===p.id));
    for(const p of [...room.players.filter(p=>p.left),...removed])statements.push(this.q('UPDATE members SET active=0 WHERE room_id=? AND user_id=? AND '+guard,room.id,p.id,room.id,next,token));
    if(finalizing)for(const p of room.players)statements.push(this.q("INSERT OR IGNORE INTO results(room_id,user_id,nickname,score,win,created) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM rooms WHERE id=? AND revision=? AND phase='finished' AND json_extract(data,'$.writeToken')=?)",room.id+':'+room.round,p.id,p.name,p.score,room.winner===p.id?1:0,resultAt,room.id,next,token));
+   // The weekly race keeps its own receipt, written with the result it belongs to and never twice.
+   if(finalizing)for(const p of room.players){const points=leaguePoints(room,p.score,p.left);if(points)statements.push(this.q('INSERT OR IGNORE INTO league_points(match_id,user_id,points,created) SELECT ?,?,?,? WHERE '+guard,room.id+':'+room.round,p.id,points,resultAt,room.id,next,token));}
    if(finalizing&&room.kind==='quick'&&!room.mode&&room.players.length===2){
     const [a,b]=room.players as [DuelPlayer,DuelPlayer],ra=await this.rating(a.id),rb=await this.rating(b.id),result=room.winner===null?0.5:room.winner===a.id?1:0;
     const delta=eloChange(ra.value,rb.value,result),event=room.id+':'+room.round;
@@ -109,13 +115,14 @@ export class GameService {
    // readied by an older client (no shared board) means separate boards: then no seat is promised.
    const lobbySeat=['waiting','ready'].includes(room.phase)&&room.mode==='group'&&boardOf(room)==='shared'&&starters.length<=SHARED_BOARD_MAX&&starters.every(p=>!p.ready||p.shared)?(p:DuelPlayer)=>starters.indexOf(p):null;
    const seatOf=(p:DuelPlayer)=>lobbySeat?lobbySeat(p):room.shared?room.players.indexOf(p):-1;
-   const participants=sorted.map(p=>({id:p.id,name:p.name,ready:p.ready,count:p.strokes.length,score:p.score,online:!p.left&&now-p.seen<15000,rematch:p.rematch,left:!!p.left,rank:ranks[p.id]!,...(seatOf(p)>=0?{seat:seatOf(p)}:{})}));
+   const participants=sorted.map(p=>({id:p.id,name:p.name,ready:p.ready,count:p.strokes.length,score:p.score,online:!p.left&&now-p.seen<15000,rematch:p.rematch,left:!!p.left,rank:ranks[p.id]!,...(seatOf(p)>=0?{seat:seatOf(p)}:{}),...(p.react&&now-p.react.at<8000?{react:p.react}:{})}));
    const claims:ArenaClaim[]|undefined=room.shared&&puzzle?room.players.flatMap((p,seat)=>p.strokes.map(s=>({...s,by:p.id,seat}))):undefined;
    const roundKind=room.mode==='group'?(room.roundKind??'words'):'words',nextRoundKind=room.mode==='group'&&room.roundPolicy!=='words'?nextArenaKind(roundKind):'words';
    const roundUnavailable=room.mode==='group'&&roundKind==='clue'&&['waiting','ready'].includes(room.phase)&&!hasFreshRiddles(room.usedRiddleIds??[])?'Bu odadaki yeni bilmeceler tamamlandı. Önceki bilmece yeniden açılmadı.':'',clues=roundKind==='clue'?room.clues:undefined;
    // Older clients already render target.label. Mask answers there too, until confirmed.
    const board=puzzle?{...publicBoard(puzzle),targets:puzzle.targets.map(t=>({...t,label:clues?.[t.text]&&!(claims??you.strokes).some(s=>s.id===t.id)?clues[t.text]!:t.label}))}:null;
-   return {...(room.shared?{shared:true,claims}:{}),...(room.mode==='group'?{boardMode:boardOf(room)}:{}),roundPolicy:room.roundPolicy,roundKind,nextRoundKind,clues:clues?{...clues}:undefined,roundUnavailable:roundUnavailable||undefined,lastResult:room.lastResult,revision,id:room.id,code:room.code,kind:room.kind,mode:room.mode??'duel',hostId:starters[0]?.id,canStart:!roundUnavailable&&starters.length>=2&&starters.every(p=>p.ready),players:participants,contentOrdinal:room.contentOrdinal,...(puzzle&&room.topic?.ordinal===room.contentOrdinal&&room.topic?{topic:room.topic.title}:{}),phase:room.phase,themeId:room.themeId,starts:room.starts,ends:room.ends,winner:room.winner,reason:room.reason,round:room.round,serverNow:now,board,golden:puzzle&&room.starts!==null?goldenId(puzzle.targets,room.starts,now):null,you:{id:you.id,name:you.name,ready:you.ready,strokes:you.strokes,score:you.score,rematch:you.rematch},opponent:other?{name:other.name,ready:other.ready,count:other.strokes.length,score:other.score,online:!other.left&&now-other.seen<15000,rematch:other.rematch}:null};
+   const weekly=room.phase==='finished'?leaguePoints(room,you.score,you.left):0;
+   return {...(weekly?{weekly}:{}),...(room.shared?{shared:true,claims}:{}),...(room.mode==='group'?{boardMode:boardOf(room)}:{}),roundPolicy:room.roundPolicy,roundKind,nextRoundKind,clues:clues?{...clues}:undefined,roundUnavailable:roundUnavailable||undefined,lastResult:room.lastResult,revision,id:room.id,code:room.code,kind:room.kind,mode:room.mode??'duel',hostId:starters[0]?.id,canStart:!roundUnavailable&&starters.length>=2&&starters.every(p=>p.ready),players:participants,contentOrdinal:room.contentOrdinal,...(puzzle&&room.topic?.ordinal===room.contentOrdinal&&room.topic?{topic:room.topic.title}:{}),phase:room.phase,themeId:room.themeId,starts:room.starts,ends:room.ends,winner:room.winner,reason:room.reason,round:room.round,serverNow:now,board,golden:puzzle&&room.starts!==null?goldenId(puzzle.targets,room.starts,now):null,you:{id:you.id,name:you.name,ready:you.ready,strokes:you.strokes,score:you.score,rematch:you.rematch},opponent:other?{name:other.name,ready:other.ready,count:other.strokes.length,score:other.score,online:!other.left&&now-other.seen<15000,rematch:other.rematch}:null};
  }
  private fence(room:Room,expectedRound?:unknown){if(expectedRound===undefined&&!room.mode&&!room.protocol)return;if(!Number.isSafeInteger(expectedRound)||expectedRound!==room.round)throw new GameError('Maç değişti. Güncel odayı yeniden kontrol et.',409,'ARENA_ROUND_CHANGED');}
  private async publicView(room:Room,userId:string,revision=0):Promise<RoomView>{
@@ -349,6 +356,17 @@ export class GameService {
    if(room.shared){if(room.players.reduce((n,x)=>n+x.strokes.length,0)===board.targets.length){room.phase='finished';room.reason='Tüm kelimeler kapıldı';room.ends=now;room.winner=this.leader(room);}}
    else if(p.strokes.length===board.targets.length){room.phase='finished';room.winner=p.id;room.reason='Tüm kelimeler bulundu';room.ends=now;}
  });}
+ /** A small face shown to the others. Sent too soon after the last one, it is quietly dropped. */
+ async react(userId:string,id:string,kind:unknown,expectedRound?:unknown){
+   if(!Number.isInteger(kind)||Number(kind)<0||Number(kind)>=ARENA_REACTIONS)throw new GameError('Bilinmeyen tepki.');
+   return this.mutate(userId,id,(room,p)=>{
+    this.fence(room,expectedRound);if(p.left||room.phase!=='active'&&room.phase!=='finished')throw new GameError('Tepki yalnız maçta gönderilir.',409);
+    const now=this.clock();if(p.react&&now-p.react.at<1500)return;
+    p.react={kind:Number(kind),at:now};p.seen=now;
+   });
+ }
+ /** Players who are standing in a quick-match lobby right now. */
+ async waitingPlayers(){return (await this.q("SELECT COUNT(*) AS n FROM members m JOIN rooms r ON r.id=m.room_id WHERE m.active=1 AND r.kind='quick' AND json_extract(r.data,'$.mode')='group' AND r.phase IN ('waiting','ready') AND r.updated>? AND r.expires>?",this.clock()-15000,this.clock()).first<{n:number}>())?.n??0;}
  async leave(userId:string,id:string,expectedRound?:unknown,waitingOnly=false){
    await this.mutate(userId,id,(room,p)=>{this.fence(room,expectedRound);
     // Checked again inside every CAS retry: a new opponent must never be forfeited.

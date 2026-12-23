@@ -11,6 +11,7 @@ const React=require('react'),runtime=require('react/jsx-runtime'),{renderToStati
 const exported:Record<string,unknown>={};
 vm.runInNewContext(ts.transpileModule(readFileSync('components/game/ArenaOutcome.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,
  {exports:exported,require:(name:string)=>name==='react'?React:name==='react/jsx-runtime'?runtime:name==='@/components/ui/icons'?{Crown:()=>React.createElement('svg',{'data-crown':''})}:
+  name==='@/lib/game/medal-claims'?{readBird:()=>'fly'}:name==='./GameArt'?{Bird:({pose}:{pose:string})=>React.createElement('img',{'data-bird':pose})}:name==='./MatchVersus'?{ReactionFace:({kind}:{kind:number})=>React.createElement('img',{'data-reaction':kind})}:
   {PlayerSafety:({name}:{name:string})=>React.createElement('button',{'data-report':name})}});
 const mod=exported as {ArenaOutcome:(props:Record<string,unknown>)=>unknown;arenaOutcomeTitle:(winner:string|null,you:string,rank:number|undefined,duel:boolean)=>string};
 const p=(id:string,rank:number,score:number,extra:Partial<ArenaParticipant>={}):ArenaParticipant=>({id,name:id.toUpperCase(),ready:true,count:2,score,online:true,rematch:false,left:false,rank,...extra});
@@ -33,6 +34,10 @@ describe('Arena result board',()=>{
   assert.equal(out.match(/data-crown/g)?.length,1);
   assert.deepEqual([...out.matchAll(/data-report="([^"]+)"/g)].map(m=>m[1]),['RIVAL']);
   assert.match(out,/--share:67%/);
+ });
+ it('shows your own swallow, the rival’s initial, and a reaction sent after the match on the sender’s face',()=>{
+  const out=html({people:[p('me',1,560),p('rival',2,280,{react:{kind:3,at:9}})],winner:'me'});
+  assert.equal(out.match(/data-bird/g)?.length,1);assert.match(out,/data-reaction="3"/);
  });
  it('gives a tie no crown and an even bar',()=>{
   const out=html({people:[p('me',1,420),p('rival',1,420)]});

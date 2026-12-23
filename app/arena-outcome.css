@@ -88,11 +88,6 @@ html[data-reduce-motion=true] :is(.countdown-overlay,.sprint-countdown) b{animat
 #kelime-oyunu .or-line,.auth-panel .or-line{display:flex;align-items:center;gap:12px;margin:16px 0 8px;font:600 var(--f1)/1.2 var(--sans);color:#5d5a75;text-align:center}
 #kelime-oyunu .or-line::before,#kelime-oyunu .or-line::after,.auth-panel .or-line::before,.auth-panel .or-line::after{content:'';flex:1;height:1px;background:#e2dbff}
 /* Meydan okuma cards and pickers. */
-#kelime-oyunu .friend-card{display:grid;gap:10px;padding:16px;&>:is(h2,p){margin:0}& form{display:grid;gap:8px}}
-#kelime-oyunu .option-picker-trigger{border:0 solid transparent;border-radius:18px;background:#f3f0ff;color:#15131f}
-#kelime-oyunu .option-picker-trigger:disabled{color:#5d5a75}
-#kelime-oyunu .challenge-create-copy [role=alert]>.text-button{margin-inline-start:6px}
-#kelime-oyunu .arena-back.text-button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;margin-bottom:10px}
 #kelime-oyunu .journey-albums>.section-title{margin-bottom:12px}
 #kelime-oyunu .sprint-intro>.icon-button{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px 0;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #e2dbff;color:var(--control-ui)}
 /* Window titles wrap in their own lane, clear of the close button. */

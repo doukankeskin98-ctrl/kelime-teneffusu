@@ -5,6 +5,7 @@ import {accountStore,boundedJson,currentPrincipal,gameMember} from '@/lib/auth/s
 import {rateLimit} from '@/lib/game/security';
 import {IdentityError} from '@/lib/auth/verify';
 import { GameService, GameError } from '@/lib/game/server';
+import {LeagueService} from '@/lib/game/league';
 import {recordOperationalFault} from '@/lib/studio/health';
 export const dynamic='force-dynamic';
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
@@ -22,6 +23,7 @@ export async function GET(request:Request){try{
  if(principal&&!principal.verified)return json({authenticated:false,needsVerification:true});
  if(principal&&!await accountStore().find(principal))return json({authenticated:false,needsUsername:true});
  const member=await gameMember(request);if(!member)return json({authenticated:false});
+ if(action==='league'){await rateLimit(env.DB!,'game:'+member.userId,180);const [league,waiting]=await Promise.all([new LeagueService(env.DB!).view(member.userId),game.waitingPlayers()]);return json({...league,waiting});}
  if(action==='room'){
   const id=url.searchParams.get('id'),after=url.searchParams.get('after');
   if(id&&after!==null&&/^(0|[1-9]\d{0,14})$/.test(after))return json(await game.poll(member.userId,id,Number(after)));
@@ -34,7 +36,7 @@ export async function POST(request:Request){try{
  const user=await gameMember(request);if(!user)throw new GameError('Devam etmek için giriş yap.',401);
  const data=await boundedJson(request,4096),game=await service(),id=typeof data['id']==='string'?data['id']:'';
  if((data['action']==='daily'||data['action']==='dailyClaim'||data['action']==='dailyHint')&&Object.hasOwn(data,'expectedOwnerId')&&data['expectedOwnerId']!==user.userId)return json({error:'Günlük oyunun hesabı değişti.',code:'DAILY_OWNER_CHANGED'},409);
- if(['enter','ready','start','claim','leave','next','rematch'].includes(String(data['action']))&&Object.hasOwn(data,'expectedOwnerId')&&data['expectedOwnerId']!==user.userId)return json({error:'Arena hesabın değişti. Güncel profilini kontrol et.',code:'ARENA_OWNER_CHANGED'},409);
+ if(['enter','ready','start','claim','leave','next','rematch','react'].includes(String(data['action']))&&Object.hasOwn(data,'expectedOwnerId')&&data['expectedOwnerId']!==user.userId)return json({error:'Arena hesabın değişti. Güncel profilini kontrol et.',code:'ARENA_OWNER_CHANGED'},409);
  if(data['action']==='rename'&&Object.hasOwn(data,'expectedOwnerId')&&data['expectedOwnerId']!==user.userId)return json({error:'Oyuncu hesabı değişti. Güncel profilini kontrol et.',code:'PROFILE_OWNER_CHANGED'},409);
  await rateLimit(env.DB!,'game:'+user.userId,180);
  switch(data['action']){
@@ -44,6 +46,7 @@ export async function POST(request:Request){try{
   case 'start':return json(await game.start(user.userId,id,data['round']));
   case 'next':return json(await game.nextGame(user.userId,id,data['round']));
   case 'claim':return json(await game.claim(user.userId,id,data['a'],data['b'],data['round']));
+  case 'react':return json(await game.react(user.userId,id,data['kind'],data['round']));
   case 'leave':return json(await game.leave(user.userId,id,data['round'],data['waitingOnly']===true));
   case 'rematch':return json(await game.rematch(user.userId,id,data['round']));
   case 'daily':return json(await game.daily(user.userId));

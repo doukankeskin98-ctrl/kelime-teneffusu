@@ -65,12 +65,6 @@ dialog.kt-small{margin:auto}
 .kt-segments{display:flex;padding:3px;gap:3px;background:#ebe3ff;border-radius:var(--r-s)}
 .kt-segments button{flex:1;min-height:44px;color:var(--ink-2);background:transparent;border:0;border-radius:9px;font:var(--t-callout)}
 .kt-segments button[aria-selected=true]{background:white;color:var(--ui-ink);font-weight:800}
-.kt-empty {display:grid;justify-items:center;text-align:center;gap:12px;margin:24px auto;
-  &>span{width:96px;height:96px;border-radius:50%;background:var(--ui-tint);color:var(--ui-ink);display:grid;place-items:center}
-  &>span svg{width:44px;height:44px}
-  & h3{font:var(--t-headline);margin:0}
-  & p{font:var(--t-body);color:var(--ink-2);margin:0}
-}
 .kt-version{display:block;text-align:center}
 .kt-foot-links{flex-wrap:wrap}
 .kt-profile-card{display:flex;gap:14px;align-items:center;margin:4px 6px 18px}
@@ -132,8 +126,6 @@ dialog.kt-small{margin:auto}
 .kt-guide-copy{margin-top:22px}
 .kt-tile{position:relative}
 .kt-tile-art em{position:absolute;right:10px;top:22px;white-space:nowrap;border-radius:20px;background:white;color:var(--play-dark);font:var(--t-caption);padding:4px 7px}
-.arena-offline-window .kt-empty{margin:56px 12px 0;gap:0}
-.arena-offline-window .kt-empty h3{font:var(--t-title);margin:22px 0 10px}
 .kt-world-progress {bottom:auto;top:var(--world-strip-y);visibility:hidden;
   &[data-placed]{visibility:visible}
   &[data-placed=side]{left:4px;transform:none;max-width:var(--world-side-width);height:36px;display:grid;gap:2px;padding:2px 5px}
@@ -288,12 +280,6 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
   & .berrak-stars{left:calc(var(--hud-left) + 54px)}
 }
 }
-.arena-offline-window .kt-empty h3 { letter-spacing:normal }
-.arena-offline-window .kt-foot { gap:6px }
-.arena-offline-window .kt-foot .kt-primary svg { width:20px; height:20px; flex:none }
-.arena-offline-window .kt-empty>span svg { width:46px; height:46px }
-@media(max-width:340px) { .arena-offline-window .kt-empty { margin-top:18px }
- }
 .kt-header-progress{display:none}
 @media (orientation:portrait) and (max-width:759px) and (max-height:799px){
  .game-app .scenic-play[data-design-layout] .kt-world-progress{display:none}

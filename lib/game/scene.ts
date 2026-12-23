@@ -25,6 +25,8 @@ export const sceneForJourney=(id:string|undefined,theme?:string):SceneKind=>scen
 export const sceneImage=(scene:SceneKind)=>`/art/scenes/${scene}-v1.webp`;
 /** The same picture as a small square, for pins, rows and stamps (scripts/make-pins.mjs). */
 export const pinImage=(scene:SceneKind)=>`/art/pins/${scene}-v1.webp`;
+/** An upright cut of the same picture for choosing a world. */
+export const cardImage=(scene:SceneKind)=>`/art/cards/${scene}-v1.webp`;
 /** Height (object-position y%) of each scene's landmark, for square and round crops. */
 const SCENE_FOCUS:Partial<Record<SceneKind,number>>={amsterdam:38,orbit:30,paris:30,rio:32,sahara:32,jaipur:30,kyoto:28,bali:28,london:26,newyork:26,istanbul:22,
  observatory:0,temple:0,valley:0,'winter-room':0,harbor:2,cinema:4,square:4,court:4,school:4,stadium:6,bosphorus:4};

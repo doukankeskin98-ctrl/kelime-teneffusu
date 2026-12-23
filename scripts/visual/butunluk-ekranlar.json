@@ -241,6 +241,14 @@
   "surface": "arena"
  },
  {
+  "ad": "Arena › Haftalık yarış",
+  "yol": [
+   "^Arena$",
+   "^(Haftanın ilk puanı|Bu hafta|Adını seç)"
+  ],
+  "surface": "arena"
+ },
+ {
   "ad": "Arena › Araya bilmece ekle · Kelimeyi gör ve çiz.",
   "yol": [
    "^Arena$",
@@ -249,10 +257,10 @@
   "surface": "arena"
  },
  {
-  "ad": "Arena › Arkadaşlarınla oyna · Oda kur ya da kodla ",
+  "ad": "Arena › Özel oda",
   "yol": [
    "^Arena$",
-   "^Arkadaşlarınla oynaOda"
+   "^Özel oda$"
   ]
  },
  {
@@ -274,8 +282,9 @@
   "challengeForm": true,
   "yol": [
    "^Arena$",
-   "^Meydan okuma$"
-  ]
+   "^Meydan okuma"
+  ],
+  "surface": "arena"
  },
  {
   "ad": "Arena › Sıralama",

@@ -33,6 +33,7 @@ export const X=icon('X',<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>,3.3);
 export const ArrowRight=icon('ArrowRight',<path d="M4.5 12h14.3M13 6l6 6-6 6"/>,3.1);
 export const ArrowLeft=icon('ArrowLeft',<path d="M19.5 12H5.2M11 6l-6 6 6 6"/>,3.1);
 export const ArrowDownToLine=icon('ArrowDownToLine',<><path d="M12 4v10.3M7.3 10l4.7 4.7L16.7 10"/><Soft d="M5 20h14"/></>);
+export const ChevronUp=icon('ChevronUp',<path d="M5.5 15l6.5-6.5 6.5 6.5"/>,3.3);
 export const ChevronRight=icon('ChevronRight',<path d="M9 5.5l6.5 6.5L9 18.5"/>,3.3);
 export const ChevronLeft=icon('ChevronLeft',<path d="M15 5.5L8.5 12l6.5 6.5"/>,3.3);
 export const ChevronDown=icon('ChevronDown',<path d="M5.5 9l6.5 6.5L18.5 9"/>,3.3);
@@ -55,6 +56,7 @@ export const Lightbulb=icon('Lightbulb',<><Solid round={.6} d="M12 2.3A7.2 7.2 0
 export const WifiOff=icon('WifiOff',<><Soft d="M2.8 9.3a13.3 13.3 0 0 1 5-3M12.5 5.2a13.3 13.3 0 0 1 8.7 4.1M6.3 13.1a8.3 8.3 0 0 1 4-2.2M15.5 11.8c.8.3 1.5.8 2.2 1.3"/><Dot x={12} y={18.3} r={2.1}/><path d="M4.3 3.6l15.4 16.8"/></>,2.6);
 export const Users=icon('Users',<><Dot soft x={17} y={8.7} r={3.2}/><Solid soft d="M16.2 13.3c3.3.1 5.8 2.2 5.8 5.3 0 .8-.6 1.4-1.4 1.4h-2.3c0-2.7-.8-5-2.1-6.7z"/><Dot x={9} y={7.7} r={4}/><Solid d="M1.8 19.3c0-3.5 3.2-5.8 7.2-5.8s7.2 2.3 7.2 5.8c0 .8-.6 1.4-1.4 1.4H3.2c-.8 0-1.4-.6-1.4-1.4z"/><Gleam d="M6.7 7.3A2.5 2.5 0 0 1 8.5 5.4"/></>);
 const person=<><Dot x={12} y={7.5} r={4.6}/><Solid d={BODY}/><Gleam d="M9.3 7.2a2.9 2.9 0 0 1 2-2.3"/></>;
+export const Smile=icon('Smile',<><Solid d={DISC+ring(8.7,9.6,1.35)+ring(15.3,9.6,1.35)+'M7 13.4h10a5 5 0 0 1-10 0z'}/><Gleam d={DISC_LIGHT}/></>);
 export const User=icon('User',person);
 export const UserRound=icon('UserRound',person);
 export const UserPlus=icon('UserPlus',<><Dot x={9} y={7.7} r={4.2}/><Solid d="M1.5 20c0-3.7 3.3-6.1 7.5-6.1s7.5 2.4 7.5 6.1c0 .8-.6 1.4-1.4 1.4H2.9c-.8 0-1.4-.6-1.4-1.4z"/><path d="M19 7v6M16 10h6"/><Gleam d="M6.6 7.3a2.6 2.6 0 0 1 1.8-2"/></>,2.6);

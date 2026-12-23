@@ -1,5 +1,8 @@
 'use client';
 import {useState,type CSSProperties,type ReactNode} from 'react';
+import {readBird} from '@/lib/game/medal-claims';
+import {Bird,type BirdPose} from './GameArt';
+import {ReactionFace} from './MatchVersus';
 import {seatColor} from '@/lib/game/stroke-color';
 import {Crown} from '@/components/ui/icons';
 import type {ArenaParticipant,ArenaSeries} from '@/lib/game/server';
@@ -19,27 +22,33 @@ export function arenaOutcomeTitle(winner:string|null,you:string,rank:number|unde
 
 const initial=(name:string)=>name.trim().slice(0,1).toLocaleUpperCase('tr')||'?';
 const PAGE=10;
+/** Your own passport bird, everybody else's initial; a reaction sent after the match lands on the same face. */
+function Portrait({p,mine,crowned}:{p:ArenaParticipant;mine:boolean;crowned:boolean}){
+ const [bird]=useState<BirdPose>(readBird);
+ return <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'var(--cell-ink,#111216)'}}>{mine?<Bird pose={bird}/>:initial(p.name)}{crowned&&<Crown/>}{p.react&&<i key={p.react.at} className="react-pop"><ReactionFace kind={p.react.kind}/></i>}</span>;
+}
 
 /**
  * The finished-match board: a head-to-head card for two players, a podium plus the rest
  * of the field for groups. Reporting stays one tap away for every other player.
  */
-export function ArenaOutcome({people,you,winner,round,reason,total,series,children}:{people:ArenaParticipant[];you:string;winner:string|null;round:number;reason:string;total:number;series?:ArenaSeries;children?:ReactNode}){
+export function ArenaOutcome({people,you,winner,round,reason,total,series,reactions,children}:{people:ArenaParticipant[];you:string;winner:string|null;round:number;reason:string;total:number;series?:ArenaSeries;/** The faces to send, right under the result so they never fall below the fold. */reactions?:ReactNode;children?:ReactNode}){
  const ranked=[...people].sort((a,b)=>a.rank-b.rank),me=ranked.find(p=>p.id===you);
  const rival=ranked.find(p=>p.id!==you),duel=arenaDuel(people)&&!!me&&!!rival;
  return <div className="arena-outcome">
   <p className="arena-outcome-kicker">Maç {round} · {reason}</p>
   {!duel&&me&&me.rank>3&&<p className="arena-outcome-me">Sıran <b>{me.rank}/{people.length}</b> · <b>{me.score}</b> puan</p>}
-  {duel?<Versus me={me!} rival={rival!} winner={winner} total={total}/>:<Field ranked={ranked} you={you} winner={winner} total={total}/>}
-  {series&&series.rounds>0&&<SeriesLine series={series} you={you} duel={duel} rival={rival}/>}
+  {duel?<Versus me={me!} rival={rival!} winner={winner} total={total}/>:<Field ranked={ranked} you={you} winner={winner} total={total} reactions={reactions}/>}
+  {duel&&reactions}
   {children}
+  {series&&series.rounds>0&&<SeriesLine series={series} you={you} duel={duel} rival={rival}/>}
  </div>;
 }
 
 function Versus({me,rival,winner,total}:{me:ArenaParticipant;rival:ArenaParticipant;winner:string|null;total:number}){
  const sum=me.score+rival.score,share=sum?Math.round(me.score/sum*100):50;
  const side=(p:ArenaParticipant,mine:boolean)=><div className={'arena-vs-side'+(winner===p.id?' is-winner':'')+(mine?' is-you':'')}>
-  <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'var(--cell-ink,#111216)'}}>{initial(p.name)}{winner===p.id&&<Crown/>}</span>
+  <Portrait p={p} mine={mine} crowned={winner===p.id}/>
   <b className="arena-vs-name">{p.name}</b>
   <small className="arena-vs-tag">{mine?'Sen':p.left?'Ayrıldı':'Rakip'}</small>
   <strong className="arena-vs-score">{p.score}<small> puan</small></strong>
@@ -52,7 +61,7 @@ function Versus({me,rival,winner,total}:{me:ArenaParticipant;rival:ArenaParticip
  </section>;
 }
 
-function Field({ranked,you,winner,total}:{ranked:ArenaParticipant[];you:string;winner:string|null;total:number}){
+function Field({ranked,you,winner,total,reactions}:{ranked:ArenaParticipant[];you:string;winner:string|null;total:number;reactions?:ReactNode}){
  const podium=ranked.slice(0,3),rest=ranked.slice(3);
  // Open on the page that holds the player, so their own rank is always on screen.
  const [page,setPage]=useState(()=>Math.max(0,Math.floor(rest.findIndex(p=>p.id===you)/PAGE)));
@@ -60,13 +69,14 @@ function Field({ranked,you,winner,total}:{ranked:ArenaParticipant[];you:string;w
  // Read in rank order; CSS stands the winner in the middle (second, first, third).
  return <>
   <ol className="arena-podium" aria-label="İlk üç">{podium.map(p=><li key={p.id} className={(p.id===you?'is-you ':'')+(winner===p.id?'is-winner':'')} data-place={Math.min(p.rank,3)}>
-   <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{background:seatColor(p.seat),color:'var(--cell-ink,#111216)'}}>{initial(p.name)}{winner===p.id&&<Crown/>}</span>
+   <Portrait p={p} mine={p.id===you} crowned={winner===p.id}/>
    <b className="arena-podium-name">{p.name}</b>{p.id===you&&<small className="arena-vs-tag">Sen</small>}
    <strong>{p.score}<small> puan</small></strong>
    <small className="arena-podium-words">{p.left?'Ayrıldı':`${p.count}/${total} kelime`}</small>
    <span className="arena-podium-step"><em>{p.rank}</em></span>
    {p.id!==you&&<PlayerSafety id={p.id} name={p.name}/>}
   </li>)}</ol>
+  {reactions}
   {rest.length>0&&<ol className="arena-field" aria-label="Diğer oyuncular" start={4}>{rest.slice(current*PAGE,current*PAGE+PAGE).map(p=><li key={p.id} className={p.id===you?'is-you':''}>
    <em>{p.rank}</em><b>{p.name}{p.id===you&&<small> · Sen</small>}</b><span>{p.left?'Ayrıldı':`${p.count}/${total}`}</span><strong>{p.score}</strong>
    {p.id!==you&&<PlayerSafety id={p.id} name={p.name}/>}

@@ -25,11 +25,11 @@ export async function challengeCatalogue(db:Database,now:number,framed=true):Pro
  // Source releases are immutable. Traverse every batch, not the 24-card shelf page.
  for(const batch of RELEASE_BATCHES)for(const {chapter} of batch.chapters){
   if(batch.date>new Date(now).toISOString().slice(0,10)||chapter.publishedAt>now||RETIRED_RELEASE_IDS.has(chapter.id))continue;
-  entries.push({id:chapter.id,title:chapter.spec.title,themeId:originalThemeId(chapter.spec.themeId),world:'Tarihli keşifler',words:chapter.spec.words.length,kind:'extra'});
+  entries.push({id:chapter.id,title:chapter.spec.title,themeId:originalThemeId(chapter.spec.themeId),world:'Tarihli bölümler',words:chapter.spec.words.length,kind:'extra'});
  }
  for(let offset=0;offset!==null;){
   const page=await store.catalogue(offset);
-  for(const c of page.chapters)if(!RETIRED_THEMES.has(c.spec.themeId))entries.push({id:c.id,title:c.spec.title,themeId:c.spec.themeId,world:'Ek keşifler',words:c.spec.words.length,kind:'extra'});
+  for(const c of page.chapters)if(!RETIRED_THEMES.has(c.spec.themeId))entries.push({id:c.id,title:c.spec.title,themeId:c.spec.themeId,world:'Ek bölümler',words:c.spec.words.length,kind:'extra'});
   if(page.nextOffset===null)break;offset=page.nextOffset;
  }
  return entries;
