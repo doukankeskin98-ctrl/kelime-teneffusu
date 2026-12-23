@@ -17,7 +17,8 @@ struct RoomActivity: Widget {
                 DynamicIslandExpandedRegion(.trailing) { RoomClock(state: context.state).font(.game(20, .black)).foregroundStyle(Ink.gold) }
                 DynamicIslandExpandedRegion(.bottom) { SeatRow(state: context.state) }
             } compactLeading: {
-                Image("bird-fly").resizable().scaledToFit().frame(width: 26, height: 26)
+                // The small slot takes a picture of its own size: a larger one can keep the whole card from opening.
+                Image("bird-mini").resizable().scaledToFit().frame(width: 26, height: 26)
             } compactTrailing: {
                 Text("\(context.state.seats.count)/\(context.state.seats.count + context.state.open)").font(.game(15, .black)).foregroundStyle(Ink.gold)
             } minimal: {

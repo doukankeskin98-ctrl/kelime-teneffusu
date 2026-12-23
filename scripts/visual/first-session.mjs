@@ -23,14 +23,15 @@ function readFirstSession(){
  const stage=board?.closest('.board-stage');
  const cardTop=stage?rect(stage).y+parseFloat(getComputedStyle(stage,'::before').top):null;
  const cells=board?.querySelectorAll('[data-cell]')??[];
- const controls=Array.from(dock?.querySelectorAll('button')??[],button=>{
+ // While the swallow teaches, its bubble stands in place of the tools and those are switched off.
+ const controls=Array.from(dock?.querySelectorAll('button')??[]).filter(button=>getComputedStyle(button).visibility!=='hidden').map(button=>{
   const bounds=rect(button),center=[bounds.x+bounds.width/2,bounds.y+bounds.height/2];
   const hit=document.elementFromPoint(...center);
   return {label:button.getAttribute('aria-label')||button.textContent.trim(),...bounds,center,
    reachable:button.contains(hit),hit:hit?.tagName,transform:getComputedStyle(button).transform};
  });
- return {text:document.body.innerText,guide:guide?.innerText??null,guideTarget:guide?.querySelector('b')?.textContent,
-  guidance:rect(guide?.querySelector('[role=status]')),badge:rect(dock?.querySelector('.hint-button>span')),
+ return {text:document.body.innerText,guide:guide?.innerText||null,guideTarget:guide?.querySelector('b')?.textContent,
+  guidance:guide?.innerText?rect(guide.querySelector('[role=status]')):null,badge:rect(dock?.querySelector('.hint-button>span')),
   board:rect(board),stage:rect(stage),cardTop,cellCount:cells.length,cornerCells:[rect(cells[0]),rect(cells[cells.length-1])],
   panel:rect(document.querySelector('.viewport-targets')),dock:rect(dock),
   controls,overflow:document.documentElement.scrollWidth>innerWidth,dockBottom:rect(dock)?.bottom,
@@ -55,8 +56,8 @@ function assertPlayArea(start,current){
  }
  if(current.guidance&&current.viewport<=740){
   const gap=(a,b)=>Math.max(a.x-b.x-b.width,b.x-a.x-a.width);
-  for(const box of [...current.controls,current.badge]){
-   assert(box,'The visible hint counter has measurable bounds');
+  for(const box of current.controls){
+   assert(box,'The visible control has measurable bounds');
    assert(gap(current.guidance,box)>=8,'Guide too close to a control or its counter');
   }
  }
@@ -74,21 +75,19 @@ try{
   }
   const chapter=fixture.chapters[0],first=chapter.placements.find(p=>p.label===start.guideTarget)??chapter.placements[0];
   const draw=async(p)=>{const r=await page.evaluate(`(()=>{const b=document.querySelector('.letter-board').getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}})()`);const point=c=>[r.x+(c[1]+.5)*r.w/chapter.shape.columns,r.y+(c[0]+.5)*r.h/chapter.shape.rows],a=point(p.a),b=point(p.b);await page.touch(Array.from({length:14},(_,i)=>[a[0]+(b[0]-a[0])*i/13,a[1]+(b[1]-a[1])*i/13]));};
-  let hint=null,miss=null;
+  let miss=null;
+  if(!before)assert.deepEqual(start.controls.map(b=>b.label),['İlk oyun rehberini kapat'],'During the first lesson the only control is the way out of it');
   if(width===320){
-   const hintButton=start.controls.find(b=>b.label.includes('İpucu'));
-   await page.touch([hintButton.center]);await sleep(120);
-   hint=await capture('hint',width);assert.match(hint.guide,/ilk harf/i);if(!before)assertPlayArea(start,hint);
    const short={...first,b:first.b.map((n,i)=>n-Math.sign(n-first.a[i]))};await draw(short);await sleep(120);
    miss=await capture('near-miss',width);assert.match(miss.guide,/harfine kadar kaydır/);if(!before)assertPlayArea(start,miss);
   }
-  await draw(first);const accepted=await read();await sleep(1600);const firstWord=await capture('first-word',width);
+  await draw(first);await sleep(500);const accepted=await read();
+  if(!before)assert.deepEqual(accepted.controls,[],'Unseen tools under the farewell take no touch');await sleep(2600);const firstWord=await capture('first-word',width);
   for(const p of chapter.placements.filter(p=>p.id!==first.id)){await draw(p);await sleep(200);}
   await sleep(1600);const finish=await capture('result',width);
   if(!before){
    assert.equal(firstWord.guide,null,'First success must retire the guide without a second confirmation');
-   assert.ok(start.controls.some(b=>b.label==='İlk oyun rehberini kapat'));
-   assert.ok(firstWord.controls.some(b=>b.label==='Tahtayı döndür'));
+   for(const label of ['Tahtayı döndür','İpucu'])assert.ok(firstWord.controls.some(b=>b.label.startsWith(label)),'The tools return after the lesson: '+label);
    for(const screen of [start,accepted,firstWord])assertPlayArea(start,screen);
    // The panel and board now share one column. Check visible geometry
    // independently of the sizing function and of the old percentage-based gutter.
@@ -118,7 +117,7 @@ try{
     assert.ok(Math.abs(first-second)<=1,`Continuing from chapter 1 to 2 moved the ${element}: ${first} → ${second}`);
    }
   }
-  report.push({width,height,home,start,hint,miss,accepted,firstWord,finish,next});
+  report.push({width,height,home,start,miss,accepted,firstWord,finish,next});
  }
  writeFileSync(path.join(out,`${before?'before':'after'}-first-session.json`),JSON.stringify({report,errors:page.errors},null,2));console.log(JSON.stringify(report.map(r=>({width:r.width,startGuide:r.start.guide,afterFirst:r.firstWord.guide,board:r.firstWord.board,nextGuide:r.next.guide,overflow:r.start.overflow}))));
 }finally{await page.close();server.close();}

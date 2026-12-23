@@ -341,6 +341,7 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
 @keyframes guide-bird-in{from{opacity:0;transform:translateY(18px) scale(.8)}}
 @keyframes guide-bubble-in{from{opacity:0;transform:translateX(-10px) scale(.94)}}
 @keyframes guide-farewell{to{opacity:0;visibility:hidden;transform:translate(50%,-40%)}}
-@keyframes guide-dock-return{from{opacity:0}to{opacity:1}}
+/* Unseen tools take no touch: a tap on the cheering bird must not spend a hint. */
+@keyframes guide-dock-return{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
 @media(prefers-reduced-motion:reduce){.first-play-guide :is(.guide-bird,.guide-bubble){animation:none}.first-play-guide.is-farewell{animation-duration:1ms}.scenic-play .solo-control-dock:has(.is-farewell) .play-controls{animation-duration:1ms}}
 html[data-reduce-motion=true] .first-play-guide :is(.guide-bird,.guide-bubble){animation:none}
