@@ -36,6 +36,11 @@ async function startBrowser(chrome, port, hostedLinux, pipe, privateBus = false)
     '--disable-background-networking', '--disable-component-update', '--hide-scrollbars', '--mute-audio',
     ...(process.platform==='linux'?['--disable-dev-shm-usage']:[]), ...(hostedLinux?['--no-sandbox']:[]), 'about:blank'];
   const child = spawn(chrome, args, {env,stdio:pipe?['ignore','ignore','pipe','pipe','pipe']:['ignore','ignore','pipe']});
+  // A crashed or stopped tool must not leave its browser behind: eighteen of them once filled the memory.
+  const putAway=()=>{if(child.exitCode===null&&child.signalCode===null)child.kill('SIGKILL');};
+  const stopped=signal=>{putAway();process.exit(signal==='SIGINT'?130:143);};
+  process.once('exit',putAway);process.once('SIGTERM',stopped);process.once('SIGINT',stopped);
+  child.once('exit',()=>{process.off('exit',putAway);process.off('SIGTERM',stopped);process.off('SIGINT',stopped);});
   const stopBus = () => { if(bus?.pid && bus.exitCode===null && bus.signalCode===null)bus.kill(); };
   child.once('close',stopBus);
   let startupLog='', socket;

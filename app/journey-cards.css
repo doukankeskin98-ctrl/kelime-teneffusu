@@ -30,6 +30,7 @@
 .story-collection-heading {display:flex;align-items:center;justify-content:space-between}
 .story-collection {min-width:0}
 .published-chapters>.section-title {display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.published-chapters>.button {width:100%}
 .published-chapters>.section-title>svg {flex:none;margin-top:18px;color:var(--control-ui)}
 .published-chapter-card>div>span:first-child {display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:var(--f1);font-weight:600}
 .published-chapter-card>div>span:first-child>i {font-style:normal;font-weight:600;color:var(--control-ui);white-space:nowrap}
