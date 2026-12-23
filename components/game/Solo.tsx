@@ -8,7 +8,7 @@ import {requestGameReview} from '@/lib/platform/engagement';
 import {playableJourney,journeyPresentationKey,revisionSave} from '@/lib/game/journey-revisions';
 import {canonicalStroke,presentationStrokes} from '@/lib/game/board-quality';
 import {presentationBoard} from '@/lib/game/journey-presentation';
-import {firstPlayStep,needsFirstPlayGuide} from '@/lib/game/first-play';
+import {firstPlayStep,needsFirstPlayGuide,FIRST_CHAPTER} from '@/lib/game/first-play';
 import {istanbulDay,wordAccent} from '@/lib/game/engine';
 import {recordWeeklyCompletion} from '@/lib/game/weekly-reward';
 import {bonusOffer,chapterPace,type MechanicGuideId} from '@/lib/game/journey-flow';
@@ -83,7 +83,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const key=journey?'route:'+journey.id:`${config.themeId}.${config.level}`;
  const previousBest=useRef(external?.save??progress.saves[key]);
  const [save,setSave]=useState<SavedLevel>(()=>{const initial=external?cleanSave(config.practice?undefined:external.save,canonicalBoard):daily?{strokes:daily.strokes,elapsed:0,hints:daily.hints,complete:daily.finished!==null,stars:3-Math.min(2,daily.hints)}:config.tutorial||config.practice?cleanSave(undefined,canonicalBoard):config.classic?cleanSave({strokes:legacyState!.strokes[config.level]!,elapsed:legacyState!.elapsed[config.level]!,hints:legacyState!.hints[config.level]!,complete:false,stars:0},canonicalBoard):cleanSave(revisionSave(progress,key,journey?.revision??1),canonicalBoard);return journey?.revision?{...initial,revision:journey.revision}:initial;});
- const [guideAtStart]=useState(()=>!!config.tutorial||(config.campaign===true&&config.journey==='uzay-1'&&needsFirstPlayGuide(progress)));
+ const [guideAtStart]=useState(()=>!!config.tutorial||(config.campaign===true&&config.journey===FIRST_CHAPTER&&needsFirstPlayGuide(progress)));
  const [guideSkipped,setGuideSkipped]=useState(false);
  const [arrival,setArrival]=useState(config.arrivalWorld??'');
  useEffect(()=>{if(!arrival)return;const timer=setTimeout(()=>setArrival(''),1800);return()=>clearTimeout(timer);},[arrival]);
@@ -183,7 +183,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const acceptDaily=(result:DailyView)=>{foundRef.current=result.strokes;setDaily(result);dailyOffset.current=result.serverNow-Date.now();setSave(s=>({...s,strokes:result.strokes,hints:result.hints,complete:result.finished!==null,stars:result.finished!==null?3-Math.min(2,result.hints):0}));};
  const dailyCallbacks=useRef({receive:acceptDaily,confirmed:(_intent:DailyIntent,_reply:DailyReply)=>{}});
  dailyCallbacks.current={receive:acceptDaily,confirmed:(intent,reply)=>{
-  if(intent.kind==='claim'){if(reply.finished!==null)result.prepare();chime(reply.finished!==null);if(reply.strokes.length===1)track('first_word',performance.now()-started.current);setMessage(intent.label+' bulundu!');}
+  if(intent.kind==='claim'){if(reply.finished!==null)result.prepare();chime(reply.finished!==null);if(reply.strokes.length===1)track('first_word',performance.now()-started.current);setMessage(`${intent.label} bulundu!`);}
   else if(reply.hintCell){chime('hint');setHint(reply.hintCell);setMessage('İlk harfe bak. Sürene +15 saniye.');}
  }};
  useEffect(()=>{
@@ -229,7 +229,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(finish&&!daily){result.prepare();if(main&&!external)weeklyFinish.current=istanbulDay();if(!config.tutorial)playFinish.current=istanbulDay();}
   if(!daily)chime(finish,0,{letters:[...target.text].length,accent:wordAccent(target,veils)!==null});if(!daily&&!foundRef.current.length)track('first_word',performance.now()-started.current);
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'claim',stroke,label:target.label});}
-  else{if(story){track('story_step');if(finish)track('story_complete');}const strokes=[...foundRef.current,stroke],drawn=clock.current.at<0?0:clockSeconds(clock.current);foundRef.current=strokes;setSave(s=>{const latest=[...s.strokes,...(s.strokes.some(found=>found.id===stroke.id)?[]:[stroke])],complete=latest.length===board.targets.length;return {...s,strokes:latest,elapsed:s.elapsed+drawn,complete,stars:complete?3-Math.min(2,s.hints):0};});setMessage(story?story.steps.find(step=>step.word===target.text)!.reveal:finish?(main?'Bölüm tamamlandı!':'Bölüm tamamlandı!'):config.tutorial?'Kelime bulundu. Sıradakini bul.':foundLabel+' bulundu · '+wordListProgress(board,strokes).remaining+' kelime kaldı');}
+  else{if(story){track('story_step');if(finish)track('story_complete');}const strokes=[...foundRef.current,stroke],drawn=clock.current.at<0?0:clockSeconds(clock.current);foundRef.current=strokes;setSave(s=>{const latest=[...s.strokes,...(s.strokes.some(found=>found.id===stroke.id)?[]:[stroke])],complete=latest.length===board.targets.length;return {...s,strokes:latest,elapsed:s.elapsed+drawn,complete,stars:complete?3-Math.min(2,s.hints):0};});setMessage(story?story.steps.find(step=>step.word===target.text)!.reveal:finish?'Bölüm tamamlandı!':config.tutorial?'Kelime bulundu. Sıradakini bul.':`${foundLabel} bulundu · ${wordListProgress(board,strokes).remaining} kelime kaldı`);}
   setHint(null);setHintEnd(null);
  };
  const requestHint=async(group=preferredGroup)=>{
@@ -302,7 +302,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const nextNumber=main&&nextJourney?mainChapter(nextJourney.id)?.number:null;
  const continueLabel=staged?staged.continueLabel:bonusWorld?'Bonus turu':main?(nextNumber?nextWorldTitle?'Uçalım!':`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:uzay-1']?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
  const goal=journeyGoal(progressAtStart.current,journey?.id),resultGoal=journeyGoal(resultProgress,journey?.id),nextGoal=journeyGoal(resultProgress,nextJourney?.id);
- const quietNotice=/ bulundu|tamamlandı|^Tekrar dene\.$/.test(message);
+ const quietNotice=[' bulundu','tamamlandı'].some(part=>message.includes(part))||message==='Tekrar dene.';
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
  // One cheer where the guide stood, for the very word that ended it; the next word clears it.
  const farewell=guideAtStart&&!guideSkipped&&!guide&&!completed&&!hint&&save.strokes.length>0&&!!firstPlayStep(board as Puzzle,save.strokes.slice(0,-1)).target;

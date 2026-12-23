@@ -1,12 +1,13 @@
 import {AUTHORED_JOURNEY} from './authored-journey.ts';
 import {WAVE_HIDDEN} from './difficulty-wave-data.ts';
 import {expeditionForChapter} from './discovery.ts';
+import {PILOT} from '../i18n/pilot.ts';
 
 /** The journey rises and falls instead of climbing in one line: a world opens easily, a hard chapter is
  * followed by a breather, the finale is the peak, and later worlds peak higher. Only two things carry
  * the wave, and neither is saved: how many words show just their first letter, and which chapters are
  * announced as hard. Boards, answers, stars and saves are the published ones. */
-export const hiddenWords=(id:string):readonly string[]=>WAVE_HIDDEN[id]??AUTHORED_JOURNEY[id]?.hiddenIds??[];
+export const hiddenWords=(id:string):readonly string[]=>(PILOT?undefined:WAVE_HIDDEN[id])??AUTHORED_JOURNEY[id]?.hiddenIds??[];
 
 /** The closing chapter is kept apart from the list, so a twenty-chapter world lists nineteen. */
 const TWENTY=19;

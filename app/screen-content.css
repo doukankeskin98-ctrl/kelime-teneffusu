@@ -69,3 +69,5 @@
 #kelime-oyunu .riddle-shelf>.button small {font-size:var(--f1);font-weight:500;color:var(--control-ui)}
 #kelime-oyunu .riddle-shelf>.button>svg {flex:none;color:var(--control-ui)}
 #kelime-oyunu .riddle-chapter-list button {padding:10px 14px;border-radius:18px;background:var(--control-soft)}
+.privacy-copy>h3:not(:first-child) {margin-top:16px}
+.privacy-copy>h3 {margin-bottom:4px}

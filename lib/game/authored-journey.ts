@@ -1,7 +1,8 @@
 import {AUTHORED_JOURNEY as FIRST_CATALOGUE,type AuthoredLevel} from './authored-journey-data.ts';
-import {AUTHORED_WORLD_LEVELS} from './authored-worlds-data.ts';
+import {AUTHORED_WORLD_LEVELS} from './authored-worlds.ts';
 import type {Puzzle,Target,Placement} from './engine.ts';
 import {RULES_COPY} from './rules-copy.ts';
+import {PILOT} from '../i18n/pilot.ts';
 
 /** Chapters 1–312 plus the twenty-chapter worlds that follow them. */
 export const AUTHORED_JOURNEY:Readonly<Record<string,AuthoredLevel>>={...FIRST_CATALOGUE,...AUTHORED_WORLD_LEVELS};
@@ -21,9 +22,11 @@ export function authoredBoard(id:string):Puzzle|undefined {
  return {version:2,authored:true,size:Math.max(grid.length,grid[0]!.length),grid,targets,placements};
 }
 
+/** The opening world teaches: across, crossing, backwards, first letter only. */
+const OPENING=PILOT?PILOT.worlds[0]!.id:'uzay';
 export const authoredLesson:Readonly<Record<string,string>>={
- 'uzay-2':'Kelimeleri çapraz da çizebilirsin.',
- 'uzay-3':'Bir harf iki kelimede birden kullanılabilir.',
- 'uzay-4':'Kelimeler ters yönde de saklanır.',
- 'uzay-5':RULES_COPY.initial
+ [OPENING+'-2']:'Kelimeleri çapraz da çizebilirsin.',
+ [OPENING+'-3']:'Bir harf iki kelimede birden kullanılabilir.',
+ [OPENING+'-4']:'Kelimeler ters yönde de saklanır.',
+ [OPENING+'-5']:RULES_COPY.initial
 };

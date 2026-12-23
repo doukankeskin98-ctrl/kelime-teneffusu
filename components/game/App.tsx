@@ -55,7 +55,7 @@ import {RewardCalendar} from './RewardCalendar';
 import {SeasonCalendar} from './SeasonCalendar';
 import {SeasonPlay} from './SeasonPlay';
 import {seasonState,type SeasonEvent} from '@/lib/game/season';
-import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
+import {DAILY_PUZZLE_ENABLED,TRIAL_LANGUAGE} from '@/lib/game/features';
 import {Platform} from './Platform';
 import {useCloudProgress} from './useCloudProgress';
 import {ProgressAccountNotice} from './ProgressAccountNotice';
@@ -71,7 +71,7 @@ import {Solo,type SoloConfig} from './Solo';
 import {Explore,DailyPage,ProfilePage,JourneyAlbums,type Account} from './Pages';
 type Nav='kesfet'|'arsiv'|'arena'|'gunluk'|'profil';
 /** Günlük is hidden in 0.9.1 (code kept): old links and buttons land on the journey home. */
-const allowedNav=(nav:Nav):Nav=>!DAILY_PUZZLE_ENABLED&&nav==='gunluk'?'kesfet':nav;
+const allowedNav=(nav:Nav):Nav=>TRIAL_LANGUAGE?nav==='arena'||nav==='profil'?'profil':'kesfet':!DAILY_PUZZLE_ENABLED&&nav==='gunluk'?'kesfet':nav;
 type ArenaTab='live'|'challenge'|'friends';
 
 const Sprint=deferredGameScreen('Sprint',async()=>({default:(await import('./Sprint')).Sprint}));
@@ -144,7 +144,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
  useEffect(()=>{if(!ready||!document.getElementById?.('native-boot'))return;let second=0;const first=requestAnimationFrame(()=>{second=requestAnimationFrame(()=>window.dispatchEvent(new Event('kt-game-ready')));});return()=>{cancelAnimationFrame(first);cancelAnimationFrame(second);};},[ready]);
  useEffect(()=>{if(!ready||authenticated||deleting)return;try{writeStoredProgress(localStorage,bootOwner.current,progress);}catch{setStorageError(true);}},[progress,ready,authenticated,deleting]);
  useEffect(()=>{
-  if(!ready||deleting||tearingDown.current||!membership.ready||!online||!navigator.onLine)return;
+  if(TRIAL_LANGUAGE||!ready||deleting||tearingDown.current||!membership.ready||!online||!navigator.onLine)return;
   const epoch=profileEpoch.current,c=new AbortController();getApi<Account>('',c.signal).then(async next=>{
    if(c.signal.aborted||tearingDown.current||epoch!==profileEpoch.current)return;
    if(next.profile?.id&&bootOwner.current!==next.profile.id){
@@ -166,7 +166,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
  // A board, a match or a sprint on screen: the phone card waits, and a widget tap never closes it.
  const onBoard=!!(solo||seasonPlay||mystery||daily||sprint||extra||bonus||playing);
  usePhoneToday(progress,ready,onBoard);
- useGameCenterRecords(progress,ready&&!deleting,onBoard,account.profile?.id);
+ useGameCenterRecords(progress,ready&&!deleting&&!TRIAL_LANGUAGE,onBoard,account.profile?.id);
  useEffect(()=>{const root=document.documentElement;if(onBoard)root.dataset['playing']='true';else delete root.dataset['playing'];return ()=>{delete root.dataset['playing'];};},[onBoard]);
  const selectArena=(next:ArenaTab)=>{cancelOnlineProfile();setArenaTab(next);setError('');history.replaceState(null,'',gameRouteUrl(location.href,'arena',next));const route=gameRoute(location.search);setInvites(route.invites);window.scrollTo({top:0});};
  const selectNav=(requested:Nav)=>{const next=allowedNav(requested);cancelOnlineProfile();if(next==='profil')setProfileVisit(v=>v+1);setProfileOpen(false);cancelDailyLaunch();setBrowseReturn(undefined);setNav(next);setError('');setPlaying(false);if(next!=='arena')setInvites({challenge:'',friend:''});history.replaceState(null,'',gameRouteUrl(location.href,next,arenaTab));window.scrollTo({top:0});window.dispatchEvent(new Event('kt-sync-now'));};
@@ -247,7 +247,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   progress,onChange:patch=>setProgress(current=>({...current,...patch})),
   comfort,onComfort:changeComfort,support:<SupportReport/>,privacy:<>
   <PrivacyInfo analytics={progress.analytics} onAnalytics={analytics=>setProgress(current=>({...current,analytics}))}/>{authenticated&&<Button kind="secondary" onClick={()=>setBlockedList(v=>!v)} aria-expanded={blockedList}>Engellenen oyuncular</Button>}{blockedList&&<BlockedPlayers/>}
-   <DeleteAccount owner={account.profile?.id} kind={account.kind} counts={{chapters:collectionStats(progress).completed,stars,albums:completedWorldCount(progress)}} onBusy={beginTeardown} onErased={()=>{goHome();selectOwner('');setProgress(emptyProgress());}}/>
+   {!TRIAL_LANGUAGE&&<DeleteAccount owner={account.profile?.id} kind={account.kind} counts={{chapters:collectionStats(progress).completed,stars,albums:completedWorldCount(progress)}} onBusy={beginTeardown} onErased={()=>{goHome();selectOwner('');setProgress(emptyProgress());}}/>}
  </>};
  let screen:ReactNode;
  const wrap=' '+(progress.contrast?'contrast-mode':'');
@@ -288,7 +288,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
    onClose={()=>{setSettings(false);setPrivacy(false);}} onHome={goHome} onHelp={()=>setHelp(true)}/>}
   {theme&&<Modal title={theme.title} className="game-library-sheet" onClose={()=>setTheme(null)}><p className="muted">Serbest oyun · Zorluğunu seç</p><div className="free-level-list">{LEVEL_NAMES.map((name,l)=>{const saved=progress.saves[`${theme.id}.${l}`];return <button key={l} onClick={()=>openSolo({themeId:theme.id,level:l,practice:saved?.complete})}><span><b>{name}</b><small>{5+l} kelime · {l<2?'Rahat':l<4?'Dengeli':'Ustalık'}</small></span>{saved?.complete?<span aria-label={`${saved.stars} yıldız`}>{[0,1,2].map(i=><Star key={i} size={13} fill={saved.stars>i?'currentColor':'none'}/>)}</span>:<ArrowRight size={18}/>}</button>;})}</div></Modal>}
   {authMode&&<Modal className="text-start" title={authMode==='register'?'Oyuncu profilin':'Hoş geldin'} onClose={()=>setAuthMode(null)}><EntryPanel existingGuest={account.kind==='guest'&&!account.profile?.nickname} ownerId={account.profile?.id} initial={authMode} returnTo={authReturn} user={membership.user} available={membership.available} onDone={()=>location.assign(safeReturnTo(authReturn))}/></Modal>}
-  {help&&<Help onClose={()=>setHelp(false)} onPractice={()=>{setHelp(false);selectNav('kesfet');openSolo({themeId:'uzay',level:0,tutorial:true});}}/>} {busy&&<span className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-white" role="status"><LoaderCircle size={18} className="spin"/>Günlük bulmaca hazırlanıyor…</span>}
+  {help&&<Help onClose={()=>setHelp(false)} {...(TRIAL_LANGUAGE?{}:{onPractice:()=>{setHelp(false);selectNav('kesfet');openSolo({themeId:'uzay',level:0,tutorial:true});}})}/>} {busy&&<span className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-white" role="status"><LoaderCircle size={18} className="spin"/>Günlük bulmaca hazırlanıyor…</span>}
  </div>;
  return <PlayPreferencesProvider value={{haptics:progress.haptics,settings:settingsServices,onHome:()=>goHome()}}>{screen}</PlayPreferencesProvider>;
 }

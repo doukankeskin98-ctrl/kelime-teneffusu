@@ -1,3 +1,5 @@
+import * as language from '../lib/i18n/language.ts';
+import * as languageStorage from '../lib/platform/language-storage.ts';
 import {attachIncomingLinks} from '../lib/platform/incoming-links.ts';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,7 +16,7 @@ function boot(native=true,available=true){
  const calls:string[]=[],registrations:string[]=[];
  const plugin=Object.fromEntries(['landing','menu','selectionStart','selectionChanged','selectionEnd','word','complete'].map(name=>[name,async()=>{calls.push('game:'+name);}]));
  const fallback={impact:async({style}:{style:string})=>{calls.push('fallback:'+style);},notification:async()=>{calls.push('fallback:complete');},...Object.fromEntries(['selectionStart','selectionChanged','selectionEnd'].map(name=>[name,async()=>{calls.push('fallback:'+name);}]))};
- const modules:Record<string,unknown>={
+ const modules:Record<string,unknown>={'./language':{},'@/lib/platform/language-storage':languageStorage,'@/lib/i18n/language':language,
   'react-dom/client':{createRoot:()=>({render(){}})},'react/jsx-runtime':{jsx:()=>null},
   '@capacitor/core':{Capacitor:{isNativePlatform:()=>native,getPlatform:()=>native?'ios':'web',isPluginAvailable:(name:string)=>name==='GameHaptics'&&available},CapacitorHttp:{request(){}},registerPlugin:(name:string)=>{registrations.push(name);return plugin;}},
   '@capacitor/app':{App:{addListener:async(_event:string,fn:typeof listener)=>{if(_event==='appStateChange')listener=fn;}}},

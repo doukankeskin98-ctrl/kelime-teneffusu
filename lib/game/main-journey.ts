@@ -1,4 +1,5 @@
 import {playableJourney} from './journey-revisions.ts';
+import {PILOT} from '../i18n/pilot.ts';
 import {HORIZON_CHAPTERS} from './horizons-content.ts';
 import {TRAVEL_CHAPTERS} from './travel-content.ts';
 import {DISCOVERIES_CHAPTERS} from './discoveries-content.ts';
@@ -79,7 +80,7 @@ export function nextMainMilestone(progress:Pick<Progress,'saves'>,fromId?:string
 }
 
 /** Short, optional coaching for the actual first ten. Never promise an unearned unlock. */
-export const FIRST_TEN_LESSONS:Record<string,string>={
+const TURKISH_LESSONS:Record<string,string>={
  'uzay-1':'Kaydırmak yerine kelimenin iki ucuna da dokunabilirsin.',
  'uzay-2':'Kelimeleri soldan sağa ve yukarıdan aşağıya ara.',
  'uzay-3':'Şimdi çaprazlara da bak. Bir harf birkaç kelimede kullanılabilir.',
@@ -91,6 +92,12 @@ export const FIRST_TEN_LESSONS:Record<string,string>={
  'turkiye-3':'İpucu, seçtiğin kelimenin ilk harfini gösterir.',
  'turkiye-4':'Bulamazsan tahtayı döndürerek yeniden bak.',
 };
+export const FIRST_TEN_LESSONS:Record<string,string>=PILOT?{
+ [PILOT.worlds[0]!.id+'-6']:'Takılırsan listedeki bir kelimeyi seç, sonra ipucu al.',
+ [PILOT.worlds[0]!.id+'-7']:'İpucu, seçtiğin kelimenin ilk harfini gösterir.',
+ [PILOT.worlds[0]!.id+'-8']:'Uzun kelimelerde önce ilk ve son harfi ara.',
+ [PILOT.worlds[0]!.id+'-9']:'Bulamazsan tahtayı döndürerek yeniden bak.',
+}:TURKISH_LESSONS;
 
 export function nextChapterLabel(number:number){
  const sound=number%10||number%100||100;

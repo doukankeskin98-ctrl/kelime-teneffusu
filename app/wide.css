@@ -95,7 +95,7 @@
   & .kt-world-progress>:is(.kt-world-name~span,.world-bar){position:absolute;visibility:hidden}
  }
 }
-@media(orientation:portrait) and (min-width:700px) and (max-width:959px){.game-app .scenic-play[data-design-layout] .kt-world-progress>:is(.kt-world-name~span,.world-bar){position:absolute;visibility:hidden}}
+@media(orientation:portrait) and (min-width:700px) and (max-width:959px){.game-app .scenic-play[data-design-layout] .kt-world-progress .kt-world-name{white-space:normal;line-height:1.15;text-wrap:balance}.game-app .scenic-play[data-design-layout] .kt-world-progress>:is(.kt-world-name~span,.world-bar){position:absolute;visibility:hidden}}
 /* Eight clues need the swallow's place until the screen is tall enough for both. */
 @media(orientation:landscape) and (min-width:900px) and (min-height:600px) and (max-height:939px){.game-app .scenic-play.quiet-play[data-journey-frame]:has(.definition-strip){--guide:0px}}
 /* Arena: quick faces stand beside the tools, never over them or over the board. */

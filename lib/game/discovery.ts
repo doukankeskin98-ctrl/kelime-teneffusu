@@ -7,6 +7,7 @@ import {ORIGINAL_ROUTES,chapterCredit,replacementChapterId} from './original-con
 import {EVERYDAY_ROUTES} from './everyday-content.ts';
 import {NATURE_ROUTES} from './nature-content.ts';
 import {COAST_ROUTES} from './coast-content.ts';
+import {PILOT} from '../i18n/pilot.ts';
 import {ATLAS_REGIONS} from './atlas-content.ts';
 import {ALBUMS,JOURNEYS,JOURNEY_BONUSES,journeyById,type Journey} from './content.ts';
 import type {Progress,SavedLevel} from './progress.ts';
@@ -21,7 +22,9 @@ export interface Expedition {
  pieceSteps?:readonly number[];
 }
 const launchChapters=(theme:string)=>[1,2,3,4,5].map(n=>`${theme}-${n}`);
-const LEGACY_EXPEDITIONS:readonly Expedition[]=[
+const TRAVEL_EXPEDITIONS:readonly Expedition[]=TRAVEL_ROUTES.map((r):Expedition=>({id:r.id,themeId:r.themeId,title:r.title,subtitle:'Dünya turu',place:String(r.number).padStart(2,'0'),pieces:r.pieces,accent:r.accent,chapterIds:r.chapters.slice(0,-1).map(c=>c.id),bonusId:r.chapters.at(-1)!.id,gate:TRAVEL_GATE,pieceSteps:TRAVEL_PIECE_STEPS,album:{themeId:r.id,title:r.title+' Albümü',description:'Dünya turu',stamp:'DÜNYA TURU'}}));
+/** A trial language has no training road: its tour starts with the first dated world. */
+const LEGACY_EXPEDITIONS:readonly Expedition[]=PILOT?TRAVEL_EXPEDITIONS:[
  {id:'uzay',title:'Yıldız İskelesi',subtitle:'Pencerenden başlayan kocaman bir yolculuk.',place:'01',pieces:['İlk yıldız','Gezegen halkası','Keşif roketi','Galaksi izi','Uzak ufuk','Gözlemevinin ışığı'],accent:'#9aa8cb',chapterIds:launchChapters('uzay')},
  {id:'turkiye',title:'Anadolu Patikası',subtitle:'Bir sokak, bir manzara, bir yeni hikâye.',place:'02',pieces:['Yol bileti','Şehir ışığı','Dağ esintisi','Tarihin izi','Yol defteri','Son kartpostal'],accent:'#ccaa79',chapterIds:launchChapters('turkiye')},
  {id:'hababam',title:'Teneffüs Bahçesi',subtitle:'Tanıdık bir sınıfta yeni hatıralar.',place:'03',pieces:['İlk zil','Arka sıranın notu','Sınıfın neşesi','Yoklama defteri','Son ders','Yıllık fotoğrafı'],accent:'#8eaf91',chapterIds:launchChapters('hababam')},
@@ -31,7 +34,7 @@ const LEGACY_EXPEDITIONS:readonly Expedition[]=[
  ...EVERYDAY_ROUTES.map((r,i)=>({id:r.id,themeId:r.chapters[0]!.themeId,title:r.title,subtitle:r.subtitle,place:String(i+25).padStart(2,'0'),pieces:r.pieces,accent:'#d9b97a',chapterIds:r.chapters.slice(0,5).map(c=>c.id),bonusId:r.chapters[5]!.id,album:{themeId:r.id,title:r.album,description:r.subtitle,stamp:'GÜNÜN RENKLERİ'}})),
  ...DISCOVERIES_ROUTES.map((r,i)=>({id:r.id,themeId:r.chapters[0]!.themeId,title:r.title,subtitle:r.subtitle,place:String(i+29).padStart(2,'0'),pieces:r.pieces,accent:'#d9b97a',chapterIds:r.chapters.slice(0,5).map(c=>c.id),bonusId:r.chapters[5]!.id,album:{themeId:r.id,title:r.album,description:r.subtitle,stamp:'KÜÇÜK KEŞİFLER'}})),
  ...HORIZON_ROUTES.map((r,i)=>({id:r.id,themeId:r.chapters[0]!.themeId,title:r.title,subtitle:r.subtitle,place:String(i+33).padStart(2,'0'),pieces:r.pieces,accent:'#d9b97a',chapterIds:r.chapters.slice(0,5).map(c=>c.id),bonusId:r.chapters[5]!.id,album:{themeId:r.id,title:r.album,description:r.subtitle,stamp:'YENİ UFUKLAR'}})),
- ...TRAVEL_ROUTES.map((r):Expedition=>({id:r.id,themeId:r.themeId,title:r.title,subtitle:'Dünya turu',place:String(r.number),pieces:r.pieces,accent:r.accent,chapterIds:r.chapters.slice(0,-1).map(c=>c.id),bonusId:r.chapters.at(-1)!.id,gate:TRAVEL_GATE,pieceSteps:TRAVEL_PIECE_STEPS,album:{themeId:r.id,title:r.title+' Albümü',description:'Dünya turu',stamp:'DÜNYA TURU'}})),
+ ...TRAVEL_EXPEDITIONS,
 ];
 export const EXPEDITIONS:readonly Expedition[]=LEGACY_EXPEDITIONS.map(world=>{const route=ORIGINAL_ROUTES.find(r=>r.legacyThemeId===world.id);return route?{...world,title:route.title,subtitle:'Altı bölüm, altı yeni konu.',themeId:route.themeId,chapterIds:route.chapters.slice(0,5).map(c=>c.id),bonusId:route.chapters[5]!.id,album:{themeId:world.id,title:route.title+' Albümü',description:'Altı bölümden hatıralar.',stamp:'YOLCULUK HATIRASI'}}:world;});
 const EXPEDITION_BY_ID=new Map(EXPEDITIONS.map(e=>[e.id,e]));

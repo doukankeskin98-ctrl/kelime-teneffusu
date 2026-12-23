@@ -155,9 +155,9 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
  .berrak-result.journey-outcome .result-world-medallion{--medal-size:clamp(80px,calc(100cqh - clamp(120px,23svh,170px) - var(--reward-extra-space,0px)),220px)}
 }
 @media(max-height:650px){
- .berrak-result .result-shortcuts button:has(>small){border-radius:14px}
+ .berrak-result .result-shortcuts button:has(>small){width:auto;min-width:46px;padding:0 6px;border-radius:14px}
  .berrak-result .result-shortcuts button:has(>small)>svg{position:absolute;top:4px;width:19px;height:19px}
- .berrak-result .result-shortcuts button>small{top:25px;line-height:18px;color:var(--berrak-ink)}
+ .berrak-result .result-shortcuts button>small{position:static;transform:none;margin-top:24px;line-height:18px;color:var(--berrak-ink)}
 }
 
 .celebration-particles{position:absolute;top:165px;left:50%;width:0;height:0;pointer-events:none;z-index:0}.celebration-particles>i{position:absolute;width:7px;height:11px;border-radius:2px;background:#ffe08b;opacity:0;animation:reward-particle 1000ms ease-out var(--delay) both}.celebration-particles>i:nth-child(3n){background:#92c1b4;width:6px;height:6px;border-radius:50%}.celebration-particles>i:nth-child(3n+1){background:#ecdcb4}.celebration-halo{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border:1px solid #f7d78077;border-radius:50%;animation:reward-halo 800ms ease-out both}
@@ -207,7 +207,9 @@ html[data-reduce-motion=true] :is(.result-rays,.result-bird.kt-bird){animation:n
 /* A finished world: its dated postcard lands on the table and is stamped. The card is drawn in one
  * 360×312 box; its height follows the room between the stars and the buttons. */
 .modal.berrak-result .journey-result.has-postcard{--card-room:calc(100cqh - 112px);
- &.has-next-stop{--card-room:calc(100cqh - 170px)}
+ &:is(.has-next-stop,:has(+p)){--card-room:calc(100cqh - 170px)}
+ &+p{margin:14px auto 0;max-width:34ch;font-size:var(--f2);line-height:1.35;text-wrap:balance}
+ @media(max-height:650px){&:has(+p) .result-postcard{width:136px}&+p{margin-top:8px;max-width:none}}
  & .result-star-stage{height:32px;margin-block:4px 12px}
  & .result-star,& .result-star:nth-child(2){width:30px;height:30px;margin:0}
  & .result-postcard{position:relative;width:min(100%,clamp(170px,calc(var(--card-room)*1.154),400px))}

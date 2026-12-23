@@ -11,6 +11,8 @@ import {WorldBar} from './WorldBar';
 export type MapTab=MapRegion|'baslangic';
 /** Worlds that are not a real place are the road to the tour: they wait on the first page. */
 export const tabOfWorld=(worldId:string):MapTab=>worldPlace(worldId)?.region??'baslangic';
+/** Only pages that hold a world. */
+const PAGES=[{id:'baslangic' as MapTab,label:'Başlangıç'},...MAP_REGIONS].filter(page=>EXPEDITIONS.some(world=>tabOfWorld(world.id)===page.id));
 export type WorldStates=ReadonlyMap<string,ExpeditionState>;
 const condition=(state:ExpeditionState)=>state.complete?'complete':state.unlocked?'open':'locked';
 const spoken=(world:Expedition,state:ExpeditionState)=>`Dünya ${EXPEDITIONS.indexOf(world)+1}: ${world.title} · ${state.complete?'Tamamlandı':state.unlocked?`${state.completed}/${state.total} bölüm`:'Kilitli'}`;
@@ -41,7 +43,7 @@ export function WorldMap({states,currentWorld,chosen,onChoose,tab,onTab}:{states
  // The last flight: from the world before to the one the player is in, when both are on this page.
  const to=worldPlace(currentWorld),before=here>0?worldPlace(EXPEDITIONS[here-1]!.id):undefined,from=to&&before?.region===to.region?before:undefined;
  return <div className="world-map">
-  <Segmented label="Harita sayfaları" items={[{id:'baslangic' as MapTab,label:'Başlangıç'},...MAP_REGIONS]} value={tab} onChange={onTab}/>
+  <Segmented label="Harita sayfaları" items={PAGES} value={tab} onChange={onTab}/>
   <div className="map-field" ref={field} data-page={tab} role="tabpanel" id={'collection-panel-'+tab} aria-labelledby={'collection-tab-'+tab} tabIndex={-1}>
    {tab==='baslangic'?<>
     <p className="map-intro"><Bird pose="wave"/><span><b>Yola çıkmadan önce</b>Dünya turu Amsterdam&apos;da başlıyor. Önce bu {worlds.length} küçük dünya.</span></p>

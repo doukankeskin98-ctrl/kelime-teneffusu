@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useState} from 'react';
 import {Check} from '@/components/ui/icons';
 import {EXPEDITIONS,type ExpeditionState} from '@/lib/game/discovery';
@@ -13,7 +14,7 @@ import {TrailBadge} from './WordTrail';
 
 /** One finished world, stamped in the passport. The same ink and tilt every time it is opened. */
 export function WorldStamp({title,index,day}:{title:string;index:number;day?:string}){
- const lines=postcardLines(title,true).map(l=>l.toLocaleUpperCase('tr-TR')),ink=STAMP_INKS[(index*7)%STAMP_INKS.length],tilt=((index*37)%19)-9,size=Math.min(13.5,96/Math.max(...lines.map(l=>l.length)));
+ const lines=postcardLines(title,true).map(l=>l.toLocaleUpperCase(LOCALE)),ink=STAMP_INKS[(index*7)%STAMP_INKS.length],tilt=((index*37)%19)-9,size=Math.min(13.5,96/Math.max(...lines.map(l=>l.length)));
  return <svg className="world-stamp" viewBox="0 0 120 120" aria-hidden="true"><g transform={`rotate(${tilt} 60 60)`} fill="none" stroke={ink} strokeWidth="2.6">
   <circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="49" strokeWidth="1.2"/>
   <path d="M60 47l3.7 8.3 9 1-6.7 6.1 1.9 8.9-7.9-4.5-7.9 4.5 1.9-8.9-6.7-6.1 9-1Z" transform={lines.length>1?'':'translate(0 6)'} fill={ink} stroke="none"/>

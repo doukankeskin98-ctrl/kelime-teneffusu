@@ -1,9 +1,10 @@
+import {LOCALE} from '../i18n/language.ts';
 /** Manrope 800 advances measured from the bundled font. The .64em floor reserves
  * the same width for a mask and its future letter; revealing a word never reflows. */
-const advances:Readonly<Record<string,number>>={A:.683,B:.637,C:.746,Ç:.746,D:.71,E:.59,F:.53,G:.741,Ğ:.741,H:.734,I:.296,İ:.296,J:.513,K:.665,L:.541,M:.86,N:.729,O:.758,Ö:.758,P:.65,R:.67,S:.671,Ş:.671,T:.61,U:.726,Ü:.726,V:.653,Y:.63,Z:.68};
+const advances:Readonly<Record<string,number>>={A:.683,B:.637,C:.746,Ç:.746,D:.71,E:.59,F:.53,G:.741,Ğ:.741,H:.734,I:.296,İ:.296,J:.513,K:.665,L:.541,M:.86,N:.729,O:.758,Ö:.758,P:.65,R:.67,S:.671,Ş:.671,T:.61,U:.726,Ü:.726,V:.653,Y:.63,Z:.68,Ä:.683,W:.989,X:.672,Q:.758};
 export const targetAdvance=(c:string,concealed=false)=>/\s/.test(c) ? .35 : Math.max(concealed ? .64 : 0,advances[c]??.86);
 /** How wide a chapter title is in the band, in letters' own units, so a long one is set smaller instead of breaking. */
-export const titleWidth=(title:string)=>Number([...title.toLocaleUpperCase('tr-TR')].reduce((sum,c)=>sum+targetAdvance(c==='Â'?'A':c==='Î'?'I':c==='Û'?'U':/[·'’.,?!-]/.test(c)?'I':c)+.03,0).toFixed(2));
+export const titleWidth=(title:string)=>Number([...title.toLocaleUpperCase(LOCALE)].reduce((sum,c)=>sum+targetAdvance(c==='Â'?'A':c==='Î'?'I':c==='Û'?'U':/[·'’.,?!-]/.test(c)?'I':c)+.03,0).toFixed(2));
 /** Pick contiguous rows once per puzzle. A concealed label keeps its slot when revealed. */
 export function rackRows(labels:readonly string[],concealed:readonly boolean[]=[]):number[][] {
  const n=labels.length;

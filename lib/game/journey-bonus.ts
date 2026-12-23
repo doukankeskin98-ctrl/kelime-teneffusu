@@ -1,5 +1,6 @@
 import {HORIZON_BONUS_WORDS} from './horizons-content.ts';
 import {TRAVEL_BONUS_WORDS} from './travel-content.ts';
+import {PILOT} from '../i18n/pilot.ts';
 import {DIRECTIONS,exactLine,hash,random,type Cell,type Puzzle,type Placement} from './engine.ts';
 
 export const BONUS_DURATION=60_000;
@@ -19,7 +20,7 @@ export function scanBonus(grid:string[][],word:string):Placement[]{
 export function bonusBoard(worldId:string):Puzzle{
  const cached=cache.get(worldId);if(cached)return cached;
  const word=Object.prototype.hasOwnProperty.call(BONUS_WORDS,worldId)?BONUS_WORDS[worldId]:undefined;if(!word)throw new Error('Bilinmeyen bonus rotası');
- const size=8,rand=random(hash('word-break-v1:'+worldId)),alphabet=[...'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'];
+ const size=8,rand=random(hash('word-break-v1:'+worldId)),alphabet=[...(PILOT?.alphabet??'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ')];
  for(let attempt=0;attempt<100;attempt++){
   const grid=Array.from({length:size},()=>Array<string>(size).fill('')),used=new Set<string>();
   for(let count=0;count<10;count++){

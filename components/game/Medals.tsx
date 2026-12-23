@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useState} from 'react';
 import {playHaptic} from '@/lib/game/haptics';
 import type {Progress} from '@/lib/game/progress';
@@ -23,7 +24,7 @@ export function Medals({progress}:{progress:Progress}){
    return <article key={family.id} data-state={ready?'ready':tier?'struck':'shadow'} data-picked={picked===family.id||picked==='hepsi'&&tier>0||undefined}>
     <MedalArt art={family.art} struck={tier>0}/><Grades tier={tier}/><h3>{family.title}</h3>
     {ready?<><p>{family.unit(family.at[tier-1]!)}</p><Button kind="play" aria-label={`${family.title} madalyasını topla`} onClick={()=>take([s])}>Topla</Button></>
-     :next?<><p>{family.unit(next)}</p><progress max={next} value={value} aria-label={`${value} / ${next}`}/><small>{value.toLocaleString('tr-TR')} / {next.toLocaleString('tr-TR')}</small></>
+     :next?<><p>{family.unit(next)}</p><progress max={next} value={value} aria-label={`${value} / ${next}`}/><small>{value.toLocaleString(LOCALE)} / {next.toLocaleString(LOCALE)}</small></>
      :<p>Üç derecesi de senin</p>}
    </article>;})}</div>
   {waiting.length>1&&<Button kind="secondary" className="medal-all" onClick={()=>take(waiting)}>Hepsini topla ({waiting.length})</Button>}

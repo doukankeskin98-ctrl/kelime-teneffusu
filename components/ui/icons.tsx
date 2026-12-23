@@ -51,6 +51,7 @@ export const Clock=icon('Clock',<><Solid d={CLOCK(12,9.6)}/><Gleam d={DISC_LIGHT
 export const Timer=icon('Timer',<><Solid d={CLOCK(13.4,8.4)}/><Soft width={2.6} d="M9.8 2.3h4.4M18.9 5.3l1.2 1.2"/><Gleam d="M6.5 11.4a6 6 0 0 1 3-3.6"/></>);
 export const BookOpen=icon('BookOpen',<><Solid round={.8} d="M11.1 6.5C8.9 4.9 6 4.3 3 4.6c-.5 0-.9.4-.9.9v12c0 .6.5 1 1 .9 3-.3 5.8.3 8 1.8z"/><Solid soft round={.8} d="M12.9 6.5c2.2-1.6 5.1-2.2 8.1-1.9.5 0 .9.4.9.9v12c0 .6-.5 1-1 .9-3-.3-5.8.3-8 1.8z"/><Gleam d="M4.6 7.3c1.3 0 2.6.2 3.8.7"/></>);
 export const Compass=icon('Compass',<><Solid d={DISC+'M17 7l-3.1 7-7 3.1 3.1-7z'}/><Dot x={12} y={12} r={1.5}/><Gleam d={DISC_LIGHT}/></>);
+export const Globe=icon('Globe',<><Dot soft x={12} y={12} r={9}/><circle cx="12" cy="12" r="8.7"/><path d="M3.6 12h16.8M12 3.4c2.3 2.2 3.5 5.2 3.5 8.6s-1.2 6.4-3.5 8.6c-2.3-2.2-3.5-5.2-3.5-8.6s1.2-6.4 3.5-8.6z"/></>,2);
 export const Play=icon('Play',<><Solid round={2.2} d="M7.5 5v14L19 12z"/><Gleam d="M8.7 8.2v4.3"/></>);
 export const Lightbulb=icon('Lightbulb',<><Solid round={.6} d="M12 2.3A7.2 7.2 0 0 0 7.6 15.2c.9.7 1.4 1.3 1.5 2.1h5.8c.1-.8.6-1.4 1.5-2.1A7.2 7.2 0 0 0 12 2.3z"/><Solid soft d="M9 18.7h6v1.1a2.3 2.3 0 0 1-2.3 2.3h-1.4A2.3 2.3 0 0 1 9 19.8z"/><Gleam d="M7.7 9.3A4.5 4.5 0 0 1 11 5.2"/></>);
 export const WifiOff=icon('WifiOff',<><Soft d="M2.8 9.3a13.3 13.3 0 0 1 5-3M12.5 5.2a13.3 13.3 0 0 1 8.7 4.1M6.3 13.1a8.3 8.3 0 0 1 4-2.2M15.5 11.8c.8.3 1.5.8 2.2 1.3"/><Dot x={12} y={18.3} r={2.1}/><path d="M4.3 3.6l15.4 16.8"/></>,2.6);

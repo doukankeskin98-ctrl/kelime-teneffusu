@@ -1,4 +1,5 @@
 import {expeditionById} from './discovery.ts';
+import {PILOT} from '../i18n/pilot.ts';
 /** One short, true line for each sticker of a real place. Shown on the album page under the picked
  * sticker. Worlds without notes (the training road before Amsterdam) say where it was earned. */
 const NOTES:Record<string,readonly string[]>={
@@ -25,6 +26,6 @@ const NOTES:Record<string,readonly string[]>={
  'yorunge-safak':['Uzay istasyonu Dünya’yı günde yaklaşık on altı kez dolanır.','Astronotlar uyurken savrulmamak için tulumlarını duvara bağlar.','Uzay eldiveninin parmak uçlarında ısıtıcı bulunur.','İstasyonun robot kolu 17 metreden uzundur.','Kapsül eve dönerken saatte 27 bin kilometreden hızlı gider.','Kapsülü önce hava, sonra dev paraşütler yavaşlatır.'],
 };
 export function stickerNote(worldId:string,index:number):string|null{
- return expeditionById(worldId)?.pieces[index]?NOTES[worldId]?.[index]??null:null;
+ return expeditionById(worldId)?.pieces[index]?(PILOT?PILOT.details[worldId]?.notes:NOTES[worldId])?.[index]??null:null;
 }
 export const NOTED_WORLDS:readonly string[]=Object.keys(NOTES);

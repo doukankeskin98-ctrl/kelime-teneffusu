@@ -22,7 +22,7 @@ export const THEMES: Theme[] = [
 export const ORIGINAL_THEMES:Theme[]=ORIGINAL_ROUTES.map(r=>({id:r.themeId,title:r.title,subtitle:'Her bölümde yeni bir konu.',category:'Keşif',color:r.color,icon:r.icon,words:[...new Set(r.chapters.flatMap(c=>c.words))]}));
 export const ALL_THEMES=[...THEMES,...ORIGINAL_THEMES];
 export const ACTIVE_THEMES=[...THEMES.filter(t=>!RETIRED_THEMES.has(t.id)),...ORIGINAL_THEMES];
-export const normalize = (s: string) => s.normalize('NFC').toLocaleUpperCase('tr-TR').replace(/[^A-ZÇĞİÖŞÜ]/g, '');
+export const normalize = (s: string) => s.normalize('NFC').toLocaleUpperCase('tr-TR').replace(/[^A-ZÄÇĞİÖŞÜ]/g, '');
 export const LEVEL_NAMES = ['Isınma Turu','İlk Kıvılcım','İz Peşinde','Çapraz Bakış','Usta İşi','Büyük Final'];
 export const findTheme = (id: string) => ALL_THEMES.find(t => t.id === id) ?? THEMES.find(t=>t.id==='uzay')!;
 export function splitWord(label: string): string[] {

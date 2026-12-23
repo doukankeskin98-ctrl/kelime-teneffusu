@@ -4,3 +4,6 @@ export const DAILY_PUZZLE_ENABLED=false;
  * Code, saves and earned unlocks stay; existing challenge links still resolve.
  * Its clue-card styles were removed in 0.9.3 (restore from app/modes.css at 34a840a if re-enabled). */
 export const MYSTERY_ENABLED=false;
+/** English and German are a trial on the phone: the journey, its albums, the calendar and the settings.
+ * Other players, accounts and the Games page stay Turkish until those languages have their own words. */
+export {TRIAL as TRIAL_LANGUAGE} from '../i18n/language.ts';

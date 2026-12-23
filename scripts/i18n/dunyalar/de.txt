@@ -1,0 +1,73 @@
+# Deutsche Probe: drei Welten mit je zwanzig Leveln. Die Wörter sind auf Deutsch zum Titel gewählt, nicht übersetzt. Kein ß in Zielwörtern. In Stickernamen zeigt ~, wo getrennt werden darf.
+@dunya 1 amsterdam-bahar | Frühling in Amsterdam
+@parca Tulpen~zwiebel | Fahrrad~klingel | Wind~mühlen~flügel | Käselaib | Bootsticket | Orange Krone
+@not Im Tulpenfieber kostete eine einzige seltene Zwiebel so viel wie ein Haus. | In Amsterdam gibt es mehr Fahrräder als Menschen. | Jahrhundertelang pumpten Windmühlen in den Niederlanden Wasser ab und gewannen neues Land. | Auf dem Käsemarkt in Alkmaar werden die Laibe noch heute auf Holztragen geschleppt. | Der Grachtengürtel aus dem 17. Jahrhundert gehört zum UNESCO-Welterbe. | Am Königstag, dem 27. April, trägt die ganze Stadt Orange.
+@bonus TULPE
+01 | Hallo, Amsterdam | BRÜCKE TULPE KANAL HAUS RAD
+02 | Auf zwei Rädern | PEDAL SATTEL LENKER KETTE KORB KLINGEL
+03 | Im Tulpenfeld | BLÜTE STIEL ZWIEBEL KNOSPE BEET GELB
+04 | Auf dem Boot | ANKER SEIL WASSER ENTE RUDER STEG KAJÜTE
+05 | Käsemarkt | GOUDA RINDE SCHEIBE WAAGE MILCH SAHNE PROBE LAIB
+06 | In der Windmühle | MEHL KORN MÜLLER SACK TURM LEITER WIND
+07 | Regenrätsel | SCHIRM=Er geht auf, wenn der Himmel zumacht; DONNER=Man hört ihn erst nach dem Blitz; STIEFEL=Sie halten die Füße trocken; WOLKE=Sie schwebt über dir und landet nie; HAGEL=Eis, das vom Himmel fällt; STURM=Wind, der die Geduld verliert; MANTEL=Er kommt über alles andere; TROPFEN=Das kleinste Stück Regen; PFÜTZE=Kinder springen nach dem Regen hinein
+08 | Hohe Grachtenhäuser | GIEBEL ZIEGEL FENSTER TREPPE DACH KAMIN VORHANG BALKEN SPEICHER
+09 | In der Bäckerei | WAFFEL SIRUP BUTTER ZUCKER OFEN TEIG ZIMT BROT SCHÜRZE KEKS
+10 | Im Museum | RAHMEN PINSEL PORTRÄT GALERIE FARBE SKIZZE STATUE GEMÄLDE EINTRITT LEINWAND
+11 | Am Blumenstand | ROSE LILIE NELKE VASE KROKUS PRIMEL VEILCHEN SCHLEIFE STRAUSS ORCHIDEE NARZISSE
+12 | Ein Tag im Park | BANK WIESE DRACHEN DECKE TEICH BRUNNEN BALL PICKNICK SCHAUKEL EICHE LÄUFER
+13 | Am Hafen | FÄHRE MÖWE KRAN KAPITÄN KOMPASS WELLEN MAST FRACHT BOJE MATROSE NETZ
+14 | Holländische Rätsel | DEICH=Er hält das Meer draußen; STORCH=Langbeiniger Vogel, der angeblich die Babys bringt; HERING=Kleiner Fisch, den man hier am Schwanz festhält; ORANGE=Die Farbe des ganzen Landes am Königstag; FAHRRAD=Davon gibt es hier mehr als Menschen; DELFT=Blau-weiße Keramik trägt den Namen dieser Stadt; MÜHLE=Sie dreht sich im Wind und kommt nie vom Fleck; LAKRITZ=Schwarze Süßigkeit, die hier auch salzig schmeckt; HOLZSCHUH=Er wird aus einem Stück Baum geschnitzt
+15 | Königstag | KRONE FAHNE UMZUG MUSIK TRÖDEL MENGE TANZ BALLON KONFETTI JUBEL TROMPETE KAPELLE
+16 | Im Atelier | PALETTE PIGMENT SCHATTEN MODELL KOHLE KITTEL HOCKER SPIEGEL TUSCHE SCHWAMM LICHT STAFFELEI
+17 | Café am Wasser | KAFFEE KANNE TASSE LÖFFEL KUCHEN KELLNER KARTE TABLETT LIMONADE TERRASSE SERVIETTE
+18 | Nacht an der Gracht | LATERNE MOND STERNE KERZE STILLE BRISE EULE DUNKEL KATZE GLANZ FUNKELN FLÜSTERN
+19 | Blumenkorso | WAGEN FAHRER BEIFALL DUFT KOSTÜM KAMERA BALKON TRAKTOR SCHMUCK GIRLANDE TROMMLER HYAZINTHE
+20 | Überall Tulpen | GARTEN SONNE FOTO LILA BIENE FREUDE AUSFLUG LÄCHELN FRÜHLING BESUCHER HONIG
+@dunya 2 izlanda-ates-buz | Feuer und Eis auf Island
+@parca Wollmütze | Schwarzer Kiesel | Eis~kristall | Wikinger~helm | Hufeisen | Nordlicht
+@not Die Wolle isländischer Schafe schützt vor Kälte und vor Regen. | Der Strand Reynisfjara ist schwarz, weil sein Sand aus erkalteter Lava stammt. | Gletscher bedecken etwa ein Zehntel Islands. | Echte Wikingerhelme hatten keine Hörner; die kamen erst mit den Bühnenkostümen. | Islandpferde beherrschen eine besonders ruhige Gangart: den Tölt. | Der Himmel leuchtet, wenn Teilchen von der Sonne auf die Luft treffen.
+@bonus GEYSIR
+01 | Landung im Norden | INSEL JACKE SCHAL KOFFER MÜTZE NORDEN FLUGHAFEN HANDSCHUH
+02 | Schwarzer Strand | KIESEL BASALT SÄULE KÜSTE KLIPPE GISCHT HÖHLE EBBE FLUT
+03 | Am Vulkan | LAVA KRATER MAGMA ASCHE RAUCH GIPFEL FUNKEN HITZE AUSBRUCH GROLLEN
+04 | Heiße Quelle | DAMPF BECKEN MINERAL DUSCHE BLASEN RUHE WARM HANDTUCH ERHOLUNG
+05 | Auf dem Schafhof | LAMM WOLLE STALL HIRTE ZAUN HERDE SCHERE BOCK GARN STRICKEN VLIES
+06 | Am Wasserfall | TOSEN DUNST FLUSS PFAD KANTE WUCHT STUFE UFER SCHLUCHT STRÖMUNG NÄSSE RAUSCHEN
+07 | Eiskalte Rätsel | IGLU=Rundes Haus aus Schnee; PINGUIN=Vogel im Frack, der nicht fliegen kann; FROST=Er malt morgens weiße Muster ans Fenster; LAWINE=Schnee, der plötzlich losrennt; SCHAUFEL=Sie macht die verschneite Einfahrt wieder sichtbar; SCHLITTEN=Er trägt dich hinunter, du ziehst ihn hinauf; EISZAPFEN=Er wächst nach unten und nur bei Kälte; GÄNSEHAUT=Sie kommt bei Kälte und bei schöner Musik; SKI=Zwei lange Bretter für den Hang
+08 | Am Vogelfelsen | NEST FEDER KÜKEN FLUG SCHWARM BRUT TÖLPEL KRALLE SCHNABEL ABGRUND SEEVOGEL
+09 | Fischerdorf | KUTTER DORSCH KÖDER LACHS KISTE FANG HUMMER GARNELE MUSCHEL ANGEL SCHUPPEN
+10 | Auf dem Gletscher | SPALTE PICKEL HELM BLAU TUNNEL EISBERG KÄLTE LAGUNE HANG KRISTALL SCHMELZE GLETSCHER
+11 | Wikingerschiff | SCHILD SCHWERT SEGEL KRIEGER SAGE RUNE HORN AXT PLANKE BANNER BEUTE SCHMIEDE REISE
+12 | Elfen und Trolle | RIESE MAGIE ZAUBER LEGENDE SCHLOSS SCHATZ WUNSCH ZWERG GEIST KOBOLD HEXE RÄTSEL
+13 | Durchs Lavafeld | MOOS FLECHTE STOCK FLASCHE ZELT TAL GRAT SOCKEN GERÖLL WANDERER RUCKSACK AUSBLICK WEGWEISER
+14 | Feurige Rätsel | GLUT=Sie leuchtet noch, wenn die Flammen fort sind; TOAST=Brot, das kurz in die Hitze durfte; KESSEL=Er pfeift, wenn er fertig ist; PFEFFER=Er brennt ganz ohne Flamme; FACKEL=Sie trägt das olympische Feuer; PHÖNIX=Vogel, der aus seiner Asche aufsteigt; GRILL=Im Sommer der Treffpunkt im Garten; DOCHT=Der Faden, der in der Kerze brennt; FEUERWEHR=Sie kommt mit Blaulicht und langem Schlauch
+15 | Islandpferde | MÄHNE GALOPP TRAB ZÜGEL FOHLEN REITER PONY HAFER SCHWEIF STUTE HENGST KOPPEL STRIEGEL HUF
+16 | Wale in Sicht | FLOSSE DELFIN ORCA SONAR OZEAN KRILL REELING TAUCHEN FONTÄNE TIEFE GESANG ATEMLOCH HORIZONT
+17 | Buntes Reykjavik | KONZERT KIRCHE ORGEL PLATZ KINO PULLOVER ANDENKEN WANDBILD HOTDOG STRASSE PLATTE BÜCHEREI BUCHLADEN
+18 | Mitternachtssonne | SCHLAF SOMMER JUNI ENDLOS TRAUM WACH ABEND KISSEN GOLDEN HELL GARDINE WECKER MÜDE DÄMMERUNG
+19 | Nordlichter | GRÜN HIMMEL WINTER STATIV STAUNEN MAGNET SPIRALE KOSMOS WUNDER NACHT STRAHL SMARAGD TEILCHEN FLACKERN SCHLEIER
+20 | Feuerwerk an Silvester | RAKETE SINGEN FREUNDE NACHBAR JANUAR LACHEN GLÜCK PARTY UMARMUNG HOFFNUNG COUNTDOWN NEUJAHR
+@dunya 3 kyoto-sonbahar | Herbst in Kyoto
+@parca Teeschale | Papier~kranich | Hirsch~keks | Tonvase | Go-Brett | Papier~laterne
+@not Matcha ist das ganze Teeblatt, fein zu Pulver gemahlen. | Wer tausend Kraniche faltet, sagt man, dessen Wunsch geht in Erfüllung. | Im nahen Nara verbeugen sich die Hirsche für einen Keks. | Beim Ikebana, der japanischen Blumenkunst, zählt die Leere so viel wie die Blüte. | Beim Go macht immer Schwarz den ersten Zug. | In den Gassen von Gion leuchten abends Papierlaternen.
+@bonus AHORN
+01 | Das erste rote Laub | AHORN OKTOBER ZWEIG HERBST ERNTE EICHEL WIPFEL WALD KUPFER RASCHELN KASTANIE BERNSTEIN
+02 | Im Bambuswald | HAIN HALM WURZEL SPROSS WIEGEN STAMM SCHLANK HOHL DICKICHT BAMBUS KNARREN
+03 | Teezeremonie | MATCHA BESEN SCHALE GAST TATAMI KNIEN PULVER RITUAL SCHLUCK BITTER GEDULD ANMUT
+04 | Tausend Tore | SCHREIN FUCHS STEIN GEBET HÜGEL BOGEN PILGER GLOCKE MÖNCH ZINNOBER TORII WEIHRAUCH
+05 | Tempelgarten | HARKE BONSAI KOI BRÜCKE KIEFER HECKE ZEN LEERE SEEROSE HARMONIE PAVILLON ORDNUNG
+06 | Kimono | SEIDE ÄRMEL GÜRTEL MUSTER SANDALE FALTE KRAGEN NADEL FADEN STOFF SAUM KNOTEN SCHNEIDER
+07 | Herbsträtsel | IGEL=Eine Kugel aus Stacheln, die den Winter verschläft; KÜRBIS=Oranger Riese, dem man ein Gesicht schnitzt; PILZ=Er hat einen Hut, aber keinen Kopf; APFEL=Er fällt nicht weit vom Stamm; SPINNE=Sie hängt ihr Netz auf und wartet; WALNUSS=In ihrer Schale sitzt ein kleines Gehirn; TRAUBE=Sie hängt mit vielen Schwestern am Stock; HAMSTER=Er trägt den Vorrat in den Backen; ZUGVOGEL=Er reist jeden Herbst ohne Koffer in den Süden
+08 | Straßenküche | NUDEL RAMEN SUSHI SPIESS REIS TEMPURA WASABI BRÜHE INGWER TOFU SESAM SUPPE STÄBCHEN
+09 | Alte Gassen von Gion | GEISHA FÄCHER PAPIER GITTER KAMM HOLZ MASKE FLÖTE PUDER LAMPION TEEHAUS SCHMINKE TÄNZERIN
+10 | In der Töpferei | OFEN GLASUR SCHEIBE KRUG KERAMIK RISS GOLD REGAL FORM TELLER BECHER DREHEN HÄNDE WERKZEUG
+11 | Die Hirsche von Nara | GEWEIH KITZ KEKS RUDEL SANFT GRAS SCHEU FELL NASE STUPSEN HUNGRIG TUPFEN FÜTTERN LICHTUNG
+12 | Im Schnellzug | BAHNHOF GLEIS SITZ TEMPO GEPÄCK ANKUNFT PFIFF WAGGON ABTEIL STRECKE FAHRPLAN SCHAFFNER FENSTER LOK FAHRKARTE
+13 | Burg der Samurai | RÜSTUNG GRABEN MAUER WACHE KATANA TREUE FESTUNG FÜRST EHRE SPEER NINJA TURM MUT ZINNE DIENER
+14 | Rätsel aus Papier | ORIGAMI=Ein Vogel aus einem Blatt, ganz ohne Schere; HAIKU=Gedicht aus siebzehn Silben; KLECKS=Der Fleck, den die Tinte nicht geplant hat; COMIC=Geschichte in Kästchen und Sprechblasen; UMSCHLAG=Er trägt ein Geheimnis und wird am Ende aufgerissen; TAGEBUCH=Nur du darfst darin lesen; STEMPEL=Er hat ein Kissen und schläft doch nie; LOCHER=Er macht zwei Löcher auf einmal; ZEITUNG=Morgens neu, abends von gestern
+15 | Mondschau | HASE GEDICHT SILBER GRILLE RUND VERANDA SICHEL UMLAUF VOLLMOND KLOSS SCHWEBEN PLANET MONDLICHT SEHNSUCHT
+16 | Neblige Berge | ZEDER AFFE BACH ECHO FARN TAU PAGODE QUELLE ADLER HÜTTE KLETTERN SEILBAHN NEBEL SCHNECKE AUFSTIEG
+17 | In der Markthalle | RETTICH ALGE MESSER STAND HÄNDLER GEWÜRZ AAL KRAKE KAKI BOHNE MAKRELE TÜTE PROBE THUNFISCH AUBERGINE
+18 | Laternen am Abend | LAMPE SCHATTEN SPIEGEL TEICH FLAMME SCHEIN TEMPEL LEUCHTEN ABENDROT LICHTER KERZE GLANZ LATERNE STRASSE
+19 | Der große Umzug | KAISER TROMMEL KARREN PALAST HOFDAME PFERD ADEL MARSCH URALT KUTSCHE GEWAND GEFOLGE WÜRDE OCHSE TRADITION KOSTÜM
+20 | Ein Teppich aus Laub | TEPPICH DANKE GINKGO SAISON KORB ABSCHIED ERINNERN RÜCKKEHR POSTKARTE GELB ORANGE LÄCHELN

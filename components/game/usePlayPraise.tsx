@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useEffect,useLayoutEffect,useRef,useCallback} from 'react';
 import {match,wordAccent,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
 import type {WordInk} from '@/lib/game/stroke-color';
@@ -32,8 +33,8 @@ export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,termi
  const showPraise=useCallback((moment:PraiseMoment)=>{
   const praise=node.current!,text=praise.firstElementChild!,badge=praise.querySelector<HTMLElement>('small');
   dismiss();
-  text.textContent=moment.text.toLocaleUpperCase('tr');
-  if(badge){badge.hidden=moment.streak<2;badge.textContent=moment.streak>=2?'SERİ '+streakLabel(moment.streak):'';}
+  text.textContent=moment.text.toLocaleUpperCase(LOCALE);
+  if(badge){badge.hidden=moment.streak<2;badge.textContent=moment.streak>=2?`SERİ ${streakLabel(moment.streak)}`:'';}
   if(praise.dataset)praise.dataset['tier']=String(moment.tier);
   const width=praise.parentElement?.clientWidth;
   if(width)praise.style.setProperty('--ps',praiseFontSize(moment.text,moment.tier,width)+'px');

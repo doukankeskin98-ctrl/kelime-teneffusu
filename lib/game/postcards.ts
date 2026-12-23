@@ -1,3 +1,4 @@
+import {LOCALE} from '../i18n/language.ts';
 import {worldPlace} from './world-places.ts';
 /** A finished world becomes a dated postcard. The date is only written on the card: it is kept on
  * this device, is never part of the saved progress, and a card without one simply says "TAMAM". */
@@ -25,5 +26,5 @@ export function postcardLines(title:string,always=false):string[]{
  return best;
 }
 /** The name on the postmark: the place, or the whole title of a world that is not a real place. */
-export const postmarkName=(worldId:string,title:string)=>(worldPlace(worldId)?.name??title).toLocaleUpperCase('tr-TR');
+export const postmarkName=(worldId:string,title:string)=>(worldPlace(worldId)?.name??title).toLocaleUpperCase(LOCALE);
 export const postmarkDay=(day?:string)=>day&&DAY.test(day)?`${Number(day.slice(8))}.${day.slice(5,7)}.${day.slice(2,4)}`:'TAMAM';

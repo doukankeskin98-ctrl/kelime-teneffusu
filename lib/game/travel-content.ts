@@ -1,5 +1,6 @@
 import type {Journey} from './content.ts';
-import {AUTHORED_WORLDS,AUTHORED_WORLD_LEVELS} from './authored-worlds-data.ts';
+import {AUTHORED_WORLDS,AUTHORED_WORLD_LEVELS} from './authored-worlds.ts';
+import {PILOT} from '../i18n/pilot.ts';
 
 /** Twenty-chapter worlds from 53 on. Chapters 1–19 are the path, 20 is the celebration. */
 export const TRAVEL_CHAPTERS_PER_WORLD=20;
@@ -31,10 +32,12 @@ const DETAILS:Record<string,TravelDetail>={
  'peru-gunes-senligi':{themeId:'dunya',accent:'#86ab6c',bonus:'GÜNEŞ',pieces:'Lama|And dokuması|Saz kayık|Kamış flüt|Can yeleği|Gelin duvağı'},
  'yorunge-safak':{themeId:'uzay',accent:'#7fa3d6',bonus:'ROKET',pieces:'İstasyon modülü|Uyku tulumu|Astronot eldiveni|Robot kol|Kapsül düğmesi|Paraşütlü kapsül'},
 };
+/** The painted sticker belongs to the Turkish name of the piece, whatever the album calls it. */
+export const paintedPiece=(worldId:string,index:number)=>PILOT?DETAILS[worldId]?.pieces.split('|')[index]:undefined;
 export interface TravelRoute {id:string;number:number;title:string;themeId:string;accent:string;pieces:string[];chapters:Journey[]}
 export const TRAVEL_ROUTES:readonly TravelRoute[]=AUTHORED_WORLDS.map(({id,number,title})=>{
  const detail=DETAILS[id];if(!detail)throw new Error('Dünya ayrıntısı eksik: '+id);
- return {id,number,title,themeId:detail.themeId,accent:detail.accent,pieces:detail.pieces.split('|'),
+ return {id,number,title,themeId:detail.themeId,accent:detail.accent,pieces:[...(PILOT?.details[id]?.pieces??detail.pieces.split('|'))],
   chapters:Array.from({length:TRAVEL_CHAPTERS_PER_WORLD},(_,i):Journey=>{
    const key=`${id}-${i+1}`,level=AUTHORED_WORLD_LEVELS[key];if(!level)throw new Error('Bölüm eksik: '+key);
    return {id:key,themeId:detail.themeId,title:level.band,subtitle:title,words:level.placements.map(p=>p[0]),
@@ -43,4 +46,4 @@ export const TRAVEL_ROUTES:readonly TravelRoute[]=AUTHORED_WORLDS.map(({id,numbe
   })};
 });
 export const TRAVEL_CHAPTERS=TRAVEL_ROUTES.flatMap(r=>r.chapters);
-export const TRAVEL_BONUS_WORDS:Record<string,string>=Object.fromEntries(TRAVEL_ROUTES.map(r=>[r.id,DETAILS[r.id]!.bonus]));
+export const TRAVEL_BONUS_WORDS:Record<string,string>=Object.fromEntries(TRAVEL_ROUTES.map(r=>[r.id,PILOT?.details[r.id]?.bonus??DETAILS[r.id]!.bonus]));

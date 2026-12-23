@@ -1,0 +1,74 @@
+# English trial: three worlds, twenty chapters each. No word with a British/American spelling difference. Words are chosen in English for each title, not translated.
+# NN | Title | WORDS   ·  riddle chapters: WORD=clue; WORD=clue   ·  the first words are used first, the rest are spare
+@dunya 1 amsterdam-bahar | Spring in Amsterdam
+@parca Tulip bulb | Bicycle bell | Windmill sail | Cheese wheel | Boat ticket | Orange crown
+@not At the height of the tulip craze, a single rare bulb could cost as much as a house. | Amsterdam has more bicycles than people. | For centuries, Dutch windmills pumped water away to win new land. | At the cheese market in Alkmaar, the wheels are still carried on wooden barrows. | The 17th-century canal ring is a UNESCO World Heritage Site. | On King’s Day, 27 April, the whole city dresses in orange.
+@bonus TULIP
+01 | Hello, Amsterdam | CANAL BRIDGE TULIP HOUSE BIKE
+02 | On two wheels | PEDAL SADDLE BELL CHAIN BASKET BRAKE
+03 | In the tulip field | PETAL STEM BULB BLOOM YELLOW LEAF
+04 | On the boat | ANCHOR BARGE ROPE DECK WATER DUCK CABIN
+05 | Cheese market | GOUDA RIND SLICE SCALE MILK CREAM TASTE EDAM
+06 | Inside the windmill | FLOUR GRAIN MILLER SACK TOWER WIND SAIL
+07 | Rainy day riddles | UMBRELLA=It opens when the sky turns gray; PUDDLE=Children love to jump into it after the rain; THUNDER=You hear it after the lightning; BOOTS=They keep your feet dry; CLOUD=It drifts above you and never lands; COAT=You put it on last and take it off first; STORM=Weather that has lost its temper; DRIZZLE=Rain that can hardly be bothered; HAIL=Ice that falls from the sky
+08 | Tall canal houses | GABLE BRICK WINDOW STAIRS ATTIC CHIMNEY CURTAIN DOOR
+09 | The corner bakery | WAFFLE SYRUP PANCAKE BUTTER OVEN DOUGH SUGAR CINNAMON
+10 | At the museum | FRAME CANVAS BRUSH PORTRAIT GALLERY TICKET SKETCH STATUE PAINTING
+11 | Flower stall | ROSE DAISY ORCHID VIOLET IRIS BOUQUET VASE RIBBON PEONY DAFFODIL
+12 | A day in the park | BENCH PICNIC SWING FOUNTAIN LAWN KITE POND SQUIRREL JOGGER BLANKET
+13 | At the port | FERRY SEAGULL CRANE SAILOR CAPTAIN COMPASS WAVES PIER MAST CARGO BUOY
+14 | Dutch riddles | CLOGS=Shoes carved from wood; STORK=The long-legged bird that is said to bring babies; SKATES=Two blades for a frozen canal; ORANGE=What the whole country wears on King’s Day; HERRING=A small fish the locals hold by the tail; DAM=It holds the water back, and it is part of the city’s name; DELFT=Blue and white pottery is named after this town; BICYCLE=The city has more of these than people; WINDMILL=It turns all day and never leaves its place
+15 | King’s Day | CROWN PARADE MUSIC MARKET CROWD DANCE BALLOON CONFETTI TRUMPET FLAG BARGAIN
+16 | The painter’s studio | EASEL PALETTE SHADOW MODEL PIGMENT CHARCOAL MIRROR STOOL VARNISH PENCIL SPONGE
+17 | Café by the water | COFFEE TEAPOT MUG SPOON CAKE WAITER MENU NAPKIN TRAY LEMONADE TERRACE
+18 | Night on the canal | LANTERN MOON STARS BREEZE MIDNIGHT WHISPER RIPPLE SKYLINE OWL LAMPPOST QUIET
+19 | Flower parade | FLOAT DRIVER APPLAUSE BLOSSOM CAMERA TRACTOR GARLAND DRUMMER BALCONY COSTUME HYACINTH CARNATION
+20 | Tulips everywhere | GARDEN SPRING SUNSHINE PINK PURPLE PHOTO SMILE VISITOR MEADOW BUTTERFLY
+@dunya 2 izlanda-ates-buz | Fire and Ice in Iceland
+@parca Woolly hat | Black pebble | Ice crystal | Viking helmet | Horseshoe | Northern light
+@not The wool of Icelandic sheep keeps out both cold and rain. | Reynisfjara beach is black because its sand comes from cooled lava. | Glaciers cover about a tenth of Iceland. | Real Viking helmets had no horns; stage costumes added them. | The Icelandic horse has a special smooth gait called the tölt. | The sky glows when particles from the Sun strike the air.
+@bonus GEYSER
+01 | Landing in the north | ISLAND JACKET SCARF AIRPORT GLOVES SUITCASE NORTH PASSPORT
+02 | Black sand beach | PEBBLE BASALT COLUMN CLIFF FOAM TIDE CAVE SHORE SURF
+03 | Volcano | LAVA CRATER MAGMA SMOKE ERUPTION SUMMIT SPARK RUMBLE HEAT ASH
+04 | Hot spring | STEAM TOWEL MINERAL BUBBLE SWIM RELAX WARM ROBE BATH
+05 | Sheep farm | LAMB FLEECE BARN SHEPHERD PASTURE FENCE YARN WOOL KNIT HAY
+06 | Waterfall | MIST CASCADE SPRAY RIVER GORGE BOULDER CURRENT PLUNGE RAVINE ROAR TORRENT
+07 | Ice-cold riddles | ICICLE=It grows downwards, and only in the cold; SNOWMAN=His nose is a carrot and he dreads the spring; PENGUIN=A bird in a dinner suit that cannot fly; IGLOO=A round house with walls of snow; MITTEN=A glove where four fingers live together; SHIVER=What your body does to warm itself up; FROST=It draws white flowers on the window; SLED=It carries you downhill and you carry it back up; FREEZER=The coldest place in the kitchen
+08 | Seabird cliffs | PUFFIN BEAK NEST FEATHER BURROW FLOCK LEDGE CHICK WING EGG GANNET
+09 | Fishing village | TRAWLER BAIT SALMON HADDOCK CRATE CATCH LOBSTER SHRIMP WHARF COD MUSSEL
+10 | On the glacier | CRAMPON HELMET CRYSTAL FROZEN TUNNEL ICEBERG SLOPE BLUE AXE MELT CREVASSE GLACIER
+11 | Viking ship | SHIELD SWORD DRAGON ROWER VOYAGE LONGSHIP WARRIOR SAGA RUNE FORGE HORN BANNER
+12 | Elves and trolls | GIANT MAGIC SPELL LEGEND CASTLE TREASURE GHOST WISH DWARF RIDDLE TROLL ELF
+13 | Across the lava field | TRAIL HIKER BACKPACK STICK FLASK TENT VALLEY CANYON MOSS RIDGE SIGNPOST BLISTER
+14 | Fiery riddles | MATCH=Strike it once and it lights up; EMBER=It still glows when the flames are gone; TOAST=Bread that has met the heat; KETTLE=It whistles when it is ready; TORCH=It carries the Olympic flame; PEPPER=It burns without a flame; PHOENIX=The bird that rises from its own ashes; BONFIRE=Friends sit around it on the beach at night; SUNBURN=You bring it home when you forget the cream
+15 | Icelandic horses | MANE HOOF GALLOP TROT REINS STABLE FOAL RIDER STIRRUP PONY HARNESS TAIL OATS
+16 | Whale watching | WHALE FLUKE BREACH BLOWHOLE DOLPHIN SONAR OCEAN SURFACE HORIZON KRILL ORCA FIN DIVE
+17 | Bright Reykjavik | MURAL CONCERT LIBRARY SWEATER BOOKSHOP CHURCH ORGAN SQUARE SOUVENIR CINEMA HOTDOG STREET RECORD
+18 | Midnight sun | SUNSET SLEEP GOLDEN SUMMER JUNE ENDLESS DREAM AWAKE EVENING CLOCK PILLOW BLINDS DAYLIGHT TWILIGHT
+19 | Northern lights | AURORA GREEN SOLAR WINTER TRIPOD SILENCE WONDER MAGNET EMERALD SPIRAL FLICKER NIGHT COSMOS PARTICLE SKY
+20 | New Year’s fireworks | ROCKET SINGING FRIENDS CHEER HUG HOPE JANUARY PARTY SPARKLER LAUGHTER COUNTDOWN CONFETTI
+@dunya 3 kyoto-sonbahar | Autumn in Kyoto
+@parca Tea bowl | Paper crane | Deer biscuit | Clay vase | Go board | Paper lantern
+@not Matcha is the whole tea leaf, ground to a fine powder. | Fold a thousand cranes, they say, and your wish comes true. | In nearby Nara, the deer bow to ask for a biscuit. | In ikebana, Japanese flower arranging, the empty space matters as much as the flower. | In the game of go, black always plays first. | In the lanes of Gion, paper lanterns light up at dusk.
+@bonus MAPLE
+01 | First red leaves | OCTOBER CRIMSON BRANCH HARVEST RUSTLE ACORN AMBER CHESTNUT AUTUMN TREETOP
+02 | Bamboo forest | BAMBOO GROVE STALK SWAY SHADE ROOT SPROUT CANOPY TALL FOOTPATH
+03 | Tea ceremony | WHISK BOWL GUEST TATAMI KNEEL POWDER BITTER RITUAL MATCHA SIP HOST
+04 | A thousand gates | SHRINE STEPS FOX STONE PRAYER HILL ARCH PILGRIM INCENSE GATE VERMILION
+05 | Temple garden | GRAVEL RAKE BONSAI KOI HARMONY PINE HEDGE ZEN BRIDGE STILLNESS TURTLE
+06 | Kimono | SILK SLEEVE SASH PATTERN SANDAL COLLAR TAILOR NEEDLE THREAD FABRIC FOLD HAIRPIN
+07 | Autumn riddles | HEDGEHOG=A ball of spikes that sleeps all winter; PUMPKIN=An orange giant you can give a face; MUSHROOM=It has a cap but no head; FOG=You can see it, and it hides everything else; JAM=Summer fruit, kept in a jar; APPLE=It never falls far from the tree; SPIDER=It hangs its own net and waits; WALNUT=It looks like a tiny brain in a shell; SCARECROW=It stands in the field all day and never chases a bird
+08 | Street food | NOODLE RAMEN SUSHI SKEWER GRILL RICE DUMPLING TEMPURA WASABI BROTH GINGER TOFU SESAME
+09 | Old lanes of Gion | GEISHA PARASOL ALLEY WILLOW TEAHOUSE PAPER LATTICE COMB SCREEN MASK FLUTE FAN WOODEN
+10 | Pottery workshop | CLAY KILN GLAZE POTTER WHEEL JAR CERAMIC CRACK REPAIR SPIN TEACUP SHELF SHAPE PLATE
+11 | The deer of Nara | ANTLER FAWN BISCUIT HERD GENTLE GRASS GRAZE NUDGE DOE STAG VELVET TIMID FOREST BOW
+12 | Bullet train | STATION PLATFORM EXPRESS TRACK SEAT SPEED LUGGAGE ENGINE ARRIVAL WHISTLE JOURNEY LUNCHBOX CONDUCTOR TICKET
+13 | Samurai castle | HELMET MOAT WALL GUARD KATANA LOYAL ARCHER FORTRESS BRAVE SPEAR NINJA TOWER LORD DOJO
+14 | Paper and ink riddles | ORIGAMI=A bird from one sheet of paper, and no scissors; HAIKU=A poem of seventeen syllables; ENVELOPE=It carries a secret and is torn open in the end; ERASER=It gets smaller with every mistake; STAMP=It travels the world but stays in one corner; DIARY=It knows every one of your days; COMIC=A story told in boxes and bubbles; BOOKMARK=It never reads, but always knows the page; SCISSORS=Two blades that part the paper when they meet
+15 | Watching the moon | RABBIT PAMPAS POEM SILVER CRICKET ROUND PORCH HALO CRESCENT LUNAR ECLIPSE MOONLIGHT NIGHTFALL TIDES CLOUDLESS
+16 | Misty mountains | PEAK CEDAR MONKEY STREAM ECHO CLIMB FERN DEW PAGODA HERMIT CABLE WATERFALL PASS VIEWPOINT MILESTONE
+17 | The kitchen market | PICKLE RADISH SEAWEED TUNA KNIFE STALL SPICE EEL OCTOPUS BEAN SAMPLE VENDOR MACKEREL PERSIMMON EGGPLANT
+18 | Lanterns at dusk | DUSK GLOW LAMP SHADOW MIRROR TEMPLE BEAM SPARKLE TWINKLE CANDLE FLAME POND GLIMMER LANTERN
+19 | The great procession | EMPEROR DRUM CART PALACE COURTIER HORSE NOBLE SCROLL MARCH ANCIENT PRINCESS HERITAGE TRADITION COSTUME CENTURY
+20 | A carpet of leaves | CARPET BASKET RUST MEMORY POSTCARD GINKGO THANKS RETURN SEASON FAREWELL YELLOW LEAF ORANGE

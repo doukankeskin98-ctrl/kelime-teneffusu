@@ -1,3 +1,4 @@
+import {LOCALE} from '../i18n/language.ts';
 import {discoveryState} from './discovery.ts';
 import {MAIN_JOURNEY} from './main-journey.ts';
 import {collectionStats,foundWordCount,type Progress} from './progress.ts';
@@ -9,8 +10,8 @@ import {readyDeltas} from './medal-claims.ts';
 export interface MedalFamily {id:string;art:number;title:string;at:readonly [number,number,number];unit:(n:number)=>string}
 export const MEDALS:readonly MedalFamily[]=[
  {id:'kasif',art:1,title:'Kâşif',at:[3,25,60],unit:n=>`${n} dünya bitir`},
- {id:'yildiz',art:3,title:'Yıldız avcısı',at:[50,500,1500],unit:n=>`${n.toLocaleString('tr-TR')} yıldız topla`},
- {id:'defter',art:2,title:'Kelime defteri',at:[100,1000,4000],unit:n=>`${n.toLocaleString('tr-TR')} kelime bul`},
+ {id:'yildiz',art:3,title:'Yıldız avcısı',at:[50,500,1500],unit:n=>`${n.toLocaleString(LOCALE)} yıldız topla`},
+ {id:'defter',art:2,title:'Kelime defteri',at:[100,1000,4000],unit:n=>`${n.toLocaleString(LOCALE)} kelime bul`},
  {id:'uzak',art:5,title:'Uzak yolcu',at:[1,7,21],unit:n=>n===1?'Dünya turunda ilk şehrini bitir':`Dünya turunda ${n} yer bitir`},
  {id:'bilmece',art:4,title:'Bilmece ustası',at:[3,30,100],unit:n=>`${n} bilmece bölümü bitir`},
  {id:'hafta',art:6,title:'Yol arkadaşı',at:[1,5,20],unit:n=>`${n} haftanın kartpostalını kazan`},

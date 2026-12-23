@@ -1,3 +1,4 @@
+import {LOCALE} from '../i18n/language.ts';
 import {istanbulDay} from './engine.ts';
 import {MAIN_JOURNEY_IDS} from './main-journey.ts';
 import {replacementChapterId} from './original-content.ts';
@@ -47,5 +48,5 @@ export function weeklyStatus(data:WeeklyProgress|undefined,day=istanbulDay()){
  return {week,earned,count:earned?WEEKLY_TARGET:week?data?.weeks[week]?.length??0:0,total:data?.earned.length??0};
 }
 export function weeklyDateLabel(week:string){
- return new Date(week+'T12:00:00Z').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Istanbul'});
+ return new Date(week+'T12:00:00Z').toLocaleDateString(LOCALE,{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Istanbul'});
 }

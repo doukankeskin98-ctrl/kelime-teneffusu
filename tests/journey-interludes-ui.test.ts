@@ -1,3 +1,4 @@
+import * as features from '../lib/game/features.ts';
 import {testGameUi} from './render-game-ui.ts';
 import * as gameEngine from '../lib/game/engine.ts';
 import * as medals from '../lib/game/medals.ts';
@@ -67,7 +68,7 @@ it('bonus help pauses immediately; stale board callbacks cannot claim behind it'
  const r=round();try{r.start();const old=r.h.find('PlayLayout').props['onCommit'];r.h.click('Ayarlar');r.h.find('GameToolsSheet').props['onClose']();r.h.find('GameToolsSheet').props['onHelp']();r.h.paint();const p=r.h.find('PlayLayout').props['board'].placements[0]!;old(p.a,p.b);r.h.paint();r.h.time(30000);assert.equal(r.value.bonuses!['uzay']!.found.length,0);assert.equal(r.value.bonuses!['uzay']!.elapsed,0);r.h.click('Oyuna dön');r.claim(0);assert.equal(r.value.bonuses!['uzay']!.found.length,1);}finally{r.h.close();}
 });
 it('profile exposes one panel at a time, accepts keyboard navigation and keeps account actions',()=>{
- let selected:progress.Progress|undefined;const h=harness('components/game/Pages.tsx','ProfilePage',{openProfile:true,account:{authenticated:false},releases:[],onExtra(){},setAccount(){},onLogin(){},onLogout(){},progress:progress.emptyProgress(),onProgress:(p:progress.Progress)=>{selected=p;},onMap(){}},{'./MechanicGuide':{MechanicGuide:'MechanicGuide'},'./WordTrail':{WordTrail:'WordTrail',TrailBadge:'TrailBadge'},'@/lib/game/medals':medals,'@/lib/game/medal-claims':{readClaims:()=>({})},'@/lib/game/story-content':{LIVING_STORIES:[]}});
+ let selected:progress.Progress|undefined;const h=harness('components/game/Pages.tsx','ProfilePage',{openProfile:true,account:{authenticated:false},releases:[],onExtra(){},setAccount(){},onLogin(){},onLogout(){},progress:progress.emptyProgress(),onProgress:(p:progress.Progress)=>{selected=p;},onMap(){}},{'@/lib/game/features':features,'./MechanicGuide':{MechanicGuide:'MechanicGuide'},'./WordTrail':{WordTrail:'WordTrail',TrailBadge:'TrailBadge'},'@/lib/game/medals':medals,'@/lib/game/medal-claims':{readClaims:()=>({})},'@/lib/game/story-content':{LIVING_STORIES:[]}});
  const panel=()=>nodes(h.tree).filter(n=>n.props['role']==='tabpanel');
  try{assert.deepEqual(panel().map(n=>n.props['id']),['collection-panel-profile']);const tabs=nodes(h.tree).filter(n=>n.props['role']==='tab');assert.equal(tabs.length,3);assert.equal(tabs[0]!.props['aria-selected'],true);
   assert.equal(h.find('PassportCard').props['completed'],0);assert.equal(nodes(h.tree).filter(n=>n.type==='StampPages').length,0);

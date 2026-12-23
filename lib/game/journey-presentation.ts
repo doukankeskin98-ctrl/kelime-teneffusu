@@ -3,6 +3,7 @@ import {mainChapter} from './main-journey.ts';
 import {worldChapter} from './world-presentation.ts';
 import {boardIssues, PRESENTATION_RULES, qualityPuzzle, repairFiller, type BoardPolicy} from './board-quality.ts';
 import {SAFE_LAYOUTS} from './safe-layouts.ts';
+import {PILOT} from '../i18n/pilot.ts';
 
 export function journeyPolicy(id:string,source:Puzzle):BoardPolicy {
   if(/^ufuk-gok-[1-6]@2$/.test(id)){
@@ -31,7 +32,8 @@ export function preparePresentation(source:Puzzle,key:string):Puzzle {
 
 /** Precomputed layouts avoid generator work on the input/render path. */
 export function presentationBoard(source:Puzzle,key:string):Puzzle {
-  if(source.authored)return source;
+  // The frozen layouts hold Turkish letters; a trial language keeps the board built from its own words.
+  if(source.authored||PILOT)return source;
   const layout=SAFE_LAYOUTS[key];
   if(!layout) return source;
   if(layout.paths.length!==source.targets.length) throw new Error('Tahta hedefleri eşleşmiyor.');

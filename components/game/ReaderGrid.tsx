@@ -15,7 +15,7 @@ export function ReaderGrid({grid,strokes,anchor,hint,onTap}:{grid:string[][];str
  const tap=(cell:Cell,letter:string)=>{
   if(!anchor)setSaid(letter+' seçildi. Kelimenin son harfine dokun.');
   else if(String(anchor)===String(cell))setSaid('Seçim kaldırıldı.');
-  else setSaid(surfaceLine(anchor,cell,shape).map(([r,c])=>grid[r]![c]).join('')+' okundu.');
+  else setSaid(`${surfaceLine(anchor,cell,shape).map(([r,c])=>grid[r]![c]).join('')} okundu.`);
   onTap(cell);
  };
  return <div className="reader-grid" role="group" aria-label="Harfler" style={{'--n':shape.columns} as CSSProperties}>

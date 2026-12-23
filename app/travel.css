@@ -53,6 +53,7 @@
 .medal-art.is-shadow{filter:grayscale(1) brightness(.42) contrast(.8);opacity:.75}
 .medal-grades{display:flex;gap:4px;& i{width:7px;height:7px;border-radius:50%;background:#ffffff40;&[data-on]{background:#ffc83d}}}
 #kelime-oyunu .medal-grid .kt-btn{min-height:44px;margin-top:4px;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:350px){.medal-grid article{grid-template-columns:minmax(0,1fr);padding-inline:8px;& h3{font-size:var(--f3)}}#kelime-oyunu .medal-grid .kt-btn{max-width:100%;padding-inline:10px;font-size:var(--f2);letter-spacing:0}}
 :is(.medal-grid,.passport-card) progress{appearance:none;border:0;border-radius:8px;overflow:hidden;background:#ffffff2e;&::-webkit-progress-bar{background:#ffffff2e}&::-webkit-progress-value{border-radius:8px;background:#ffc83d}}
 @media(prefers-reduced-motion:no-preference){html:not([data-reduce-motion=true]) :is(.medal-grid article[data-picked] .medal-art,.chest-stage[data-open] .kt-item){animation:travel-pop .6s var(--game-ease,ease)}}
 @keyframes travel-pop{0%{transform:scale(.7) rotate(-9deg)}45%{transform:scale(1.16) rotate(5deg)}}
@@ -77,6 +78,7 @@
 #kelime-oyunu .stamp-grid button{min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;aspect-ratio:1;&:active{transform:scale(.95)}}
 .world-stamp{display:block;width:100%;height:100%;font-family:var(--rounded);mix-blend-mode:multiply}
 .stamp-next{display:grid;place-content:center;aspect-ratio:1;margin:5%;padding:8px;border:2px dashed #b79a55;border-radius:50%;text-align:center;color:#7a4e00;font:700 var(--f1)/1.2 var(--sans);& b{font:800 var(--f1)/1.15 var(--rounded);text-wrap:balance}}
+@media(max-width:350px){.stamp-next{margin:0;padding:0}}
 .stamp-empty{margin:0;font:600 var(--f3)/1.4 var(--sans);color:#5a3a06}
 #kelime-oyunu .stamp-paper>.kt-btn{min-height:44px}
 .medal-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

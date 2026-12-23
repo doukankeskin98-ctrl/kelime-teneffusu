@@ -1,7 +1,7 @@
 'use client';
 import {GAME_TERMS} from '@/lib/game/glossary';
 import {LIVING_STORIES} from '@/lib/game/story-content';
-import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
+import {DAILY_PUZZLE_ENABLED,TRIAL_LANGUAGE} from '@/lib/game/features';
 import {CALENDAR_CHESTS,rewardStatus} from '@/lib/game/reward-calendar';
 import {sceneFocus,sceneForRoute} from '@/lib/game/scene';
 import {isAuthoredRevision} from '@/lib/game/authored-journey';
@@ -38,11 +38,16 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
    ?{label:'Günlük',name:'Günlük bulmaca',item:'suitcase',action:onDaily,badge:progress.days.includes(today)?(run?`${run} gün`:undefined):'Yeni',ready:!progress.days.includes(today)}
    :{label:'Sandık',name:'Yol sandığı'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),item:reward.ready?'suitcase-open':'suitcase',action:onRewards,badge:reward.ready?'Aç':chest&&reward.stamps?`${reward.stamps}/${chest.at}`:undefined,ready:reward.ready>0},
   {label:'Albüm',name:'Albümlerim'+(goal?` · ${goal.state.expedition.title}: ${goal.state.pieces} / 6 çıkartma`:''),item:'album',action:onAlbums,badge:goal?.state.pieces?`${goal.state.pieces}/6`:undefined},
-  {label:'Arena',name:'Arena',item:'trophy',action:onArena},
-  {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks',action:onExplore},
+  ...(TRIAL_LANGUAGE?[
+   {label:'Pasaport',name:'Pasaportun',item:'defter' as const,action:onArena},
+   {label:'Harita',name:'Yolculuğum: bölümler ve albümler',item:'durbun' as const,action:onDetails},
+  ]:[
+   {label:'Arena',name:'Arena',item:'trophy' as const,action:onArena},
+   {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks' as const,action:onExplore},
+  ]),
  ];
  // A first-time player meets the journey first; the calendar joins once the opening chapters are done.
- const season=onSeason&&!story&&chapters.filter(c=>c.complete).length>=3?homeSeason(progress.seasons,today):undefined;
+ const season=onSeason&&!TRIAL_LANGUAGE&&!story&&chapters.filter(c=>c.complete).length>=3?homeSeason(progress.seasons,today):undefined;
  // What the next chapter brings: the album piece on its way and how far along it is.
  const steps=world.pieceSteps,from=goal&&steps?steps[goal.pieceIndex-1]??0:0,to=goal&&steps?steps[goal.pieceIndex]!:6;
  const near=goal&&!goal.earned?steps?{text:`${goal.piece} ${goal.untilPiece} bölüm uzakta`,fill:(completed-from)/(to-from)}:{text:`Bu bölümde: ${goal.piece}`,fill:goal.state.pieces/6}:null;
@@ -55,7 +60,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
    <button type="button" className="berrak-orbit" onClick={onDetails} aria-label="Yolculuğum: bölümler ve albümler" aria-haspopup="dialog">
     <span className="ring-scene" style={{'--focus':sceneFocus(scene)+'%'} as CSSProperties}><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/></span>
     <svg viewBox="0 0 202 202" aria-hidden="true"><defs><linearGradient id="ring-gold" x1="0" y1="0" x2="1" y2="1"><stop className="gold-1"/><stop className="gold-2" offset="1"/></linearGradient></defs><circle cx="101" cy="101" r="88"/>{completed>0&&<circle className="earned" cx="101" cy="101" r="88" pathLength="360" strokeDasharray={`${completed===finished.length?360:Math.max(1,360*completed/finished.length-6)} 360`} transform="rotate(-87 101 101)" stroke="url(#ring-gold)"/>}</svg>
-    <span className="ring-count"><b>{completed}/{finished.length}</b><small>Bölüm</small></span>
+    <span className="ring-count"><b>{completed}/{finished.length}</b><small>bölüm</small></span>
    </button>
    {shortcuts.map(({label,name,item,action,badge,ready})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
     <span><ItemArt item={item}/>{badge&&<em className="kt-day-count" data-ready={ready||undefined} aria-hidden="true">{badge}</em>}</span><b>{label}</b>

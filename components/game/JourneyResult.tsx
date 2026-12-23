@@ -5,6 +5,7 @@ import {journeyGoal,masteryCopy} from '@/lib/game/achievement-view';
 import type {DiscoveryReward} from '@/lib/game/discovery';
 import type {Progress,SavedLevel} from '@/lib/game/progress';
 import {chapterCard} from '@/lib/game/word-notebook';
+import {TRIAL_LANGUAGE} from '@/lib/game/features';
 import {mainChapter} from '@/lib/game/main-journey';
 import {istanbulDay,timeLabel} from '@/lib/game/engine';
 import {datePostcard} from '@/lib/game/postcards';
@@ -49,7 +50,7 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,sa
  const mastery=masteryCopy(save.hints),chapter=mainChapter(after.chapter.id);
  const subtitle=!newPiece?(newChapter?`Bölüm ${chapter?.number} tamamlandı.`:'Bölümü yeniden tamamladın.'):after.state.pieces===6?'Albüm tamamlandı.':`${['','İlk','İkinci','Üçüncü','Dördüncü','Beşinci'][after.state.pieces]} çıkartma senin!`;
  // A little-known word of this chapter goes into the notebook, the first time the chapter is finished.
- const wordCard=saves&&newChapter?chapterCard(after.chapter.id):undefined,cardPlace=wordCard&&!newPiece&&!openedWorld;
+ const wordCard=!TRIAL_LANGUAGE&&saves&&newChapter?chapterCard(after.chapter.id):undefined,cardPlace=wordCard&&!newPiece&&!openedWorld;
  if(finishedWorld){
   const {chapters,bonus}=after.state,all=[...chapters,bonus];
   return <div ref={root} className={'journey-result world-reward has-postcard has-new-piece'+(nextStop?' has-next-stop':'')}>

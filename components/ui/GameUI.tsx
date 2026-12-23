@@ -74,9 +74,9 @@ export function Hero({title,note,...props}:ButtonHTMLAttributes<HTMLButtonElemen
   <span><b>{title}</b><small>{note}</small></span><i aria-hidden="true"><Play/></i>
  </button>;
 }
-export function Row({icon,title,note,onClick,end,buttonRef}:{buttonRef?:Ref<HTMLButtonElement>;icon:ReactNode;title:string;note?:string;onClick?:()=>void;end?:ReactNode}){
+export function Row({icon,title,note,onClick,end,buttonRef,pressed}:{/** One of several choices: the chosen row. */pressed?:boolean;buttonRef?:Ref<HTMLButtonElement>;icon:ReactNode;title:string;note?:string;onClick?:()=>void;end?:ReactNode}){
  const content=<><span className="kt-icon" aria-hidden="true">{icon}</span><span className="kt-label"><b>{title}</b>{note&&<small>{note}</small>}</span>{end??(onClick&&<ChevronRight size={18} aria-hidden="true"/>)}</>;
- return onClick?<button type="button" className="kt-row" ref={buttonRef} onClick={onClick}>{content}</button>:<div className="kt-row">{content}</div>;
+ return onClick?<button type="button" className="kt-row" ref={buttonRef} aria-pressed={pressed} onClick={onClick}>{content}</button>:<div className="kt-row">{content}</div>;
 }
 export function Tile({icon,title,note,tone='purple',badge,...rest}:ButtonHTMLAttributes<HTMLButtonElement>&{icon:ReactNode;title:string;note:string;tone?:string;badge?:string}){
  return <button type="button" className="kt-tile" {...rest}><span className="kt-tile-art" data-tone={tone} aria-hidden="true">{icon}{badge&&<em>{badge}</em>}</span><b>{title}</b><small>{note}</small></button>;
