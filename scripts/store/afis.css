@@ -1,0 +1,25 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#2f1784}
+main{--u:1vw;position:fixed;inset:0;overflow:hidden;font-family:Afis,sans-serif}
+.scene{position:absolute;inset:-2vw;background-size:cover}
+.veil{position:absolute;inset:0;background:linear-gradient(var(--shade) 0,color-mix(in srgb,var(--shade) 72%,transparent) 14%,color-mix(in srgb,var(--shade) 34%,transparent) 26%,transparent 40%,transparent 76%,color-mix(in srgb,var(--rim) 70%,transparent) 100%)}
+.trail{position:absolute;inset:0;width:100%;height:100%}
+.trail path{fill:none;stroke:#fff;stroke-width:.85vw;stroke-linecap:round;stroke-dasharray:.1vw 2.5vw;vector-effect:non-scaling-stroke;filter:drop-shadow(0 .3vw .4vw #1c0c5cb0)}
+header{position:absolute;inset:calc(11.5*var(--u)) 0 auto;text-align:center;color:#fff}
+h1{font-weight:800;font-size:calc(13.8*var(--u));line-height:1.04;letter-spacing:-.012em;word-spacing:.04em}
+h1 span,header p{display:block;width:fit-content;margin-inline:auto}
+/* One thick rounded word: its own white rim first, then the purple edge and the step below it. */
+h1 span{-webkit-text-stroke:calc(.42*var(--u)) #fff;stroke-linejoin:round;paint-order:stroke fill;filter:drop-shadow(calc(.55*var(--u)) 0 0 var(--rim)) drop-shadow(calc(-.55*var(--u)) 0 0 var(--rim)) drop-shadow(0 calc(.55*var(--u)) 0 var(--rim)) drop-shadow(0 calc(-.55*var(--u)) 0 var(--rim)) drop-shadow(0 calc(1.3*var(--u)) 0 color-mix(in srgb,var(--rim) 72%,#000)) drop-shadow(0 calc(1.6*var(--u)) calc(1.4*var(--u)) #14074f99)}
+header p{margin-top:calc(3.4*var(--u));padding:calc(1.5*var(--u)) calc(4*var(--u)) calc(1.7*var(--u));border-radius:99vw;background:#ffc83d;color:#3b1c00;font-weight:800;font-size:calc(4.7*var(--u));letter-spacing:-.015em;line-height:1.15;box-shadow:0 calc(.8*var(--u)) 0 #c98a0b,0 calc(1.4*var(--u)) calc(2.4*var(--u)) #14074f73}
+/* The traveller's notebook the board lies on: cover, gold line and page edges. */
+.board{position:absolute;left:50%;top:calc(var(--board-y)*var(--u));width:calc(var(--board-w)*var(--u));transform:translateX(calc(-50% + var(--board-x)*var(--u))) rotate(var(--tilt));padding:calc(2.6*var(--u)) calc(2.2*var(--u)) calc(2.8*var(--u))}
+.board>img{position:relative;display:block;width:100%}
+.cover{position:absolute;inset:0;border-radius:calc(6.4*var(--u));background:linear-gradient(160deg,#7c51fa,#4a25bd 62%,#3b1c9e);box-shadow:inset 0 0 0 calc(.55*var(--u)) #9c7bff,inset 0 0 0 calc(1*var(--u)) #4320ad,0 calc(1.1*var(--u)) 0 #fff3d2,0 calc(1.5*var(--u)) 0 #d9c493,0 calc(2.6*var(--u)) 0 #2b1180,0 calc(6*var(--u)) calc(7*var(--u)) #0d043bb3}
+.bare{padding:0}.bare .cover{inset:calc(2*var(--u)) calc(1*var(--u)) 0;background:#2b1180;box-shadow:0 calc(5*var(--u)) calc(7*var(--u)) #0d043bb3}
+.prop{position:absolute;filter:drop-shadow(0 calc(1.2*var(--u)) calc(1.3*var(--u)) #14074f8c)}
+.night header p{box-shadow:0 calc(.8*var(--u)) 0 #c98a0b,0 0 calc(6*var(--u)) #ffc83d66}
+.tablet h1{font-size:calc(9.6*var(--u))}
+.tablet header{top:calc(6*var(--u))}
+.tablet header p{margin-top:calc(2.4*var(--u));font-size:calc(3.1*var(--u));padding:calc(1*var(--u)) calc(2.8*var(--u)) calc(1.2*var(--u))}
+.tablet h1 span{-webkit-text-stroke-width:calc(.3*var(--u))}
+.tablet .cover{border-radius:calc(4*var(--u))}

@@ -1,0 +1,378 @@
+{
+ "SIZES": {
+  "iphone-buyuk": {
+   "width": 1320,
+   "height": 2868
+  },
+  "iphone": {
+   "width": 1206,
+   "height": 2622
+  },
+  "ipad": {
+   "width": 2064,
+   "height": 2752,
+   "tablet": true
+  },
+  "duo-dis": {
+   "width": 1398,
+   "height": 2034,
+   "tablet": true
+  },
+  "duo-ic": {
+   "width": 2007,
+   "height": 2853,
+   "tablet": true
+  }
+ },
+ "POSTERS": [
+  {
+   "id": "gez",
+   "scene": "istanbul.jpg",
+   "shade": "#4a2fd0",
+   "text": {
+    "tr": {
+     "title": [
+      "Kelimelerle",
+      "dünyayı gez"
+     ],
+     "note": "73 dünya, 732 bölüm"
+    }
+   },
+   "cut": {
+    "phone": "t-ist-a.png",
+    "tablet": "t-ip-ist-a.png"
+   },
+   "look": {
+    "y": 83,
+    "w": 91,
+    "tilt": -3,
+    "focus": "60% 0%",
+    "tablet": {
+     "y": 45,
+     "w": 64,
+     "x": -7
+    }
+   },
+   "trail": "M-2 34 C 20 38 34 30 50 31 S 84 36 102 34",
+   "front": [
+    {
+     "src": "kus-1.png",
+     "x": 37,
+     "y": 48,
+     "w": 58,
+     "r": -4,
+     "tablet": {
+      "x": 63,
+      "y": 32,
+      "w": 38
+     }
+    }
+   ],
+   "rim": "#2f1690"
+  },
+  {
+   "id": "tahtalar",
+   "scene": "sahra.png",
+   "shade": "#170d63",
+   "text": {
+    "tr": {
+     "title": [
+      "Her yerde",
+      "başka tahta"
+     ],
+     "note": "Fenerle ara, buzu kır, balonu uçur"
+    }
+   },
+   "cut": {
+    "phone": "t-fener-a.png",
+    "tablet": "t-ip-fener-a.png"
+   },
+   "look": {
+    "y": 99,
+    "w": 82,
+    "tilt": 2,
+    "focus": "50% 30%",
+    "tablet": {
+     "y": 56,
+     "w": 56
+    }
+   },
+   "trail": "M-2 34 C 30 30 60 40 102 34",
+   "front": [
+    {
+     "src": "fener.png",
+     "x": 70,
+     "y": 156,
+     "w": 30,
+     "r": 8,
+     "tablet": {
+      "x": 74,
+      "y": 84,
+      "w": 20
+     }
+    }
+   ],
+   "night": true,
+   "fan": [
+    {
+     "cut": {
+      "phone": "t-buz-2.png",
+      "tablet": "t-ip-buz-2.png"
+     },
+     "x": -17,
+     "y": 66,
+     "w": 66,
+     "tilt": -13,
+     "tablet": {
+      "x": -20,
+      "y": 42,
+      "w": 48,
+      "tilt": -12
+     }
+    },
+    {
+     "cut": {
+      "phone": "t-balon-2.png",
+      "tablet": "t-ip-balon-2.png"
+     },
+     "x": 19,
+     "y": 69,
+     "w": 66,
+     "tilt": 12,
+     "tablet": {
+      "x": 20,
+      "y": 43,
+      "w": 48,
+      "tilt": 12
+     }
+    }
+   ],
+   "rim": "#2a1391"
+  },
+  {
+   "id": "arena",
+   "scene": "stadium.png",
+   "shade": "#6a1fa8",
+   "text": {
+    "tr": {
+     "title": [
+      "Aynı tahta,",
+      "ilk gören kapar"
+     ],
+     "note": "Arkadaşınla canlı Arena"
+    }
+   },
+   "cut": {
+    "phone": "t-arena-3.png",
+    "tablet": "t-ip-arena-3.png"
+   },
+   "look": {
+    "y": 84,
+    "w": 83,
+    "tilt": -3,
+    "tablet": {
+     "y": 43,
+     "w": 60,
+     "x": 6
+    }
+   },
+   "trail": "M-2 34 C 30 40 60 28 102 34",
+   "front": [
+    {
+     "src": "esya-4.png",
+     "x": 2,
+     "y": 53,
+     "w": 34,
+     "r": -7,
+     "tablet": {
+      "x": 1,
+      "y": 66,
+      "w": 31
+     }
+    }
+   ],
+   "rim": "#3b0f74"
+  },
+  {
+   "id": "album",
+   "scene": "paris.jpg",
+   "shade": "#c2477a",
+   "text": {
+    "tr": {
+     "title": [
+      "Topla,",
+      "albümü doldur"
+     ],
+     "note": "Her dünyada 6 çıkartma"
+    }
+   },
+   "cut": {
+    "phone": "t-album-2.png",
+    "tablet": "t-ip-album-2.png"
+   },
+   "look": {
+    "y": 82,
+    "w": 82,
+    "tilt": 2.5,
+    "tablet": {
+     "y": 43,
+     "w": 51,
+     "x": -6
+    }
+   },
+   "trail": "M-2 34 C 30 28 60 40 102 34",
+   "front": [
+    {
+     "src": "kus-2.png",
+     "x": 57,
+     "y": 50,
+     "w": 38,
+     "r": 6,
+     "tablet": {
+      "x": 70,
+      "y": 66,
+      "w": 28
+     }
+    }
+   ],
+   "bare": true,
+   "rim": "#6b1650"
+  },
+  {
+   "id": "patla",
+   "scene": "rio.jpg",
+   "shade": "#0a7f8f",
+   "text": {
+    "tr": {
+     "title": [
+      "Son kelimede",
+      "her şey patlar"
+     ],
+     "note": "Her bölümün sonu bir şenlik"
+    }
+   },
+   "cut": {
+    "phone": "t-rio-burst200.png",
+    "tablet": "t-ip-rio-burst200.png"
+   },
+   "look": {
+    "y": 84,
+    "w": 91,
+    "tilt": -3,
+    "tablet": {
+     "y": 43,
+     "w": 64,
+     "x": -6
+    }
+   },
+   "trail": "M-2 34 C 30 40 60 28 102 34",
+   "front": [
+    {
+     "src": "kus-2.png",
+     "x": 4,
+     "y": 51,
+     "w": 36,
+     "r": -8,
+     "flip": true,
+     "tablet": {
+      "x": 70,
+      "y": 60,
+      "w": 29,
+      "r": 6,
+      "flip": false
+     }
+    }
+   ],
+   "rim": "#05424f"
+  },
+  {
+   "id": "harita",
+   "scene": "kapadokya.jpg",
+   "shade": "#cf6233",
+   "text": {
+    "tr": {
+     "title": [
+      "Haritada",
+      "iz bırak"
+     ],
+     "note": "Londra’dan Nil’e, Rio’dan Kyoto’ya"
+    }
+   },
+   "cut": {
+    "phone": "t-harita-1.png",
+    "tablet": "t-ip-harita-1.png"
+   },
+   "look": {
+    "y": 80,
+    "w": 84,
+    "tilt": 3,
+    "tablet": {
+     "y": 42,
+     "w": 58,
+     "x": 6
+    }
+   },
+   "trail": "M-2 34 C 30 30 60 42 102 34",
+   "front": [
+    {
+     "src": "kus-5.png",
+     "x": 3,
+     "y": 51,
+     "w": 36,
+     "r": -4,
+     "tablet": {
+      "x": 3,
+      "y": 66,
+      "w": 30
+     }
+    }
+   ],
+   "bare": true,
+   "rim": "#7a2a10"
+  },
+  {
+   "id": "sakin",
+   "scene": "kyoto.jpg",
+   "shade": "#a3243c",
+   "text": {
+    "tr": {
+     "title": [
+      "Acelen yok,",
+      "keyfini çıkar"
+     ],
+     "note": "Süresiz bölümler, internetsiz oyun"
+    }
+   },
+   "cut": {
+    "phone": "t-kyoto-1.png",
+    "tablet": "t-ip-kyoto-1.png"
+   },
+   "look": {
+    "y": 84,
+    "w": 90,
+    "tilt": -2.5,
+    "tablet": {
+     "y": 45,
+     "w": 62,
+     "x": -7
+    }
+   },
+   "trail": "M-2 34 C 16 38 34 31 56 32",
+   "front": [
+    {
+     "src": "kus-4.png",
+     "x": 50,
+     "y": 57,
+     "w": 46,
+     "r": -2,
+     "tablet": {
+      "x": 66,
+      "y": 88,
+      "w": 34
+     }
+    }
+   ],
+   "rim": "#5a0d22"
+  }
+ ]
+}
