@@ -652,5 +652,6 @@
 "{0} bulundu.":["{0} found.","{0} gefunden."],
 "{0} bulundu!":["{0} found!","{0} gefunden!"],
 "{0} okundu.":["{0} selected.","{0} ausgewählt."],
-"kelime":["words","Wörter"]
+"kelime":["words","Wörter"],
+"Kelime uçtu. Üstündeki harfler aşağı indi.":["The word flew away. The letters above it came down.","Das Wort ist davongeflogen. Die Buchstaben darüber sind nachgerutscht."]
 }

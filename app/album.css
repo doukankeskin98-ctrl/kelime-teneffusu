@@ -23,7 +23,7 @@
   &.is-small{position:static;flex:none;width:auto;height:auto;padding:3px 9px;border-radius:7px;font:900 var(--f2)/1.2 var(--rounded);letter-spacing:.08em;transform:rotate(-7deg)}}
 }
 #kelime-oyunu .sticker-album.kt-window[data-kt-surface]{
- &>.kt-body{gap:14px;padding:18px 16px 16px 34px;overflow-x:clip;color:#3b2508;background:repeating-linear-gradient(#d6c58b 0 11px,transparent 11px 30px) 12px 16px/9px 100% no-repeat local,linear-gradient(100deg,#ecdcb4,#fffbed 9%,#fff3d1)}
+ &>.kt-body{gap:14px;padding:18px 16px 16px 34px;overflow-x:hidden;color:#3b2508;background:repeating-linear-gradient(#d6c58b 0 11px,transparent 11px 30px) 12px 16px/9px 100% no-repeat local,linear-gradient(100deg,#ecdcb4,#fffbed 9%,#fff3d1)}
  & .album-photo{position:relative;margin:2px 4px 0;padding:8px 8px 0;border-radius:4px;background:#fff;box-shadow:0 6px 16px #5a3a0638;transform:rotate(-1.4deg);
   &::before{content:'';position:absolute;z-index:1;top:-9px;left:50%;width:92px;height:22px;background:#ffd98ccc;transform:translateX(-50%) rotate(1.6deg)}
   & .scene-art{display:block;width:100%;height:auto;aspect-ratio:2.35;object-fit:cover;object-position:50% 30%}

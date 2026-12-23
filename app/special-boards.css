@@ -1,13 +1,14 @@
+/* Sizes here are percentages of the board: container units would need iOS 16. */
 /* The swallow shows a letter: the board dims, one light falls on the word's first letter. */
 .hint-moment{position:absolute;inset:0;z-index:12;pointer-events:none;transition:opacity .16s ease-out;
- &>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(calc(-1*var(--paper-padding,0px)) round 20px)}
+ &>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;/* the whole sheet of paper, also where it is wider than its letters */clip-path:inset(calc(-1*var(--paper-padding,0px)) calc((100% - var(--column-w,(100% + 2*var(--paper-padding,0px))))/2) round 20px)}
  & .hint-dark rect{fill:#2a1a6b;opacity:.6}
  & .hint-light{stroke:#ffc83d}
- & .kt-bird{position:absolute;right:-1.7cqw;top:calc(100% - 19cqw);width:37cqw;height:auto;filter:drop-shadow(0 5px 8px #1c0d5573)}
- & p{position:absolute;left:0;right:34cqw;top:calc(100% + 8px);display:grid;gap:3px;margin:0;padding:11px 15px 12px;border-radius:18px;background:#fffdf6;color:#1f1440;box-shadow:0 4px 0 #d6c58b,0 10px 20px #1c0d5559;text-align:start}
+ & .kt-bird{position:absolute;right:-1.7%;top:100%;margin-top:-19%;width:37%;height:auto;filter:drop-shadow(0 5px 8px #1c0d5573)}
+ & p{position:absolute;left:0;right:34%;top:calc(100% + 8px);display:grid;gap:3px;margin:0;padding:11px 15px 12px;border-radius:18px;background:#fffdf6;color:#1f1440;box-shadow:0 4px 0 #d6c58b,0 10px 20px #1c0d5559;text-align:start}
  & b{font:800 var(--f4)/1.18 var(--rounded);overflow-wrap:anywhere}
  & span{font:700 var(--f2)/1.3 var(--rounded);color:#6b5312}
- &.is-left{& .kt-bird{right:auto;left:-1.7cqw;scale:-1 1}& p{left:34cqw;right:0}}
+ &.is-left{& .kt-bird{right:auto;left:-1.7%;scale:-1 1}& p{left:34%;right:0}}
  animation:hint-dim .2s ease-out both;
  & .kt-bird{animation:hint-bird .42s cubic-bezier(.2,.9,.3,1.25) both}
  & p{animation:hint-say .3s .12s ease-out both}
@@ -16,8 +17,8 @@
 }
 .has-selection .hint-moment{opacity:0}
 [data-hinting] .board-ink .hint-ring{display:none}
-.letter-grid span[data-look=hint]{--cell-ink:#fff;background:radial-gradient(circle,#5b2ee0 0 66%,transparent 68%)}
-[data-hinting] .solo-control-dock,[data-hinting] .kt-world-progress{opacity:.001}
+.letter-grid span[data-look~=hint]{--cell-ink:#fff;background:radial-gradient(circle,#5b2ee0 0 66%,transparent 68%)}
+[data-hinting] :is(.solo-control-dock,.kt-world-progress,.side-guide){opacity:.001}
 [data-hinting] .target-rack .word-tag.is-focus-target{background:#ffc83d;color:#1f1440;border-radius:9px;box-shadow:0 0 0 4px #ffc83d}
 [data-hinting] .target-rack .word-tag.is-focus-target::after{opacity:0}
 @keyframes hint-dim{from{opacity:0}to{opacity:1}}
@@ -36,8 +37,9 @@
 .play-screen[data-special=fener]{--board-paper:#14102c;--cell-ink:#ffe9b8;
  & .letter-grid{z-index:auto}
  & .letter-grid span{position:relative;z-index:2}
- & .letter-grid span:is([data-look=lit],.letter-selected){z-index:5}
- & .letter-grid span[data-look=lit]{--cell-ink:#1c1140}
+ & .letter-grid span:is([data-look~=lit],.letter-selected){z-index:5}
+ & .letter-grid span[data-look~=lit]{--cell-ink:#1c1140}
+ & .letter-grid span[data-look~=hint]{--cell-ink:#fff}
  & .letter-grid span.letter-selected{--cell-ink:#ffc83d;text-shadow:0 0 10px #ffa91f}
  & .board-ink{z-index:1}
  & .board-ink>:is(.hint-ring,.hint-guide){stroke:#ffc83d}
@@ -47,7 +49,7 @@
  & .lantern-light{position:absolute;inset:-100%;will-change:transform;transition:transform .7s cubic-bezier(.3,.7,.2,1);&.is-following{transition:none}}
  & canvas{position:absolute;inset:0;width:100%;height:100%}
  & .is-still .kt-item{opacity:0}
- & .kt-item{position:absolute;left:50%;top:50%;width:12cqw;height:auto;translate:26% 26%;transition:opacity .4s;transform-origin:50% 6%;animation:lantern-sway 2.8s ease-in-out infinite alternate}
+ & .kt-item{position:absolute;left:50%;top:50%;width:4%;height:auto;translate:26% 26%;transition:opacity .4s;transform-origin:50% 6%;animation:lantern-sway 2.8s ease-in-out infinite alternate}
 }
 .contrast-mode .lantern-veil{opacity:.55}
 .contrast-mode .lantern-veil[data-open]{opacity:0}
@@ -72,13 +74,13 @@
 /* Balon: open sky shows where letters have left. */
 .play-screen[data-special=balon] .letter-grid span:empty{margin:1px;border-radius:12px;background:#dff1ff;animation:hint-dim .4s .25s ease-out both}
 /* The word floats away on its balloon and the letters above come down. */
-.letter-grid span[data-look=fall]{animation:letter-fall calc(220ms + 45ms*var(--fall)) cubic-bezier(.5,0,.75,.6) both}
+.letter-grid span[data-look~=fall]{animation:letter-fall calc(220ms + 45ms*var(--fall)) cubic-bezier(.5,0,.75,.6) both}
 @keyframes letter-fall{0%{transform:translateY(calc(var(--fall)*-100%))}78%{transform:none}89%{transform:translateY(-7%)}to{transform:none}}
 .balloon-lift{position:absolute;inset:0;z-index:6;pointer-events:none;animation:balloon-rise 1.7s cubic-bezier(.45,.02,.6,1) both;
  & b{position:absolute;display:grid;place-items:center;font:800 max(21px,var(--board-letter-size,24px))/1 var(--sans);color:#5b2ee0;-webkit-text-stroke:.16em #fff;paint-order:stroke fill}
- & span{position:absolute;width:25cqw;translate:-50% -94%;& .kt-item{display:block;width:100%;height:auto}}
+ & span{position:absolute;width:25%;translate:-50% -94%;& .kt-item{display:block;width:100%;height:auto}}
 }
 @keyframes balloon-rise{0%{opacity:1;transform:none}18%{transform:translateY(-2%) rotate(var(--tilt))}80%{opacity:1}to{opacity:0;transform:translateY(-125%) rotate(calc(var(--tilt)*-1.4))}}
-@media(prefers-reduced-motion:reduce){.hint-moment,.hint-moment *,.lantern-veil *,.lantern-words *,.ice-sheet *,.letter-grid span[data-look=fall]{animation:none!important;transition:none}.ice-sheet [data-broken],.balloon-lift{display:none}}
-html[data-reduce-motion=true] :is(.hint-moment,.hint-moment *,.lantern-veil *,.lantern-words *,.ice-sheet *,.letter-grid span[data-look=fall]){animation:none!important;transition:none}
+@media(prefers-reduced-motion:reduce){.hint-moment,.hint-moment *,.lantern-veil *,.lantern-words *,.ice-sheet *,.letter-grid span[data-look~=fall]{animation:none!important;transition:none}.ice-sheet [data-broken],.balloon-lift{display:none}}
+html[data-reduce-motion=true] :is(.hint-moment,.hint-moment *,.lantern-veil *,.lantern-words *,.ice-sheet *,.letter-grid span[data-look~=fall]){animation:none!important;transition:none}
 html[data-reduce-motion=true] :is(.ice-sheet [data-broken],.balloon-lift){display:none}

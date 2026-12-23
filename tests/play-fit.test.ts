@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {measurePlayFrame,attachPlayFit,attachBoardSize,setBoardDrawing} from '../lib/game/viewport.ts';
 import {attachLegacyTouch,openGameDialog} from '../lib/game/legacy-ui.ts';
 import {installBrowserCompat} from '../lib/game/browser-compat.ts';
+import {readFileSync,readdirSync} from 'node:fs';
 
 function element(width=380,height=40){
  const values=new Map<string,string>(),attributes=new Map<string,string>(),node:any=new EventTarget();
@@ -114,10 +115,20 @@ describe('legacy iOS input and results keep the same game',()=>{
   view.innerHeight=400;view.dispatchEvent(new Event('resize'));assert.equal(dialog.style.maxHeight,'376px');stop();assert.equal(doc.body.style.overflow,'auto');assert.equal(restored,1);
  });
  it('fills only missing client APIs, including cryptographic UUIDs, without overwriting existing ones',async()=>{
-  let entropy=0;const root:any=vm.runInNewContext('delete Array.prototype.at; delete Promise.allSettled; ({Array,Promise,crypto})',{crypto:{getRandomValues:(buffer:Uint8Array)=>{buffer.forEach((_,i)=>{buffer[i]=i+(++entropy);});return buffer;}}});
-  installBrowserCompat(root);assert.equal(root.Array.prototype.at.call(['a','b'],-1),'b');assert.equal(root.Array.prototype.at.call(['a'],2),undefined);
+  let entropy=0;const root:any=vm.runInNewContext('delete Array.prototype.at; delete Promise.allSettled; delete Object.hasOwn; ({Array,Promise,crypto,Object})',{crypto:{getRandomValues:(buffer:Uint8Array)=>{buffer.forEach((_,i)=>{buffer[i]=i+(++entropy);});return buffer;}}});
+  installBrowserCompat(root);assert.equal(root.Object.hasOwn({a:1},'a'),true);assert.equal(root.Object.hasOwn({a:1},'toString'),false);assert.equal(root.Array.prototype.at.call(['a','b'],-1),'b');assert.equal(root.Array.prototype.at.call(['a'],2),undefined);
   const result=await root.Promise.allSettled([root.Promise.resolve(3),root.Promise.reject('x')]);assert.equal(result[0].value,3);assert.equal(result[1].status,'rejected');
   const uuid=root.crypto.randomUUID;assert.match(uuid(),/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);assert(entropy>0);installBrowserCompat(root);assert.equal(root.crypto.randomUUID,uuid);
+ });
+ it('iOS 15: the fallbacks load before any other module, and no size depends on container units alone',()=>{
+  const read=(name:string)=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+  for(const file of ['mobile/main.tsx','components/game/App.tsx'])assert.equal(/^import .*$/m.exec(read(file))![0],"import '@/lib/game/browser-compat';",file);
+  for(const file of readdirSync(new URL('../app',import.meta.url)).filter(name=>name.endsWith('.css')&&name!=='secondary-pages.css')){
+   let css=read('app/'+file).replace(/\/\*[\s\S]*?\*\//g,'');
+   // Whatever stands inside @supports(height:1cqh) has its own answer for phones without it.
+   for(let at;(at=css.search(/@supports\s*\(height:\s*1cqh\)/))>=0;){let depth=0,end=css.indexOf('{',at);do{if(css[end]==='{')depth++;else if(css[end]==='}')depth--;end++;}while(depth);css=css.slice(0,at)+css.slice(end);}
+   assert.doesNotMatch(css,/\dcq(?:w|h|i|b|min|max)\b/,file);
+  }
  });
 });
 

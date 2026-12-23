@@ -71,6 +71,8 @@
   & .board-stage{grid-area:2/2;display:grid;align-content:center;justify-items:center;height:auto;width:100%;min-width:0;min-height:0;margin:0;padding:0;background:transparent}
   & .board-stage::before{content:'';position:absolute;inset:0;margin:auto;width:calc(var(--fitted-board,0px) + 2*var(--paper-padding));height:calc(var(--journey-paper-height,0px) + 2*var(--paper-padding));border-radius:26px;background:var(--board-paper,#fff);pointer-events:none;box-shadow:0 4px 0 rgba(20,62,79,.2),0 14px 34px rgba(20,30,60,.16)}
   & .board-scroll:not(.zoomed){position:relative;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+  /* The board fills the height: the bird's words stand beside it, over the quiet foot of the panel. */
+  & .hint-moment p{inset:auto calc(100% + 40px) calc(-1*var(--paper-padding)) auto;width:min(300px,calc(35vw - 40px))}
   & .board-stage .letter-board{background:transparent!important;border:0;border-radius:0;box-shadow:none}
   & .letter-grid span{color:var(--cell-ink,#111216)}
   /* A bilmece: the clue in play is large, every other clue waits below it. */

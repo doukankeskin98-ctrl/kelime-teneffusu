@@ -59,7 +59,7 @@ export function IceSheet({frozen,left,rows,columns}:{frozen:ReadonlySet<string>;
 
 /* ---------- Balon ---------- */
 /** The word is first celebrated where it stands; then it leaves. */
-const LIFT_AFTER_MS=620;
+const LIFT_AFTER_MS=620,LIFT_MS=1750;
 const NOTHING_FELL:ReadonlyMap<string,number>=new Map();
 export type Lift={id:string;step:number;letters:{text:string;cell:Cell}[]};
 type Shown={board:Pick<Puzzle,'grid'|'size'|'targets'|'authored'>;strokes:Stroke[];cell:(cell:Cell)=>Cell;stroke:(a:Cell,b:Cell)=>Pick<Stroke,'a'|'b'>|null;ledger:(strokes:Stroke[])=>Stroke[];fell:ReadonlyMap<string,number>;step:number;lift:Lift|null};
@@ -67,7 +67,10 @@ type Shown={board:Pick<Puzzle,'grid'|'size'|'targets'|'authored'>;strokes:Stroke
  * nothing on every other board and when a finished board is looked at again. */
 export function useRisingBoard({active,finished,board,strokes,turned}:{active:boolean;finished:boolean;board:Puzzle;strokes:Stroke[];turned:boolean}):Shown|null{
  const [gone,setGone]=useState<string[]>(()=>strokes.map(s=>s.id));
- const [lift,setLift]=useState<Lift|null>(null);
+ const [lift,setLift]=useState<Lift|null>(null),[landed,setLanded]=useState(-1);
+ // A balloon flies once: opening the settings later must not bring it back.
+ const aloft=lift&&landed!==lift.step?lift:null;
+ useEffect(()=>{if(!aloft)return;const timer=setTimeout(()=>setLanded(aloft.step),LIFT_MS);return()=>clearTimeout(timer);},[aloft]);
  // Turning the board shows it as it stands: nothing falls or floats a second time.
  const [side,setSide]=useState(turned);
  if(side!==turned){setSide(turned);setLift(null);}
@@ -77,7 +80,8 @@ export function useRisingBoard({active,finished,board,strokes,turned}:{active:bo
   if(!waiting||!view)return;
   let timer:ReturnType<typeof setTimeout>;
   const leave=()=>{
-   if(boardIsHeld()){timer=setTimeout(leave,120);return;}
+   // A first letter that waits for its second tap counts as drawing.
+   if(boardIsHeld()||document.querySelector('.letter-board[data-selecting=true]')){timer=setTimeout(leave,120);return;}
    const ids=waiting.split('|'),last=ids.at(-1)!,word=board.placements.find(p=>p.id===last);
    const letters=word?Array.from({length:[...word.text].length},(_,i):Cell=>[word.a[0]+Math.sign(word.b[0]-word.a[0])*i,word.a[1]+Math.sign(word.b[1]-word.a[1])*i]).flatMap(cell=>{const now=view.toView(cell);return now?[{text:board.grid[cell[0]]![cell[1]]!,cell:now}]:[];}):[];
    setGone(list=>[...list,...ids]);setLift(calm()?null:{id:last,step:gone.length,letters});
@@ -88,7 +92,7 @@ export function useRisingBoard({active,finished,board,strokes,turned}:{active:bo
  return useMemo(()=>{
   if(!view)return null;
   const shown={...board,grid:view.grid},here=(s:Stroke)=>{const a=view.toView(s.a),b=view.toView(s.b);return a&&b?{...s,a,b}:null;};
-  return {board:shown,fell:lift&&lift.step+1===gone.length?view.fell:NOTHING_FELL,step:gone.length,lift,cell:p=>view.toView(p)??p,
+  return {board:shown,fell:lift&&lift.step+1===gone.length?view.fell:NOTHING_FELL,step:gone.length,lift:aloft,cell:p=>view.toView(p)??p,
    strokes:strokes.filter(s=>!gone.includes(s.id)).flatMap(s=>here(s)??[]),
    // A word that has left keeps its place in the ledgers, without a bar on the board.
    ledger:list=>list.map(s=>(gone.includes(s.id)?null:here(s))??{...s,a:[0,0],b:[0,0]}),
@@ -100,7 +104,7 @@ export function useRisingBoard({active,finished,board,strokes,turned}:{active:bo
     if(word)return word.text===text?{a:word.a,b:word.b}:{a:word.b,b:word.a};
     const from=view.fromView(a),to=view.fromView(b);return from&&to?{a:from,b:to}:null;
    }};
- },[view,board,strokes,gone,lift]);
+ },[view,board,strokes,gone,lift,aloft]);
 }
 export function BalloonLift({lift,rows,columns,turned}:{lift:Lift;rows:number;columns:number;turned:boolean}){
  const cells=lift.letters.map(l=>({...l,cell:viewCell(l.cell,{rows,columns},turned)}));

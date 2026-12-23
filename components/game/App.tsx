@@ -1,4 +1,6 @@
 'use client';
+import '@/lib/game/browser-compat';
+import {setCollectionOwner} from '@/lib/game/collection-owner';
 import {usePhoneToday} from './usePhoneToday';
 import {LetterOffer} from './LetterOffer';
 import {useGameCenterRecords} from './useGameCenterRecords';
@@ -33,7 +35,6 @@ import {TrailBadge} from './WordTrail';
 import {Bird} from './GameArt';
 import {livingStory} from '@/lib/game/story-content';
 import {isRiddleChapter} from '@/lib/game/riddle-content';
-import '@/lib/game/browser-compat';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,Settings,ArrowRight,BookOpen,CalendarDays,Check,ChevronRight,Compass,Flame,HelpCircle,LoaderCircle,Sparkles,Star,User} from '@/components/ui/icons';
 import {EntryPanel} from '@/components/auth/EntryPanel';
@@ -90,7 +91,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
  const [profileError,setProfileError]=useState(''),[profileRetry,setProfileRetry]=useState(0);
  const membership=useMembership(),bootOwner=useRef('');
  const [localOwner,setLocalOwner]=useState('');
- const selectOwner=(owner:string)=>{bootOwner.current=owner;setLocalOwner(owner);};
+ const selectOwner=(owner:string,adopt=false)=>{setCollectionOwner(owner,adopt);bootOwner.current=owner;setLocalOwner(owner);};
  const [deleting,setDeleting]=useState(false),[blockedList,setBlockedList]=useState(false),[privacy,setPrivacy]=useState(false),[rewardsInfo,setRewardsInfo]=useState(false);
  const {comfort,change:changeComfort}=useComfort(),[settings,setSettings]=useState(false);
  const [installTarget,setInstallTarget]=useState<HTMLDivElement|null>(null);
@@ -155,6 +156,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
     let restored:Progress;try{restored=await progressBackup().open(next.profile.id,()=>!c.signal.aborted&&!tearingDown.current&&epoch===profileEpoch.current);}catch(error){if(!(error instanceof Error)||error.name!=='AbortError')setStorageError(true);return;}
     if(tearingDown.current||epoch!==profileEpoch.current)return;
     setProgress(deviceProgress?mergeProgress(restored,deviceProgress):restored);
+    selectOwner(next.profile.id,!!deviceProgress);
    }
    if(next.profile?.id)selectOwner(next.profile.id);if(next.authenticated&&next.kind!=='guest'){try{const upgrade=sessionStorage.getItem('kt-upgrade-progress');if(upgrade){setProgress(p=>mergeProgress(p,loadProgress(upgrade)));sessionStorage.removeItem('kt-upgrade-progress');sessionStorage.removeItem('kt-upgrade-owner');}}catch{}}setAccount(next);setProfileError('');
    if(next.needsUsername){setAuthReturn(safeReturnTo(location.pathname+location.search));setAuthMode('username');}
@@ -170,7 +172,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
  useEffect(()=>{const root=document.documentElement;if(onBoard)root.dataset['playing']='true';else delete root.dataset['playing'];return ()=>{delete root.dataset['playing'];};},[onBoard]);
  const selectArena=(next:ArenaTab)=>{cancelOnlineProfile();setArenaTab(next);setError('');history.replaceState(null,'',gameRouteUrl(location.href,'arena',next));const route=gameRoute(location.search);setInvites(route.invites);window.scrollTo({top:0});};
  const selectNav=(requested:Nav)=>{const next=allowedNav(requested);cancelOnlineProfile();if(next==='profil')setProfileVisit(v=>v+1);setProfileOpen(false);cancelDailyLaunch();setBrowseReturn(undefined);setNav(next);setError('');setPlaying(false);if(next!=='arena')setInvites({challenge:'',friend:''});history.replaceState(null,'',gameRouteUrl(location.href,next,arenaTab));window.scrollTo({top:0});window.dispatchEvent(new Event('kt-sync-now'));};
- useEffect(()=>{const restore=()=>{cancelOnlineProfile();setAuthReturn(safeReturnTo(location.pathname+location.search));setArenaEntry(v=>v+1);const route=gameRoute(location.search);cancelDailyLaunch();setNav(allowedNav(route.nav));setArenaTab(route.section);setInvites(route.invites);if(route.chest){setRewardsOpen(true);history.replaceState(null,'',gameRouteUrl(location.href,'kesfet'));}setSolo(null);setSeasonPlay(null);setBonus(null);setMystery(null);setDaily(null);setSprint(false);setExtra(null);setPlaying(false);};window.addEventListener('popstate',restore);return ()=>window.removeEventListener('popstate',restore);},[]);
+ useEffect(()=>{const restore=()=>{cancelOnlineProfile();setAuthReturn(safeReturnTo(location.pathname+location.search));setArenaEntry(v=>v+1);const route=gameRoute(location.search);cancelDailyLaunch();setNav(allowedNav(route.nav));setArenaTab(route.section);setInvites(route.invites);setAlbumsOpen(false);setSeason(null);setMapWorld(null);setTheme(null);setRewardsOpen(!!route.chest);if(route.chest){history.replaceState(null,'',gameRouteUrl(location.href,'kesfet'));}setSolo(null);setSeasonPlay(null);setBonus(null);setMystery(null);setDaily(null);setSprint(false);setExtra(null);setPlaying(false);};window.addEventListener('popstate',restore);return ()=>window.removeEventListener('popstate',restore);},[]);
  const rememberJourneyView=(view:'stories'|'journey')=>{setJourneyView(view);try{localStorage.setItem('kt-journey-view-v1:'+(account.profile?.id||bootOwner.current||'device'),view);}catch{/* Navigation remains usable without storage. */}};
  useEffect(()=>{if(!ready)return;let view:'stories'|'journey'='journey';try{const saved=localStorage.getItem('kt-journey-view-v1:'+(account.profile?.id||bootOwner.current||'device'));if(saved==='stories'||saved==='journey')view=saved;}catch{}setJourneyView(view);try{setLastStoryId(localStorage.getItem('kt-last-story-v1:'+(account.profile?.id||bootOwner.current||'device'))??undefined);}catch{}},[ready,account.profile?.id]);
  const playSolo=(config:SoloConfig)=>{cancelOnlineProfile();if(livingStory(config.journey)){rememberJourneyView('stories');setLastStoryId(config.journey);try{localStorage.setItem('kt-last-story-v1:'+(account.profile?.id||bootOwner.current||'device'),config.journey!);}catch{}}else if(config.campaign)rememberJourneyView('journey');setBrowseReturn(undefined);if(theme&&!config.campaign)themeReturn.current=theme.id;setTheme(null);setMystery(null);setSolo({...config,run:Date.now()});setDaily(null);window.scrollTo({top:0});};
@@ -221,7 +223,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
     if(tearingDown.current||epoch!==profileEpoch.current)return;
     const adopted=!bootOwner.current||bootOwner.current===next.profile.id?mergeProgress(ownStored,latestProgress.current):ownStored;
     if(createdGuest)writeStoredProgress(localStorage,next.profile.id,adopted);setProgress(adopted);
-    owner=next.profile.id;launch.owner=owner;liveAccountOwner.current=owner;selectOwner(owner);
+    owner=next.profile.id;launch.owner=owner;liveAccountOwner.current=owner;selectOwner(owner,!bootOwner.current);
     profileEpoch.current++;setAccount(next);setProfileError('');
    }
    if(!isCurrent()||launch.controller.signal.aborted)return;
@@ -276,9 +278,10 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
 
   {mapWorld!==null&&<ChapterPicker progress={progress} worldId={mapWorld||undefined} onAlbums={()=>{setMapWorld(null);setAlbumsOpen(true);}} onPlay={openSolo} onClose={()=>setMapWorld(null)}/>}
   {ready&&<LetterOffer progress={progress} completed={finishedChapters} home={nav==='kesfet'&&!onBoard&&!settings&&!rewardsOpen&&!albumsOpen&&!rewardsInfo&&!profileOpen&&!help&&!theme&&!authMode&&mapWorld===null}/>}
+  {/* Windows mounted together open in this order: the one the player asked for is on top of the albums. */}
+  {albumsOpen&&<Modal title="Albümlerim" className="game-library-sheet" onClose={()=>setAlbumsOpen(false)}><JourneyAlbums onSeason={event=>setSeason({event})} progress={progress} account={account} releases={releases} onExtra={openExtra} onPlay={openSolo} browseReturn={browseReturn} onMap={id=>{setAlbumsOpen(false);returnToMap(id);}}/></Modal>}
   {season&&<SeasonCalendar event={season.event} seasons={progress.seasons} {...(season.fresh?{fresh:season.fresh}:{})} onClose={()=>setSeason(null)} onPlay={(window,again)=>setSeasonPlay({event:season.event,window,again,run:Date.now()})}/>}
   {rewardsOpen&&<RewardCalendar progress={progress} onProgress={setProgress} onClose={()=>setRewardsOpen(false)}/>}
-  {albumsOpen&&<Modal title="Albümlerim" className="game-library-sheet" onClose={()=>setAlbumsOpen(false)}><JourneyAlbums onSeason={event=>setSeason({event})} progress={progress} account={account} releases={releases} onExtra={openExtra} onPlay={openSolo} browseReturn={browseReturn} onMap={id=>{setAlbumsOpen(false);returnToMap(id);}}/></Modal>}
   {rewardsInfo&&<Window title="Yıldızların" compact className="stars-window" onClose={()=>setRewardsInfo(false)} footer={<><Button onClick={()=>setRewardsInfo(false)}>Anladım</Button><Button kind="text" onClick={()=>{setRewardsInfo(false);setAlbumsOpen(true);}}>Albümlerime bak</Button></>}>
    <div className="kt-gold-total"><Star fill="currentColor"/><b>{stars}</b></div>
    <RowGroup><Row icon={<Star/>} title="Bölüm yıldızları" note="İpucusuz 3, bir ipucuyla 2, daha fazlasıyla 1 yıldız"/><Row icon={<BookOpen/>} title="Albüm çıkartmaları" note="Bölümleri bitirdikçe dünyanın albümüne çıkartma gelir"/><Row icon={<Trophy/>} title="Madalyalar" note="Yolculuğun ilerledikçe kazan, pasaportunda topla"/></RowGroup>

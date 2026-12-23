@@ -206,8 +206,8 @@ html[data-reduce-motion=true] :is(.result-rays,.result-bird.kt-bird){animation:n
 .star-rule>p{margin:0 auto;max-width:34ch;text-align:center;line-height:1.4}
 /* A finished world: its dated postcard lands on the table and is stamped. The card is drawn in one
  * 360×312 box; its height follows the room between the stars and the buttons. */
-.modal.berrak-result .journey-result.has-postcard{--card-room:calc(100cqh - 112px);
- &:is(.has-next-stop,:has(+p)){--card-room:calc(100cqh - 170px)}
+.modal.berrak-result .journey-result.has-postcard{--card-room:calc(100vh - 470px);
+ @supports(height:1cqh){--card-room:calc(100cqh - 112px);&:is(.has-next-stop,:has(+p)){--card-room:calc(100cqh - 170px)}}
  &+p{margin:14px auto 0;max-width:34ch;font-size:var(--f2);line-height:1.35;text-wrap:balance}
  @media(max-height:650px){&:has(+p) .result-postcard{width:136px}&+p{margin-top:8px;max-width:none}}
  & .result-star-stage{height:32px;margin-block:4px 12px}

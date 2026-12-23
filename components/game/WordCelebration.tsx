@@ -85,8 +85,9 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
    const cells=snapLine(s.a,s.b,board.size).map(cell=>viewCell(cell,shape,turned)).map(([r,c])=>letterBoard.querySelector<HTMLElement>(`[data-cell="${r},${c}"]`)?.getBoundingClientRect());
    return cells.length>1&&cells.every(Boolean)?{id:s.id,cells:cells.map(rect=>middle(rect!)),cell:cells[0]!.width,color:inkRgb(s.id,plans[0]!.color),group:svg?.querySelector<SVGGElement>(`g[data-stroke="${CSS.escape(s.id)}"]`)??null}:null;
   }).filter(s=>s!==null):[];
-  const sheet=finale==='board'&&closing.length?letterBoard.getBoundingClientRect():null,stage=sheet?letterBoard.closest('.board-stage'):null,paper=stage?getComputedStyle(stage,'::before'):null;
-  const printed=sheet?[...letterBoard.querySelectorAll<HTMLElement>('[data-cell]')].map(letter=>{const rect=letter.getBoundingClientRect();return {text:letter.textContent??'',x:rect.left-sheet.left+rect.width/2,y:rect.top-sheet.top+rect.height/2};}):[];
+  // On a balloon board the earlier words have already flown: the sheet itself still breaks.
+  const sheet=finale==='board'&&!ink&&plans.some(plan=>plan.last)?letterBoard.getBoundingClientRect():null,stage=sheet?letterBoard.closest('.board-stage'):null,paper=stage?getComputedStyle(stage,'::before'):null;
+  const printed=sheet?[...letterBoard.querySelectorAll<HTMLElement>('[data-cell]')].map(letter=>{const rect=letter.getBoundingClientRect();return {text:letter.textContent??'',x:rect.left-sheet.left+rect.width/2,y:rect.top-sheet.top+rect.height/2};}).filter(letter=>letter.text):[];
   const type=sheet?getComputedStyle(letterBoard.querySelector<HTMLElement>('[data-cell]')!):null;
   for(const plan of plans){
    const n=plan.letters.length,step=waveStep(n),thunk=thunkAt(n);
@@ -175,7 +176,7 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
       };
      });
     }
-    const longest=Math.max(thunk+1820,WORD_FLIGHT_MS+440,stars.length?starsLandAt(n,plan.last)+40:0,plan.last&&closing.length?FINALE_HOLD_MS:0);
+    const longest=Math.max(thunk+1820,WORD_FLIGHT_MS+440,stars.length?starsLandAt(n,plan.last)+40:0,plan.last&&(closing.length||sheet)?FINALE_HOLD_MS:0);
     timers.push(setTimeout(()=>work.stop(),longest));
    }catch{work.stop();}
   }

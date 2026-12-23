@@ -6,6 +6,7 @@ import {MAIN_JOURNEY,mainChapter} from '../lib/game/main-journey.ts';
 import {PRESENTATION_RULES} from '../lib/game/board-quality.ts';
 import {exactLine,type Cell,type Puzzle} from '../lib/game/engine.ts';
 import {cleanSave} from '../lib/game/progress.ts';
+import {chapterVeils} from '../lib/game/world-presentation.ts';
 import {MECHANIC_GUIDES} from '../lib/game/journey-flow.ts';
 import {hintMoment} from '../lib/game/word-card.ts';
 import {titleWidth} from '../lib/game/rack-rows.ts';
@@ -59,6 +60,18 @@ test('ice never hides a word whose letters are already kept back, can always be 
   assert.equal(found.length,board.placements.length,`stuck after ${found}`);
  }
  assert.equal(iceLeft(board,ice,board.placements.map(p=>p.id)).size,0);
+});
+test('finding what lies beside a frozen word frees all of it: nothing stays under ice until the last word',()=>{
+ const id=specialChapterIds.find(x=>specialBoard(x)==='buz')!,board=boardOf('buz'),veils=chapterVeils(id,board.targets,mainChapter(id)!.chapter.revision);
+ const ice=iceCells(board,new Set(board.targets.filter(t=>(veils[t.group]??'open')!=='open').map(t=>t.id)));
+ for(let seed=0;seed<200;seed++){
+  const order=shuffled(board.placements,seed);
+  for(let n=1;n<order.length;n++){
+   const left=iceLeft(board,ice,order.slice(0,n).map(p=>p.id));
+   for(const word of order.slice(n)){const cells=exactLine(word.a,word.b,board.size)!.map(c=>c.join(',')).filter(c=>ice.has(c)),under=cells.filter(c=>left.has(c)).length;assert.ok(!under||under===cells.length,`${word.text} is half free`);}
+  }
+  assert.equal(iceLeft(board,ice,order.slice(0,-1).map(p=>p.id)).size&&exactLine(order.at(-1)!.a,order.at(-1)!.b,board.size)!.filter(c=>iceLeft(board,ice,order.slice(0,-1).map(p=>p.id)).has(c.join(','))).length,0,order.at(-1)!.text);
+ }
 });
 test('a special chapter is saved exactly like any other chapter',()=>{
  for(const id of specialChapterIds){

@@ -1,7 +1,7 @@
 /* Passport, medals, games and the travel suitcase: one evening-purple room, cream paper on top. */
 #kelime-oyunu .travel-window.kt-window[data-kt-surface]{
  &>.kt-body{gap:14px;color:#fff;background:linear-gradient(#4a2ba8,#2c1a68 46%,#1d1638)}
- &>.kt-body{overflow-x:clip}
+ &>.kt-body{overflow-x:hidden}
  &>.kt-foot{min-height:0;border-top:1px solid #ffffff24;background:#1d1638;color:#e2dbff;&:not(:has(.kt-btn)){padding-block:12px}& :is(.cloud-status,small,span,p){color:#e2dbff}}
  & :is([role=tabpanel],.medal-wall){display:grid;gap:14px;min-width:0}
  & .kt-section{margin:0}

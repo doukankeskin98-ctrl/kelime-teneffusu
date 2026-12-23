@@ -1,3 +1,4 @@
+import '@/lib/game/browser-compat';
 import './language';
 import {setEngagementAdapter,type EngagementAdapter} from '@/lib/platform/engagement';
 import {browserProgressStore,setNativeProgressStore} from '@/lib/platform/progress-backup';
@@ -44,7 +45,7 @@ if(Capacitor.isNativePlatform()){
   if(isActive){window.dispatchEvent(new Event('kt-sync-now'));window.dispatchEvent(new Event('kt-app-resume'));}
  });
  void App.addListener('pause',()=>window.dispatchEvent(new Event('kt-progress-flush')));
- window.addEventListener('kt-game-ready',()=>{void attachIncomingLinks({listen:receive=>App.addListener('appUrlOpen',event=>receive(event.url)),launch:()=>App.getLaunchUrl().then(value=>value??{})},openRoute).catch(()=>{/* The game remains playable without invitation metadata. */});},{once:true});
+ window.addEventListener('kt-game-ready',()=>{void attachIncomingLinks({listen:receive=>App.addListener('appUrlOpen',event=>receive(event.url)),launch:()=>App.getLaunchUrl().then(value=>value??{})},openRoute,sessionStorage).catch(()=>{/* The game remains playable without invitation metadata. */});},{once:true});
  document.documentElement.dataset['nativeApp']='true';
 }
 const catalogue=releaseCatalogue();

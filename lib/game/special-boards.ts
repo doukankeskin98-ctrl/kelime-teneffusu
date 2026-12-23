@@ -47,13 +47,17 @@ export function iceCells(board:Placed,keepOpen:ReadonlySet<string>=new Set()):Se
  }
  return ice;
 }
-/** The ice that is still there: every found word breaks what lies on it and right beside it. */
+/** The ice that is still there: every found word breaks what lies on it and right beside it,
+ * and a word reached that way is free from end to end. */
 export function iceLeft(board:Placed,frozen:ReadonlySet<string>,found:readonly string[]):Set<string>{
  const ids=new Set(found);
  if(board.placements.every(p=>ids.has(p.id)))return new Set();
  const left=new Set(frozen);
  for(const p of board.placements)if(ids.has(p.id))for(const [r,c] of cellsOf(p,board.size))
   for(let y=r-1;y<=r+1;y++)for(let x=c-1;x<=c+1;x++)left.delete(key(y,x));
+ // Ice breaks as a sheet: a word with one letter in the open comes free whole, and so does a word crossing it.
+ const waiting=board.placements.filter(p=>!ids.has(p.id)).map(p=>cellsOf(p,board.size).map(c=>key(...c)));
+ for(let broke=true;broke;){broke=false;for(const cells of waiting)if(cells.some(c=>left.has(c))&&cells.some(c=>frozen.has(c)&&!left.has(c))){for(const c of cells)left.delete(c);broke=true;}}
  return left;
 }
 

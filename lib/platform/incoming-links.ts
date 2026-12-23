@@ -20,12 +20,17 @@ export function phoneRoute(raw:string):string|null {
  return door==='sandik'?'/?ac=sandik':door==='arena'?'/?sekme=arena':door?'/?sekme=kesfet':null;
 }
 
+const HANDLED='kt-launch-link';
 /** Attach the retained warm-event listener before querying the cold URL. A later
  * event wins over a stale getLaunchUrl response; repeated future invites work. */
-export async function attachIncomingLinks(port:{listen:(receive:(url:string)=>void)=>Promise<{remove:()=>Promise<void>}>;launch:()=>Promise<{url?:string}>},navigate:(route:string)=>void){
+export async function attachIncomingLinks(port:{listen:(receive:(url:string)=>void)=>Promise<{remove:()=>Promise<void>}>;launch:()=>Promise<{url?:string}>},navigate:(route:string)=>void,session?:Pick<Storage,'getItem'|'setItem'>){
  let generation=0,closed=false;
  const receive=(url:string)=>{if(closed)return;generation++;const route=invitationRoute(url)??phoneRoute(url);if(route)navigate(route);};
  const listener=await port.listen(receive);
- try{const launch=await port.launch();if(!closed&&generation===0&&launch.url)receive(launch.url);}catch{/* Warm invitations still work when launch metadata is unavailable. */}
+ try{const launch=await port.launch();if(!closed&&generation===0&&launch.url){
+  // The system keeps answering with the same launch address: after a reload (a language change) the door was already opened.
+  let handled:string|null=null;try{handled=session?.getItem(HANDLED)??null;session?.setItem(HANDLED,launch.url);}catch{/* Opening it twice is better than not at all. */}
+  if(handled!==launch.url)receive(launch.url);
+ }}catch{/* Warm invitations still work when launch metadata is unavailable. */}
  return ()=>{closed=true;void listener.remove();};
 }

@@ -9,5 +9,7 @@ export function installPhone(){
  void phone.addListener('comfort',setPhoneComfort).catch(()=>{});
  void phone.comfort().then(setPhoneComfort).catch(()=>{/* An older shell keeps the game's own settings. */});
  const mail=Capacitor.isPluginAvailable('GameEngagement')?registerPlugin<{setLetters:(options:{letters:Letter[]})=>Promise<unknown>}>('GameEngagement'):null;
+ // The page can start again without the app doing so; a room card from before has nobody left to update it.
+ void phone.closeRoom().catch(()=>{});
  setPhoneAdapter({today:o=>phone.today(o),clear:()=>phone.clear(),room:o=>phone.room(o),closeRoom:()=>phone.closeRoom(),letters:async o=>{await mail?.setLetters(o);}});
 }

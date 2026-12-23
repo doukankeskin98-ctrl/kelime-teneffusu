@@ -38,7 +38,8 @@ describe('a private room on the Lock Screen',()=>{
   assert.equal(phoneRoom(null,0),null);assert.equal(phoneRoom(room({kind:'quick'}),0),null);
   for(const phase of ['finished','cancelled'])assert.equal(phoneRoom(room({phase}),0),null);
  });
- it('counts the match down with the phone\'s own clock',()=>{const card=phoneRoom(room({phase:'active',ends:100_000}),0,1500)!;assert.equal(card.ends,98_500);assert.equal(card.open,0);});
+ it('counts the match down with the phone\'s own clock',()=>{const card=phoneRoom(room({phase:'active',ends:100_000}),0,2000)!;assert.equal(card.ends,98_000);assert.equal(card.open,0);
+  assert.deepEqual(phoneRoom(room({phase:'active',ends:100_000}),0,2013),card,'a few milliseconds between two messages never redraw the card');});
  it('never carries more than a dozen chairs, an identity or a score',()=>{
   const card=phoneRoom(room({players:Array.from({length:30},(_,i)=>player('o'+i,{score:9}))}),0)!;assert.equal(card.seats.length,12);assert.equal(card.open,0);assert.deepEqual(Object.keys(card.seats[0]!).sort(),['name','ready','you']);
  });
@@ -56,6 +57,10 @@ describe('taps on the widget',()=>{
  it('reach the chest window once and leave a clean address behind',async()=>{
   const seen:string[]=[];let warm:(url:string)=>void=()=>{};
   await attachIncomingLinks({listen:async receive=>{warm=receive;return {remove:async()=>{}};},launch:async()=>({url:'kelimeteneffusu://sandik'})},route=>seen.push(route));warm('kelimeteneffusu://arena');
+  // After a reload the system still answers with the address the app was opened with.
+  const kept=new Map<string,string>(),session={getItem:(k:string)=>kept.get(k)??null,setItem:(k:string,v:string)=>{kept.set(k,v);}},opened:string[]=[];
+  for(let i=0;i<2;i++)await attachIncomingLinks({listen:async()=>({remove:async()=>{}}),launch:async()=>({url:'kelimeteneffusu://sandik'})},route=>opened.push(route),session);
+  assert.deepEqual(opened,['/?ac=sandik']);
   assert.deepEqual(seen,['/?ac=sandik','/?sekme=arena']);
   assert.equal(gameRoute('?ac=sandik').chest,true);assert.equal(gameRoute('?ac=sandik').nav,'kesfet');assert.equal(gameRoute('').chest,false);
   assert.equal(gameRoute('?ac=sandik&oda=ABCDEFGH').chest,false,'an invitation always wins');

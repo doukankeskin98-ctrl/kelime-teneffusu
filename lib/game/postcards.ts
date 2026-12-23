@@ -1,8 +1,8 @@
+import {collectionKey} from './collection-owner.ts';
 import {LOCALE} from '../i18n/language.ts';
 import {worldPlace} from './world-places.ts';
 /** A finished world becomes a dated postcard. The date is only written on the card: it is kept on
  * this device, is never part of the saved progress, and a card without one simply says "TAMAM". */
-export const POSTCARD_KEY='kt-kartpostal-v1';
 type Dates=Record<string,string>;
 const DAY=/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 export function parsePostcards(raw:string|null):Dates{
@@ -10,12 +10,12 @@ export function parsePostcards(raw:string|null):Dates{
   return Object.fromEntries(Object.entries(v).filter(([id,day])=>/^[a-z0-9-]{1,40}$/.test(id)&&typeof day==='string'&&DAY.test(day)));
  }catch{return {};}
 }
-export function readPostcards():Dates{try{return parsePostcards(localStorage.getItem(POSTCARD_KEY));}catch{return {};}}
+export function readPostcards():Dates{try{return parsePostcards(localStorage.getItem(collectionKey('kt-kartpostal-v1')));}catch{return {};}}
 /** The first finish is the one that counts: playing the world again never re-dates the card. */
 export function datePostcard(worldId:string,day:string):string{
  const all=readPostcards();
  if(all[worldId])return all[worldId]!;
- try{localStorage.setItem(POSTCARD_KEY,JSON.stringify({...all,[worldId]:day}));}catch{/* private mode: the card is still shown with today's date */}
+ try{localStorage.setItem(collectionKey('kt-kartpostal-v1'),JSON.stringify({...all,[worldId]:day}));}catch{/* private mode: the card is still shown with today's date */}
  return day;
 }
 /** Two balanced lines at most: "Amsterdam'da" / "Bahar". */

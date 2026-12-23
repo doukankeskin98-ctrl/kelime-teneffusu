@@ -161,10 +161,11 @@ export function PlayLayout({headerVersus,taken,special,hintLine,finale,competiti
  const inView=(cells:Iterable<string>)=>new Set([...cells].map(cell=>viewCell(cell.split(',').map(Number) as Cell,shape,turned).join(',')));
  const visibleCell=(p:Cell)=>{const at=projection.toView(p);return viewCell(rising?rising.cell(at):at,shape,turned);};
  const looks=useMemo(()=>{
-  if(special?.kind==='fener')return new Map<string,CellLook>(visibleStrokes.flatMap(s=>snapLine(s.a,s.b,Math.max(shape.rows,shape.columns))).map(c=>[c.join(','),{mark:'lit'}]));
-  if(rising?.fell.size)return new Map<string,CellLook>([...rising.fell].map(([cell,fall])=>[viewCell(cell.split(',').map(Number) as Cell,shape,turned).join(','),{fall,step:rising.step}]));
-  if(hintLine&&hint)return new Map<string,CellLook>([[visibleCell(hint).join(','),{mark:'hint'}]]);
-  return undefined;
+  const all=new Map<string,CellLook>();
+  if(special?.kind==='fener')for(const s of visibleStrokes)for(const c of snapLine(s.a,s.b,Math.max(shape.rows,shape.columns)))all.set(c.join(','),{mark:'lit'});
+  if(rising)for(const [cell,fall] of rising.fell)all.set(viewCell(cell.split(',').map(Number) as Cell,shape,turned).join(','),{fall,step:rising.step});
+  if(hintLine&&hint){const at=visibleCell(hint).join(',');const look=all.get(at);all.set(at,{...look,mark:[look?.mark,'hint'].filter(Boolean).join(' ')});}
+  return all.size?all:undefined;
  // The found words are the only thing these looks follow.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[special,rising?.fell,rising?.step,projectedStrokes,shape,turned,hint,hintLine]);

@@ -1,5 +1,7 @@
-/** Small, local API fallbacks used by the existing client. No network polyfill bundle. */
-export function installBrowserCompat(root:Pick<typeof globalThis,'Array'|'Promise'|'crypto'>){
+/** Small, local API fallbacks used by the existing client. No network polyfill bundle.
+ * Imported before anything else: chapter tables already use them while they load. */
+export function installBrowserCompat(root:Pick<typeof globalThis,'Array'|'Promise'|'crypto'>&{Object?:ObjectConstructor}){
+ if(root.Object&&!root.Object.hasOwn)Object.defineProperty(root.Object,'hasOwn',{configurable:true,writable:true,value:(owner:object,key:PropertyKey)=>Object.prototype.hasOwnProperty.call(owner,key)});
  if(!root.Array.prototype.at)Object.defineProperty(root.Array.prototype,'at',{configurable:true,writable:true,value:function(this:unknown[],index:number){
   if(this==null)throw new TypeError('Array.at receiver is null');
   const list=Object(this),length=Math.min(Math.max(Math.floor(Number(list.length)||0),0),Number.MAX_SAFE_INTEGER),integer=Math.trunc(Number(index)||0),position=integer<0?length+integer:integer;
