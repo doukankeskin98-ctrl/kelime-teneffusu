@@ -3,7 +3,8 @@ import {Star} from 'lucide-react';
 import {useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {journeyGoal,masteryCopy} from '@/lib/game/achievement-view';
 import type {DiscoveryReward} from '@/lib/game/discovery';
-import type {SavedLevel} from '@/lib/game/progress';
+import type {Progress,SavedLevel} from '@/lib/game/progress';
+import {chapterCard} from '@/lib/game/word-notebook';
 import {mainChapter} from '@/lib/game/main-journey';
 import {istanbulDay,timeLabel} from '@/lib/game/engine';
 import {datePostcard} from '@/lib/game/postcards';
@@ -12,11 +13,12 @@ import type {SceneKind} from '@/lib/game/scene';
 import {SceneArt} from './SceneArt';
 import {Bird,StickerArt,WorldAir} from './GameArt';
 import {ringArc} from '@/lib/game/world-ring';
+import {WordCardLine,WordCardMini} from './WordNotebook';
 import {playResultSequence} from '@/lib/game/result-motion';
 
 /** Light and the world's own petals or snow, behind the result of a chapter that gave a sticker. */
 export function StickerGlow({scene}:{scene:SceneKind}){return <div className="result-glow" aria-hidden="true"><span className="result-rays"/><WorldAir scene={scene} count={14}/></div>;}
-export function JourneyResult({before,after,rewards,save,best,reward,nextStop,animateReward=true}:{/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
+export function JourneyResult({before,after,rewards,save,best,reward,nextStop,saves,animateReward=true}:{/** Everything finished so far, for the word notebook. */saves?:Progress['saves'];/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
  const root=useRef<HTMLDivElement>(null);
  // The rays sit behind the whole window; they are aimed at the medallion once it has its place.
  useLayoutEffect(()=>{
@@ -39,6 +41,8 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,an
  const unlocks=rewards.filter(r=>r.kind!=='piece'),openedWorld=unlocks.find(r=>r.kind==='world');
  const mastery=masteryCopy(save.hints),chapter=mainChapter(after.chapter.id);
  const subtitle=!newPiece?(newChapter?`Bölüm ${chapter?.number} tamamlandı.`:'Bölümü yeniden tamamladın.'):after.state.pieces===6?'Albüm tamamlandı.':`${['','İlk','İkinci','Üçüncü','Dördüncü','Beşinci'][after.state.pieces]} çıkartma senin!`;
+ // A little-known word of this chapter goes into the notebook, the first time the chapter is finished.
+ const wordCard=saves&&newChapter?chapterCard(after.chapter.id):undefined,cardPlace=wordCard&&!newPiece&&!openedWorld;
  if(finishedWorld){
   const {chapters,bonus}=after.state,all=[...chapters,bonus];
   return <div ref={root} className={'journey-result world-reward has-postcard has-new-piece'+(nextStop?' has-next-stop':'')}>
@@ -51,7 +55,7 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,an
    {nextStop&&<p className="postcard-next"><span>Sıradaki dünya</span><b>{nextStop}</b></p>}
   </div>;
  }
- return <div ref={root} className={'journey-result world-reward'+(newChapter?' has-new-piece':'')+(newPiece?' has-new-sticker':'')}>
+ return <div ref={root} className={'journey-result world-reward'+(newChapter?' has-new-piece':'')+(newPiece?' has-new-sticker':'')+(wordCard&&!cardPlace?' has-word-line':'')}>
   <p className="result-subtitle">{subtitle}</p>
   <div className="result-star-stage" aria-label={`Bu tur ${save.stars} / 3 yıldız`}>
    {[0,1,2].map(i=><div className={'result-star'+(i<save.stars?' earned':'')} key={i}><Star fill={i<save.stars?'currentColor':'none'} aria-hidden="true"/></div>)}
@@ -64,8 +68,8 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,an
      {newPiece&&<><StickerArt worldId={world.id} index={stickerAt} className="result-sticker"/><Bird pose="cheer" className="result-bird"/></>}
      <span className="result-world-count" aria-hidden="true">{completed}/{total}</span>
     </span>
-    <span className="result-world-caption"><b>{pieceName}</b>{newPiece?<small>Albümüne eklendi</small>:stepped&&after.untilPiece>0&&<small>{after.untilPiece} bölüm sonra albümünde</small>}{openedWorld&&<small className="result-unlock-notice">Sıradaki dünyanın yolu açıldı</small>}</span>
-    <span className="result-stickers" aria-hidden="true">{after.state.earned.map((earned,i)=><span key={i} className={'result-slot'+(earned?' is-earned':'')+(newPiece&&i===stickerAt?' is-new':'')}>{earned?<StickerArt worldId={world.id} index={i}/>:'?'}</span>)}</span>
+    {!cardPlace&&<><span className="result-world-caption"><b>{pieceName}</b>{newPiece?<small>Albümüne eklendi</small>:stepped&&after.untilPiece>0&&<small>{after.untilPiece} bölüm sonra albümünde</small>}{openedWorld&&<small className="result-unlock-notice">Sıradaki dünyanın yolu açıldı</small>}</span>
+    <span className="result-stickers" aria-hidden="true">{after.state.earned.map((earned,i)=><span key={i} className={'result-slot'+(earned?' is-earned':'')+(newPiece&&i===stickerAt?' is-new':'')}>{earned?<StickerArt worldId={world.id} index={i}/>:'?'}</span>)}</span></>}
    </summary>
    <div className="result-record">
     {chapter&&<p>Bölüm {chapter.number} tamamlandı</p>}
@@ -77,5 +81,6 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,an
     {best?.complete&&<p>Önceki en iyi turun · {best.stars} yıldız · {timeLabel(best.elapsed)}</p>}
    </div>
   </details>
+  {saves&&wordCard&&(cardPlace?<WordCardMini card={wordCard} saves={saves}/>:<WordCardLine card={wordCard} saves={saves}/>)}
  </div>;
 }

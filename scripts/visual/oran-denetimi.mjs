@@ -50,8 +50,12 @@ export function ratioAudit(insets={top:0,bottom:0}){
   const d=Math.abs((t.left+t.right)/2-(cb.left+cb.right)/2);if(d>2)add('kayık ortalama',e,`yazı merkezden ${Math.round(d)} px kayık`);
  }
  // Kenar kayması ve asimetrik kenar: wide painted blocks in the top layer.
- const frame=top?contentBox(top):{left:0,right:vw};
- const blocks=all.filter(e=>painted(e)&&e.getBoundingClientRect().width>=(frame.right-frame.left)*.6&&e.getBoundingClientRect().height>=28&&getComputedStyle(e).position!=='fixed');
+ // The album is a bound notebook: its page starts after the ring binding, so it is measured from there.
+ const sheet=top?.matches('.sticker-album')?top.querySelector('.kt-body'):null;
+ const frame=top?contentBox(sheet??top):{left:0,right:vw};
+ // A tilted photo's bounding box is wider than the photo; its edges say nothing about the layout.
+ const tilted=e=>{const m=/^matrix\(([^,]+), ([^,]+)/.exec(getComputedStyle(e).transform);return !!m&&Math.abs(Number(m[2]))>.01;};
+ const blocks=all.filter(e=>painted(e)&&e.getBoundingClientRect().width>=(frame.right-frame.left)*.6&&e.getBoundingClientRect().height>=28&&getComputedStyle(e).position!=='fixed'&&!tilted(e));
  for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++){
   const a=blocks[i],b=blocks[j];if(a.contains(b)||b.contains(a))continue;
   const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
@@ -66,6 +70,8 @@ export function ratioAudit(insets={top:0,bottom:0}){
   if(L>=0&&R>=0&&Math.abs(L-R)>1.5&&Math.min(L,R)<40)add('asimetrik kenar',e,`sol ${Math.round(L)} / sağ ${Math.round(R)} px`);
  }
  // Düzensiz boy ve düzensiz aralık: same-kind siblings.
+ // A tile placed across several columns on purpose (the Arena door) is not an odd one out.
+ const spans=e=>{const c=getComputedStyle(e);return /span|-1/.test(c.gridColumnStart+' '+c.gridColumnEnd);};
  const parents=new Set(all.map(e=>e.parentElement).filter(Boolean));
  for(const p of parents){
   const pc=getComputedStyle(p);const kids=[...p.children].filter(e=>!skip(e)&&shown(e)&&(painted(e)||e.matches('button,[role=button],a')));
@@ -76,7 +82,7 @@ export function ratioAudit(insets={top:0,bottom:0}){
     const a=rs[i],b=rs[j];
     const sameRow=Math.abs(a.top-b.top)<=2||Math.abs(a.bottom-b.bottom)<=2;
     if(sameRow&&Math.abs(a.height-b.height)>1.5)add('düzensiz boy',g[i],`${Math.round(a.height)} ↔ ${Math.round(b.height)} px (${name(g[j])})`);
-    if(pc.display.includes('grid')&&Math.abs(a.width-b.width)>1.5)add('düzensiz boy',g[i],`genişlik ${Math.round(a.width)} ↔ ${Math.round(b.width)} px (${name(g[j])})`);
+    if(pc.display.includes('grid')&&Math.abs(a.width-b.width)>1.5&&!spans(g[i])&&!spans(g[j]))add('düzensiz boy',g[i],`genişlik ${Math.round(a.width)} ↔ ${Math.round(b.width)} px (${name(g[j])})`);
    }
    // Only a run of same-kind siblings with nothing else between them (a list), stacked in one column.
    const runs=[];let run=[];for(const k of [...p.children].filter(e=>shown(e))){if(kind(k)===kind(g[0])&&(!run.length||Math.abs(k.getBoundingClientRect().left-run[0].getBoundingClientRect().left)<=2))run.push(k);else{if(run.length)runs.push(run);run=kind(k)===kind(g[0])?[k]:[];}}if(run.length)runs.push(run);

@@ -1,5 +1,5 @@
 'use client';
-import {Button,Group,Row,RowGroup,Window,Segmented} from '../ui/GameUI';
+import {Button,Chip,Group,Row,RowGroup,Window,Segmented} from '../ui/GameUI';
 import {chatGptSignIn} from '@/lib/platform/runtime';
 import {gameCenterBoundUser} from '@/lib/platform/game-center';
 import {NetworkState} from './NetworkState';
@@ -12,6 +12,8 @@ import {readClaims} from '@/lib/game/medal-claims';
 import {MedalArt,Medals} from './Medals';
 import {PassportCard,StampPages} from './Passport';
 import {Bird,ItemArt} from './GameArt';
+import {WordNotebook} from './WordNotebook';
+import {notebookPages,readSeenCards} from '@/lib/game/word-notebook';
 import {SectionHeading} from './SectionHeading';
 import {BonusLibrary} from './BonusLibrary';
 import {WeeklyKeepsakes} from './WeeklyKeepsakes';
@@ -99,6 +101,8 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
  useEffect(()=>{setTab('profile');},[openProfile]);
  const stats=collectionStats(progress),[logoutError,setLogoutError]=useState('');
  const words=useMemo(()=>foundWordCount(progress.saves),[progress.saves]);
+ const [notebook,setNotebook]=useState(false);
+ const cards=useMemo(()=>notebookPages(progress.saves).reduce((sum,page)=>sum+page.found,0),[progress.saves]),newCards=notebook?0:Math.max(0,cards-readSeenCards());
  const nickname=account.profile?.nickname||'Kelime avcısı';
  const states=useMemo(()=>discoveryState(progress),[progress]),done=states.filter(s=>s.complete).length,[allStamps,setAllStamps]=useState(false);
  const badge=progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?progress.trailBadge:undefined;
@@ -114,7 +118,8 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
   </section>
   <div className="medal-strip">{shown.map(({family,tier,waiting:ready})=><button key={family.id} type="button" aria-label={`${family.title} madalyası${ready?', toplanmayı bekliyor':''}`} onClick={()=>setTab('achievements')}><MedalArt art={family.art} struck={tier>0}/><b>{family.title}</b>{ready>0&&<em>Topla</em>}</button>)}</div>
   {waiting>3&&<p className="travel-line">{waiting} madalya toplanmayı bekliyor.</p>}
-  <Group><Row icon={<Compass/>} title="Yolculuğum" note={`${words.toLocaleString('tr-TR')} kelime buldun`} onClick={()=>onMap()}/></Group>
+  <Group><Row icon={<Compass/>} title="Yolculuğum" note={`${stats.completed} bölüm bitirdin`} onClick={()=>onMap()}/><Row icon={<ItemArt item="defter"/>} title="Kelime defteri" note={`${words.toLocaleString('tr-TR')} kelime buldun`} end={newCards>0?<Chip>{newCards} yeni</Chip>:undefined} onClick={()=>setNotebook(true)}/></Group>
+  {notebook&&<WordNotebook saves={progress.saves} onClose={()=>setNotebook(false)}/>}
  </section>}
  {tab==='achievements'&&<section role="tabpanel" id="collection-panel-achievements" aria-labelledby="collection-tab-achievements">
   <Medals progress={progress}/><WeeklyKeepsakes progress={progress}/><WordTrail progress={progress} onSelect={id=>onProgress({...progress,trailBadge:id})}/>

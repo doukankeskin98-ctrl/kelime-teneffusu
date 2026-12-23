@@ -6,7 +6,7 @@
 // - İhlal varsa çıkış kodu 1. Örnek kayıt depodaki tahta-fixture.ts ile üretilir (118. bölüm, 117 bölüm bitmiş).
 // Kullanım (depo kökünde, geliştirme sunucusu açıkken):
 //   URL=http://127.0.0.1:5191/ OUT=../kanit/butunluk node scripts/visual/butunluk-kapisi.mjs
-//   VIEWS=430-safari ONLY="Ayarlar" ... (yalnız adı eşleşen ekranlar)
+//   VIEWS=430-safari ONLY="Ayarlar" ... (yalnız adı eşleşen ekranlar; birkaçı | ile ayrılır)
 import {execFileSync} from 'node:child_process';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const base=process.env.URL??'http://127.0.0.1:5191/';
 const out=path.resolve(process.env.OUT??'butunluk-kapisi');mkdirSync(out,{recursive:true});
 const manifesto=JSON.parse(readFileSync(path.join(here,'butunluk-ekranlar.json'),'utf8'));
-const SCREENS=manifesto.filter(s=>(!process.env.ONLY||s.ad.includes(process.env.ONLY))&&(!process.env.SURFACES_ONLY||s.surface));
+const SCREENS=manifesto.filter(s=>(!process.env.ONLY||process.env.ONLY.split('|').some(part=>s.ad.includes(part)))&&(!process.env.SURFACES_ONLY||s.surface));
 const VIEWS=[
  {name:'430-safari',w:430,h:775,insets:{top:0,bottom:0,left:0,right:0}},
  {name:'393-uygulama',w:393,h:852,insets:{top:59,bottom:34,left:0,right:0}},
@@ -52,16 +52,21 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
  // Odak halkası: yalnız odaktaki öğe sayılır (tasarım gereği çerçeveli öğeler halka değildir).
  const rings=[...root.querySelectorAll(':focus')].filter(e=>vis(e)&&ring(e)).map(e=>e.tagName+' '+${LABEL}(e).slice(0,24));
  const buttonControls=[...root.querySelectorAll('button,a.button,[role=button]')].filter(vis);
- const buttons=buttonControls.map(b=>{const c=getComputedStyle(b);return [c.backgroundImage!=='none'?c.backgroundImage.slice(0,40):c.backgroundColor,c.borderTopWidth+' '+c.borderTopColor,c.borderRadius].join('|')});
+ // Pictures one can tap (a map pin, a sticker, a stamp, a medal, a door, the passport photo) are objects
+ // of their own page, not control looks.
+ const picture=b=>b.matches('.map-pin,.game-door,.album-card,.album-grid>button,.passport-photo,.stamp-grid>button,.medal-strip>button,.word-card-mini,.notebook-slot');
+ const buttons=buttonControls.filter(b=>!picture(b)).map(b=>{const c=getComputedStyle(b);return [c.backgroundImage!=='none'?c.backgroundImage.slice(0,40):c.backgroundColor,c.borderTopWidth+' '+c.borderTopColor,c.borderRadius].join('|')});
  const buttonSamples=Object.fromEntries([...new Set(buttons)].map(signature=>{
-  const index=buttons.indexOf(signature),b=buttonControls[index];return [signature,{label:${LABEL}(b).slice(0,45),classes:b.className,role:b.getAttribute('role')||b.tagName.toLowerCase()}];
+  const controls=buttonControls.filter(b=>!picture(b)),index=buttons.indexOf(signature),b=controls[index];return [signature,{label:${LABEL}(b).slice(0,45),classes:b.className,role:b.getAttribute('role')||b.tagName.toLowerCase()}];
  }));
  const gaps=[...root.querySelectorAll('.kt-group,[data-kt-group]')].flatMap(g=>{const k=[...g.querySelectorAll(':scope > *, :scope > * > section, :scope > * > .kt-row')].filter(vis).map(x=>x.getBoundingClientRect()).sort((a,b)=>a.top-b.top);const o=[];for(let i=1;i<k.length;i++){const d=k[i].top-k[i-1].bottom;if(d>8)o.push(Math.round(d))}return o});
  const empties=[...root.querySelectorAll('div,li,section')].filter(e=>{if(!vis(e))return false;const r=e.getBoundingClientRect();if(r.height<10||r.width<120)return false;const c=getComputedStyle(e);return (c.borderTopWidth!=='0px'||c.backgroundColor!=='rgba(0, 0, 0, 0)')&&!e.textContent.trim()&&!e.querySelector('svg,img,canvas,input,button,picture')}).length;
  const texts=[...root.querySelectorAll('*')].filter(e=>vis(e)&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
  const sizes=[...new Set(texts.map(e=>getComputedStyle(e).fontSize))];
  const typeSamples=Object.fromEntries(sizes.map(size=>[size,texts.filter(e=>getComputedStyle(e).fontSize===size).slice(0,4).map(e=>e.textContent.trim().slice(0,30))]));
- const overflowX=[...root.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&r.width>0&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.tagName+'.'+e.className.toString().slice(0,20)).slice(0,5);
+ // A page the player pans (the map) lies inside its own scroller, which itself must stay on the screen.
+ const panned=e=>{for(let p=e.parentElement;p&&p!==root;p=p.parentElement)if(/auto|scroll/.test(getComputedStyle(p).overflowX)&&p.scrollWidth>p.clientWidth+1){const r=p.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}return false;};
+ const overflowX=[...root.querySelectorAll('*')].filter(e=>{const r=e.getBoundingClientRect();return vis(e)&&r.width>0&&(r.right>innerWidth+1||r.left<-1)&&!panned(e)}).map(e=>e.tagName+'.'+e.className.toString().slice(0,20)).slice(0,5);
  const settings=root.dataset.ktSurface==='settings'?{
   sections:[...root.querySelectorAll('.kt-section')].map(section=>({
    title:section.querySelector('h3')?.textContent,
@@ -184,6 +189,7 @@ if(process.env.KAPSAM==='0.58.3'){
 }else{
  const full=!process.env.ONLY&&!process.env.SURFACES_ONLY;
  // 0.9.1: the two Günlük screens left with the hidden daily puzzle (53 → 51).
- const incomplete=full && (SCREENS.length!==51 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
+ // 0.14: the passport's account page and the word notebook are screens of their own (51 → 53).
+ const incomplete=full && (SCREENS.length!==53 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
  process.exitCode=errors.length||incomplete||(full&&release.errors.length)?1:0;
 }

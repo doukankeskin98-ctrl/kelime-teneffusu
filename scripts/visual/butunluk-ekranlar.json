@@ -31,17 +31,33 @@
   ]
  },
  {
-  "ad": "Oyuncu profilini aç › Arena · Kelime yarışına katıl",
+  "ad": "Oyuncu profilini aç › Kelime defteri",
   "yol": [
    "^Oyuncu profilini aç$",
+   "^Kelime defteri"
+  ]
+ },
+ {
+  "ad": "Oyuncu profilini aç › Hesap",
+  "yol": [
+   "^Oyuncu profilini aç$",
+   "^Hesap$"
+  ]
+ },
+ {
+  "ad": "Oyuncu profilini aç › Hesap › Arena",
+  "yol": [
+   "^Oyuncu profilini aç$",
+   "^Hesap$",
    "^ArenaKelime yarışına k"
   ],
   "surface": "arena"
  },
  {
-  "ad": "Oyuncu profilini aç › Profil oluştur",
+  "ad": "Oyuncu profilini aç › Hesap › Profil oluştur",
   "yol": [
    "^Oyuncu profilini aç$",
+   "^Hesap$",
    "^Profil oluştur$"
   ]
  },

@@ -44,7 +44,7 @@
  & .album-note{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:12px;min-height:84px;padding:10px 14px 10px 10px;border-radius:20px;background:#fffbed;box-shadow:inset 0 0 0 2px #ecdcb4;
   & .kt-bird{width:54px;height:54px;object-fit:contain}
   & p{margin:0;font:600 var(--f3)/1.35 var(--font);color:#5a3a06;& b{display:block;font:800 var(--f3)/1.25 var(--rounded);color:#3b2508}}}
- & .album-chapters{justify-self:center;width:auto;min-height:44px;padding:0 22px;border-radius:99px;background:#fffbed;color:#5a3a06;box-shadow:inset 0 0 0 2px #d6c58b;font:800 var(--f3)/1 var(--rounded)}
+ & .album-chapters{justify-self:center;width:auto;min-height:44px;padding:0 22px;border-radius:18px;background:#fff;color:#5a3a06;box-shadow:inset 0 0 0 2px #d6c58b;font:800 var(--f3)/1 var(--rounded)}
  &>.kt-foot{background:linear-gradient(#fff3d1,#ecdcb4);& .kt-play{flex-direction:column;gap:1px;& small{font:700 var(--f1)/1.1 var(--rounded);color:#e4ffe9}}}
 }
 @media(max-width:340px){#kelime-oyunu .sticker-album.kt-window[data-kt-surface]{&>.kt-body{padding-left:28px;padding-right:10px}& .album-grid{gap:8px 2px;& b{font-size:var(--f2);letter-spacing:-.02em}& small{font-size:var(--f1)}}& .album-photo .album-stamp{top:12%;transform:rotate(-13deg) scale(.86)}}}
