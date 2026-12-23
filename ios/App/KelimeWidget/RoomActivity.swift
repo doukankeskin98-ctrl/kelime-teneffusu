@@ -58,10 +58,16 @@ private struct RoomClock: View {
     let state: RoomAttributes.ContentState
     var body: some View {
         if state.phase == "active", let ends = state.ends, ends > Date() {
-            Text(timerInterval: Date()...ends, countsDown: true).monospacedDigit().multilineTextAlignment(.trailing).frame(maxWidth: 74, alignment: .trailing)
+            Text(timerInterval: Date()...ends, countsDown: true).modifier(ClockFace())
         } else if state.phase == "waiting" || state.phase == "ready" {
-            Text(state.since, style: .timer).monospacedDigit().multilineTextAlignment(.trailing).frame(maxWidth: 74, alignment: .trailing)
+            Text(state.since, style: .timer).modifier(ClockFace())
         }
+    }
+}
+/// On the dimmed always-on screen the system writes "1 dakika" where "1:30" stood: it stays on one line and shrinks.
+private struct ClockFace: ViewModifier {
+    func body(content: Content) -> some View {
+        content.monospacedDigit().lineLimit(1).minimumScaleFactor(0.45).multilineTextAlignment(.trailing).frame(maxWidth: 84, alignment: .trailing)
     }
 }
 private struct SeatRow: View {
