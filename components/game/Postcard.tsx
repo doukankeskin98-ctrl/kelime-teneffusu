@@ -1,6 +1,6 @@
 'use client';
 import {useId,useState} from 'react';
-import {Share} from 'lucide-react';
+import {Share} from '@/components/ui/icons';
 import {postcardLines,postmarkDay,postmarkName} from '@/lib/game/postcards';
 import {expeditionById,expeditionTheme} from '@/lib/game/discovery';
 import {sceneFocus,sceneForRoute,sceneImage} from '@/lib/game/scene';

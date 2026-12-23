@@ -10,7 +10,7 @@ import {usePlaySettings} from './PlayPreferences';
 import '@/lib/game/browser-compat';
 import {wordCardCopy,wordListProgress,focusedWordGroup,compactWordRack,veiledText,type WordVeil} from '@/lib/game/word-card';
 import {useEffect,useLayoutEffect,useRef,useState,useMemo,type ReactNode,type CSSProperties} from 'react';
-import {ArrowLeft,ArrowRight,Check,Lightbulb,ListChecks,LoaderCircle,Settings,Star} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,Lightbulb,ListChecks,LoaderCircle,Settings,Star} from '@/components/ui/icons';
 import {Board,strokeColor} from './Board';
 import type {WordInk} from '@/lib/game/stroke-color';
 import {stopHapticSelection} from '@/lib/game/haptics';

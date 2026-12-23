@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,Copy,Info,Mail} from 'lucide-react';
+import {ArrowLeft,Copy,Info,Mail} from '@/components/ui/icons';
 import {SUPPORT_EMAIL} from '@/lib/platform/app-identity';
 import {Group,Toggle} from '../ui/GameUI';
 import {version} from '@/package.json';

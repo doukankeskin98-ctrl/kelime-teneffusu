@@ -1,6 +1,6 @@
 'use client';
 import {weeklyStatus,WEEKLY_TARGET} from '@/lib/game/weekly-reward';
-import {Check,Award,Compass,Crown,Flower2,Leaf,Lock,Moon,Sparkles,Sprout,Sun} from 'lucide-react';
+import {Check,Award,Compass,Crown,Flower2,Leaf,Lock,Moon,Sparkles,Sprout,Sun} from '@/components/ui/icons';
 import type {Progress} from '@/lib/game/progress';
 import {WORD_TRAIL,wordTrail} from '@/lib/game/journey-flow';
 const icons={sprout:Sprout,leaf:Leaf,flower:Flower2,sun:Sun,compass:Compass,moon:Moon,sparkles:Sparkles,crown:Crown};

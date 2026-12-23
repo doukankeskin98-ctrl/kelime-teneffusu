@@ -21,7 +21,7 @@ import {WordTrail} from './WordTrail';
 import {wordTrail} from '@/lib/game/journey-flow';
 import {MechanicGuide} from './MechanicGuide';
 import {useEffect,useMemo,useState,type ReactNode} from 'react';
-import {Gift,Hand,ArrowRight,BookOpen,CalendarDays,Check,Clock,Compass,Flame,Lightbulb,LoaderCircle,Search,Settings,Sparkles,Star,Swords,Trophy,User} from 'lucide-react';
+import {Gift,Hand,ArrowRight,BookOpen,CalendarDays,Check,Clock,Compass,Flame,Lightbulb,LoaderCircle,Search,Settings,Sparkles,Star,Swords,Trophy,User} from '@/components/ui/icons';
 import {ACTIVE_THEMES as THEMES,findTheme,LEVEL_NAMES,type Theme} from '@/lib/game/catalog';
 import {JOURNEYS,MYSTERIES} from '@/lib/game/content';
 import {dailySpec,istanbulDay} from '@/lib/game/engine';

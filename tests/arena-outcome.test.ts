@@ -10,7 +10,7 @@ const require=createRequire(import.meta.url);
 const React=require('react'),runtime=require('react/jsx-runtime'),{renderToStaticMarkup}=require('react-dom/server');
 const exported:Record<string,unknown>={};
 vm.runInNewContext(ts.transpileModule(readFileSync('components/game/ArenaOutcome.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,
- {exports:exported,require:(name:string)=>name==='react'?React:name==='react/jsx-runtime'?runtime:name==='lucide-react'?{Crown:()=>React.createElement('svg',{'data-crown':''})}:
+ {exports:exported,require:(name:string)=>name==='react'?React:name==='react/jsx-runtime'?runtime:name==='@/components/ui/icons'?{Crown:()=>React.createElement('svg',{'data-crown':''})}:
   {PlayerSafety:({name}:{name:string})=>React.createElement('button',{'data-report':name})}});
 const mod=exported as {ArenaOutcome:(props:Record<string,unknown>)=>unknown;arenaOutcomeTitle:(winner:string|null,you:string,rank:number|undefined,duel:boolean)=>string};
 const p=(id:string,rank:number,score:number,extra:Partial<ArenaParticipant>={}):ArenaParticipant=>({id,name:id.toUpperCase(),ready:true,count:2,score,online:true,rematch:false,left:false,rank,...extra});

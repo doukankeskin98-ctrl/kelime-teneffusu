@@ -1,6 +1,6 @@
 'use client';
 import {RULES_COPY} from '@/lib/game/rules-copy';
-import {ArrowRight,Clock,Lightbulb,Link,Search} from 'lucide-react';
+import {ArrowRight,Clock,Lightbulb,Link,Search} from '@/components/ui/icons';
 import type {MechanicGuideId} from '@/lib/game/journey-flow';
 import {Modal} from './common';
 

@@ -2,7 +2,7 @@
 import {OptionPicker} from './OptionPicker';
 import {inviteLink,shareMessage,shareSucceeded} from '@/lib/platform/sharing';
 import {useEffect,useRef,useState,type Dispatch,type SetStateAction} from 'react';
-import {ArrowLeft,ArrowRight,Check,Clock,Copy,Flag,Link2,LoaderCircle,Play,Share2,Star,Trophy,Users,Volume2,VolumeX} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,Clock,Copy,Flag,Link2,LoaderCircle,Play,Share2,Star,Trophy,Users,Volume2,VolumeX} from '@/components/ui/icons';
 import {ACTIVE_THEMES,findTheme} from '@/lib/game/catalog';
 import {match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import type {Progress} from '@/lib/game/progress';

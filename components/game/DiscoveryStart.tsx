@@ -1,5 +1,5 @@
 'use client';
-import {ArrowRight,Compass,Grid2X2,Gift,Star,Swords} from 'lucide-react';
+import {ArrowRight,Compass,Grid2X2,Gift,Star,Swords} from '@/components/ui/icons';
 import type {nextDiscovery} from '@/lib/game/next-discovery';
 import type {Progress} from '@/lib/game/progress';
 import {journeyGoal} from '@/lib/game/achievement-view';

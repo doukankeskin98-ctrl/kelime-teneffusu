@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useReducer,useRef,useState,type Dispatch,type SetStateAction} from 'react';
-import {ArrowLeft,ArrowRight,Flame,RefreshCw,Star,Trophy,Volume2,VolumeX,Zap} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Flame,RefreshCw,Star,Trophy,Volume2,VolumeX,Zap} from '@/components/ui/icons';
 import {CHAIN_WINDOW,freshSprint,parseSprintBest,parseSprintHistory,sprintHistoryKey,mergeSprintHistory,sprintReducer,SPRINT_DURATION} from '@/lib/game/sprint';
 import type {Progress} from '@/lib/game/progress';
 import {match} from '@/lib/game/engine';

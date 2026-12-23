@@ -1,6 +1,6 @@
 'use client';
 import {Row,Group} from '../ui/GameUI';
-import {ArrowRight,Lock,Timer} from 'lucide-react';
+import {ArrowRight,Lock,Timer} from '@/components/ui/icons';
 import {discoveryState,expeditionTheme} from '@/lib/game/discovery';
 import {BONUS_WORDS} from '@/lib/game/journey-bonus';
 import type {Progress} from '@/lib/game/progress';

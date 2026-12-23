@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {ArrowRight,Archive,BookOpen,Check,Sparkles} from 'lucide-react';
+import {ArrowRight,Archive,BookOpen,Check,Sparkles} from '@/components/ui/icons';
 import type {ReleaseSummary} from '@/lib/studio/releases';
 import {GAME_UPDATES} from '@/lib/game/updates';
 import {findTheme} from '@/lib/game/catalog';

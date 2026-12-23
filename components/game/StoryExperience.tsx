@@ -1,5 +1,5 @@
 'use client';
-import {ArrowRight,BookOpen,Check,Clock,Sparkles,Star} from 'lucide-react';
+import {ArrowRight,BookOpen,Check,Clock,Sparkles,Star} from '@/components/ui/icons';
 import {LIVING_STORIES,storyStage,type LivingStory} from '@/lib/game/story-content';
 import {journeyBoard} from '@/lib/game/content';
 import {timeLabel} from '@/lib/game/engine';

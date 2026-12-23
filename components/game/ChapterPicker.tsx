@@ -3,7 +3,7 @@ import {useMemo,useState} from 'react';
 import {MapCard,WorldMap,tabOfWorld,type MapTab} from './WorldMap';
 import {Button} from '../ui/GameUI';
 import {chapterPace} from '@/lib/game/journey-flow';
-import {Album,Check,ChevronLeft,ChevronRight,LayoutGrid,Lock,Play,Star} from 'lucide-react';
+import {Album,Check,ChevronLeft,ChevronRight,LayoutGrid,Lock,Play,Star} from '@/components/ui/icons';
 import type {Progress} from '@/lib/game/progress';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
 import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';

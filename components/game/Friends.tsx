@@ -2,7 +2,7 @@
 import {PlayerSafety} from './PlayerSafety';
 import {inviteLink,shareMessage,shareSucceeded} from '@/lib/platform/sharing';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Check,RefreshCw,Share2,Swords,Trash2,Trophy,UserPlus,Users} from 'lucide-react';
+import {ArrowRight,Check,RefreshCw,Share2,Swords,Trash2,Trophy,UserPlus,Users} from '@/components/ui/icons';
 import {Button,EmptyState,Group,Notice,Row,RowGroup,Segmented,Tile,Window} from '@/components/ui/GameUI';
 import type {SocialOverview} from '@/lib/game/social';
 import type {RoomView} from '@/lib/game/server';

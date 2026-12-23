@@ -1,5 +1,5 @@
 'use client';
-import {Star} from 'lucide-react';
+import {Star} from '@/components/ui/icons';
 import {useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {journeyGoal,masteryCopy} from '@/lib/game/achievement-view';
 import type {DiscoveryReward} from '@/lib/game/discovery';

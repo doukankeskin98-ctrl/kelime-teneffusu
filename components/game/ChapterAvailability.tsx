@@ -1,4 +1,4 @@
-import {CheckCircle2,WifiOff} from 'lucide-react';
+import {CheckCircle2,WifiOff} from '@/components/ui/icons';
 
 /** Device readiness is independent of the player's cloud progress. */
 export function ChapterAvailability({ready,offline}:{ready:boolean|undefined;offline:boolean}){

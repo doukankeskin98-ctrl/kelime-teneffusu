@@ -2,7 +2,7 @@
 import {RETIRED_RELEASE_IDS} from '@/lib/game/original-content';
 import {appFetch} from '@/lib/platform/runtime';
 import {useEffect,useId,useRef,useState,type Dispatch,type SetStateAction} from 'react';
-import {ArrowRight,Check,Cloud,CloudOff,LoaderCircle,RefreshCw,Sparkles,TriangleAlert,WifiOff} from 'lucide-react';
+import {ArrowRight,Check,Cloud,CloudOff,LoaderCircle,RefreshCw,Sparkles,TriangleAlert,WifiOff} from '@/components/ui/icons';
 import {findTheme} from '@/lib/game/catalog';
 import {cleanSave,type Progress,type SavedLevel} from '@/lib/game/progress';
 import {mergeChapterSave,chapterSyncResult} from '@/lib/studio/chapter-progress';

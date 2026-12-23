@@ -1,6 +1,6 @@
 'use client';
 import {useLayoutEffect,useRef} from 'react';
-import {Star} from 'lucide-react';
+import {Star} from '@/components/ui/icons';
 /** Presentation-only counter; saved progress and the accessible total stay authoritative. */
 export function StarTotal({total,gain=0}:{total:number;gain?:number}){
  const value=useRef<HTMLSpanElement>(null);

@@ -1,6 +1,6 @@
 'use client';
 import {useLayoutEffect,useRef,type CSSProperties} from 'react';
-import {Check,Lock} from 'lucide-react';
+import {Check,Lock} from '@/components/ui/icons';
 import {EXPEDITIONS,expeditionTheme,type Expedition,type ExpeditionState} from '@/lib/game/discovery';
 import {pinImage,sceneForRoute} from '@/lib/game/scene';
 import {MAP_REGIONS,mapImage,worldPlace,type MapRegion} from '@/lib/game/world-places';

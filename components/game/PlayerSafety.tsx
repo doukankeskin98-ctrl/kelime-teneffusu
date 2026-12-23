@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Flag,ShieldBan} from 'lucide-react';
+import {Flag,ShieldBan} from '@/components/ui/icons';
 import {memberFetch} from '@/lib/auth/firebase-client';
 import {Modal} from './common';
 async function safety(action:string,target:string,reason?:string){const r=await memberFetch('/api/safety',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,target,reason})}),data=await r.json() as {error?:string};if(!r.ok)throw new Error(data.error??'İşlem tamamlanamadı.');}

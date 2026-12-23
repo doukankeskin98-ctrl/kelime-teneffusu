@@ -9,7 +9,7 @@ import {useResultPresentation} from './useResultPresentation';
 import {startArenaClock} from '@/lib/game/arena-clock';
 import {gameIsActive} from '@/lib/platform/runtime';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Clock,Grid3x3,Link2,Puzzle as PuzzleIcon,Radio,RefreshCw,ShieldCheck,Star,Trophy,Users} from 'lucide-react';
+import {ArrowRight,Clock,Grid3x3,Link2,Puzzle as PuzzleIcon,Radio,RefreshCw,ShieldCheck,Star,Trophy,Users} from '@/components/ui/icons';
 import {goldenId,match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import type {Progress} from '@/lib/game/progress';
 import type {ArenaParticipant,ArenaSeries,RoomView} from '@/lib/game/server';

@@ -1,6 +1,6 @@
 'use client';
 import {useId,useState} from 'react';
-import {ArrowRight,Check,CheckCircle2,LoaderCircle} from 'lucide-react';
+import {ArrowRight,Check,CheckCircle2,LoaderCircle} from '@/components/ui/icons';
 import {releaseDateLabel,releaseStamp,releaseRunResult,type ReleasePair} from '@/lib/studio/release-stamps';
 import type {ChapterCardProgress,ChapterCardState} from '@/lib/studio/card-progress';
 import {Modal} from './common';

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState,useSyncExternalStore,type ReactNode} from 'react';
-import {BookOpen,House,Play,ShieldCheck,Smartphone} from 'lucide-react';
+import {BookOpen,House,Play,ShieldCheck,Smartphone} from '@/components/ui/icons';
 import {version} from '../../package.json';
 import type {Progress} from '@/lib/game/progress';
 import type {Comfort} from '@/lib/game/comfort';

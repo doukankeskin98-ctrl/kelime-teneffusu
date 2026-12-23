@@ -1,5 +1,5 @@
 'use client';
-import {LoaderCircle,RefreshCw} from 'lucide-react';
+import {LoaderCircle,RefreshCw} from '@/components/ui/icons';
 import type {DailyActionState} from '@/lib/game/daily-action';
 export function DailyActionNotice({state,onRetry,onBack}:{state:DailyActionState;onRetry:()=>void;onBack:()=>void}){
  if(state.phase==='idle')return null;

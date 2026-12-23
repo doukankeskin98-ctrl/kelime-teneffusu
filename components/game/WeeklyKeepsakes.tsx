@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {Award,Check} from 'lucide-react';
+import {Award,Check} from '@/components/ui/icons';
 import {istanbulDay} from '@/lib/game/engine';
 import {weeklyStatus,weeklyDateLabel,WEEKLY_TARGET} from '@/lib/game/weekly-reward';
 import type {Progress} from '@/lib/game/progress';

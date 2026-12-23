@@ -1,6 +1,6 @@
 'use client';
 import {useState,type ReactNode} from 'react';
-import {ArrowRight} from 'lucide-react';
+import {ArrowRight} from '@/components/ui/icons';
 import type {PublishedChapter} from '@/lib/studio/content';
 import type {ChapterCardProgress,ChapterCardState} from '@/lib/studio/card-progress';
 import {releaseStamp,releaseDateLabel,type ReleasePair} from '@/lib/studio/release-stamps';

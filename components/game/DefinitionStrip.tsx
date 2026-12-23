@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
-import {Check,ChevronLeft,ChevronRight,ListChecks} from 'lucide-react';
+import {Check,ChevronLeft,ChevronRight,ListChecks} from '@/components/ui/icons';
 import type {WordListData} from './common';
 import {Window,Button} from '../ui/GameUI';
 

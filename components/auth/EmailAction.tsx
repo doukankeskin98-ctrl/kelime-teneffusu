@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState,type FormEvent} from 'react';
-import {ArrowRight,Check,Eye,EyeOff,LoaderCircle} from 'lucide-react';
+import {ArrowRight,Check,Eye,EyeOff,LoaderCircle} from '@/components/ui/icons';
 import {authMessage,emailContinueUrl,validPassword} from '@/lib/auth/shared';
 import {getAuthClient,reloadMember} from '@/lib/auth/firebase-client';
 const pendingActions=new Map<string,Promise<{type:'reset'|'done';email?:string}>>();

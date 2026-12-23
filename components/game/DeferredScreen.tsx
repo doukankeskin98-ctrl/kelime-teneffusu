@@ -1,6 +1,6 @@
 'use client';
 import {Component,lazy,Suspense,useState,type ComponentType,type ReactNode} from 'react';
-import {LoaderCircle,RefreshCw} from 'lucide-react';
+import {LoaderCircle,RefreshCw} from '@/components/ui/icons';
 
 class ScreenBoundary extends Component<{children:ReactNode;onRetry:()=>void},{failed:boolean}>{
  state={failed:false};

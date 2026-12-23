@@ -3,7 +3,7 @@
 // gold title, green action and white "leave" pill; players sit in seats. On a shared board
 // each seat shows the color its owner inks words with in the match (server `seat`).
 import {useEffect,useState,type CSSProperties,type ReactNode} from 'react';
-import {ArrowRight,Check,Clock,Copy,Grid3x3,HelpCircle,LoaderCircle,Puzzle,Share2,Swords,Trophy} from 'lucide-react';
+import {ArrowRight,Check,Clock,Copy,Grid3x3,HelpCircle,LoaderCircle,Puzzle,Share2,Swords,Trophy} from '@/components/ui/icons';
 import type {ArenaParticipant,RoomView} from '@/lib/game/server';
 import {lobbySeats,SHARED_BOARD_MAX} from '@/lib/game/arena-lobby';
 import {PlayerSafety} from './PlayerSafety';

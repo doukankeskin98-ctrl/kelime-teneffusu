@@ -5,7 +5,7 @@ import {takeGameCenterAdopt,setGameCenterBusy,releaseGameCenterRefresh,gameCente
 import {Button,Window,Row,RowGroup,EmptyState} from '../ui/GameUI';
 
 import {completedWorldCount} from '@/lib/game/discovery';
-import {WifiOff,CloudOff,RefreshCw,ShieldCheck,Trophy} from 'lucide-react';
+import {WifiOff,CloudOff,RefreshCw,ShieldCheck,Trophy} from '@/components/ui/icons';
 import {RULES_COPY} from '@/lib/game/rules-copy';
 import {encodeProgress} from '@/lib/game/progress-codec';
 import {readStoredProgress,writeStoredProgress} from '@/lib/game/progress-storage';
@@ -31,7 +31,7 @@ import {livingStory} from '@/lib/game/story-content';
 import {isRiddleChapter} from '@/lib/game/riddle-content';
 import '@/lib/game/browser-compat';
 import {useEffect,useRef,useState} from 'react';
-import {ArrowLeft,Settings,ArrowRight,BookOpen,CalendarDays,Check,ChevronRight,Compass,Flame,HelpCircle,LoaderCircle,Sparkles,Star,User} from 'lucide-react';
+import {ArrowLeft,Settings,ArrowRight,BookOpen,CalendarDays,Check,ChevronRight,Compass,Flame,HelpCircle,LoaderCircle,Sparkles,Star,User} from '@/components/ui/icons';
 import {EntryPanel} from '@/components/auth/EntryPanel';
 import type {AuthMode} from '@/components/auth/AuthPanel';
 import {useMembership} from '@/components/auth/useMembership';

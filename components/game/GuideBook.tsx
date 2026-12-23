@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {ChevronRight,Hand,Lightbulb} from 'lucide-react';
+import {ChevronRight,Hand,Lightbulb} from '@/components/ui/icons';
 import {Window,Button} from '../ui/GameUI';
 import {Disclosure} from './Disclosure';
 import {RULES_COPY} from '@/lib/game/rules-copy';

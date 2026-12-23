@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
-import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,LoaderCircle,Mail,ShieldCheck,UserRound} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,LoaderCircle,Mail,ShieldCheck,UserRound} from '@/components/ui/icons';
 import {authMessage,normalizeUsername,safeReturnTo,USERNAME_HELP,validPassword} from '@/lib/auth/shared';
 import {getAuthClient,memberFetch,register,reloadMember,resetEmail,sendVerification,signIn,signOutProvider} from '@/lib/auth/firebase-client';
 import type {MemberSnapshot} from './useMembership';

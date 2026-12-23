@@ -2,7 +2,7 @@
 import {appFetch,chatGptSignIn,isNativeGame} from '@/lib/platform/runtime';
 import {gameCenterSettled,gameCenterBoundUser} from '@/lib/platform/game-center';
 import {useState,type FormEvent} from 'react';
-import {ArrowRight,LoaderCircle,Mail,ShieldCheck,UserRound} from 'lucide-react';
+import {ArrowRight,LoaderCircle,Mail,ShieldCheck,UserRound} from '@/components/ui/icons';
 import {AuthPanel,type AuthMode} from './AuthPanel';
 import type {MemberSnapshot} from './useMembership';
 import {safeReturnTo} from '@/lib/auth/shared';

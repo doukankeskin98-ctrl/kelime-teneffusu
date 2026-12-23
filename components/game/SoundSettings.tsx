@@ -2,7 +2,7 @@
 import {Toggle} from '../ui/GameUI';
 import {Disclosure} from './Disclosure';
 import {useEffect,useState,useId} from 'react';
-import {Play,Volume2,VolumeX} from 'lucide-react';
+import {Play,Volume2,VolumeX} from '@/components/ui/icons';
 import {readSoundLevel,setSoundLevel,SOUND_LEVEL_EVENT,DEFAULT_SOUND_LEVEL} from '@/lib/game/sound';
 import {useChime} from './useGameSound';
 export function SoundSettings({enabled,onChange,compact=false,showLevel=false}:{showLevel?:boolean;enabled:boolean;onChange:(value:boolean)=>void;compact?:boolean}){

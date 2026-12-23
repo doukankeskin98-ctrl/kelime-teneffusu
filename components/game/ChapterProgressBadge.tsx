@@ -1,4 +1,4 @@
-import {CheckCircle2,Compass,LoaderCircle} from 'lucide-react';
+import {CheckCircle2,Compass,LoaderCircle} from '@/components/ui/icons';
 import {chapterCardCopy,type ChapterCardProgress,type ChapterCardState} from '@/lib/studio/card-progress';
 import type {ChapterSpec} from '@/lib/studio/content';
 

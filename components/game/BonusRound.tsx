@@ -1,7 +1,7 @@
 'use client';
 import {Button} from '../ui/GameUI';
 import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction} from 'react';
-import {Grid3X3,Play,RefreshCw,Settings,Sparkles} from 'lucide-react';
+import {Grid3X3,Play,RefreshCw,Settings,Sparkles} from '@/components/ui/icons';
 import {presentationBoard} from '@/lib/game/journey-presentation';
 import {BONUS_DURATION,BONUS_WORDS,advanceBonus,bonusBoard,cleanBonusSave,freshBonus,mergeBonusSave,selectBonus,type BonusSave} from '@/lib/game/journey-bonus';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';

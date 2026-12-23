@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {Gamepad2} from 'lucide-react';
+import {Gamepad2} from '@/components/ui/icons';
 import {gameCenterStatus,openGameCenter} from '@/lib/platform/game-center';
 export function GameCenterAccess(){
  const [configured,setConfigured]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');

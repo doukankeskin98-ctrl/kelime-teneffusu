@@ -1,6 +1,6 @@
 'use client';
 import {useId} from 'react';
-import {ArrowRight,Check,ChevronDown,Lightbulb} from 'lucide-react';
+import {ArrowRight,Check,ChevronDown,Lightbulb} from '@/components/ui/icons';
 import {RIDDLE_CHAPTERS} from '@/lib/game/riddle-content';
 import type {Progress} from '@/lib/game/progress';
 import type {SoloConfig} from './Solo';

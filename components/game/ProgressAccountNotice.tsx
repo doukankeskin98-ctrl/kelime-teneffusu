@@ -1,5 +1,5 @@
 'use client';
-import {RefreshCw,TriangleAlert} from 'lucide-react';
+import {RefreshCw,TriangleAlert} from '@/components/ui/icons';
 import {progressOwnerChanged,type ProgressSaveStatus} from '@/lib/game/progress-sync';
 
 export function ProgressAccountNotice({status,onRefresh,onRetry,inGame=false}:{status:ProgressSaveStatus;onRefresh:()=>void;onRetry:()=>void;inGame?:boolean}){

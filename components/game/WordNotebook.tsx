@@ -1,5 +1,5 @@
 'use client';
-import {ChevronLeft,ChevronRight} from 'lucide-react';
+import {ChevronLeft,ChevronRight} from '@/components/ui/icons';
 import {useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {foundWordCount,type Progress} from '@/lib/game/progress';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';

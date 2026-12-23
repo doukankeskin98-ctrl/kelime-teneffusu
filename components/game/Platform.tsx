@@ -2,7 +2,7 @@
 import {isNativeGame} from '@/lib/platform/runtime';
 import {useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {ArrowDownToLine,RefreshCw,WifiOff} from 'lucide-react';
+import {ArrowDownToLine,RefreshCw,WifiOff} from '@/components/ui/icons';
 import {metricsConsent,recordVisit,track} from '@/lib/game/telemetry';
 interface InstallPrompt extends Event {prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>}
 export function Platform({consent,playing=false,installTarget=null}:{consent:boolean;playing?:boolean;installTarget?:HTMLElement|null}){

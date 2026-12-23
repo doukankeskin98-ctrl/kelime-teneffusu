@@ -1,5 +1,5 @@
 'use client';
-import {Check} from 'lucide-react';
+import {Check} from '@/components/ui/icons';
 import {expeditionTheme,type ExpeditionState} from '@/lib/game/discovery';
 import {SceneArt} from './SceneArt';
 

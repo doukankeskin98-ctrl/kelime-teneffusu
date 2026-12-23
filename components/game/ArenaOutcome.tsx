@@ -1,7 +1,7 @@
 'use client';
 import {useState,type CSSProperties,type ReactNode} from 'react';
 import {seatColor} from '@/lib/game/stroke-color';
-import {Crown} from 'lucide-react';
+import {Crown} from '@/components/ui/icons';
 import type {ArenaParticipant,ArenaSeries} from '@/lib/game/server';
 import {PlayerSafety} from './PlayerSafety';
 

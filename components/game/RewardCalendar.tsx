@@ -1,6 +1,6 @@
 'use client';
 import {useState,type CSSProperties} from 'react';
-import {Check,Star} from 'lucide-react';
+import {Check,Star} from '@/components/ui/icons';
 import {Window,Button} from '../ui/GameUI';
 import {Bird,ItemArt} from './GameArt';
 import {istanbulDay} from '@/lib/game/engine';

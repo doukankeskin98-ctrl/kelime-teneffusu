@@ -24,7 +24,7 @@ import {LIVING_STORIES,livingStory,storyStage} from '@/lib/game/story-content';
 import {StoryHud,StoryResult} from './OptionalGameScreens';
 import {RIDDLE_CHAPTERS,isRiddleChapter} from '@/lib/game/riddle-content';
 import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type ReactNode} from 'react';
-import {Clock,Compass,Flag,Grid3X3,RefreshCw,Star,Trophy} from 'lucide-react';
+import {Clock,Compass,Flag,Grid3X3,RefreshCw,Star,Trophy} from '@/components/ui/icons';
 import {findTheme,LEVEL_NAMES} from '@/lib/game/catalog';
 import {BOARD_FINALE_EXTRA_MS} from '@/lib/game/word-feedback';
 import {AUTHORED_JOURNEY,authoredLesson,isAuthoredRevision} from '@/lib/game/authored-journey';

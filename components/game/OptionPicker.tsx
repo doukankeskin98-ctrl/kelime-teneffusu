@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {Check,ChevronDown,Search} from 'lucide-react';
+import {Check,ChevronDown,Search} from '@/components/ui/icons';
 import {Modal} from './common';
 export function OptionPicker({id,label,value,options,onChange}:{id:string;label:string;value:string;options:{value:string;label:string}[];onChange:(value:string)=>void}){
  const [open,setOpen]=useState(false),[query,setQuery]=useState('');

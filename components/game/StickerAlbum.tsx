@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import {Check,ChevronRight} from 'lucide-react';
+import {Check,ChevronRight} from '@/components/ui/icons';
 import {discoveryState,expeditionTheme,type ExpeditionState} from '@/lib/game/discovery';
 import {earnedMask,firstSeen,freshPieces,readSeen,writeSeen} from '@/lib/game/album-seen';
 import {stickerNote} from '@/lib/game/sticker-notes';

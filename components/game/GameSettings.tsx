@@ -2,9 +2,9 @@
 import {Toggle} from '../ui/GameUI';
 import {Disclosure} from './Disclosure';
 import {collectionStats} from '@/lib/game/progress';
-import {Check,ZoomIn,LockKeyhole} from 'lucide-react';
+import {Check,ZoomIn,LockKeyhole} from '@/components/ui/icons';
 import {useEffect,useState} from 'react';
-import {Hand,Move,Palette,ShieldCheck} from 'lucide-react';
+import {Hand,Move,Palette,ShieldCheck} from '@/components/ui/icons';
 import type {Progress} from '@/lib/game/progress';
 
 import {BoardColorSettings} from './BoardColorSettings';

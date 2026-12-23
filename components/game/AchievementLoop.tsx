@@ -1,5 +1,5 @@
 'use client';
-import {BookOpen,Check,Compass,Flag,Gift,Star,Sparkles,Trophy} from 'lucide-react';
+import {BookOpen,Check,Compass,Flag,Gift,Star,Sparkles,Trophy} from '@/components/ui/icons';
 import {journeyGoal,masteryCopy} from '@/lib/game/achievement-view';
 import type {DiscoveryReward} from '@/lib/game/discovery';
 import type {SavedLevel} from '@/lib/game/progress';

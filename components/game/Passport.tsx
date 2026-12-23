@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {Check} from 'lucide-react';
+import {Check} from '@/components/ui/icons';
 import {EXPEDITIONS,type ExpeditionState} from '@/lib/game/discovery';
 import {postcardLines,postmarkDay,readPostcards} from '@/lib/game/postcards';
 import {PASSPORT_BIRDS,readBird,writeBird} from '@/lib/game/medal-claims';

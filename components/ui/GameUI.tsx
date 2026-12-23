@@ -1,6 +1,6 @@
 'use client';
 import {useId,useLayoutEffect,useRef,type ButtonHTMLAttributes,type CSSProperties,type ReactNode,type Ref} from 'react';
-import {ChevronRight,Clock,House,Play,X} from 'lucide-react';
+import {ChevronRight,Clock,House,Play,X} from '@/components/ui/icons';
 import {openGameDialog} from '@/lib/game/legacy-ui';
 
 type Children={children:ReactNode};

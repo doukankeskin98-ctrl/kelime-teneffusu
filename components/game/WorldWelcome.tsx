@@ -1,7 +1,7 @@
 'use client';
 import {playableJourney} from '@/lib/game/journey-revisions';
 import type {Progress} from '@/lib/game/progress';
-import {ArrowRight,Compass} from 'lucide-react';
+import {ArrowRight,Compass} from '@/components/ui/icons';
 import {expeditionForChapter,expeditionTheme} from '@/lib/game/discovery';
 import {mainChapter} from '@/lib/game/main-journey';
 import {chapterPace} from '@/lib/game/journey-flow';

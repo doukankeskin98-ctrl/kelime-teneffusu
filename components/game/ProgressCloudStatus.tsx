@@ -1,5 +1,5 @@
 'use client';
-import {BookOpen,Cloud,CloudOff,RotateCw} from 'lucide-react';
+import {BookOpen,Cloud,CloudOff,RotateCw} from '@/components/ui/icons';
 import {progressOwnerChanged,type ProgressSaveStatus} from '@/lib/game/progress-sync';
 
 /** Main Progress only; extra chapters and live rounds have their own save paths. */

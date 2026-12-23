@@ -2,7 +2,7 @@
 import {useEffect,useState,useRef} from 'react';
 import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
 import {Toggle} from '../ui/GameUI';
-import {Bell} from 'lucide-react';
+import {Bell} from '@/components/ui/icons';
 import {reminderStatus,setDailyReminder,dismissReminderOffer,type ReminderState} from '@/lib/platform/engagement';
 export function DailyReminder({offer=false}:{offer?:boolean}){
  const mounted=useRef(true),generation=useRef(0),lock=useRef(false);

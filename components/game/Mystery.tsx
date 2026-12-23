@@ -4,7 +4,7 @@ import {gameIsActive} from '@/lib/platform/runtime';
 import {observeGameActivity} from '@/lib/platform/activity';
 import {useResultPresentation} from './useResultPresentation';
 import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction} from 'react';
-import {ArrowRight,Check,Clock,Lightbulb,LockKeyhole,Sparkles,Star,Trophy} from 'lucide-react';
+import {ArrowRight,Check,Clock,Lightbulb,LockKeyhole,Sparkles,Star,Trophy} from '@/components/ui/icons';
 import {MYSTERIES,mysteryBoard} from '@/lib/game/content';
 import {canonicalStroke,presentationStrokes} from '@/lib/game/board-quality';
 import {presentationBoard} from '@/lib/game/journey-presentation';

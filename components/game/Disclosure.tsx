@@ -1,6 +1,6 @@
 'use client';
 import {useId,useState,type ReactNode} from 'react';
-import {ChevronDown} from 'lucide-react';
+import {ChevronDown} from '@/components/ui/icons';
 /** Native button semantics keep keyboard and screen reader operation intact. */
 export function Disclosure({title,children,icon,note,className=''}:{title:string;children:ReactNode;icon?:ReactNode;note?:string;className?:string}){
  const [open,setOpen]=useState(false),id=useId();
