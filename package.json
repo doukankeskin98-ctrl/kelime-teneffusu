@@ -31,7 +31,7 @@
     "content:quality": "node --experimental-strip-types --experimental-transform-types scripts/check-editorial-quality.ts",
     "journey:local": "vite --config mobile/vite.config.ts --mode journey-pilot --host 127.0.0.1 --port 5175 --strictPort",
     "journey:pilot:build": "vite build --config mobile/vite.config.ts --mode journey-pilot",
-    "journey:check": "node scripts/journey-content/check.mjs"
+    "journey:check": "node scripts/journey-content/check.mjs && node --experimental-strip-types --experimental-transform-types scripts/journey-content/dalga/uret.mts --denetle"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

@@ -36,6 +36,7 @@ import * as authoredModule from '../lib/game/authored-journey.ts';
 import {emptyProgress,cleanSave,type Progress} from '../lib/game/progress.ts';
 import {discoveryRewards,nextJourneyAfter} from '../lib/game/discovery.ts';
 import {nextDiscovery} from '../lib/game/next-discovery.ts';
+import {playModules} from './play-modules.ts';
 
 function finish(p:Progress,id:string,hints=0,elapsed=45){const board=journeyBoard(journeyById(id)!);p.saves['route:'+id]=cleanSave({strokes:board.placements,hints,elapsed,complete:false,stars:0},board);return p;}
 const copy=(p:Progress):Progress=>JSON.parse(JSON.stringify(p));
@@ -46,7 +47,7 @@ function component(file:string,imports:Record<string,unknown>){
  const exports:Record<string,any>={};
  const code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
  const modules:Record<string,unknown>={react:React,'@/lib/game/world-ring':worldRing,'@/lib/game/glossary':glossary,'@/lib/game/nature-content':nature,'@/lib/game/coast-content':coast,'react/jsx-runtime':jsx,'@/components/ui/icons':icons,'@/lib/game/engine':engine,'@/lib/game/world-presentation':worldPresentation,'@/lib/game/scene':scenic,'@/lib/game/discovery':expeditionData,'./SceneArt':{SceneArt:({theme,scene}:{theme?:string;scene?:any})=>React.createElement('img',{src:scenic.sceneImage(scene??scenic.sceneForTheme(theme)),alt:''})},'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':mainJourney,'@/lib/game/riddle-content':riddleContent,'@/lib/game/story-content':stories,'@/lib/game/content':{journeyBoard},...imports};
- vm.runInNewContext(code,{exports,require:(name:string)=>name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/horizons-content'?horizons:name==='@/lib/game/discoveries-content'?discoveries:name==='@/lib/game/weekly-reward'?weekly:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/everyday-content'?everydayContent:modules[name]??{}});return exports;
+ vm.runInNewContext(code,{exports,require:(name:string)=>name in playModules?playModules[name]:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/horizons-content'?horizons:name==='@/lib/game/discoveries-content'?discoveries:name==='@/lib/game/weekly-reward'?weekly:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/everyday-content'?everydayContent:modules[name]??{}});return exports;
 }
 const collection=component('components/game/Discovery.tsx',{'./WorldArt':art});
 const loop=component('components/game/AchievementLoop.tsx',{'./Discovery':collection});

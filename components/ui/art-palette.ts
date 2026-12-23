@@ -276,3 +276,6 @@ export const paint = {
 export const POSTCARD_INK={shade:'#1c1140',paper:'#fffdf6',title:'#fff',outline:'#24104f',note:'#3b2508',stamp:'#e2d8ff',sky:'#cfe6ff',mark:'#5b2ee0'} as const;
 /** Ink pads of the passport stamps. */
 export const STAMP_INKS=['#b3243f','#1c62ad','#1d7a3d','#6a3fc0','#b05a0c'] as const;
+
+/** The hole of light over the dark board (special boards): warm at the finger, then the night. */
+export const lanternLight:readonly (readonly [number,string])[]=[[0,'rgba(255,190,92,.24)'],[.42,'rgba(255,176,74,.13)'],[.66,'rgba(20,16,44,.3)'],[1,'rgba(20,16,44,.86)']];

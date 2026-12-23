@@ -13,8 +13,9 @@ import {TUTORIAL,journeyBoard,JOURNEYS} from '../lib/game/content.ts';
 import {fittedBoardSize,fitGameFrame} from '../lib/game/viewport.ts';
 import {groupPuzzle,groupRiddlePuzzle} from '../lib/game/group-content.ts';
 import * as wordCard from '../lib/game/word-card.ts';
+import {playModules} from './play-modules.ts';
 const source=(file:string)=>ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
-const component:Record<string,any>={};vm.runInNewContext(source('components/game/BoardColorSettings.tsx'),{exports:component,require:(name:string)=>name==='react/jsx-runtime'?jsx:name==='@/components/ui/icons'?icons:paper});
+const component:Record<string,any>={};vm.runInNewContext(source('components/game/BoardColorSettings.tsx'),{exports:component,require:(name:string)=>name in playModules?playModules[name]:name==='react/jsx-runtime'?jsx:name==='@/components/ui/icons'?icons:paper});
 const flatten=(v:any):any[]=>Array.isArray(v)?v.flatMap(flatten):v&&typeof v==='object'?[v,...flatten(v.props?.children)]:[];
 const luminance=(hex:string)=>{const c=hex.slice(1).match(/../g)!.map(n=>parseInt(n,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);return c[0]!*.2126+c[1]!*.7152+c[2]!*.0722;};
 const ratio=(a:string,b:string)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
@@ -41,7 +42,7 @@ describe('personal board paper and compatible persistence',()=>{
 });
 describe('nine targets beside a readable large board',()=>{
  it('renders all nine normal words or full clues, never split-word inflation or hidden answers',()=>{
-  const common:Record<string,any>={};vm.runInNewContext(source('components/game/common.tsx'),{exports:common,require:(name:string)=>name==='react'?React:name==='react/jsx-runtime'?jsx:name==='@/components/ui/icons'?icons:name==='@/lib/game/word-card'?wordCard:name==='./Board'?{strokeColor:()=> '#94bfaa'}:{}});
+  const common:Record<string,any>={};vm.runInNewContext(source('components/game/common.tsx'),{exports:common,require:(name:string)=>name in playModules?playModules[name]:name==='react'?React:name==='react/jsx-runtime'?jsx:name==='@/components/ui/icons'?icons:name==='@/lib/game/word-card'?wordCard:name==='./Board'?{strokeColor:()=> '#94bfaa'}:{}});
   for(const clue of [false,true]){const riddle=clue?groupRiddlePuzzle(0)!:null,candidate=riddle??groupPuzzle(0)!;const html=renderToStaticMarkup(React.createElement(common['WordList'],{board:candidate.board,strokes:[],clues:riddle?.clues}));assert.equal((html.match(/role="listitem"/g)??[]).length,7);if(riddle){for(const clue of Object.values(riddle.clues))assert(html.includes(clue));}else for(const target of candidate.board.targets)assert(html.includes(target.text));}
  });
  it('keeps the twelve-row board legible in small/large phone and tablet budgets, expanding instead of clipping',()=>{

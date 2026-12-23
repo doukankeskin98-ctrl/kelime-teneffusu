@@ -11,6 +11,7 @@ import type {Layout} from './layout-types.mts';
 import {MAIN_JOURNEY} from '../../../lib/game/main-journey.ts';
 import {playableJourney} from '../../../lib/game/journey-revisions.ts';
 import {journeyBoard} from '../../../lib/game/content.ts';
+import {WAVE_HIDDEN} from '../../../lib/game/difficulty-wave-data.ts';
 import {chapterVeils} from '../../../lib/game/world-presentation.ts';
 interface Row{n:number;id:string;kelime:number;gizli:number;bilmece:boolean;tahta:string}
 const args=process.argv.slice(2);const ri=args.indexOf('--rapor');const rapor=ri>=0?args.splice(ri,2)[1]:null;
@@ -29,7 +30,8 @@ for(const [i,lv] of L.entries()){
  const tw=lv.placements.map(p=>p[0]).sort(),bw=[...new Set((b.targets??[]).map(t=>t.text))].sort();
  if(JSON.stringify(tw)!==JSON.stringify(bw))hata(id,`kelimeler farklı: oyun ${bw.length}, tablo ${tw.length}`);
  const veils=chapterVeils(id,b.targets??[],j.revision??1);const gizli=Object.values(veils).filter(v=>v!=='open').length;
- const tg=(lv.hiddenIds??[]).length;if(!lv.clues&&gizli!==tg)hata(id,`gizli kelime oyunda ${gizli}, tabloda ${tg}`);
+ // Zorluk dalgası (lib/game/difficulty-wave) tablodaki sayının yerine geçer; kendi denetimi scripts/journey-content/dalga'dadır.
+ const tg=(WAVE_HIDDEN[id]??lv.hiddenIds??[]).length;if(!lv.clues&&gizli!==tg)hata(id,`gizli kelime oyunda ${gizli}, tabloda ${tg}`);
  if(lv.clues){const c=j.clues??{};for(const [k,v] of Object.entries(lv.clues))if(c[k]!==v)hata(id,`bilmece tanımı eksik/farklı: ${k}`);}
  satir.push({n:i+1,id,kelime:bw.length,gizli:lv.clues?0:gizli,bilmece:!!lv.clues,tahta:`${bg[0]?.length}x${bg.length}`});
 }

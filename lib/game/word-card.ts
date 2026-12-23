@@ -46,6 +46,15 @@ export function soloHintGuide(placement:Pick<Stroke,'a'|'b'>,used:number):{start
 }
 
 
+/** What the swallow says while it shows the letter. A word whose letters are kept from the player is
+ * never named; each further hint on the same chapter shows more, exactly like soloHintGuide. */
+export function hintMoment({word,used,gift=false,gifts=0,clue=false}:{word:string|null;used:number;gift?:boolean;gifts?:number;clue?:boolean}){
+ const who=word??'Kelimen',step=clue?1:Math.min(3,Math.max(1,used));
+ const title=clue?'Sıradaki harf burada!':step===1?`${who} burada başlıyor!`:step===2?`${who} bu yöne gidiyor!`:`${who} tam burada!`;
+ const draw=step===1?'Gerisini sen çiz.':step===2?'İşaretli yönde çiz.':'Işıklı yolu çiz.';
+ const left=Math.max(0,3-used),rest=gift?gifts>0?`Hediye ipucu: ${gifts} tane daha var.`:'Son hediye ipucundu.':left?`${left} ipucun kaldı.`:'Son ipucundu.';
+ return {title,detail:draw,rest};
+}
 /** Explain a near miss only when it extends to one already visible answer on
  * this exact line. This is feedback on release and never awards a word. */
 export function nearMissMessage(board:Pick<Puzzle,'grid'|'size'|'targets'>,start:Cell,end:Cell,visible:Target[]):string{

@@ -20,6 +20,7 @@ import * as engine from '../lib/game/engine.ts';
 import * as progress from '../lib/game/progress.ts';
 import * as discovery from '../lib/game/discovery.ts';
 import * as wordCard from '../lib/game/word-card.ts';
+import {playModules} from './play-modules.ts';
 const {wordCardCopy}=wordCard;
 const compile=(path:string)=>ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
 type Node={type:unknown;props:Record<string,any>};
@@ -27,7 +28,7 @@ function nodes(v:any):Node[]{return Array.isArray(v)?v.flatMap(nodes):v&&typeof 
 function text(v:any):string{return typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(text).join(''):v&&typeof v==='object'?text(v.props?.['children']):'';}
 const jsx=(type:unknown,props:Record<string,unknown>)=>({type,props});
 const icons=new Proxy({},{get:(_t,key)=>String(key)}),common:Record<string,any>={};
-vm.runInNewContext(compile('components/game/common.tsx'),{exports:common,require:(name:string)=>name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/board-projection'?projection:name==='@/lib/game/world-presentation'?worldPresentation:name==='@/lib/game/scene'?scenePresentation:name==='@/lib/game/board-view'?boardPresentation:name==='react/jsx-runtime'?{jsx,jsxs:jsx,Fragment:'Fragment'}:name==='react'?{useMemo:(fn:()=>unknown)=>fn(),useRef:()=>({current:null}),useEffect(){},useLayoutEffect(){},useState:(initial:unknown)=>[initial,()=>{}]}:name==='@/components/ui/icons'?icons:name==='./usePlayPraise'?{usePlayPraise:()=>({attempt(){},dismiss(){},interrupt(){},element:null})}:name==='./Board'?{Board:'Board',strokeColor:()=> '#9ab37d'}:name==='@/lib/game/word-card'?{wordCardCopy}:{}});
+vm.runInNewContext(compile('components/game/common.tsx'),{exports:common,require:(name:string)=>name in playModules?playModules[name]:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/board-projection'?projection:name==='@/lib/game/world-presentation'?worldPresentation:name==='@/lib/game/scene'?scenePresentation:name==='@/lib/game/board-view'?boardPresentation:name==='react/jsx-runtime'?{jsx,jsxs:jsx,Fragment:'Fragment'}:name==='react'?{useMemo:(fn:()=>unknown)=>fn(),useRef:()=>({current:null}),useEffect(){},useLayoutEffect(){},useState:(initial:unknown)=>[initial,()=>{}]}:name==='@/components/ui/icons'?icons:name==='./usePlayPraise'?{usePlayPraise:()=>({attempt(){},dismiss(){},interrupt(){},element:null})}:name==='./Board'?{Board:'Board',strokeColor:()=> '#9ab37d'}:name==='@/lib/game/word-card'?{wordCardCopy}:{}});
 
 describe('shared completed controls and review instructions',()=>{
  it('offers one native result button in the existing control row during the completion delay',()=>{

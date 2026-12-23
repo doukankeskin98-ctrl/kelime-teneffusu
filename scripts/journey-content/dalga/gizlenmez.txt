@@ -1,0 +1,18 @@
+# Tahtada kalır ama dalga gizlemez: başlıktan tahmin edilemeyecek kadar uzak. BÖLÜM | KELİMELER
+179 | KENAR
+209 | KELEBEK
+345 | UZMAN
+400 | SABUN
+411 | KEŞİF
+431 | BEREKET
+448 | LAHANA
+491 | HAYRANLIK
+551 | ÖZLEM
+570 | EFSANE
+590 | SEYAHAT DOST
+608 | OLUK
+631 | TURUNCU
+648 | KABLO
+651 | KELEBEK HAYRANLIK
+665 | YOKUŞ
+731 | SONSUZLUK MİNNET

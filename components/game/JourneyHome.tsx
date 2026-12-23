@@ -4,7 +4,8 @@ import {LIVING_STORIES} from '@/lib/game/story-content';
 import {DAILY_PUZZLE_ENABLED} from '@/lib/game/features';
 import {CALENDAR_CHESTS,rewardStatus} from '@/lib/game/reward-calendar';
 import {sceneFocus,sceneForRoute} from '@/lib/game/scene';
-import {AUTHORED_JOURNEY,isAuthoredRevision} from '@/lib/game/authored-journey';
+import {isAuthoredRevision} from '@/lib/game/authored-journey';
+import {chapterTier} from '@/lib/game/difficulty-wave';
 import {streak,type Progress} from '@/lib/game/progress';
 import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
 import {istanbulDay} from '@/lib/game/engine';
@@ -28,7 +29,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const play=(item:typeof chapters[number])=>{if(!item.unlocked)return;onPlay({themeId:item.chapter.themeId,level:0,journey:item.chapter.id,campaign:true,...(item.complete?{practice:true}:{})});};
  const finished=goal?.state.finished??Array.from({length:world.chapterIds.length+1},()=>!current),completed=finished.filter(Boolean).length;
  const today=istanbulDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
- const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?AUTHORED_JOURNEY[current.chapter.id]?.tier:undefined,hard=tier==='zor'||tier==='final';
+ const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?chapterTier(current.chapter.id):undefined,hard=tier==='zor'||tier==='final';
  const theme=expeditionTheme(world),scene=story?.scene??sceneForRoute(world.id,theme),chest=CALENDAR_CHESTS.find(c=>c.at>reward.stamps);
  const shortcuts:{label:string;name:string;item:ItemKind;action?:()=>void;badge?:string;ready?:boolean}[]=[
   DAILY_PUZZLE_ENABLED

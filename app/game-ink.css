@@ -37,7 +37,7 @@ html[data-reduce-motion=true] :is(.word-end-flash,.play-praise>i,.word-chain i,.
 @keyframes praise-pop{0%{opacity:0;transform:scale(.35)}16%{opacity:1;transform:scale(1.14)}28%{transform:none}80%{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px)}}
 @keyframes praise-ray{0%{opacity:0;transform:scaleY(.2)}30%{opacity:1}to{opacity:0;transform:translateY(calc(var(--ps,34px)*-2.1)) scaleY(.6)}}
 .word-counter,.word-chain b{position:absolute;top:50%;translate:0 -50%;min-width:32px;padding:0 4px;border-radius:99px;font:900 var(--f1)/19px var(--sans);font-variant-numeric:tabular-nums;text-align:center}
-.word-counter{right:6px;z-index:2;pointer-events:none;background:#1d0b4d59;color:#fff}.scenic-play .target-topic.has-word-counter h1{padding-inline:40px 54px;font-size:var(--f3);letter-spacing:min(.06em,1.6vw - 4.86px)}
+.word-counter{right:6px;z-index:2;pointer-events:none;background:#1d0b4d59;color:#fff}.scenic-play .target-topic.has-word-counter h1{padding-inline:40px 54px;font-size:clamp(12px,(94.9vw - 107px)/(var(--title-em,1)*1.04),var(--f3));letter-spacing:min(.06em,1.6vw - 4.86px)}
 .word-chain{position:absolute;inset:0;z-index:2;pointer-events:none;--c:#ffc83d}.word-chain[data-tier="3"]{--c:#ffa91f}.word-chain[data-tier="4"]{--c:#ff729e}
 .word-chain b{left:6px;background:var(--c);color:#2a1200}.word-chain i{position:absolute;inset:auto 0 0;height:3px;background:var(--c);transform-origin:0}
 .word-star{position:absolute;z-index:17;width:18px;height:18px;margin:-9px 0 0 -9px;fill:#ffc83d;stroke:#fff;stroke-width:2;pointer-events:none;overflow:visible}

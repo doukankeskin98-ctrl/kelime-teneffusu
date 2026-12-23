@@ -27,7 +27,8 @@ import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type
 import {Clock,Compass,Flag,Grid3X3,RefreshCw,Star,Trophy} from '@/components/ui/icons';
 import {findTheme,LEVEL_NAMES} from '@/lib/game/catalog';
 import {BOARD_FINALE_EXTRA_MS} from '@/lib/game/word-feedback';
-import {AUTHORED_JOURNEY,authoredLesson,isAuthoredRevision} from '@/lib/game/authored-journey';
+import {authoredLesson,isAuthoredRevision} from '@/lib/game/authored-journey';
+import {chapterTier} from '@/lib/game/difficulty-wave';
 import {JOURNEYS,journeyBoard,TUTORIAL} from '@/lib/game/content';
 import {hash,makePuzzle,match,timeLabel,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
 import {collectionStats,mergeProgress,cleanSave,type Progress,type SavedLevel} from '@/lib/game/progress';
@@ -44,7 +45,9 @@ import {SceneArt} from './SceneArt';
 import {JourneyResult,StickerGlow} from './JourneyResult';
 import {SharePostcard} from './Postcard';
 import {journeyGoal} from '@/lib/game/achievement-view';
-import {nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress} from '@/lib/game/word-card';
+import {specialBoard} from '@/lib/game/special-boards';
+import type {HintLine} from './HintMoment';
+import {hintMoment,nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress} from '@/lib/game/word-card';
 import {WorldBar} from './WorldBar';
 import {JourneyObjective,VictorySummary,NextJourneyPreview} from './AchievementLoop';
 import * as legacy from '@/lib/game/legacy';
@@ -81,13 +84,15 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const [guideSkipped,setGuideSkipped]=useState(false);
  const [arrival,setArrival]=useState(config.arrivalWorld??'');
  useEffect(()=>{if(!arrival)return;const timer=setTimeout(()=>setArrival(''),1800);return()=>clearTimeout(timer);},[arrival]);
- const [mechanic,setMechanic]=useState<MechanicGuideId|null>(()=>{if(config.tutorial||daily||external||story||save.complete||save.strokes.length>0||save.elapsed>0||save.hints>0)return null;const kind=journey?.clues?'riddle':veilNote?'concealed':null;return kind&&!progress.mechanicGuides?.includes(kind)?kind:null;});
+ const special=useMemo(()=>{const kind=main?specialBoard(journey?.id):undefined;return kind?{kind,placements:(board as Puzzle).placements,keepOpen:new Set(board.targets.filter(t=>(veils[t.group]??'open')!=='open').map(t=>t.id))}:undefined;},[main,journey?.id,board,veils]);
+ const [mechanic,setMechanic]=useState<MechanicGuideId|null>(()=>{if(config.tutorial||daily||external||story||save.complete||save.strokes.length>0||save.elapsed>0||save.hints>0)return null;const kind=special&&!progress.mechanicGuides?.includes(special.kind)?special.kind:journey?.clues?'riddle':veilNote?'concealed':null;return kind&&!progress.mechanicGuides?.includes(kind)?kind:null;});
  const closeMechanic=()=>{const kind=mechanic;setMechanic(null);if(kind)onProgress(p=>({...p,mechanicGuides:[...new Set([...(p.mechanicGuides??[]),kind])]}));};
  const guideStep=guideAtStart&&!guideSkipped&&!save.complete&&(config.tutorial||(!progress.guideDone&&!progress.tutorialDone))?firstPlayStep(board as Puzzle,save.strokes):null;
  const guide=guideStep?.target?guideStep:null;
  useEffect(()=>{if(guideStep?.step===3&&!config.tutorial)onProgress(p=>p.guideDone?p:{...p,guideDone:true});},[guideStep?.step,config.tutorial,onProgress]);
  const skipGuide=()=>{setGuideSkipped(true);if(!config.tutorial)onProgress(p=>({...p,guideDone:true}));};
  const [hintEnd,setHintEnd]=useState<Cell|null>(null);
+ const [hintLine,setHintLine]=useState<HintLine|null>(null);
  const hintCount=useRef(save.hints);hintCount.current=save.hints;
  const [turned,setTurned]=useState(false);
  const [hintPicker,setHintPicker]=useState(false);
@@ -143,12 +148,12 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(resume.strokes.some(stroke=>!save.strokes.some(found=>found.id===stroke.id)))
    setMessage('Hesabındaki kelimeler bu tahtaya eklendi.');
  },[external?.resume,config.practice,board]);
- const chapterTier=main&&journey?AUTHORED_JOURNEY[journey.id]?.tier:undefined;
- const finale=main?chapterTier==='zor'||chapterTier==='final'?'board' as const:'words' as const:undefined;
+ const tier=main?chapterTier(journey?.id):undefined;
+ const finale=main?tier==='zor'||tier==='final'?'board' as const:'words' as const:undefined;
  const result=useResultPresentation(completed,key+':'+(config.run??0),!!main,finale==='board'?BOARD_FINALE_EXTRA_MS:0),resultReady=result.ready;
  useEffect(()=>{if(completed&&guideAtStart&&!config.tutorial)onProgress(p=>({...p,guideDone:true}));},[completed]);
  useEffect(()=>{if(pilotChapter&&!save.complete)pilotMetric(pilotChapter,'starts');track('level_start');if(main&&!save.complete)track('chapter_start',main.number);if(story&&!save.complete)track('story_start');},[]);
- useEffect(()=>{if(!hint&&!message)return;const timeout=setTimeout(()=>{setHint(null);setHintEnd(null);setMessage('');},3000);return ()=>clearTimeout(timeout);},[hint,message]);
+ useEffect(()=>{if(!hint&&!message)return;const timeout=setTimeout(()=>{setHint(null);setHintEnd(null);setMessage('');},hint?3800:3000);return ()=>clearTimeout(timeout);},[hint,message]);
  useEffect(()=>{
   if(daily){const timer=setInterval(()=>setDailyNow(Date.now()),250);return ()=>clearInterval(timer);}
   if(paused||completed||help||exit||mechanic)return;
@@ -194,8 +199,9 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
    const visible=story||journey?.clues||daily||external?[]:board.targets.filter(t=>
     (veils[t.group]??'open')==='open'&&!foundRef.current.some(s=>s.id===t.id));
    if(journey?.clues)setClueMiss(n=>n+1);
-   chime('miss');
-   setMessage(nearMissMessage(board,a,b,visible));
+   // On the dark board a stroke is also how the player looks around: only a near miss speaks.
+   const note=nearMissMessage(board,a,b,visible);
+   if(special?.kind!=='fener'||note!=='Tekrar dene.'){chime('miss');setMessage(note);}
    track('selection_miss');if(pilotChapter)pilotMetric(pilotChapter,'misses');
    return;
   }
@@ -231,6 +237,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'hint',requestId:crypto.randomUUID(),targetId:target.id});return;}
   if(journey?.clues&&(reveals[target.group]??0)>=target.text.length){setMessage('Bu cevabın bütün harfleri açık.');return;}
   const remaining=(board as Puzzle).placements.find(p=>p.id===target.id);if(remaining){if(pilotChapter)pilotMetric(pilotChapter,'hints');if(gift)onProgress(p=>({...p,calendar:spendGiftHint(p.calendar)}));hintCount.current++;chime('hint');const guide=soloHintGuide(remaining,hintCount.current);
+   setHintLine(hintMoment({word:!journey?.clues&&(veils[target.group]??'open')==='open'?target.label:null,used:hintCount.current,gift,gifts:giftHints(progress.calendar)-1,clue:!!journey?.clues}));
    if(journey?.clues){
     const index=Math.min(reveals[target.group]??0,target.text.length-1);
     const step=(axis:0|1)=>remaining.a[axis]+index*Math.sign(remaining.b[axis]-remaining.a[axis]);
@@ -296,7 +303,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
  // One cheer where the guide stood, for the very word that ended it; the next word clears it.
  const farewell=guideAtStart&&!guideSkipped&&!guide&&!completed&&!hint&&save.strokes.length>0&&!!firstPlayStep(board as Puzzle,save.strokes.slice(0,-1)).target;
- return <>{arrival&&<div className="world-arrival" role="status"><span>Yeni dünya!</span><strong>{arrival}</strong></div>}<PlayLayout finale={finale} worldPieces={main&&goal&&!progress.zoom?goal.state.finished:undefined} worldStrip={main&&goal&&!progress.zoom?<div className="kt-world-progress" aria-label={goal.state.expedition.title+' · '+goal.state.completed+'/'+goal.state.total}><SceneArt worldId={goal.state.expedition.id}/><span className="kt-world-name">{goal.state.expedition.title}</span><b>{goal.state.completed}/{goal.state.total}</b>{goal.state.total>6?<WorldBar value={goal.state.completed} total={goal.state.total} width={36}/>:<span aria-hidden="true">{goal.state.finished.map((earned,i)=><i key={i} data-earned={earned}/>)}</span>}</div>:undefined} finishing={!!main&&completed&&(!resultReady||result.animateReward)&&!review} boardNotice={main&&!guide&&!quietNotice?(message||(!save.strokes.length && !!journey?.revision?authoredLesson[journey.id]:undefined)):undefined} starCount={starCount} quietHeader={!daily} headerAction={controls(true)} chapterNumber={mainChapter(journey?.id)?.number} departing={result.departing&&!review&&!help&&!exit} earlyTargets={story?(stage?.target?[stage.target]:[]):undefined} onResume={!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked?resume:undefined} celebrating={completed&&resultReady&&!review&&!help&&!exit} scene={story?.scene??sceneForJourney(journey?.id,config.themeId)} nextScene={nextJourney?sceneForJourney(nextJourney.id,nextJourney.themeId):undefined} sceneStage={story&&stage ? .76+.24*stage.index/story.steps.length : 1} turned={turned} onSelectLetter={depth=>{if(arrival)setArrival('');chime('letter',depth);}} focused={!daily} inlineTargets={inlineTargets} wordList={wordList} wordListUnavailable={help||exit||!!mechanic||hintPicker} kicker={story?`HİKÂYELER · ${String(LIVING_STORIES.indexOf(story)+1).padStart(2,'0')} / 05`:external?'Yeni bölümler':daily?'Günlük bulmaca · '+daily.day.split('-').reverse().join('.'):config.tutorial?'ALIŞTIRMA':world?world.world.title:config.classic?'Hababam • Fotoğraftaki 20 isim':`${theme.title} • ${journey?'Yolculuk':'Bölüm '+(config.level+1)}`} title={title} onBack={()=>daily&&!completed?setExit(true):onBack()} board={board} strokes={pending&&!save.strokes.some(s=>s.id===pending.id)?[...displayStrokes,pending]:displayStrokes} paused={(!completed&&paused)||(!daily&&(help||exit||!!mechanic))} readOnly={completed} inputBlocked={dailyLocked} inputStatus={inputStatus} busy={busy} zoom={progress.zoom} demonstration={!hint?guide?.target:null} hint={hint??(guide?.target?null:tutorialHint??firstStoryHint)} hintEnd={hint?hintEnd:null} onCommit={(a,b)=>void commit(a,b)} preview={preview} onPreview={setPreview} footer={<div className={visibleGuide?'solo-control-dock has-first-play-guide':'solo-control-dock'}>{controls()}{visibleGuide&&<FirstPlayGuide guide={visibleGuide} feedback={guideFeedback} onSkip={skipGuide}/>}{farewell&&<GuideFarewell/>}{!story&&<p className={guide?'sr-only':'play-notice'} role="status" aria-live={guide&&guideFeedback?'off':'polite'} aria-atomic="true"><span className={quietNotice?'sr-only':undefined}>{message||(!guide&&!completed&&!save.strokes.length&&!previousBest.current&&main?FIRST_TEN_LESSONS[journey!.id]:'')}</span></p>}</div>} aside={<><div className="game-note"><Flag size={18}/><p>{completed?'Bölüm tamamlandı. Tahtayı inceleyebilirsin.':config.tutorial?'KELİME’nin ilk harfini işaretledik. Son harfine kaydır veya iki ucuna dokun. Sonra MERAK ve KEŞİF’i bul.':daily?'Süre ara verdiğinde de devam eder. İpuçları sürene 15 saniye ekler.':external?.note??journey?.note??'Acele yok. Yanlış seçim ceza getirmez. Çaprazlara da bak.'}</p></div>{completed&&resultReady&&<button className="button primary full" onClick={()=>setReview(false)}>Sonucu göster <Trophy size={18}/></button>}</>}>
+ return <>{arrival&&<div className="world-arrival" role="status"><span>Yeni dünya!</span><strong>{arrival}</strong></div>}<PlayLayout special={special} hintLine={main&&hint&&hint!==firstStoryHint?hintLine:null} finale={finale} worldPieces={main&&goal&&!progress.zoom?goal.state.finished:undefined} worldStrip={main&&goal&&!progress.zoom?<div className="kt-world-progress" aria-label={goal.state.expedition.title+' · '+goal.state.completed+'/'+goal.state.total}><SceneArt worldId={goal.state.expedition.id}/><span className="kt-world-name">{goal.state.expedition.title}</span><b>{goal.state.completed}/{goal.state.total}</b>{goal.state.total>6?<WorldBar value={goal.state.completed} total={goal.state.total} width={36}/>:<span aria-hidden="true">{goal.state.finished.map((earned,i)=><i key={i} data-earned={earned}/>)}</span>}</div>:undefined} finishing={!!main&&completed&&(!resultReady||result.animateReward)&&!review} boardNotice={main&&!guide&&!quietNotice?(message||(!save.strokes.length && !!journey?.revision?authoredLesson[journey.id]:undefined)):undefined} starCount={starCount} quietHeader={!daily} headerAction={controls(true)} chapterNumber={mainChapter(journey?.id)?.number} departing={result.departing&&!review&&!help&&!exit} earlyTargets={story?(stage?.target?[stage.target]:[]):undefined} onResume={!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked?resume:undefined} celebrating={completed&&resultReady&&!review&&!help&&!exit} scene={story?.scene??sceneForJourney(journey?.id,config.themeId)} nextScene={nextJourney?sceneForJourney(nextJourney.id,nextJourney.themeId):undefined} sceneStage={story&&stage ? .76+.24*stage.index/story.steps.length : 1} turned={turned} onSelectLetter={depth=>{if(arrival)setArrival('');chime('letter',depth);}} focused={!daily} inlineTargets={inlineTargets} wordList={wordList} wordListUnavailable={help||exit||!!mechanic||hintPicker} kicker={story?`HİKÂYELER · ${String(LIVING_STORIES.indexOf(story)+1).padStart(2,'0')} / 05`:external?'Yeni bölümler':daily?'Günlük bulmaca · '+daily.day.split('-').reverse().join('.'):config.tutorial?'ALIŞTIRMA':world?world.world.title:config.classic?'Hababam • Fotoğraftaki 20 isim':`${theme.title} • ${journey?'Yolculuk':'Bölüm '+(config.level+1)}`} title={title} onBack={()=>daily&&!completed?setExit(true):onBack()} board={board} strokes={pending&&!save.strokes.some(s=>s.id===pending.id)?[...displayStrokes,pending]:displayStrokes} paused={(!completed&&paused)||(!daily&&(help||exit||!!mechanic))} readOnly={completed} inputBlocked={dailyLocked} inputStatus={inputStatus} busy={busy} zoom={progress.zoom} demonstration={!hint?guide?.target:null} hint={hint??(guide?.target?null:tutorialHint??firstStoryHint)} hintEnd={hint?hintEnd:null} onCommit={(a,b)=>void commit(a,b)} preview={preview} onPreview={setPreview} footer={<div className={visibleGuide?'solo-control-dock has-first-play-guide':'solo-control-dock'}>{controls()}{visibleGuide&&<FirstPlayGuide guide={visibleGuide} feedback={guideFeedback} onSkip={skipGuide}/>}{farewell&&<GuideFarewell/>}{!story&&<p className={guide?'sr-only':'play-notice'} role="status" aria-live={guide&&guideFeedback?'off':'polite'} aria-atomic="true"><span className={quietNotice?'sr-only':undefined}>{message||(!guide&&!completed&&!save.strokes.length&&!previousBest.current&&main?FIRST_TEN_LESSONS[journey!.id]:'')}</span></p>}</div>} aside={<><div className="game-note"><Flag size={18}/><p>{completed?'Bölüm tamamlandı. Tahtayı inceleyebilirsin.':config.tutorial?'KELİME’nin ilk harfini işaretledik. Son harfine kaydır veya iki ucuna dokun. Sonra MERAK ve KEŞİF’i bul.':daily?'Süre ara verdiğinde de devam eder. İpuçları sürene 15 saniye ekler.':external?.note??journey?.note??'Acele yok. Yanlış seçim ceza getirmez. Çaprazlara da bak.'}</p></div>{completed&&resultReady&&<button className="button primary full" onClick={()=>setReview(false)}>Sonucu göster <Trophy size={18}/></button>}</>}>
   {story&&stage?<StoryHud story={story} stage={stage.index} hints={save.hints} notice={message}/>:daily?<div className="game-status"><span><Clock size={17}/><b>{timeLabel(seconds)}</b>{save.hints>0&&<small>+{save.hints*15} sn</small>}</span><div className="progress-track" role="progressbar" aria-label="Bulunan kelimeler" aria-valuenow={targets.complete} aria-valuemin={0} aria-valuemax={targets.total}><i style={{width:`${targets.total?targets.complete/targets.total*100:0}%`}}/></div><span><Star size={17}/>{3-Math.min(2,save.hints)}</span></div>:<>
 
    <span className="sr-only" role="status">{targets.complete}/{targets.total} kelime bulundu</span>

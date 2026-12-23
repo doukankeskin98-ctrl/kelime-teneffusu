@@ -10,6 +10,7 @@ import {match} from '../lib/game/engine.ts';
 import {cleanSave,emptyProgress,mergeProgress,progressBoard,readProgress} from '../lib/game/progress.ts';
 import {encodeProgress} from '../lib/game/progress-codec.ts';
 import {wordSegments} from '../lib/game/board-quality.ts';
+import {hiddenWords} from '../lib/game/difficulty-wave.ts';
 
 it('keeps published, started and completed boards pinned while opting only fresh pilot chapters into the exact reviewed grid',()=>{
  const ids=Object.keys(AUTHORED_JOURNEY);
@@ -28,7 +29,7 @@ it('keeps published, started and completed boards pinned while opting only fresh
   for(const t of board.placements){
    assert.equal(wordSegments(board.grid,t.text).length,1);
    assert.equal(match(board,t.a,t.b)?.id,t.id);assert.equal(match(board,t.b,t.a)?.id,t.id);
-   if(!level.clues)assert.equal(veils[t.group],level.hiddenIds.includes(t.id)?'initial':'open');count++;
+   if(!level.clues)assert.equal(veils[t.group],hiddenWords(id).includes(t.id)?'initial':'open');count++;
   }
   assert.equal(match(board,[0,0],[0,board.grid[0]!.length]),null);
   for(const revision of [1,rev] as const){

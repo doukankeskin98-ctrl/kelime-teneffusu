@@ -24,6 +24,7 @@ import {ringArc} from '../lib/game/world-ring.ts';
 import {capacityProbe} from '../scripts/content-quality-model.ts';
 import {ProgressSync,ProgressUpdateRequiredError} from '../lib/game/progress-sync.ts';
 import {fixture} from './fixtures.ts';
+import {hiddenWords} from '../lib/game/difficulty-wave.ts';
 
 const finish=(p:Progress,id:string)=>{const j=playableJourney(id,p)!,b=progressBoard('route:'+id,j.revision??1)!;p.saves['route:'+id]=cleanSave({...(j.revision?{revision:j.revision}:{}),strokes:b.placements,hints:0,elapsed:30,complete:false,stars:0},b);};
 const veteran=()=>{const p=emptyProgress();for(const {chapter} of MAIN_JOURNEY.slice(0,312))finish(p,chapter.id);return p;};
@@ -44,7 +45,7 @@ describe('twenty-chapter worlds after chapter 312',()=>{
     for(const flag of [undefined,true,false]){const j=playableJourney(c.id,emptyProgress(),flag)!;assert.equal(j.revision,2);assert.deepEqual(progressBoard('route:'+c.id,2)!.grid.map(r=>r.join('')),AUTHORED_JOURNEY[c.id]!.grid);}
     assert.equal(worldChapter(c.id,2)!.position,k);
     const veils=Object.values(chapterVeils(c.id,progressBoard('route:'+c.id,2)!.targets,2));
-    assert.equal(veils.filter(v=>v==='initial').length,c.clues?0:AUTHORED_JOURNEY[c.id]!.hiddenIds.length);
+    assert.equal(veils.filter(v=>v==='initial').length,c.clues?0:hiddenWords(c.id).length);
    }
    assert.equal(chapterPace(route.chapters[0]!.id,2)?.kind,'easy');
    assert.deepEqual(boardIssues(bonusBoard(route.id)).filter(x=>x.kind==='blocked'),[],BONUS_WORDS[route.id]);

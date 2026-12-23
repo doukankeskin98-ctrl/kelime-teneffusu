@@ -11,6 +11,7 @@ import {fixture} from './fixtures.ts';
 import {MAIN_JOURNEY} from '../lib/game/main-journey.ts';
 import {authoredRevision,AUTHORED_JOURNEY} from '../lib/game/authored-journey.ts';
 import {chapterVeils} from '../lib/game/world-presentation.ts';
+import {hiddenWords} from '../lib/game/difficulty-wave.ts';
 const fixtures=JSON.parse(readFileSync(new URL('./fixtures/journey-legacy-revision-two.json',import.meta.url),'utf8')).fixtures;
 it('opens all twelve frozen 0.57.7 local/cloud saves on their original rev2 grid and reversed paths',async()=>{
  const db=fixture();try{const cloud=new CloudProgress(db.db,db.clock,256000,true);
@@ -35,7 +36,7 @@ it('matches exact authored target IDs, order, coordinates, clues and concealment
  for(const level of source.levels){const id=level.id,rev=authoredRevision(id),board=progressBoard('route:'+id,rev)!,chapter=playableJourney(id,emptyProgress(),true)!,authored=AUTHORED_JOURNEY[id]!;
   assert.deepEqual(authored.placements,level.placements);assert.deepEqual(authored.hiddenIds,level.hiddenIds);assert.deepEqual(chapter.clues??{},level.clues??{});
   assert.deepEqual(board.placements.map(s=>[s.text,...s.a,...s.b]),level.placements);
-  if(!level.clues){const veils=chapterVeils(id,board.targets,rev);assert.deepEqual(board.placements.filter(s=>veils[s.group]==='initial').map(s=>s.id).sort(),[...level.hiddenIds].sort());}
+  if(!level.clues){const veils=chapterVeils(id,board.targets,rev);assert.deepEqual(board.placements.filter(s=>veils[s.group]==='initial').map(s=>s.id).sort(),[...hiddenWords(id)].sort());}
  }
 });
 it('stores a full authored catalogue losslessly within the existing compact cap without widening limits',async()=>{
