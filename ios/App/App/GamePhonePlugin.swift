@@ -13,13 +13,18 @@ public class GamePhonePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "today", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "room", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "closeRoom", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "closeRoom", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "comfort", returnType: CAPPluginReturnPromise)
     ]
     private let io = DispatchQueue(label: "kelime.phone", qos: .utility)
     private var openRoom: (id: String, code: String, since: Double)?
     private var background = UIBackgroundTaskIdentifier.invalid
 
     public override func load() {
+        for name in [UIAccessibility.voiceOverStatusDidChangeNotification, UIContentSizeCategory.didChangeNotification,
+                     UIAccessibility.differentiateWithoutColorDidChangeNotification] {
+            NotificationCenter.default.addObserver(self, selector: #selector(comfortChanged), name: name, object: nil)
+        }
         // A room left on the Lock Screen by a killed app has nobody to update it.
         if #available(iOS 16.2, *) {
             Task { for old in Activity<RoomAttributes>.activities { await old.end(nil, dismissalPolicy: .immediate) } }
@@ -69,6 +74,15 @@ public class GamePhonePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         closeAll()
     }
+
+    // MARK: The phone's own accessibility choices
+
+    private var comfortNow: [String: Any] {
+        let body = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100) / 100
+        return ["reader": UIAccessibility.isVoiceOverRunning, "patterns": UIAccessibility.shouldDifferentiateWithoutColor, "text": Double(body)]
+    }
+    @objc func comfort(_ call: CAPPluginCall) { DispatchQueue.main.async { call.resolve(self.comfortNow) } }
+    @objc private func comfortChanged() { DispatchQueue.main.async { self.notifyListeners("comfort", data: self.comfortNow) } }
 
     // MARK: Private room on the Lock Screen
 

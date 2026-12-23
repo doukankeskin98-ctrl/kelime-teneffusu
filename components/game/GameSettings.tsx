@@ -4,15 +4,20 @@ import {Disclosure} from './Disclosure';
 import {collectionStats} from '@/lib/game/progress';
 import {Check,ZoomIn,LockKeyhole} from '@/components/ui/icons';
 import {useEffect,useState} from 'react';
-import {Hand,Move,Palette,ShieldCheck} from '@/components/ui/icons';
+import {Hand,Move,Palette,Pattern,ShieldCheck,Type} from '@/components/ui/icons';
 import type {Progress} from '@/lib/game/progress';
 
 import {BoardColorSettings} from './BoardColorSettings';
-import {COMFORT_KEY as KEY,DEFAULT_COMFORT as DEFAULT,parseComfort,type Comfort} from '@/lib/game/comfort';
+import {COMFORT_KEY as KEY,DEFAULT_COMFORT as DEFAULT,effectiveComfort,parseComfort,type Comfort} from '@/lib/game/comfort';
+import {usePhoneComfort} from '@/lib/platform/comfort';
 export function useComfort(){
- const [comfort,setComfort]=useState<Comfort>(DEFAULT);
+ const [comfort,setComfort]=useState<Comfort>(DEFAULT),phone=usePhoneComfort();
  useEffect(()=>{try{setComfort(parseComfort(localStorage.getItem(KEY)));}catch{}},[]);
- useEffect(()=>{const root=document.documentElement;root.dataset['leftHanded']=String(comfort.leftHanded);root.dataset['reduceMotion']=String(comfort.reduceMotion);return ()=>{delete root.dataset['leftHanded'];delete root.dataset['reduceMotion'];};},[comfort]);
+ useEffect(()=>{
+  const {dataset}=document.documentElement,now=effectiveComfort(comfort,phone);
+  dataset['leftHanded']=String(now.leftHanded);dataset['reduceMotion']=String(now.reduceMotion);dataset['patterns']=String(now.patterns);dataset['text']=now.largeText?'large':'normal';
+  return ()=>{for(const key of ['leftHanded','reduceMotion','patterns','text'])delete dataset[key];};
+ },[comfort,phone]);
  const change=(next:Comfort)=>{setComfort(next);try{localStorage.setItem(KEY,JSON.stringify(next));}catch{}};
  return {comfort,change};
 }
@@ -26,9 +31,11 @@ const palettes=[
 ] as const;
 
 export function AppearanceSettings({progress,onChange,comfort,onComfort}:AppearanceProps){
- const completed=collectionStats(progress).completed;
+ const completed=collectionStats(progress).completed,now=effectiveComfort(comfort,usePhoneComfort());
  return <>
-  <Disclosure title="Erişilebilirlik" icon={<Hand/>} note="Hareket, kontrast ve sol el">
+  <Disclosure title="Erişilebilirlik" icon={<Hand/>} note="Yazı, desen, hareket ve sol el">
+   <Toggle icon={<Type/>} title="İri yazı" note="Menüler ve pencereler daha büyük yazılır" checked={now.largeText} onChange={largeText=>onComfort({...comfort,largeText})}/>
+   <Toggle icon={<Pattern/>} title="Desenli çizgiler" note="Her renk ayrıca bir desenle ayrılır" checked={now.patterns} onChange={patterns=>onComfort({...comfort,patterns})}/>
    <Toggle icon={<ShieldCheck/>} title="Belirgin harfler" note="Daha yüksek kontrast" checked={progress.contrast} onChange={contrast=>onChange({contrast})}/>
    <Toggle icon={<Hand/>} title="Sol elle oynuyorum" note="İpucu düğmesi sağda, elinin dışında kalır" checked={comfort.leftHanded} onChange={leftHanded=>onComfort({...comfort,leftHanded})}/>
    <Toggle icon={<Move/>} title="Hareketi azalt" note="Kısa ve sakin geçişler" checked={comfort.reduceMotion} onChange={reduceMotion=>onComfort({...comfort,reduceMotion})}/>

@@ -2,6 +2,7 @@
 // Arena lobby (18 December 2026): the pre-match twin of the result podium. Same stadium,
 // gold title, green action and white "leave" pill; players sit in seats. On a shared board
 // each seat shows the color its owner inks words with in the match (server `seat`).
+import {inkPattern} from '@/lib/game/stroke-color';
 import {useEffect,useState,type CSSProperties,type ReactNode} from 'react';
 import {ArrowRight,Check,Clock,Copy,Grid3x3,HelpCircle,LoaderCircle,Puzzle,Share2,Swords,Trophy} from '@/components/ui/icons';
 import type {ArenaParticipant,RoomView} from '@/lib/game/server';
@@ -24,13 +25,13 @@ function LobbyBench({room,members,group,shared,friend,searching}:{room:RoomView;
  return <div className="arena-lobby-bench">
     <div className="arena-lobby-bench-head"><span>Oyuncular <b>{members.length}{capped?'/'+seats.length:''}</b></span><span>{readyCount} hazır</span></div>
     <ol className={'arena-lobby-seats'+(seats.length===2?' is-duo':'')} aria-label="Odadaki oyuncular">{shown.map((s,i)=>s.player
-     ?<li key={s.player.id} className={'arena-seat'+(s.color?'':' is-plain')+(s.player.id===room.you.id?' is-you':'')+(s.player.ready?' is-ready':'')} style={s.color?{'--seat':s.color} as CSSProperties:undefined}>
+     ?<li key={s.player.id} className={'arena-seat'+(s.color?'':' is-plain')+(s.player.id===room.you.id?' is-you':'')+(s.player.ready?' is-ready':'')} style={s.color?{'--seat':s.color,'--seat-pattern':`var(--pat-${inkPattern(s.color)})`} as CSSProperties:undefined}>
        <span className="arena-seat-avatar" aria-hidden="true">{[...s.player.name][0]?.toLocaleUpperCase('tr')??'?'}{s.player.ready&&<i className="arena-seat-ok"><Check/></i>}{s.player.id===room.you.id&&<i className="arena-seat-you">SEN</i>}</span>
        <b>{s.player.name}{s.player.id===room.you.id&&<span className="sr-only"> · Sen</span>}</b>
        <small>{!s.player.online?'Bağlantı yok':s.player.ready?'Hazır':'Hazırlanıyor'}</small>
        {s.player.id!==room.you.id&&<PlayerSafety id={s.player.id} name={s.player.name}/>}
       </li>
-     :<li key={'open'+i} className={'arena-seat is-open'+(s.color?'':' is-plain')+(searching?' is-searching':'')} style={s.color?{'--seat':s.color} as CSSProperties:undefined}>
+     :<li key={'open'+i} className={'arena-seat is-open'+(s.color?'':' is-plain')+(searching?' is-searching':'')} style={s.color?{'--seat':s.color,'--seat-pattern':`var(--pat-${inkPattern(s.color)})`} as CSSProperties:undefined}>
        <span className="arena-seat-avatar" aria-hidden="true">{(searching||friend)&&<><i/><i/></>}{friend?'+':searching?'?':''}</span>
        <b>{searching?'Aranıyor':'Boş koltuk'}</b>
        {friend?<small>Davetle gelir</small>:searching&&<small aria-hidden="true"><span className="arena-lobby-dots"><i/><i/><i/></span></small>}

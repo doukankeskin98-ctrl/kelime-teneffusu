@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {timeLabel,type Cell} from '@/lib/game/engine';
-import {seatColor} from '@/lib/game/stroke-color';
+import {seatColor,seatStyle} from '@/lib/game/stroke-color';
 import {REACTIONS,REACTION_REST_MS,reactionImage,tugShare,type ScoreGain,type TakenWord} from '@/lib/game/match-feel';
 import {readBird} from '@/lib/game/medal-claims';
 import type {ArenaParticipant,ArenaReaction} from '@/lib/game/server';
@@ -15,7 +15,7 @@ export const ReactionFace=({kind,className=''}:{kind:number;className?:string})=
 /** One player's portrait: your own passport bird, everybody else their initial in their seat color. */
 export function PlayerFace({name,seat,mine=false,react}:{name:string;seat?:number;mine?:boolean;react?:ArenaReaction}){
  const [bird]=useState<BirdPose>(readBird);
- return <span className={'match-face'+(mine?' is-you':'')} aria-hidden="true" style={{'--seat':seatColor(seat??(mine?0:1))} as CSSProperties}>
+ return <span className={'match-face'+(mine?' is-you':'')} aria-hidden="true" style={seatStyle(seat??(mine?0:1)) as CSSProperties}>
   {mine?<Bird pose={bird}/>:<b>{initial(name)}</b>}
   {react&&<i key={react.at} className="react-pop"><ReactionFace kind={react.kind}/></i>}
  </span>;
@@ -32,13 +32,13 @@ export function MatchVersus({me,rival,players,seconds,urgent,gains}:{me:ArenaPar
   {side(me,true)}
   <span className={'arena-clock match-clock'+(urgent?' is-urgent':'')} role="timer" aria-label={`Kalan süre ${timeLabel(seconds)}`}>{timeLabel(seconds)}</span>
   {rival?side(rival,false):<div className="match-side"/>}
-  <i className="match-tug" aria-hidden="true" style={{'--share':share+'%','--mine':seatColor(me.seat??0),'--theirs':seatColor(rival?.seat??1)} as CSSProperties}><i/></i>
+  <i className="match-tug" aria-hidden="true" style={{'--share':share+'%','--mine':seatColor(me.seat??0),'--theirs':seatColor(rival?.seat??1),'--mine-pattern':`var(--pat-${me.seat??0})`,'--theirs-pattern':`var(--pat-${rival?.seat??1})`} as CSSProperties}><i/></i>
  </div>;
 }
 /** The word somebody else just took, named where it lies on the board. */
 export function TakenFlag({taken,rows,columns,at}:{taken:TakenWord;rows:number;columns:number;at:(cell:Cell)=>Cell}){
  const a=at(taken.a),b=at(taken.b),x=(a[1]+b[1]+1)/2/columns*100,y=(a[0]+b[0]+1)/2/rows*100;
- return <span className="taken-flag" aria-hidden="true" style={{'--seat':seatColor(taken.seat),left:Math.max(24,Math.min(76,x))+'%',top:Math.max(6,Math.min(94,y))+'%'} as CSSProperties}>{taken.name} kaptı!{taken.points>0&&<b> +{taken.points}</b>}</span>;
+ return <span className="taken-flag" aria-hidden="true" style={{...seatStyle(taken.seat),left:Math.max(24,Math.min(76,x))+'%',top:Math.max(6,Math.min(94,y))+'%'} as CSSProperties}>{taken.name} kaptı!{taken.points>0&&<b> +{taken.points}</b>}</span>;
 }
 /** Four faces and no text. On a short screen they wait behind one button. */
 export function ReactionTray({onSend,inline=false}:{onSend:(kind:number)=>void;inline?:boolean}){

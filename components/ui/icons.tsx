@@ -79,6 +79,8 @@ export const VolumeX=icon('VolumeX',<><Solid soft d={SPEAKER}/><path d="M16.5 9.
 export const Share2=icon('Share2',<><Soft width={2.5} d="M7 11.2l9-4.7M7 12.8l9 4.7"/><Dot x={6} y={12} r={3.6}/><Dot x={17.5} y={5.7} r={3.6}/><Dot x={17.5} y={18.3} r={3.6}/></>);
 export const Share=icon('Share',<><path d="M12 14.2V4M7.8 7.7L12 3.5l4.2 4.2"/><Soft d="M5.3 12v6.3c0 1.2.9 2.2 2.2 2.2h9c1.3 0 2.2-1 2.2-2.2V12"/></>);
 export const Mail=icon('Mail',<><Solid soft d={box(2,4.8,20,14.8,3.4)}/><Solid round={.6} d="M2.9 6.8c.5-1.1 1.5-1.7 2.6-1.7h13c1.1 0 2.1.6 2.6 1.7l-7.6 6.1a2.4 2.4 0 0 1-3 0z"/></>);
+export const Type=icon('Type',<><path d="M2.6 19L7.9 5.4 13.2 19M4.7 14.4h6.4"/><Soft width={2.4} d="M15.3 19l3.1-7.8L21.5 19M16.5 16.3h3.8"/></>,2.8);
+export const Pattern=icon('Pattern',<><Solid soft d={DISC}/><path strokeWidth={2.3} d="M4.5 13.8l9.3-9.3M7.2 18l10.8-10.8M12 20.1l8.1-8.1"/></>);
 export const Hand=icon('Hand',<><path strokeWidth={3} d="M8.3 12.5V6M11.5 11.5V4M14.7 11.5V5M17.9 12.5V7.5"/><Solid d="M6.8 11.5h12.6v3.8a6.4 6.4 0 0 1-6.4 6.4c-2.7 0-4.3-1.1-5.6-3.1l-3.2-4.8c-.5-.8-.3-1.9.5-2.4s1.7-.3 2.1.1z"/></>);
 export const Gift=icon('Gift',<><Soft width={2.2} d="M12 7.3C9 7.3 6.7 6.3 6.7 4.6S10.3 2.5 12 7.3zM12 7.3c3 0 5.3-1 5.3-2.7S13.7 2.5 12 7.3z"/><Solid d="M3.4 7.4h7.5v3.9H2.3V8.5c0-.6.5-1.1 1.1-1.1zM13.1 7.4h7.5c.6 0 1.1.5 1.1 1.1v2.8h-8.6zM3.8 12.9h7.1v8.7H6.6a2.8 2.8 0 0 1-2.8-2.8zM13.1 12.9h7.1v5.9a2.8 2.8 0 0 1-2.8 2.8h-4.3z"/></>);
 export const Flame=icon('Flame',<><Solid round={.6} d="M12.7 2c.5 3.6 6.2 5.7 6.2 11.9a6.9 6.9 0 0 1-13.8 0c0-2.7 1.3-4.5 2.7-5.7.3 1.6 1 2.4 1.8 2.8C9.2 7.5 10 4.2 12.7 2zM12 19.6a3 3 0 0 0 3-3c0-1.7-1.3-2.5-2-4-1.4 1.2-4 2.2-4 4.1a3 3 0 0 0 3 2.9z"/><Gleam d="M7.3 14.7c-.1-1.2.2-2.2.7-3"/></>);

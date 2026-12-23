@@ -106,10 +106,10 @@
   "expanded": "Ses düzeyi"
  },
  {
-  "ad": "Ayarları aç › Erişilebilirlik · Hareket, kontrast ve sol",
+  "ad": "Ayarları aç › Erişilebilirlik",
   "yol": [
    "^Ayarları aç$",
-   "^Erişilebilirlik(?:$|Hareket)"
+   "^Erişilebilirlik"
   ],
   "surface": "settings",
   "context": "home",

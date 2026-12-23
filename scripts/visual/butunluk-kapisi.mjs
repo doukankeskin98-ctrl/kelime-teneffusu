@@ -90,6 +90,8 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
 // Another project on the same port would only show up as forty unopened screens; say so at once.
 if(!(await (await fetch(base)).text()).includes('Kelime Teneffüsü'))throw new Error(base+' bu oyunun sunucusu değil.');
 const page=await launch({port:Number(process.env.CHROME_PORT??0)});
+// IRI=1 opens the game in large text, AZ=1 with reduced motion.
+const comfort=process.env.IRI||process.env.AZ?JSON.stringify({largeText:!!process.env.IRI,reduceMotion:!!process.env.AZ}):'';
 const rows=[],errors=[];
 // League and friends look different once the player has a name: one local guest per run opens them.
 let member='';
@@ -98,8 +100,18 @@ async function signIn(){
   if(!r.ok)throw new Error('Misafir açılamadı: '+r.status);member=r.headers.getSetCookie()[0].split(';')[0];}
  const at=member.indexOf('=');await page.send('Network.setCookie',{name:member.slice(0,at),value:member.slice(at+1),url:new URL(base).origin,path:'/',secure:true,httpOnly:true,sameSite:'Lax'});
 }
+// What VoiceOver would say: every control and picture that is not hidden from it needs words, not a symbol.
+const SPOKEN=new Set(['button','link','switch','tab','checkbox','radio','textbox','searchbox','combobox','slider','dialog','image','img','progressbar','menuitem']);
+async function spokenNames(){
+ await page.send('Accessibility.enable');const {nodes}=await page.send('Accessibility.getFullAXTree');
+ return [...new Set(nodes.filter(n=>!n.ignored&&SPOKEN.has(n.role?.value)&&!/[\p{L}\p{N}]/u.test(n.name?.value??'')).map(n=>`${n.role.value} "${n.name?.value??''}" #${n.backendDOMNodeId}`))].slice(0,6);
+}
+// With "Hareketi azalt" on, nothing may keep moving or travel: short fades are fine.
+const MOVING=`(()=>[...new Set(document.getAnimations().filter(a=>a.playState==='running'&&a.effect?.target?.isConnected).filter(a=>{
+ const t=a.effect.getComputedTiming(),k=a.effect.getKeyframes();const travels=k.some(f=>['transform','translate','rotate','scale','left','top','strokeDashoffset','offsetDistance','backgroundPosition'].some(p=>f[p]&&f[p]!=='none'));
+ return t.duration>1&&(t.iterations===Infinity||travels&&t.duration>250);}).map(a=>(a.animationName||a.transitionProperty||'web')+' '+(a.effect.target.className?.baseVal??a.effect.target.className??a.effect.target.tagName).toString().split(' ')[0]))].slice(0,6))()`;
 async function fresh(v,uye){await page.viewport(v.w,v.h,2,v.insets);await page.freshContext();if(uye)await signIn();
- const {identifier}=await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window===top)localStorage.setItem(${JSON.stringify(fx.key)},${JSON.stringify(JSON.stringify(fx.progress))});`});
+ const {identifier}=await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window===top){localStorage.setItem(${JSON.stringify(fx.key)},${JSON.stringify(JSON.stringify(fx.progress))});${comfort?`localStorage.setItem('kt-comfort-v1',${JSON.stringify(comfort)});`:''}}`});
  await page.goto(base,1800);await page.send('Page.removeScriptToEvaluateOnNewDocument',{identifier});
  for(let i=0;i<40;i++){if(await page.evaluate(`!!document.querySelector('.native-shell[data-ready="true"]')`))break;await sleep(100);}}
 async function tap(re){
@@ -128,6 +140,8 @@ for(const v of VIEWS)for(const s of SCREENS){
    await page.send('CSS.forcePseudoState',{nodeId,forcedPseudoClasses:[]});await page.evaluate(`document.querySelector('[data-kapi-odak]')?.removeAttribute('data-kapi-odak')`);return r||null;}catch(err){return 'ölçülemedi: '+String(err).slice(0,60)}})();
  const a=await page.evaluate(AUDIT);
  a.oran=await page.evaluate(`(${ratioAudit})(${JSON.stringify(v.insets)})`);
+ a.okuyucu=await spokenNames();
+ if(process.env.AZ)a.hareket=await page.evaluate(MOVING);
  if(s.challengeForm){
   a.challengeForm=await page.evaluate(`(()=>{
    const box=document.querySelector('.challenge-window'),shelf=box?.querySelector('.challenge-worlds'),chosen=shelf?.querySelector('[aria-pressed=true]');
@@ -170,6 +184,8 @@ for(const v of VIEWS)for(const s of SCREENS){
  if(a.empties)e.push(`${a.empties} içi boş çerçeve`);
  if(a.overflowX.length)e.push(`ekrandan taşan öğe: ${a.overflowX.join(', ')}`);
  for(const o of a.oran)e.push(`${o.kind}: ${o.text} (${o.detail})`);
+ if(a.okuyucu.length)e.push(`ekran okuyucuda adsız: ${a.okuyucu.join(', ')}`);
+ if(a.hareket?.length)e.push(`hareketi azaltınca kıpırdayan: ${a.hareket.join(', ')}`);
  if(a.sizes>LIMIT.fontSizesPerScreen)e.push(`${a.sizes} yazı boyu (en çok ${LIMIT.fontSizesPerScreen})`);
  for(const x of e)errors.push(`${tag}: ${x}`);
  console.log(e.length?'✗':'✓',tag,e.join(' | '));

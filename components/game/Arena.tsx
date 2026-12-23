@@ -1,7 +1,7 @@
 'use client';
 import {showPhoneRoom} from '@/lib/platform/phone';
 import {phoneRoom} from '@/lib/game/phone-room';
-import {seatColor,type WordInk} from '@/lib/game/stroke-color';
+import {seatColor,seatStyle,type WordInk} from '@/lib/game/stroke-color';
 import {Button,Toggle,Group} from '../ui/GameUI';
 import {BirdState} from './BirdState';
 import {ArenaRulesWindow,PrivateRoomWindow,RankingsWindow,useRankings} from './ArenaRooms';
@@ -11,7 +11,7 @@ import {inviteLink,shareMessage,shareSucceeded} from '@/lib/platform/sharing';
 import {useResultPresentation} from './useResultPresentation';
 import {startArenaClock} from '@/lib/game/arena-clock';
 import {gameIsActive} from '@/lib/platform/runtime';
-import {useEffect,useRef,useState} from 'react';
+import {type CSSProperties,useEffect,useRef,useState} from 'react';
 import {ArrowRight,Grid3x3,Puzzle as PuzzleIcon,RefreshCw,Smile,Star,Trophy,Users} from '@/components/ui/icons';
 import {goldenId,match,wordAccent,timeLabel,type Cell,type Stroke} from '@/lib/game/engine';
 import type {Progress} from '@/lib/game/progress';
@@ -197,7 +197,7 @@ export function ArenaSeriesBoard({series,you}:{series:ArenaSeries;you:string;exp
 }
 export function ArenaRoster({people,you,historical=false}:{people:ArenaParticipant[];you:string;historical?:boolean}){
  const [page,setPage]=useState(0);const pages=Math.max(1,Math.ceil(people.length/12)),current=Math.min(page,pages-1);
- return <div className="arena-roster"><ol aria-label="Maç sıralaması">{people.slice(current*12,current*12+12).map(p=><li key={p.id} className={p.id===you?'is-you':''}><span className="font-bold tabular-nums">{p.rank}</span><strong>{p.seat!==undefined&&<i aria-hidden="true" style={{display:'inline-block',width:12,height:12,borderRadius:6,marginInlineEnd:6,verticalAlign:'middle',background:seatColor(p.seat)}}/>}{p.name}{p.id===you&&<small> · Sen</small>}</strong><span>{`${p.score} puan`}</span><small>{p.left?'Ayrıldı':!historical&&!p.online?'Bağlantı bekliyor':`${p.count} kelime`}</small>{p.id!==you&&<PlayerSafety id={p.id} name={p.name}/>}</li>)}</ol>{pages>1&&<nav aria-label="Oyuncu sayfaları"><button className="text-button" disabled={current===0} onClick={()=>setPage(current-1)}>Önceki</button><span>{current+1}/{pages}</span><button className="text-button" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Sonraki</button></nav>}</div>;
+ return <div className="arena-roster"><ol aria-label="Maç sıralaması">{people.slice(current*12,current*12+12).map(p=><li key={p.id} className={p.id===you?'is-you':''}><span className="font-bold tabular-nums">{p.rank}</span><strong>{p.seat!==undefined&&<i aria-hidden="true" style={{display:'inline-block',width:12,height:12,borderRadius:6,marginInlineEnd:6,verticalAlign:'middle',...seatStyle(p.seat),background:'var(--seat-pattern,none),var(--seat)'} as CSSProperties}/>}{p.name}{p.id===you&&<small> · Sen</small>}</strong><span>{`${p.score} puan`}</span><small>{p.left?'Ayrıldı':!historical&&!p.online?'Bağlantı bekliyor':`${p.count} kelime`}</small>{p.id!==you&&<PlayerSafety id={p.id} name={p.name}/>}</li>)}</ol>{pages>1&&<nav aria-label="Oyuncu sayfaları"><button className="text-button" disabled={current===0} onClick={()=>setPage(current-1)}>Önceki</button><span>{current+1}/{pages}</span><button className="text-button" disabled={current===pages-1} onClick={()=>setPage(current+1)}>Sonraki</button></nav>}</div>;
 }
 /** Today's fastest, on the daily page. */
 export function Rankings(){

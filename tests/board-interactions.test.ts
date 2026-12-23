@@ -46,7 +46,7 @@ function harness(options:{legacy?:boolean;zoom?:boolean;pan?:boolean;paused?:boo
   if(name==='@/lib/game/board-projection')return {...projection,surfaceLine:(...args:Parameters<typeof projection.surfaceLine>)=>{pathBuilds++;return projection.surfaceLine(...args);}};
   if(name==='react-dom')return {flushSync:(commit:()=>void)=>commit()};
   if(name==='@/lib/game/stroke-color')return colors;
-  if(name==='./DrawGuide')return {DrawGuide:'DrawGuide'};
+  if(name==='./DrawGuide')return {DrawGuide:'DrawGuide'};if(name==='./ReaderGrid')return {ReaderGrid:'ReaderGrid'};if(name==='./InkPatterns')return {InkPatterns:'InkPatterns'};
   if(name==='@/lib/game/finger-word')return fingerWordModel;if(name==='./fingerWord')return {fingerWord:()=>({show:(word:string)=>{bubbles.push(word);},hide(){bubbles.push('');},remove(){}})};
   if(name==='@/lib/platform/runtime')return {gameIsActive:()=>true};
   if(name==='@/lib/game/input-gesture')return gestures;if(name==='@/lib/game/browser-compat')return {};if(name==='@/lib/game/viewport')return viewport;if(name==='@/lib/game/legacy-ui')return legacyUI;

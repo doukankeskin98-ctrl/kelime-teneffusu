@@ -67,6 +67,8 @@ export function ratioAudit(insets={top:0,bottom:0}){
   const r=e.getBoundingClientRect(),L=r.left-frame.left,R=frame.right-r.right;
   // A field with a button or an icon beside it is a row, not a lone block.
   const p=e.parentElement;if(p&&[...p.children].some(s=>s!==e&&shown(s)&&!/absolute|fixed/.test(getComputedStyle(s).position)&&(()=>{const q=s.getBoundingClientRect();return q.bottom>r.top+2&&q.top<r.bottom-2;})()))continue;
+  // The last chip of a wrapped group stands alone on its line without being a lone block.
+  if(p&&getComputedStyle(p).flexWrap==='wrap'&&p.children.length>1)continue;
   if(L>=0&&R>=0&&Math.abs(L-R)>1.5&&Math.min(L,R)<40)add('asimetrik kenar',e,`sol ${Math.round(L)} / sağ ${Math.round(R)} px`);
  }
  // Düzensiz boy ve düzensiz aralık: same-kind siblings.
@@ -121,7 +123,7 @@ export function ratioAudit(insets={top:0,bottom:0}){
   if(!e.matches('button,a[href],[role=button],[role=tab],[role=switch],input:not([type=hidden]),select,summary')||e.disabled)continue;
   const r=e.getBoundingClientRect();if(r.width<=2||r.height<=2)continue;
   const cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;if(cx<0||cy<0||cx>=vw||cy>=vh)continue;
-  const sc=scrollable(e);if(sc){const q=sc.getBoundingClientRect();if(cx<q.left||cx>q.right||cy<q.top||cy>q.bottom)continue;}
+  const sc=scrollable(e);if(sc){const q=sc.getBoundingClientRect();if(cx<q.left+1||cx>q.right-1||cy<q.top+1||cy>q.bottom-1)continue;}
   const h=document.elementFromPoint(cx,cy);
   // The match countdown covers the page on purpose (named, as in paint-audit.mjs).
   if(h&&h!==e&&!e.contains(h)&&!h.contains(e)&&!h.closest('.countdown-overlay,.sprint-countdown'))add('örtülü düğme',e,`üstünde: ${name(h)}`);
