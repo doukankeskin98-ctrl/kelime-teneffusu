@@ -411,5 +411,100 @@
    "^Bölüm \\d+ ·",
    "^Tahtayı döndür$"
   ]
+ },
+ {
+  "ad": "Ana ekran · bahar takvimi",
+  "yol": [],
+  "gun": "2027-04-28",
+  "mevsim": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "ad": "Bahar takvimi",
+  "heading": "Bahar takvimi",
+  "yol": [
+   "^Bahar takvimi · "
+  ],
+  "sahne": true,
+  "gun": "2027-04-28",
+  "mevsim": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "ad": "Bahar takvimi › Kapalı pencere",
+  "yol": [
+   "^Bahar takvimi · ",
+   "^9\\. pencere"
+  ],
+  "sahne": true,
+  "gun": "2027-04-28",
+  "mevsim": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "ad": "Bahar takvimi › Çıkartma",
+  "yol": [
+   "^Bahar takvimi · ",
+   "^1\\. pencere"
+  ],
+  "sahne": true,
+  "gun": "2027-04-28",
+  "mevsim": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "ad": "Bahar takvimi › 8. günü oyna",
+  "yol": [
+   "^Bahar takvimi · ",
+   "^8\\. günü oyna$"
+  ],
+  "gun": "2027-04-28",
+  "mevsim": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ },
+ {
+  "ad": "Albümlerim · bahar takvimi",
+  "yol": [
+   "^Albümlerim"
+  ],
+  "gun": "2027-04-28",
+  "mevsim": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
  }
 ]

@@ -3,6 +3,7 @@ import * as worldAir from '../lib/game/world-air.ts';
 import * as stickers from '../lib/game/stickers.ts';
 import * as worldRing from '../lib/game/world-ring.ts';
 import * as rewardCalendar from '../lib/game/reward-calendar.ts';
+import * as season from '../lib/game/season.ts';
 import * as gameFeatures from '../lib/game/features.ts';
 import * as glossary from '../lib/game/glossary.ts';
 import * as horizons from '../lib/game/horizons-content.ts';
@@ -46,7 +47,7 @@ const art={WorldArt:({themeId}:{themeId:string})=>React.createElement('svg',{'da
 function component(file:string,imports:Record<string,unknown>){
  const exports:Record<string,any>={};
  const code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
- const modules:Record<string,unknown>={react:React,'@/lib/game/world-ring':worldRing,'@/lib/game/glossary':glossary,'@/lib/game/nature-content':nature,'@/lib/game/coast-content':coast,'react/jsx-runtime':jsx,'@/components/ui/icons':icons,'@/lib/game/engine':engine,'@/lib/game/world-presentation':worldPresentation,'@/lib/game/scene':scenic,'@/lib/game/discovery':expeditionData,'./SceneArt':{SceneArt:({theme,scene}:{theme?:string;scene?:any})=>React.createElement('img',{src:scenic.sceneImage(scene??scenic.sceneForTheme(theme)),alt:''})},'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':mainJourney,'@/lib/game/riddle-content':riddleContent,'@/lib/game/story-content':stories,'@/lib/game/content':{journeyBoard},...imports};
+ const modules:Record<string,unknown>={react:React,'@/lib/game/world-ring':worldRing,'@/lib/game/glossary':glossary,'@/lib/game/nature-content':nature,'@/lib/game/coast-content':coast,'react/jsx-runtime':jsx,'@/components/ui/icons':icons,'@/lib/game/engine':engine,'@/lib/game/world-presentation':worldPresentation,'@/lib/game/scene':scenic,'@/lib/game/discovery':expeditionData,'./SceneArt':{SceneArt:({theme,scene}:{theme?:string;scene?:any})=>React.createElement('img',{src:scenic.sceneImage(scene??scenic.sceneForTheme(theme)),alt:''})},'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':mainJourney,'@/lib/game/riddle-content':riddleContent,'@/lib/game/story-content':stories,'@/lib/game/content':{journeyBoard},'@/lib/game/season':season,'./useGameDay':{useGameDay:()=>engine.istanbulDay()},...imports};
  vm.runInNewContext(code,{exports,require:(name:string)=>name in playModules?playModules[name]:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/horizons-content'?horizons:name==='@/lib/game/discoveries-content'?discoveries:name==='@/lib/game/weekly-reward'?weekly:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/everyday-content'?everydayContent:modules[name]??{}});return exports;
 }
 const collection=component('components/game/Discovery.tsx',{'./WorldArt':art});
@@ -121,6 +122,12 @@ describe('numbered journey home and real result',()=>{
  it('shows one primary action and chapter access without duplicate menu shortcuts',()=>{
   const html=render(numberedHome['JourneyHome'],{progress:emptyProgress(),onPlay(){},onExplore(){}});
   assert.match(html,/Oyna/);assert.match(html,/Bölüm 1/);assert.doesNotMatch(html,/stage-reward|stage-trail/);assert.match(html,/Yolculuğum: bölümler ve albümler/);assert.match(html,/Oyunlar/);assert.doesNotMatch(html,/stage-milestone|stage-wordmark/);assert.equal((html.match(/class="stage-play/g)??[]).length,1);assert.doesNotMatch(html,/theme-grid|play-modes|atlas-adventure/);
+ });
+ it('hangs the season calendar on the home screen only while it is on, and never in a first session',()=>{
+  const calendar=component('components/game/SeasonCalendar.tsx',{'./GameArt':gameArt,'@/components/ui/GameUI':ui});
+  const at=(day:string,progress=first(4))=>render(component('components/game/JourneyHome.tsx',{'./GameArt':gameArt,'../ui/GameUI':ui,'@/lib/game/progress':progressModule,'@/lib/game/authored-journey':authoredModule,'./SeasonCalendar':calendar,'./useGameDay':{useGameDay:()=>day}})['JourneyHome'],{progress,onPlay(){},onExplore(){},onSeason(){}});
+  assert.match(at('2027-04-28'),/aria-label="Bahar takvimi · 8\. pencere açıldı · 0 \/ 16 çıkartma"/);assert.match(at('2027-05-10'),/16 pencere bekliyor/);
+  for(const html of [at('2027-04-20'),at('2027-05-21'),at('2027-04-28',emptyProgress())])assert.doesNotMatch(html,/season-entry|data-season/);
  });
  it('names the real piece on its way, with its own sticker once that is painted, and never promises an earned one',()=>{
   let html=render(numberedHome['JourneyHome'],{progress:first(2),onPlay(){},onExplore(){}});assert.match(html,/2\/6/);assert.match(html,/Bu bölümde: /);assert.match(html,/art\/stickers\/[a-z-]+-v1\.webp/);

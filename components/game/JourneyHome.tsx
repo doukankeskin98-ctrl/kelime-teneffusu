@@ -8,16 +8,18 @@ import {isAuthoredRevision} from '@/lib/game/authored-journey';
 import {chapterTier} from '@/lib/game/difficulty-wave';
 import {streak,type Progress} from '@/lib/game/progress';
 import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
-import {istanbulDay} from '@/lib/game/engine';
 import {worldChapter} from '@/lib/game/world-presentation';
 import {journeyGoal} from '@/lib/game/achievement-view';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
 import {useEffect,type CSSProperties} from 'react';
 import type {SoloConfig} from './Solo';
 import {SceneArt} from './SceneArt';
+import {homeSeason,type SeasonEvent} from '@/lib/game/season';
+import {SeasonEntry} from './SeasonCalendar';
+import {useGameDay} from './useGameDay';
 import {Bird,ItemArt,StickerArt,WorldAir,type ItemKind} from './GameArt';
 
-export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewards,onArena,onAlbums,initialView='journey',onViewChange,lastStoryId}:{progress:Progress;onPlay:(config:SoloConfig)=>void;onExplore:()=>void;onDetails:()=>void;onDaily?:()=>void;onRewards?:()=>void;onArena:()=>void;onAlbums:()=>void;initialView?:'stories'|'journey';onViewChange?:(view:'stories'|'journey')=>void;lastStoryId?:string}){
+export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewards,onSeason,onArena,onAlbums,initialView='journey',onViewChange,lastStoryId}:{progress:Progress;onPlay:(config:SoloConfig)=>void;onExplore:()=>void;onDetails:()=>void;onDaily?:()=>void;onRewards?:()=>void;onSeason?:(event:SeasonEvent)=>void;onArena:()=>void;onAlbums:()=>void;initialView?:'stories'|'journey';onViewChange?:(view:'stories'|'journey')=>void;lastStoryId?:string}){
 
  const state=mainJourneyState(progress),current=state.current,goal=journeyGoal(progress,current?.chapter.id),chapters=mainJourneyChapters(progress);
  const unfinished=(id:string)=>!progress.saves['route:'+id]?.complete;
@@ -28,7 +30,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const world=goal?.state.expedition??EXPEDITIONS[current?0:EXPEDITIONS.length-1]!;
  const play=(item:typeof chapters[number])=>{if(!item.unlocked)return;onPlay({themeId:item.chapter.themeId,level:0,journey:item.chapter.id,campaign:true,...(item.complete?{practice:true}:{})});};
  const finished=goal?.state.finished??Array.from({length:world.chapterIds.length+1},()=>!current),completed=finished.filter(Boolean).length;
- const today=istanbulDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
+ const today=useGameDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
  const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?chapterTier(current.chapter.id):undefined,hard=tier==='zor'||tier==='final';
  const theme=expeditionTheme(world),scene=story?.scene??sceneForRoute(world.id,theme),chest=CALENDAR_CHESTS.find(c=>c.at>reward.stamps);
  const shortcuts:{label:string;name:string;item:ItemKind;action?:()=>void;badge?:string;ready?:boolean}[]=[
@@ -39,12 +41,14 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
   {label:'Arena',name:'Arena',item:'trophy',action:onArena},
   {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks',action:onExplore},
  ];
+ // A first-time player meets the journey first; the calendar joins once the opening chapters are done.
+ const season=onSeason&&!story&&chapters.filter(c=>c.complete).length>=3?homeSeason(progress.seasons,today):undefined;
  // What the next chapter brings: the album piece on its way and how far along it is.
  const steps=world.pieceSteps,from=goal&&steps?steps[goal.pieceIndex-1]??0:0,to=goal&&steps?steps[goal.pieceIndex]!:6;
  const near=goal&&!goal.earned?steps?{text:`${goal.piece} ${goal.untilPiece} bölüm uzakta`,fill:(completed-from)/(to-from)}:{text:`Bu bölümde: ${goal.piece}`,fill:goal.state.pieces/6}:null;
  // The app's launch cover reads this to open onto the place the player left.
  const place=story?.title??world.title;useEffect(()=>{try{localStorage.setItem('kt-boot-place',JSON.stringify({scene,title:place}));}catch{/* The plain cover is complete on its own. */}},[scene,place]);
- return <section className="berrak-landing" aria-labelledby="journey-home-title">
+ return <section className="berrak-landing" data-season={season?.event.set} aria-labelledby="journey-home-title">
   <div className="berrak-landscape" aria-hidden="true" style={{'--focus':sceneFocus(scene)+'%'} as CSSProperties}><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/><WorldAir scene={scene}/></div>
   <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title">{story?.title??world.title}</h1></div>
   <div className="berrak-places">
@@ -58,6 +62,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
    </button>)}
   </div>
   <div className="home-bird" aria-hidden="true"><Bird pose="fly"/></div>
+  {season&&<SeasonEntry state={season} onOpen={()=>onSeason?.(season.event)}/>}
   <div className="berrak-enter">
    {story?<><button className="stage-play" onClick={playStory}>{storySave?'Devam et':'Oyna'}</button><button className="berrak-story-return" onClick={()=>onViewChange?.('journey')}>Bölüm yolculuğuna dön</button></>
     :current&&goal?<button className="stage-play" aria-label={`Bölüm ${current.number}${hard?' · Zor':''}${current.chapter.clues?' · Bilmece':''} · ${worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title} · ${state.continuing?'Devam et':'Oyna'}`} onClick={()=>play(chapters.find(c=>c.chapter.id===current.chapter.id)!)}>

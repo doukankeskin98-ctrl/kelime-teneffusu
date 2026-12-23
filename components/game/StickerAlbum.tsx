@@ -6,6 +6,9 @@ import {earnedMask,firstSeen,freshPieces,readSeen,writeSeen} from '@/lib/game/al
 import {stickerNote} from '@/lib/game/sticker-notes';
 import type {Progress} from '@/lib/game/progress';
 import type {SoloConfig} from './Solo';
+import {albumSeasons,type SeasonEvent} from '@/lib/game/season';
+import {SeasonCard} from './SeasonCalendar';
+import {useGameDay} from './useGameDay';
 import {Bird,StickerArt} from './GameArt';
 import {SceneArt} from './SceneArt';
 import {Button} from '../ui/GameUI';
@@ -46,7 +49,7 @@ export function StickerAlbum({state,fresh,onClose,onMap,onPlay}:{state:Expeditio
 }
 
 /** Every album, the player's current one first. */
-export function AlbumShelf({progress,onMap,onPlay}:{progress:Progress;onMap:(worldId?:string)=>void;onPlay?:(config:SoloConfig)=>void}){
+export function AlbumShelf({progress,onMap,onPlay,onSeason}:{onSeason?:(event:SeasonEvent)=>void;progress:Progress;onMap:(worldId?:string)=>void;onPlay?:(config:SoloConfig)=>void}){
  const states=useMemo(()=>discoveryState(progress),[progress]);
  const [seen,setSeen]=useState(()=>readSeen()??firstSeen(states.map(s=>({id:s.expedition.id,earned:s.earned}))));
  const [openId,setOpenId]=useState<string|null>(null),[fresh,setFresh]=useState<readonly boolean[]>([]),[all,setAll]=useState(false);
@@ -56,9 +59,14 @@ export function AlbumShelf({progress,onMap,onPlay}:{progress:Progress;onMap:(wor
  const total=states.reduce((n,s)=>n+s.pieces,0),selected=states.find(s=>s.expedition.id===openId);
  const open=(s:ExpeditionState)=>{setFresh(freshPieces(seen,s.expedition.id,s.earned));setSeen({...seen,[s.expedition.id]:earnedMask(s.earned)});setOpenId(s.expedition.id);};
  const card=(s:ExpeditionState)=><AlbumCard key={s.expedition.id} state={s} fresh={freshPieces(seen,s.expedition.id,s.earned).some(Boolean)} onOpen={()=>open(s)}/>;
+ // Season calendars: on top while their windows open, below the player's own albums afterwards.
+ const seasons=albumSeasons(progress.seasons,useGameDay()),running=seasons.some(s=>s.phase==='running');
+ const seasonShelf=onSeason&&seasons.length>0&&<section className="album-shelf" aria-label="Mevsim takvimleri">{seasons.map(s=><SeasonCard key={s.event.id} state={s} onOpen={()=>onSeason(s.event)}/>)}</section>;
  return <>
   <p className="album-total"><Bird pose="cheer"/><span><b>{total} çıkartman var</b><small>Toplam {states.length*6} çıkartma, {states.filter(s=>s.complete).length} dolu albüm</small></span></p>
+  {running&&seasonShelf}
   <section className="album-shelf" aria-label="Albümlerin">{mine.map(card)}</section>
+  {!running&&seasonShelf}
   {locked.length>0&&<section className="album-shelf" aria-label="Sıradaki albümler"><h3 className="kt-caption">Sıradaki albümler</h3>{coming.map(card)}{!all&&locked.length>2&&<Button kind="secondary" onClick={()=>setAll(true)}>{locked.length-2} albüm daha gör</Button>}</section>}
   {selected&&<StickerAlbum state={selected} fresh={fresh} onClose={()=>setOpenId(null)} onMap={()=>{setOpenId(null);onMap(selected.expedition.id);}} onPlay={onPlay&&(config=>{setOpenId(null);onPlay(config);})}/>}
  </>;

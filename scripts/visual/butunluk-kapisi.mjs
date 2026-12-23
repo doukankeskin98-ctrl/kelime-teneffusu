@@ -59,7 +59,7 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
  // Pictures one can tap (a map pin, a sticker, a stamp, a medal, a door, the passport photo,
  // a world to challenge, the sheet with this week's places) are objects
  // of their own page, not control looks.
- const picture=b=>b.matches('.map-pin,.game-door,.album-card,.album-grid>button,.passport-photo,.stamp-grid>button,.medal-strip>button,.word-card-mini,.notebook-slot,.challenge-worlds>button,.entrance-card');
+ const picture=b=>b.matches('.map-pin,.game-door,.album-card,.album-grid>button,.passport-photo,.stamp-grid>button,.medal-strip>button,.word-card-mini,.notebook-slot,.challenge-worlds>button,.entrance-card,.season-tile');
  const buttons=buttonControls.filter(b=>!picture(b)).map(b=>{const c=getComputedStyle(b);return [c.backgroundImage!=='none'?c.backgroundImage.slice(0,40):c.backgroundColor,px(c.borderTopWidth)?c.borderTopWidth+' '+c.borderTopColor:'0',c.borderRadius].join('|')});
  const buttonSamples=Object.fromEntries([...new Set(buttons)].map(signature=>{
   const controls=buttonControls.filter(b=>!picture(b)),index=buttons.indexOf(signature),b=controls[index];return [signature,{label:${LABEL}(b).slice(0,45),classes:b.className,role:b.getAttribute('role')||b.tagName.toLowerCase()}];
@@ -110,8 +110,14 @@ async function spokenNames(){
 const MOVING=`(()=>[...new Set(document.getAnimations().filter(a=>a.playState==='running'&&a.effect?.target?.isConnected).filter(a=>{
  const t=a.effect.getComputedTiming(),k=a.effect.getKeyframes();const travels=k.some(f=>['transform','translate','rotate','scale','left','top','strokeDashoffset','offsetDistance','backgroundPosition'].some(p=>f[p]&&f[p]!=='none'));
  return t.duration>1&&(t.iterations===Infinity||travels&&t.duration>250);}).map(a=>(a.animationName||a.transitionProperty||'web')+' '+(a.effect.target.className?.baseVal??a.effect.target.className??a.effect.target.tagName).toString().split(' ')[0]))].slice(0,6))()`;
-async function fresh(v,uye){await page.viewport(v.w,v.h,2,v.insets);await page.freshContext();if(uye)await signIn();
- const {identifier}=await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window===top){localStorage.setItem(${JSON.stringify(fx.key)},${JSON.stringify(JSON.stringify(fx.progress))});${comfort?`localStorage.setItem('kt-comfort-v1',${JSON.stringify(comfort)});`:''}}`});
+// `gun` opens a screen on another day; `mevsim` lists the finished windows of the season calendar.
+const {seasonChapter,SEASON_EVENTS}=await import(new URL('../../lib/game/season.ts',import.meta.url));
+const seasonSave=windows=>({[SEASON_EVENTS[0].id]:Object.fromEntries(windows.map(n=>[n,{f:seasonChapter(SEASON_EVENTS[0],n).board.targets.map((_,i)=>i),h:0,e:60}]))});
+async function fresh(v,{uye,gun,mevsim}){await page.viewport(v.w,v.h,2,v.insets);await page.freshContext();if(uye)await signIn();
+ const progress=mevsim?{...fx.progress,seasons:seasonSave(mevsim)}:fx.progress;
+ // Lives as long as this fresh browser context, so later reloads stay on the same day.
+ if(gun)await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`{const D=Date,off=${Date.parse(gun+'T09:00:00Z')}-D.now();globalThis.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off);}static now(){return D.now()+off;}};}`});
+ const {identifier}=await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window===top){localStorage.setItem(${JSON.stringify(fx.key)},${JSON.stringify(JSON.stringify(progress))});${comfort?`localStorage.setItem('kt-comfort-v1',${JSON.stringify(comfort)});`:''}}`});
  await page.goto(base,1800);await page.send('Page.removeScriptToEvaluateOnNewDocument',{identifier});
  for(let i=0;i<40;i++){if(await page.evaluate(`!!document.querySelector('.native-shell[data-ready="true"]')`))break;await sleep(100);}}
 async function tap(re){
@@ -123,7 +129,7 @@ async function tap(re){
  if(guideButton){await page.touch([guideButton]);await sleep(300);}
  return true;}
 for(const v of VIEWS)for(const s of SCREENS){
- const tag=`${v.name} · ${s.ad}`;await fresh(v,s.uye);let ok=true;
+ const tag=`${v.name} · ${s.ad}`;await fresh(v,s);let ok=true;
  for(const re of s.yol){if(!await tap(re)){ok=false;break;}}
  if(!ok){errors.push(`${tag}: AÇILAMADI`);console.log('✗',tag,'açılamadı');continue;}
  await sleep(300);
@@ -190,11 +196,11 @@ for(const v of VIEWS)for(const s of SCREENS){
  for(const x of e)errors.push(`${tag}: ${x}`);
  console.log(e.length?'✗':'✓',tag,e.join(' | '));
 }
-// Bütün oyunda tür sayıları (boy başına).
+// Bütün oyunda tür sayıları (boy başına). `sahne`: ana ekranın dünya adı gibi manzaraya yazılan başlık.
 for(const v of VIEWS){const r=rows.filter(x=>x.view===v.name);
  const toggleKinds=new Set(r.flatMap(x=>x.toggles.map(t=>`${t.w}x${t.h}`))).size;
  const onColors=new Set(r.flatMap(x=>x.toggles.filter(t=>t.on).map(t=>t.bg))).size,offColors=new Set(r.flatMap(x=>x.toggles.filter(t=>!t.on).map(t=>t.bg))).size;
- const heads=new Set(r.filter(x=>x.dialog&&x.heads[0]).map(x=>x.heads[0].s)).size;
+ const heads=new Set(r.filter(x=>x.dialog&&x.heads[0]&&!SCREENS.find(s=>s.ad===x.ad)?.sahne).map(x=>x.heads[0].s)).size;
  const buttons=new Set(r.flatMap(x=>x.buttons)).size;
  const sum={view:v.name,ekran:r.length,anahtarBoyu:toggleKinds,anahtarAcikRenk:onColors,anahtarKapaliRenk:offColors,baslik:heads,dugme:buttons};
  console.log('ÖZET',JSON.stringify(sum));rows.push({ozet:sum});
@@ -214,6 +220,7 @@ if(process.env.KAPSAM==='0.58.3'){
  // 0.9.1: the two Günlük screens left with the hidden daily puzzle (53 → 51).
  // 0.14: the passport's account page and the word notebook are screens of their own (51 → 53).
  // Then the weekly league (54), and the league and friends as a named player sees them (56).
- const incomplete=full && (SCREENS.length!==56 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
+ // 0.14: the season calendar: home, calendar, two touched windows, its chapter and the album (62).
+ const incomplete=full && (SCREENS.length!==62 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
  process.exitCode=errors.length||incomplete||(full&&release.errors.length)?1:0;
 }

@@ -21,3 +21,10 @@ try{
  run('--no-warnings','--experimental-strip-types',yeni+'araclar/bozuk-girdi-sinamasi.mjs',root,merged,yeni+'veri/yerlesim.json');
 }finally{rmSync(temp,{recursive:true,force:true});}
 run(yeni+'uret.mjs');
+// Mevsim takvimleri: aynı sözlük ve tahta denetimleri, sonra oyuna gömülü tabloyla karşılaştırma.
+const mevsim=here+'mevsim/';
+for(const file of readdirSync(mevsim).filter(f=>f.endsWith('.txt')).sort()){
+ run(yeni+'araclar/kelime-denetimi-20.mjs',mevsim+file,'--oyun',root,'--ozet');
+ run('--no-warnings','--experimental-strip-types',yeni+'araclar/tahta-denetimi-20.mjs',root,mevsim+file,mevsim+file.replace('.txt','-yerlesim.json'));
+}
+run(mevsim+'uret.mjs');

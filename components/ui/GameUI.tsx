@@ -13,10 +13,12 @@ type WindowProps = Children & {
  className?: string;
  surface?: 'arena' | 'settings' | 'menu';
  context?: string;
+  /** A short line above the title, such as the days left. */
+  badge?: string;
  panelArt?: string;
  scene?: { background: string; decoration?: ReactNode; leading?: ReactNode; home?: boolean };
 };
-export function Window({title,onClose,children,footer,compact=false,visuallyHiddenTitle=false,className='',surface='menu',context,scene,panelArt}:WindowProps){
+export function Window({title,onClose,children,footer,compact=false,visuallyHiddenTitle=false,className='',surface='menu',context,badge,scene,panelArt}:WindowProps){
  const ref=useRef<HTMLDialogElement>(null), heading=useRef<HTMLHeadingElement>(null), id=useId();
  const close=useRef(onClose);
  useLayoutEffect(()=>{close.current=onClose;},[onClose]);
@@ -37,7 +39,7 @@ export function Window({title,onClose,children,footer,compact=false,visuallyHidd
    }}>
   {scene?.decoration}
   <header className={scene?'modal-head':'kt-head'}>
-   {scene?.leading}
+   {scene?.leading}{badge&&<span className="kt-badge">{badge}</span>}
    <h2 id={id} className={visuallyHiddenTitle?'sr-only':undefined} tabIndex={-1} ref={heading}>{title}</h2>
    <button type="button" className={scene?'icon-button':'kt-close'} onClick={onClose} aria-label={scene?.home?'Ana sayfa':'Kapat'}>{scene?.home?<House/>:<X/>}</button>
   </header>

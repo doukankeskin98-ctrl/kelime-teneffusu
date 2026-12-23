@@ -1,6 +1,6 @@
 'use client';
 import {Star} from '@/components/ui/icons';
-import {useLayoutEffect,useRef,useState,type ReactNode} from 'react';
+import {useLayoutEffect,useRef,useState,type ReactNode,type RefObject} from 'react';
 import {journeyGoal,masteryCopy} from '@/lib/game/achievement-view';
 import type {DiscoveryReward} from '@/lib/game/discovery';
 import type {Progress,SavedLevel} from '@/lib/game/progress';
@@ -18,19 +18,26 @@ import {playResultSequence} from '@/lib/game/result-motion';
 
 /** Light and the world's own petals or snow, behind the result of a chapter that gave a sticker. */
 export function StickerGlow({scene}:{scene:SceneKind}){return <div className="result-glow" aria-hidden="true"><span className="result-rays"/><WorldAir scene={scene} count={14}/></div>;}
-export function JourneyResult({before,after,rewards,save,best,reward,nextStop,saves,animateReward=true}:{/** Everything finished so far, for the word notebook. */saves?:Progress['saves'];/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
- const root=useRef<HTMLDivElement>(null);
- // The rays sit behind the whole window; they are aimed at the medallion once it has its place.
+/** Aims the rays, which sit behind the whole window, at the medallion once it has its place, and plays the reward once. */
+export function useResultMotion(root:RefObject<HTMLDivElement|null>,id:string|undefined,animated:boolean){
  useLayoutEffect(()=>{
   const medal=root.current?.querySelector('.result-world-medallion'),dialog=root.current?.closest('dialog');
   if(!medal||!dialog||typeof ResizeObserver==='undefined')return;
   const aim=()=>{const a=medal.getBoundingClientRect(),b=dialog.getBoundingClientRect();if(a.height)dialog.style.setProperty('--glow-y',Math.round(a.y+a.height/2-b.y)+'px');};
   const seen=new ResizeObserver(aim);seen.observe(medal);return ()=>seen.disconnect();
- },[after?.chapter.id]);
+ },[root,id]);
+ useLayoutEffect(()=>root.current&&animated?playResultSequence(root.current,true):undefined,[root,id,animated]);
+}
+/** The three stars of this run. */
+export function ResultStars({stars,children}:{stars:number;children?:ReactNode}){
+ return <div className="result-star-stage" aria-label={`Bu tur ${stars} / 3 yıldız`}>{[0,1,2].map(i=><div className={'result-star'+(i<stars?' earned':'')} key={i}><Star fill={i<stars?'currentColor':'none'} aria-hidden="true"/></div>)}{children}</div>;
+}
+export function JourneyResult({before,after,rewards,save,best,reward,nextStop,saves,animateReward=true}:{/** Everything finished so far, for the word notebook. */saves?:Progress['saves'];/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
+ const root=useRef<HTMLDivElement>(null);
+ useResultMotion(root,after?.chapter.id,animateReward);
  // The world this very chapter finished: its dated postcard takes the place of the world ring.
  const finishedWorld=after&&rewards.some(r=>r.kind==='album')?after.state.expedition.id:null;
  const [postDay]=useState(()=>finishedWorld?datePostcard(finishedWorld,istanbulDay()):undefined);
- useLayoutEffect(()=>root.current&&animateReward?playResultSequence(root.current,true):undefined,[after?.chapter.id,animateReward]);
  if(!after)return null;
  const pieceReward=rewards.find(r=>r.id.startsWith(`piece:${after.state.expedition.id}:`)),newPiece=!!pieceReward;
  // Twenty-chapter worlds: the ring still fills every chapter, a piece arrives at each step.
@@ -47,7 +54,7 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,sa
   const {chapters,bonus}=after.state,all=[...chapters,bonus];
   return <div ref={root} className={'journey-result world-reward has-postcard has-new-piece'+(nextStop?' has-next-stop':'')}>
    <p className="result-subtitle">Kartpostalın hazır</p>
-   <div className="result-star-stage" aria-label={`Bu tur ${save.stars} / 3 yıldız`}>{[0,1,2].map(i=><div className={'result-star'+(i<save.stars?' earned':'')} key={i}><Star fill={i<save.stars?'currentColor':'none'} aria-hidden="true"/></div>)}</div>
+   <ResultStars stars={save.stars}/>
    <details className="journey-result-details">
     <summary className="result-postcard" aria-label={`${world.title} kartpostalı · Albüm ve tur ayrıntıları`}><PostcardArt worldId={world.id} chapters={total} words={all.reduce((sum,c)=>sum+c.words.length,0)} day={postDay}/><Bird pose="fly" className="postcard-courier"/></summary>
     <div className="result-record">{chapter&&<p>Bölüm {chapter.number} tamamlandı</p>}{newPiece&&<p>Son çıkartman · {pieceName}</p>}<p>{timeLabel(save.elapsed)} · {save.hints} ipucu</p>{reward}<p>{mastery.label}. {mastery.rule}</p></div>
@@ -57,9 +64,7 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,sa
  }
  return <div ref={root} className={'journey-result world-reward'+(newChapter?' has-new-piece':'')+(newPiece?' has-new-sticker':'')+(wordCard&&!cardPlace?' has-word-line':'')}>
   <p className="result-subtitle">{subtitle}</p>
-  <div className="result-star-stage" aria-label={`Bu tur ${save.stars} / 3 yıldız`}>
-   {[0,1,2].map(i=><div className={'result-star'+(i<save.stars?' earned':'')} key={i}><Star fill={i<save.stars?'currentColor':'none'} aria-hidden="true"/></div>)}
-  {best?.complete&&<small className="result-best">En iyi: {'★'.repeat(Math.max(best.stars,save.stars))}</small>}</div>
+  <ResultStars stars={save.stars}>{best?.complete&&<small className="result-best">En iyi: {'★'.repeat(Math.max(best.stars,save.stars))}</small>}</ResultStars>
   <details className="journey-result-details">
    <summary className="result-world" aria-label={`${pieceName} · Albüm ve tur ayrıntıları`}>
     <span className="result-world-medallion" aria-label={stepped?`${after.state.expedition.title}: ${completed} / ${total} bölüm`:`${after.state.album.title}: ${after.state.pieces} / 6 albüm çıkartması`}>

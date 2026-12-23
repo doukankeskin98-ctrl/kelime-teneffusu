@@ -39,7 +39,7 @@ import {chapterCredit} from '@/lib/game/original-content';
 import {mainChapter,nextMainChapter,FIRST_TEN_LESSONS,nextChapterLabel} from '@/lib/game/main-journey';
 import {newerDefinitionNote,readDefinitionNote,writeDefinitionNote,type DefinitionNote} from '@/lib/game/definition-notes';
 import {boardIsHeld} from '@/lib/game/viewport';
-import {sceneForJourney} from '@/lib/game/scene';
+import {sceneForJourney,type SceneKind} from '@/lib/game/scene';
 import {worldChapter,chapterVeils,veilInstruction} from '@/lib/game/world-presentation';
 import {SceneArt} from './SceneArt';
 import {JourneyResult,StickerGlow} from './JourneyResult';
@@ -48,7 +48,7 @@ import {Bird} from './GameArt';
 import {journeyGoal} from '@/lib/game/achievement-view';
 import {specialBoard} from '@/lib/game/special-boards';
 import type {HintLine} from './HintMoment';
-import {hintMoment,nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress} from '@/lib/game/word-card';
+import {hintMoment,nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress,type WordVeil} from '@/lib/game/word-card';
 import {WorldBar} from './WorldBar';
 import {JourneyObjective,VictorySummary,NextJourneyPreview} from './AchievementLoop';
 import * as legacy from '@/lib/game/legacy';
@@ -58,7 +58,9 @@ import {dailyIntentStore} from '@/lib/game/daily-pending';
 import {requestDaily} from './daily-transport';
 import {DailyActionNotice} from './DailyActionNotice';
 import {Help,Modal,PlayControls,PlayLayout,useChime,WordList} from './common';
-export interface SoloExternal {board:Puzzle;presentationKey?:string;save?:SavedLevel;resume?:SavedLevel;personalBestKnown?:boolean;title:string;note:string;onSave:(save:SavedLevel)=>void;result?:(save:SavedLevel)=>ReactNode}
+export interface SoloExternal {board:Puzzle;presentationKey?:string;save?:SavedLevel;resume?:SavedLevel;personalBestKnown?:boolean;title:string;note:string;/** `finishedOn` is the day only when the last word was found just now, never for a restored save. */onSave:(save:SavedLevel,finishedOn:string|null)=>void;result?:(save:SavedLevel)=>ReactNode;stage?:SoloStage}
+/** A chapter from outside the journey that is played on the journey's own stage: same board frame, hints and finale. */
+export interface SoloStage {number:number;label:string;kicker:string;scene:SceneKind;veils:Record<number,WordVeil>;clues?:Record<string,string>;finale:'words'|'board';strip?:ReactNode;pieces?:boolean[];resultTitle:string;continueLabel:string;result:(save:SavedLevel,fresh:boolean)=>ReactNode}
 export interface SoloConfig {themeId:string;level:number;classic?:boolean;journey?:string;tutorial?:boolean;practice?:boolean;campaign?:boolean;bonusWorld?:string;arrivalWorld?:string;run?:number}
 function classicBoard(round:number,seed:number):Puzzle {
  const b=legacy.generateBoard(round,seed),def=legacy.ROUNDS[round]!;
@@ -77,7 +79,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const presentationKey=external?.presentationKey??(config.tutorial?'tutorial':journey?journeyPresentationKey(journey):`${config.themeId}.${config.level}`);
  const keepCanonical=!!daily||!!(external&&!external.presentationKey)||!!config.classic;
  const board=useMemo(()=>keepCanonical?canonicalBoard:presentationBoard(canonicalBoard as Puzzle,presentationKey),[canonicalBoard,presentationKey,keepCanonical]);
- const world=worldChapter(journey?.id,journey?.revision),veils=useMemo(()=>chapterVeils(journey?.id,board.targets,journey?.revision),[journey?.id,board.targets,journey?.revision]),veilNote=veilInstruction(veils);
+ const world=worldChapter(journey?.id,journey?.revision),staged=external?.stage,framed=!!main||!!staged,clues=journey?.clues??staged?.clues,stagedVeils=staged?.veils,veils=useMemo(()=>stagedVeils??chapterVeils(journey?.id,board.targets,journey?.revision),[stagedVeils,journey?.id,board.targets,journey?.revision]),veilNote=veilInstruction(veils);
  const key=journey?'route:'+journey.id:`${config.themeId}.${config.level}`;
  const previousBest=useRef(external?.save??progress.saves[key]);
  const [save,setSave]=useState<SavedLevel>(()=>{const initial=external?cleanSave(config.practice?undefined:external.save,canonicalBoard):daily?{strokes:daily.strokes,elapsed:0,hints:daily.hints,complete:daily.finished!==null,stars:3-Math.min(2,daily.hints)}:config.tutorial||config.practice?cleanSave(undefined,canonicalBoard):config.classic?cleanSave({strokes:legacyState!.strokes[config.level]!,elapsed:legacyState!.elapsed[config.level]!,hints:legacyState!.hints[config.level]!,complete:false,stars:0},canonicalBoard):cleanSave(revisionSave(progress,key,journey?.revision??1),canonicalBoard);return journey?.revision?{...initial,revision:journey.revision}:initial;});
@@ -86,7 +88,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const [arrival,setArrival]=useState(config.arrivalWorld??'');
  useEffect(()=>{if(!arrival)return;const timer=setTimeout(()=>setArrival(''),1800);return()=>clearTimeout(timer);},[arrival]);
  const special=useMemo(()=>{const kind=main?specialBoard(journey?.id):undefined;return kind?{kind,placements:(board as Puzzle).placements,keepOpen:new Set(board.targets.filter(t=>(veils[t.group]??'open')!=='open').map(t=>t.id))}:undefined;},[main,journey?.id,board,veils]);
- const [mechanic,setMechanic]=useState<MechanicGuideId|null>(()=>{if(config.tutorial||daily||external||story||save.complete||save.strokes.length>0||save.elapsed>0||save.hints>0)return null;const kind=special&&!progress.mechanicGuides?.includes(special.kind)?special.kind:journey?.clues?'riddle':veilNote?'concealed':null;return kind&&!progress.mechanicGuides?.includes(kind)?kind:null;});
+ const [mechanic,setMechanic]=useState<MechanicGuideId|null>(()=>{if(config.tutorial||daily||external&&!staged||story||save.complete||save.strokes.length>0||save.elapsed>0||save.hints>0)return null;const kind=special&&!progress.mechanicGuides?.includes(special.kind)?special.kind:clues?'riddle':veilNote?'concealed':null;return kind&&!progress.mechanicGuides?.includes(kind)?kind:null;});
  const closeMechanic=()=>{const kind=mechanic;setMechanic(null);if(kind)onProgress(p=>({...p,mechanicGuides:[...new Set([...(p.mechanicGuides??[]),kind])]}));};
  const guideStep=guideAtStart&&!guideSkipped&&!save.complete&&(config.tutorial||(!progress.guideDone&&!progress.tutorialDone))?firstPlayStep(board as Puzzle,save.strokes):null;
  const guide=guideStep?.target?guideStep:null;
@@ -150,8 +152,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
    setMessage('Hesabındaki kelimeler bu tahtaya eklendi.');
  },[external?.resume,config.practice,board]);
  const tier=main?chapterTier(journey?.id):undefined;
- const finale=main?tier==='zor'||tier==='final'?'board' as const:'words' as const:undefined;
- const result=useResultPresentation(completed,key+':'+(config.run??0),!!main,finale==='board'?BOARD_FINALE_EXTRA_MS:0),resultReady=result.ready;
+ const finale=staged?staged.finale:main?tier==='zor'||tier==='final'?'board' as const:'words' as const:undefined;
+ const result=useResultPresentation(completed,key+':'+(config.run??0),framed,finale==='board'?BOARD_FINALE_EXTRA_MS:0),resultReady=result.ready;
  useEffect(()=>{if(completed&&guideAtStart&&!config.tutorial)onProgress(p=>({...p,guideDone:true}));},[completed]);
  useEffect(()=>{if(pilotChapter&&!save.complete)pilotMetric(pilotChapter,'starts');track('level_start');if(main&&!save.complete)track('chapter_start',main.number);if(story&&!save.complete)track('story_start');},[]);
  useEffect(()=>{if(!hint&&!message)return;const timeout=setTimeout(()=>{setHint(null);setHintEnd(null);setMessage('');},hint?3800:3000);return ()=>clearTimeout(timeout);},[hint,message]);
@@ -166,7 +168,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   return ()=>clearInterval(timer);
  },[paused,completed,help,exit,mechanic,!!daily]);
  useEffect(()=>{
-  if(external){external.onSave(save);return;}
+  if(external){external.onSave(save,playFinish.current);return;}
   if(daily){if(daily.finished!==null&&dailyOwner.current&&!dailyRetired.current&&liveOwner.current===dailyOwner.current)onProgress(p=>p.days.includes(daily.day)?p:{...p,days:[...p.days,daily.day]});return;}
   if(config.tutorial){if(save.complete)onProgress(p=>({...p,tutorialDone:true}));return;}
   if(config.classic&&legacyState){if(config.practice)return;legacyState.round=config.level;legacyState.strokes[config.level]=save.strokes;legacyState.found[config.level]=save.strokes.map(s=>s.id);legacyState.hints[config.level]=save.hints;legacyState.elapsed[config.level]=save.elapsed;legacyState.sound=progress.sound;legacyState.zoom=progress.zoom;try{localStorage.setItem(legacy.SAVE_KEY,JSON.stringify(legacyState));}catch{}}
@@ -197,9 +199,9 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(paused||completed||help||exit||mechanic||dailyLocked)return;
   const target=match(board,a,b);
   if(!target){
-   const visible=story||journey?.clues||daily||external?[]:board.targets.filter(t=>
+   const visible=story||clues||daily||external&&!staged?[]:board.targets.filter(t=>
     (veils[t.group]??'open')==='open'&&!foundRef.current.some(s=>s.id===t.id));
-   if(journey?.clues)setClueMiss(n=>n+1);
+   if(clues)setClueMiss(n=>n+1);
    // On the dark board a stroke is also how the player looks around: only a near miss speaks.
    const note=nearMissMessage(board,a,b,visible);
    if(special?.kind!=='fener'||note!=='Tekrar dene.'){chime('miss');setMessage(note);}
@@ -211,7 +213,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   const stroke=canonicalStroke(canonicalBoard as Puzzle,board as Puzzle,a,b);if(!stroke)return;
   const finish=foundRef.current.length+1===board.targets.length;
   const groupDone=board.targets.filter(t=>t.group===target.group).every(t=>t.id===target.id||foundRef.current.some(s=>s.id===t.id)),foundLabel=groupDone?target.label:target.text;
-  if(journey?.clues&&groupDone){
+  if(clues&&groupDone){
    clearTimeout(clueTimer.current);
    const selected=preferredGroup??focusedWordGroup(board,foundRef.current,null);
    const groups=[...new Set(board.targets.map(t=>t.group))],index=groups.indexOf(target.group);
@@ -236,10 +238,10 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(firstStoryHint){setHint(firstStoryHint);setMessage('İlk harf işaretli. Başlangıç ipucun ücretsiz.');return;}
   const target=story?storyStage(story,board,foundRef.current).target:hintTarget(board,foundRef.current,group);if(!target)return;
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'hint',requestId:crypto.randomUUID(),targetId:target.id});return;}
-  if(journey?.clues&&(reveals[target.group]??0)>=target.text.length){setMessage('Bu cevabın bütün harfleri açık.');return;}
+  if(clues&&(reveals[target.group]??0)>=target.text.length){setMessage('Bu cevabın bütün harfleri açık.');return;}
   const remaining=(board as Puzzle).placements.find(p=>p.id===target.id);if(remaining){if(pilotChapter)pilotMetric(pilotChapter,'hints');if(gift)onProgress(p=>({...p,calendar:spendGiftHint(p.calendar)}));hintCount.current++;chime('hint');const guide=soloHintGuide(remaining,hintCount.current);
-   setHintLine(hintMoment({word:!journey?.clues&&(veils[target.group]??'open')==='open'?target.label:null,used:hintCount.current,gift,gifts:giftHints(progress.calendar)-1,clue:!!journey?.clues}));
-   if(journey?.clues){
+   setHintLine(hintMoment({word:!clues&&(veils[target.group]??'open')==='open'?target.label:null,used:hintCount.current,gift,gifts:giftHints(progress.calendar)-1,clue:!!clues}));
+   if(clues){
     const index=Math.min(reveals[target.group]??0,target.text.length-1);
     const step=(axis:0|1)=>remaining.a[axis]+index*Math.sign(remaining.b[axis]-remaining.a[axis]);
     updateNote(target.group,{...reveals,[target.group]:index+1},Math.min(3,save.hints+1));
@@ -247,12 +249,12 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
    }else{setHint(guide.start);setHintEnd(guide.end);}setSave(s=>({...s,hints:Math.min(3,s.hints+1)}));setMessage(gift?'Hediye ipucu kullandın. Yıldızların değişmedi.':guide.message);}
  };
  const remainingHints=new Map<number,(typeof board.targets)[number]>();
- if(main&&hintPicker){
+ if(framed&&hintPicker){
   const found=new Set(save.strokes.map(stroke=>stroke.id));
   for(const target of board.targets)if(!found.has(target.id)&&!remainingHints.has(target.group))remainingHints.set(target.group,target);
  }
  const openHint=()=>{
-  if(!main||guide||wordListProgress(board,foundRef.current).remaining<=1){void requestHint();return;}
+  if(!framed||guide||wordListProgress(board,foundRef.current).remaining<=1){void requestHint();return;}
   choosingHint.current=true;setHintPicker(true);
  };
  const closeHint=()=>{choosingHint.current=false;setHintPicker(false);};
@@ -285,8 +287,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const canFocus=!story&&!completed&&!paused&&!help&&!exit&&!mechanic&&!dailyLocked;
  const displayStrokes=useMemo(()=>presentationStrokes(canonicalBoard as Puzzle,board as Puzzle,save.strokes),[canonicalBoard,board,save.strokes]);
  const selectDefinition=(group:number)=>{clearTimeout(clueTimer.current);setClueSuccess(null);setPreferredGroup(group);};
- const wordList={veils,board,strokes:displayStrokes,...(guide?.target?{guidedGroup:guide.target.group}:{}),clues:journey?.clues,
-  ...(journey?.clues?{definition:{selected:preferredGroup??focusGroup,select:selectDefinition,reveals,success:clueSuccess,miss:clueMiss}}:{}),...(story?{activeOnly:stage?.target?.group??null}:{}),...(canFocus?{focusedGroup:focusGroup,onFocusGroup:setPreferredGroup}:{})};
+ const wordList={veils,board,strokes:displayStrokes,...(guide?.target?{guidedGroup:guide.target.group}:{}),clues,
+  ...(clues?{definition:{selected:preferredGroup??focusGroup,select:selectDefinition,reveals,success:clueSuccess,miss:clueMiss}}:{}),...(story?{activeOnly:stage?.target?.group??null}:{}),...(canFocus?{focusedGroup:focusGroup,onFocusGroup:setPreferredGroup}:{})};
  const targets=wordListProgress(board,save.strokes),inlineTargets=!daily&&!config.classic&&targets.total<=8;
  const bonusWorld=main&&!config.practice&&onBonus&&completed?bonusOffer(progressAtStart.current,resultProgress,journey!.id):null;
  const startBonus=()=>{if(bonusWorld&&onBonus)onBonus(bonusWorld.id,nextJourney?{themeId:nextJourney.themeId,level:0,journey:nextJourney.id,campaign:true}:null);};
@@ -294,39 +296,39 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  // Twenty-chapter worlds give a sticker every few chapters: then it is the headline.
  const stepReward=!!main&&rewards.some(r=>r.kind==='piece'&&EXPEDITIONS.some(e=>e.pieceSteps&&r.id.startsWith(`piece:${e.id}:`)));
  useEffect(()=>{if(!main||!completed||!resultReady||review||help||exit||config.practice||!reviewMilestone)return;const timer=setTimeout(()=>{if(!document.hidden)void requestGameReview();},1800);return ()=>clearTimeout(timer);},[main,completed,resultReady,review,help,exit,config.practice,reviewMilestone]);
- const resultTitle=daily?'Günlük tamamlandı':story?'Hikâye tamamlandı':reviewMilestone?'Dünya tamam!':config.practice?'Yine başardın!':main&&stepReward?'Yeni çıkartma!':main?chapterPraise(save.stars,save.elapsed,board.targets.length,main.number):'Tebrikler!';
+ const resultTitle=staged?staged.resultTitle:daily?'Günlük tamamlandı':story?'Hikâye tamamlandı':reviewMilestone?'Dünya tamam!':config.practice?'Yine başardın!':main&&stepReward?'Yeni çıkartma!':main?chapterPraise(save.stars,save.elapsed,board.targets.length,main.number):'Tebrikler!';
  // Finishing a world is a departure: the button names the flight, the card names the next stop.
  const nextWorldTitle=reviewMilestone&&nextJourney?expeditionForChapter(nextJourney.id)?.title:undefined;
  const nextNumber=main&&nextJourney?mainChapter(nextJourney.id)?.number:null;
- const continueLabel=bonusWorld?'Bonus turu':main?(nextNumber?nextWorldTitle?'Uçalım!':`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:uzay-1']?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
+ const continueLabel=staged?staged.continueLabel:bonusWorld?'Bonus turu':main?(nextNumber?nextWorldTitle?'Uçalım!':`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:uzay-1']?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
  const goal=journeyGoal(progressAtStart.current,journey?.id),resultGoal=journeyGoal(resultProgress,journey?.id),nextGoal=journeyGoal(resultProgress,nextJourney?.id);
  const quietNotice=/ bulundu|tamamlandı|^Tekrar dene\.$/.test(message);
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
  // One cheer where the guide stood, for the very word that ended it; the next word clears it.
  const farewell=guideAtStart&&!guideSkipped&&!guide&&!completed&&!hint&&save.strokes.length>0&&!!firstPlayStep(board as Puzzle,save.strokes.slice(0,-1)).target;
- return <>{arrival&&<div className="world-arrival" role="status"><span>Yeni dünya!</span><strong>{arrival}</strong></div>}<PlayLayout special={special} hintLine={main&&hint&&hint!==firstStoryHint?hintLine:null} finale={finale} worldPieces={main&&goal&&!progress.zoom?goal.state.finished:undefined} worldStrip={main&&goal&&!progress.zoom?<><div className="kt-world-progress" aria-label={goal.state.expedition.title+' · '+goal.state.completed+'/'+goal.state.total}><SceneArt worldId={goal.state.expedition.id}/><span className="kt-world-name">{goal.state.expedition.title}</span><b>{goal.state.completed}/{goal.state.total}</b>{goal.state.total>6?<WorldBar value={goal.state.completed} total={goal.state.total} width={36}/>:<span aria-hidden="true">{goal.state.finished.map((earned,i)=><i key={i} data-earned={earned}/>)}</span>}</div>{!goal.earned&&<div className="side-guide" aria-hidden="true"><Bird pose="spyglass"/><p><b>{goal.piece}</b>{goal.untilPiece>1?` için ${goal.untilPiece} bölüm kaldı`:' bu bölümün sonunda'}</p></div>}</>:undefined} finishing={!!main&&completed&&(!resultReady||result.animateReward)&&!review} boardNotice={main&&!guide&&!quietNotice?(message||(!save.strokes.length && !!journey?.revision?authoredLesson[journey.id]:undefined)):undefined} starCount={starCount} quietHeader={!daily} headerAction={controls(true)} chapterNumber={mainChapter(journey?.id)?.number} departing={result.departing&&!review&&!help&&!exit} earlyTargets={story?(stage?.target?[stage.target]:[]):undefined} onResume={!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked?resume:undefined} celebrating={completed&&resultReady&&!review&&!help&&!exit} scene={story?.scene??sceneForJourney(journey?.id,config.themeId)} nextScene={nextJourney?sceneForJourney(nextJourney.id,nextJourney.themeId):undefined} sceneStage={story&&stage ? .76+.24*stage.index/story.steps.length : 1} turned={turned} onSelectLetter={depth=>{if(arrival)setArrival('');chime('letter',depth);}} focused={!daily} inlineTargets={inlineTargets} wordList={wordList} wordListUnavailable={help||exit||!!mechanic||hintPicker} kicker={story?`HİKÂYELER · ${String(LIVING_STORIES.indexOf(story)+1).padStart(2,'0')} / 05`:external?'Yeni bölümler':daily?'Günlük bulmaca · '+daily.day.split('-').reverse().join('.'):config.tutorial?'ALIŞTIRMA':world?world.world.title:config.classic?'Hababam • Fotoğraftaki 20 isim':`${theme.title} • ${journey?'Yolculuk':'Bölüm '+(config.level+1)}`} title={title} onBack={()=>daily&&!completed?setExit(true):onBack()} board={board} strokes={pending&&!save.strokes.some(s=>s.id===pending.id)?[...displayStrokes,pending]:displayStrokes} paused={(!completed&&paused)||(!daily&&(help||exit||!!mechanic))} readOnly={completed} inputBlocked={dailyLocked} inputStatus={inputStatus} busy={busy} zoom={progress.zoom} demonstration={!hint?guide?.target:null} hint={hint??(guide?.target?null:tutorialHint??firstStoryHint)} hintEnd={hint?hintEnd:null} onCommit={(a,b)=>void commit(a,b)} preview={preview} onPreview={setPreview} footer={<div className={visibleGuide?'solo-control-dock has-first-play-guide':'solo-control-dock'}>{controls()}{visibleGuide&&<FirstPlayGuide guide={visibleGuide} feedback={guideFeedback} onSkip={skipGuide}/>}{farewell&&<GuideFarewell/>}{!story&&<p className={guide?'sr-only':'play-notice'} role="status" aria-live={guide&&guideFeedback?'off':'polite'} aria-atomic="true"><span className={quietNotice?'sr-only':undefined}>{message||(!guide&&!completed&&!save.strokes.length&&!previousBest.current&&main?FIRST_TEN_LESSONS[journey!.id]:'')}</span></p>}</div>} aside={<><div className="game-note"><Flag size={18}/><p>{completed?'Bölüm tamamlandı. Tahtayı inceleyebilirsin.':config.tutorial?'KELİME’nin ilk harfini işaretledik. Son harfine kaydır veya iki ucuna dokun. Sonra MERAK ve KEŞİF’i bul.':daily?'Süre ara verdiğinde de devam eder. İpuçları sürene 15 saniye ekler.':external?.note??journey?.note??'Acele yok. Yanlış seçim ceza getirmez. Çaprazlara da bak.'}</p></div>{completed&&resultReady&&<button className="button primary full" onClick={()=>setReview(false)}>Sonucu göster <Trophy size={18}/></button>}</>}>
+ return <>{arrival&&<div className="world-arrival" role="status"><span>Yeni dünya!</span><strong>{arrival}</strong></div>}<PlayLayout special={special} hintLine={framed&&hint&&hint!==firstStoryHint?hintLine:null} finale={finale} worldPieces={progress.zoom?undefined:staged?.pieces??(main&&goal?goal.state.finished:undefined)} worldStrip={staged&&!progress.zoom?staged.strip:main&&goal&&!progress.zoom?<><div className="kt-world-progress" aria-label={goal.state.expedition.title+' · '+goal.state.completed+'/'+goal.state.total}><SceneArt worldId={goal.state.expedition.id}/><span className="kt-world-name">{goal.state.expedition.title}</span><b>{goal.state.completed}/{goal.state.total}</b>{goal.state.total>6?<WorldBar value={goal.state.completed} total={goal.state.total} width={36}/>:<span aria-hidden="true">{goal.state.finished.map((earned,i)=><i key={i} data-earned={earned}/>)}</span>}</div>{!goal.earned&&<div className="side-guide" aria-hidden="true"><Bird pose="spyglass"/><p><b>{goal.piece}</b>{goal.untilPiece>1?` için ${goal.untilPiece} bölüm kaldı`:' bu bölümün sonunda'}</p></div>}</>:undefined} finishing={framed&&completed&&(!resultReady||result.animateReward)&&!review} boardNotice={framed&&!guide&&!quietNotice?(message||(!save.strokes.length && !!journey?.revision?authoredLesson[journey.id]:undefined)):undefined} starCount={starCount} quietHeader={!daily} headerAction={controls(true)} chapterNumber={staged?.number??mainChapter(journey?.id)?.number} chapterLabel={staged?.label} departing={result.departing&&!review&&!help&&!exit} earlyTargets={story?(stage?.target?[stage.target]:[]):undefined} onResume={!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked?resume:undefined} celebrating={completed&&resultReady&&!review&&!help&&!exit} scene={story?.scene??staged?.scene??sceneForJourney(journey?.id,config.themeId)} nextScene={nextJourney?sceneForJourney(nextJourney.id,nextJourney.themeId):undefined} sceneStage={story&&stage ? .76+.24*stage.index/story.steps.length : 1} turned={turned} onSelectLetter={depth=>{if(arrival)setArrival('');chime('letter',depth);}} focused={!daily} inlineTargets={inlineTargets} wordList={wordList} wordListUnavailable={help||exit||!!mechanic||hintPicker} kicker={story?`HİKÂYELER · ${String(LIVING_STORIES.indexOf(story)+1).padStart(2,'0')} / 05`:external?staged?.kicker??'Yeni bölümler':daily?'Günlük bulmaca · '+daily.day.split('-').reverse().join('.'):config.tutorial?'ALIŞTIRMA':world?world.world.title:config.classic?'Hababam • Fotoğraftaki 20 isim':`${theme.title} • ${journey?'Yolculuk':'Bölüm '+(config.level+1)}`} title={title} onBack={()=>daily&&!completed?setExit(true):onBack()} board={board} strokes={pending&&!save.strokes.some(s=>s.id===pending.id)?[...displayStrokes,pending]:displayStrokes} paused={(!completed&&paused)||(!daily&&(help||exit||!!mechanic))} readOnly={completed} inputBlocked={dailyLocked} inputStatus={inputStatus} busy={busy} zoom={progress.zoom} demonstration={!hint?guide?.target:null} hint={hint??(guide?.target?null:tutorialHint??firstStoryHint)} hintEnd={hint?hintEnd:null} onCommit={(a,b)=>void commit(a,b)} preview={preview} onPreview={setPreview} footer={<div className={visibleGuide?'solo-control-dock has-first-play-guide':'solo-control-dock'}>{controls()}{visibleGuide&&<FirstPlayGuide guide={visibleGuide} feedback={guideFeedback} onSkip={skipGuide}/>}{farewell&&<GuideFarewell/>}{!story&&<p className={guide?'sr-only':'play-notice'} role="status" aria-live={guide&&guideFeedback?'off':'polite'} aria-atomic="true"><span className={quietNotice?'sr-only':undefined}>{message||(!guide&&!completed&&!save.strokes.length&&!previousBest.current&&main?FIRST_TEN_LESSONS[journey!.id]:'')}</span></p>}</div>} aside={<><div className="game-note"><Flag size={18}/><p>{completed?'Bölüm tamamlandı. Tahtayı inceleyebilirsin.':config.tutorial?'KELİME’nin ilk harfini işaretledik. Son harfine kaydır veya iki ucuna dokun. Sonra MERAK ve KEŞİF’i bul.':daily?'Süre ara verdiğinde de devam eder. İpuçları sürene 15 saniye ekler.':external?.note??journey?.note??'Acele yok. Yanlış seçim ceza getirmez. Çaprazlara da bak.'}</p></div>{completed&&resultReady&&<button className="button primary full" onClick={()=>setReview(false)}>Sonucu göster <Trophy size={18}/></button>}</>}>
   {story&&stage?<StoryHud story={story} stage={stage.index} hints={save.hints} notice={message}/>:daily?<div className="game-status"><span><Clock size={17}/><b>{timeLabel(seconds)}</b>{save.hints>0&&<small>+{save.hints*15} sn</small>}</span><div className="progress-track" role="progressbar" aria-label="Bulunan kelimeler" aria-valuenow={targets.complete} aria-valuemin={0} aria-valuemax={targets.total}><i style={{width:`${targets.total?targets.complete/targets.total*100:0}%`}}/></div><span><Star size={17}/>{3-Math.min(2,save.hints)}</span></div>:<>
 
    <span className="sr-only" role="status">{targets.complete}/{targets.total} kelime bulundu</span>
   </>}
  {daily&&<DailyActionNotice state={displayAction} onRetry={()=>void dailySession.current?.retry()} onBack={onBack}/>}
  </PlayLayout>
- {hintPicker&&main&&!completed&&!paused&&<Modal className="game-library-sheet hint-picker" title="Hangi kelime?" onClose={closeHint}>
-  {Object.values(veils).some(mode=>mode!=='open')&&<p className="hint-rule">{RULES_COPY.masked}</p>}<div className="hint-choices">{Array.from(remainingHints).sort(([a],[b])=>journey?.clues?Number(b===focusGroup)-Number(a===focusGroup):0).map(([group,target])=>{
-   const copy=wordCardCopy(target,false,journey?.clues,veils[group]);
-   return <button key={group} type="button" aria-current={journey?.clues&&group===focusGroup?true:undefined} aria-label={copy.spoken??copy.text} onClick={()=>chooseHint(group)}>{copy.text}</button>;
+ {hintPicker&&framed&&!completed&&!paused&&<Modal className="game-library-sheet hint-picker" title="Hangi kelime?" onClose={closeHint}>
+  {Object.values(veils).some(mode=>mode!=='open')&&<p className="hint-rule">{RULES_COPY.masked}</p>}<div className="hint-choices">{Array.from(remainingHints).sort(([a],[b])=>clues?Number(b===focusGroup)-Number(a===focusGroup):0).map(([group,target])=>{
+   const copy=wordCardCopy(target,false,clues,veils[group]);
+   return <button key={group} type="button" aria-current={clues&&group===focusGroup?true:undefined} aria-label={copy.spoken??copy.text} onClick={()=>chooseHint(group)}>{copy.text}</button>;
   })}</div>
  </Modal>}
  {mechanic&&<MechanicGuide kind={mechanic} onClose={closeMechanic}/>}
- {help&&(story?<Modal className="game-library-sheet text-start" title="Kelimelerle bir hikâye" onClose={()=>setHelp(false)}><p>Her adımda tek bir kelime arıyorsun. İpucunu çöz, cevabın ilk harfinden son harfine kaydır veya iki ucuna dokun. Yatay, dikey, çapraz ve ters yönleri dene.</p><p>Bulduğun kelime sahneyi değiştirir ve sıradaki ipucunu açar. Yanlış seçim ceza getirmez. İpucu ilk harfi gösterir; en fazla üç kez kullanabilirsin. İlerlemen kaydedilir, dilediğinde ara verebilirsin.</p><p>İpuçsuz 3, bir ipucuyla 2, iki veya üç ipucuyla 1 yıldız kazanırsın. Süre yıldızları etkilemez.</p><button className="button primary full" onClick={()=>setHelp(false)}>Hikâyeye dön</button></Modal>:journey?.clues?<Modal className="game-library-sheet text-start" title="İpucu avı" onClose={()=>setHelp(false)}><p>Her kısa tanım bir kelimeyi anlatır. Yanındaki sayı harf sayısını gösterir. Cevabı tahtada yatay, dikey, çapraz veya tersten bul.</p><p>Bulduğunda tanımın yerinde kelimen görünür. Zorlanırsan İpucu düğmesi ilk harfi gösterir. Süre baskısı yok.</p><button className="button primary full" onClick={()=>setHelp(false)}>Oyuna dön</button></Modal>:<><Help daily={!!daily} onClose={()=>setHelp(false)}/></>)}
+ {help&&(story?<Modal className="game-library-sheet text-start" title="Kelimelerle bir hikâye" onClose={()=>setHelp(false)}><p>Her adımda tek bir kelime arıyorsun. İpucunu çöz, cevabın ilk harfinden son harfine kaydır veya iki ucuna dokun. Yatay, dikey, çapraz ve ters yönleri dene.</p><p>Bulduğun kelime sahneyi değiştirir ve sıradaki ipucunu açar. Yanlış seçim ceza getirmez. İpucu ilk harfi gösterir; en fazla üç kez kullanabilirsin. İlerlemen kaydedilir, dilediğinde ara verebilirsin.</p><p>İpuçsuz 3, bir ipucuyla 2, iki veya üç ipucuyla 1 yıldız kazanırsın. Süre yıldızları etkilemez.</p><button className="button primary full" onClick={()=>setHelp(false)}>Hikâyeye dön</button></Modal>:clues?<Modal className="game-library-sheet text-start" title={staged?'Bilmece':'İpucu avı'} onClose={()=>setHelp(false)}><p>Her kısa tanım bir kelimeyi anlatır. Yanındaki sayı harf sayısını gösterir. Cevabı tahtada yatay, dikey, çapraz veya tersten bul.</p><p>Bulduğunda tanımın yerinde kelimen görünür. Zorlanırsan İpucu düğmesi ilk harfi gösterir. Süre baskısı yok.</p><button className="button primary full" onClick={()=>setHelp(false)}>Oyuna dön</button></Modal>:<><Help daily={!!daily} onClose={()=>setHelp(false)}/></>)}
  {exit&&<Modal className="game-library-sheet text-start" title="Oyundan çıkılsın mı?" onClose={()=>setExit(false)}><p>Günlük yarış süren ara verdiğinde de devam eder. Bu sekmede bekleyen bir işlemin varsa yeniden açılışta önce kontrol edilir.</p><div className="button-row"><button className="button secondary" onClick={()=>setExit(false)}>Oyuna dön</button><button className="button primary" onClick={onHome??onBack}>Ana sayfaya dön</button></div></Modal>}
  {completed&&resultReady&&!review&&!help&&!exit&&<Modal
-  scene={story?.scene??sceneForJourney(journey?.id,config.themeId)}
-  className={'achievement-modal celebration-outcome scene-result berrak-result'+(reviewMilestone&&result.animateReward?' milestone-outcome':' ordinary-outcome')+(main?' journey-outcome':story?' story-outcome':'')+(bonusWorld?' has-bonus-choice':'')+(resultTitle==='Yeni çıkartma!'?' has-long-title':'')}
+  scene={story?.scene??staged?.scene??sceneForJourney(journey?.id,config.themeId)}
+  className={'achievement-modal celebration-outcome scene-result berrak-result'+(reviewMilestone&&result.animateReward?' milestone-outcome':' ordinary-outcome')+(staged?' season-outcome':'')+(framed?' journey-outcome':story?' story-outcome':'')+(bonusWorld?' has-bonus-choice':'')+(resultTitle==='Yeni çıkartma!'?' has-long-title':'')}
   title={resultTitle}
   resultStars={(main||onHome)?collectionStats(resultProgress).stars:undefined}
   resultStarGain={main&&result.animateReward?starsEarned:0}
-  glow={main&&rewards.some(r=>r.kind==='piece')?<StickerGlow scene={sceneForJourney(journey?.id,config.themeId)}/>:undefined}
+  glow={staged?<StickerGlow scene={staged.scene}/>:main&&rewards.some(r=>r.kind==='piece')?<StickerGlow scene={sceneForJourney(journey?.id,config.themeId)}/>:undefined}
   onClose={onHome??(main?onBack:()=>setReview(true))}
   footer={<>
    <button className="button primary full result-continue" aria-label={!bonusWorld&&nextNumber&&nextJourney?`${continueLabel} · ${nextWorldTitle?`Bölüm ${nextNumber} · `:''}${worldChapter(nextJourney.id,nextJourney.revision)?.topic??nextJourney.title}`:undefined} onClick={bonusWorld?startBonus:daily?onBack:next}>{continueLabel}</button>
@@ -337,11 +339,11 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
    </div>
   </>}>
-  {story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult saves={resultProgress.saves} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={progressAtStart.current} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
+  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult saves={resultProgress.saves} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={progressAtStart.current} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 
-  {story?null:main?(nextJourney?null:<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {DAILY_PUZZLE_ENABLED?'Günlük, Arena ve arşiv':'Arena ve Oyunlar'} açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
+  {story||staged?null:main?(nextJourney?null:<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {DAILY_PUZZLE_ENABLED?'Günlük, Arena ve arşiv':'Arena ve Oyunlar'} açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
   {journey&&!story&&!main&&!riddle&&nextJourney&&<button className="text-button full" onClick={onMap}>Haritayı ve ödülleri gör <Compass size={15}/></button>}</Modal>}
  </>;
 }

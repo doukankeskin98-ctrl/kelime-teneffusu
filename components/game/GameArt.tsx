@@ -6,7 +6,7 @@ import type {CSSProperties} from 'react';
 /* Small, already sized WebP art that ships inside the app: next/image has nothing to add. */
 /* eslint-disable @next/next/no-img-element */
 export type BirdPose='fly'|'cheer'|'wave'|'sleep'|'spyglass'|'sad';
-export type ItemKind='suitcase'|'suitcase-open'|'album'|'trophy'|'blocks'|'lantern'|'buz'|'balon'|'fener'|'mektup'|'defter'|'zil'|'kilit'|'durbun'|'takvim';
+export type ItemKind='suitcase'|'suitcase-open'|'album'|'trophy'|'blocks'|'lantern'|'buz'|'balon'|'fener'|'mektup'|'defter'|'zil'|'kilit'|'durbun'|'takvim'|'bahar-pencere';
 const RECUT:Partial<Record<BirdPose,number>>={fly:2,cheer:2};
 export const birdImage=(pose:BirdPose)=>`/art/bird/${pose}-v${RECUT[pose]??1}.webp`;
 export const itemImage=(item:ItemKind)=>`/art/items/${item}-v1.webp`;
@@ -22,7 +22,11 @@ export function ItemArt({item,className=''}:{item:ItemKind;className?:string}){
 /** One album piece as its painted sticker. Its name is always written beside it. */
 export function StickerArt({worldId,index,className=''}:{worldId:string;index:number;className?:string}){
  const src=stickerImage(worldId,index);
- return src&&<img className={'kt-sticker '+className} src={src} alt="" aria-hidden="true" width="288" height="288" loading="lazy" decoding="async" draggable="false"/>;
+ return src&&<StickerPicture src={src} className={className}/>;
+}
+/** Any painted sticker by its file: album pieces and the season calendar's. */
+export function StickerPicture({src,className=''}:{src:string;className?:string}){
+ return <img className={'kt-sticker '+className} src={src} alt="" aria-hidden="true" width="288" height="288" loading="lazy" decoding="async" draggable="false"/>;
 }
 
 /** Fixed, scattered starting points: the same picture every time, no clock and no random source. */

@@ -1,6 +1,6 @@
 import type {StorySceneKind} from './story-content.ts';
 export const WORLD_SCENES={okul:'school',tiyatro:'neighborhood',oyku:'square','film-atolyesi':'cinema','sokak-oyunlari':'cassette',uzay:'observatory',turkiye:'bosphorus',hababam:'school',hayvanlar:'garden',lezzetler:'bakery',muzik:'courtyard',dunya:'harbor',bilim:'valley',teknoloji:'workshop',doksanlar:'cassette',futbol:'stadium',basketbol:'court',sinema:'cinema',yesilcam:'neighborhood',diziler:'square',mitoloji:'temple'} as const;
-export type SceneKind=StorySceneKind|typeof WORLD_SCENES[keyof typeof WORLD_SCENES]|'winter-room'|'farmstead'|'amsterdam'|'serengeti'|'tuscany'|'iceland'|'sahara'|'amazon'|'bali'|'london'|'rio'|'alps'|'istanbul'|'kyoto'|'nile'|'newyork'|'paris'|'cappadocia'|'coral'|'jaipur'|'andalusia'|'peru'|'orbit';
+export type SceneKind=StorySceneKind|typeof WORLD_SCENES[keyof typeof WORLD_SCENES]|'winter-room'|'farmstead'|'amsterdam'|'serengeti'|'tuscany'|'iceland'|'sahara'|'amazon'|'bali'|'london'|'rio'|'alps'|'istanbul'|'kyoto'|'nile'|'newyork'|'paris'|'cappadocia'|'coral'|'jaipur'|'andalusia'|'peru'|'orbit'|'edirne';
 /** Art direction is separate from the immutable theme used to generate a puzzle. */
 export const ROUTE_SCENES:Record<string,SceneKind>={
  'ufuk-ciftlik':'farmstead','ufuk-orman':'garden','ufuk-gol':'valley','ufuk-yagmur':'garden',
@@ -28,6 +28,6 @@ export const pinImage=(scene:SceneKind)=>`/art/pins/${scene}-v1.webp`;
 /** An upright cut of the same picture for choosing a world. */
 export const cardImage=(scene:SceneKind)=>`/art/cards/${scene}-v1.webp`;
 /** Height (object-position y%) of each scene's landmark, for square and round crops. */
-const SCENE_FOCUS:Partial<Record<SceneKind,number>>={amsterdam:38,orbit:30,paris:30,rio:32,sahara:32,jaipur:30,kyoto:28,bali:28,london:26,newyork:26,istanbul:22,
+const SCENE_FOCUS:Partial<Record<SceneKind,number>>={amsterdam:38,orbit:30,edirne:22,paris:30,rio:32,sahara:32,jaipur:30,kyoto:28,bali:28,london:26,newyork:26,istanbul:22,
  observatory:0,temple:0,valley:0,'winter-room':0,harbor:2,cinema:4,square:4,court:4,school:4,stadium:6,bosphorus:4};
 export const sceneFocus=(scene:SceneKind)=>SCENE_FOCUS[scene]??14;

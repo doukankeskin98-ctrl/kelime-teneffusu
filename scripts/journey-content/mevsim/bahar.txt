@@ -1,0 +1,18 @@
+# Bahar takvimi · Edirne'de Hıdırellez. 16 pencere, her biri bir çıkartma. 4, 9 ve 13. pencereler bilmece. 16. pencere kutlama.
+@dunya 901 bahar-takvimi | Bahar takvimi
+01 | Kardelen açınca | KARDELEN TOPRAK SOĞAN BEYAZ ERİME FİLİZ ORMAN NARİN KÖK ÇİĞDEM UYANIŞ AYAZ YAPRAK SERİN
+02 | Uğur böceği konunca | BENEK KIRMIZI KANAT ŞANS PARMAK ANTEN SİYAH MİNİK ÇİMEN UÇUŞ BÖCEK YUMURTA BACAK KABUK
+03 | Uçurtma havalanınca | !RÜZGAR KUYRUK MAKARA ÇITA KAĞIT DÜĞÜM TEPE BULUT KOŞMA YÜKSEK İPLİK GERGİN GÖKYÜZÜ SALINMA
+04 | Çayır bilmecesi | PAPATYA=Seviyor mu diye falına bakılır; KELEBEK=Kozadan çıkıp uçar; NİSAN=Baharın ikinci ayı; GELİNCİK=Kırların kırmızı, ince çiçeği; KIRLANGIÇ=Baharı getiren çatal kuyruklu kuş; TIRTIL=Yaprak yer, sonra koza örer; MEVSİM=Yılda dört kez değişir; KOVAN=Arıların evi; ŞEMSİYE=Islanmamak için açılır; TOMURCUK=Açmayı bekleyen çiçek; YAĞMUR=Buluttan iner, toprağı kokutur; SALYANGOZ=Evini sırtında taşır
+05 | Kiraz dalı çiçeklenince | PEMBE POLEN KOKU BAHÇE GÖVDE FİDAN NEKTAR !ÇİÇEK DAL MEYVE BUDAMA SÜRGÜN HASAT GÜNEŞ
+06 | Leylek yuvaya dönünce | GAGA BACA !GÖÇ YAVRU TAKIRTI TARLA DİREK SAZLIK YOLCU ÇATI KÖY SULAK KULUÇKA BATAKLIK SÜRÜ
+07 | Topaç dönünce | DENGE SOKAK !ÇOCUK MİSKET SEKSEK YARIŞ BOYA AHŞAP HIZ BİLYE TEBEŞİR SEVİNÇ MAHALLE KAHKAHA KAYTAN
+08 | Can eriği toplarken | EKŞİ TUZ !SEPET AĞAÇ YEŞİL ÇITIR MANAV AVUÇ PAZAR TERAZİ TEZGAH MERDİVEN ÇEKİRDEK SULU CEP TANE
+09 | Hıdırellez bilmecesi | DİLEK=Gözünü kapatıp içinden tutarsın; MAYIS=Hıdırellez’in kutlandığı ay; ZURNA=Davulun yanından ayrılmaz; MERİÇ=Edirne’den geçen büyük nehir; HALAY=Omuz omuza dizilip oynanır; MANİ=Dört dizelik neşeli halk şiiri; KURDELE=Dal ucuna bağlanan renkli şerit; KIRKPINAR=Edirne’nin yağlı güreş şenliği; GÜL=Dikeni var ama kokusu güzel; BAKLAVA=Kat kat yufkalı, şerbetli tatlı; SOFRA=Çevresinde hep birlikte yenir; SALINCAK=Ağaca kurulur, ileri geri gider
+10 | Davul çalınca | RİTİM TOKMAK MELODİ HALKA ADIM ALKIŞ MENDİL MEYDAN COŞKU !ŞENLİK DANS TEMPO GÜMBÜRTÜ KASNAK DERİ KALABALIK OYUN
+11 | Süpürge ustasında | !AYNA BONCUK ÇEYİZ DEMET SAP TEL PÜSKÜL ÇARŞI HEDİYE SÜS ATÖLYE ÇIRAK GELENEK İŞLEME KUMAŞ NAZARLIK
+12 | Meyve sabunu yaparken | ŞEFTALİ KALIP ELMA !KÖPÜK AYVA ARMUT RENK KURUTMA SIVI PORTAKAL LİMON ÜZÜM TEPSİ LAVANTA BADEM KESME
+13 | Nehir kıyısı bilmecesi | KÖPRÜ=İki yakayı birleştirir; SÖĞÜT=Dalları suya eğilen ağaç; OLTA=Ucunda yem, sabırla beklenir; KAMIŞ=Kıyıda biter, ney olur; ÇAKIL=Suda sektirilen yassı taş; DEĞİRMEN=Suyla döner, un öğütür; YOSUN=Kıyıdaki taşı kaydırır; KÜREK=Kayığı suda yürütür; ÖRDEK=Paytak yürür, güzel yüzer; NİLÜFER=Yaprağı suyun üstünde durur; AKINTI=Düşen yaprağı alıp götürür; KURBAĞA=Önce iribaştır, sonra zıplar
+14 | Piknik sofrasında | BÖREK !PEYNİR ZEYTİN TERMOS GÖLGE KARINCA REÇEL DOMATES HAMAK EKMEK SALATA LİMONATA MUHABBET HAVUÇ TURŞU KİLİM DOLMA
+15 | Kır ateşi yanınca | KIVILCIM ODUN ATLAMA DUMAN ÇEMBER GECE !ŞARKI ISINMA ALEV CESARET TÜRKÜ YILDIZ SOHBET GİTAR NEŞE ÇATIRTI MASAL HEYECAN
+16 | Dilek ağacının altında | UMUT SAĞLIK MUTLULUK BARIŞ SEVGİ BEREKET NİYET FISILTI FENER SABAH MEKTUP HAYAL HUZUR DOST KESE YUVA
