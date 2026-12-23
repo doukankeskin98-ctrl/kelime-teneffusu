@@ -27,7 +27,7 @@ export function Board({looks,overlay,ink,board,strokes,earlyTargets,paused=false
  const soundedCells=useRef(new Set<string>());
  const initialFound=useRef(new Set(strokes.map(s=>s.id)));
  const confirmedFound=useRef(new Set(strokes.map(s=>s.id)));
- const ref=useRef<HTMLDivElement>(null),drag=useRef<Drag|null>(null),frame=useRef(0),pending=useRef<{cells:Cell[];tip?:Cell}|null>(null),contact=useRef(false),previewText=useRef('');
+ const ref=useRef<HTMLDivElement>(null),drag=useRef<Drag|null>(null),frame=useRef(0),pending=useRef<{cells:Cell[];tip?:Cell}|null>(null),contact=useRef<HTMLElement|null>(null),previewText=useRef('');
  useLayoutEffect(()=>{const element=ref.current;if(!element)return;element.classList.add('board-entering');const timer=setTimeout(()=>element.classList.remove('board-entering'),400);return()=>{clearTimeout(timer);element.classList.remove('board-entering');};},[]);
  const inkRef=useRef<SVGGElement>(null),lineRef=useRef<SVGLineElement>(null),outlineRef=useRef<SVGLineElement>(null),glossRef=useRef<SVGLineElement>(null),tipRef=useRef<SVGCircleElement>(null),bubble=useRef<ReturnType<typeof fingerWord>|null>(null),letters=useRef<(HTMLSpanElement|null)[]>([]),selected=useRef<Cell[]>([]);
  const [anchor,setAnchor]=useState<Cell|null>(null),[cursor,setCursor]=useState<Cell>([0,0]),[focused,setFocused]=useState(false);
@@ -53,7 +53,8 @@ export function Board({looks,overlay,ink,board,strokes,earlyTargets,paused=false
  };
  const endSelection=()=>{if(!selectionSound.current)return;selectionSound.current=false;onSelectEnd?.();};
  const endSelectionRef=useRef(endSelection);endSelectionRef.current=endSelection;
- const releaseContact=()=>{if(!contact.current)return;contact.current=false;if(ref.current)setBoardDrawing(ref.current,false,window);};
+ // The touched board itself is released: by the time a replaced board cleans up, its ref is already empty.
+ const releaseContact=()=>{const touched=contact.current;contact.current=null;if(touched)setBoardDrawing(touched,false,window);};
  const clear=()=>{releaseContact();endSelection();soundedCells.current.clear();drag.current=null;pending.current=null;cancelAnimationFrame(frame.current);frame.current=0;setAnchor(null);paint([]);previewText.current='';onPreview?.('');};
  const clearRef=useRef(clear);clearRef.current=clear;
  useEffect(()=>{
@@ -102,7 +103,7 @@ export function Board({looks,overlay,ink,board,strokes,earlyTargets,paused=false
   const rect=ref.current!.getBoundingClientRect(),start=cellAt(e.clientX,e.clientY,rect),tapOnly=zoom&&pan&&e.pointerType!=='mouse';
   const downContact:Cell=[(e.clientY-rect.top)/rect.height*rows,(e.clientX-rect.left)/rect.width*columns];
   drag.current={cells:[start],downContact,id:e.pointerId,source:e.input??'pointer',type:e.pointerType,start,current:start,axis:null,moved:false,tapOnly,x:e.clientX,y:e.clientY,pan:false,rect};
-  if(!tapOnly){contact.current=true;setBoardDrawing(ref.current!,true,window);e.preventDefault();try{if(e.input!=='touch'&&typeof window.PointerEvent==='function')ref.current?.setPointerCapture?.(e.pointerId);}catch{/* Capture is optional; an active in-board swipe still works. */}if(!anchor)show(drag.current.cells);}
+  if(!tapOnly){contact.current=ref.current;setBoardDrawing(ref.current!,true,window);e.preventDefault();try{if(e.input!=='touch'&&typeof window.PointerEvent==='function')ref.current?.setPointerCapture?.(e.pointerId);}catch{/* Capture is optional; an active in-board swipe still works. */}if(!anchor)show(drag.current.cells);}
   const at=performance.now();requestAnimationFrame(()=>track('input_feedback',performance.now()-at));
  };
  const advance=(d:Drag,x:number,y:number,release=false)=>{

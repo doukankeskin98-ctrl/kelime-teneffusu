@@ -63,9 +63,11 @@ export function paintAudit(){
  }
  for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){
   const a=texts[i],b=texts[j];if(a.el===b.el||a.el.contains(b.el)||b.el.contains(a.el))continue;
-  const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);
+  // Line boxes carry empty room above and below the letters: only the letters can collide.
+  const ink=x=>{const size=parseFloat(getComputedStyle(x.el).fontSize),spare=Math.max(0,Math.min(x.r.height,size*1.6)-size*.8)/2;return {top:x.r.top+spare,bottom:x.r.bottom-spare};},p=ink(a),q=ink(b);
+  const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(p.bottom,q.bottom)-Math.max(p.top,q.top);
   if(w<=2||h<=2)continue;
-  const small=Math.min(a.r.width*a.r.height,b.r.width*b.r.height);
+  const small=Math.min(a.r.width*(p.bottom-p.top),b.r.width*(q.bottom-q.top));
   if(w*h>small*.15)out.push({kind:'üst üste',text:a.label+' ⟷ '+b.label,detail:`${Math.round(w)}×${Math.round(h)} px`});
  }
  // Badges and chips must not cover each other (0.9.1: an album seal sat on a piece's tick).

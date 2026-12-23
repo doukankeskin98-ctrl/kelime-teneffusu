@@ -1,4 +1,5 @@
 import {leaguePoints} from './league-rules.ts';
+import {LeagueService} from './league.ts';
 import {dailyBoard} from './daily-board.ts';
 import {acceptablePlayerName,blockedRoom,safetyFailure} from './player-safety.ts';
 import { goldenId, hash, istanbulDay, makePuzzle, match, pointsFor, type Cell, type Puzzle, type Stroke } from './engine.ts';
@@ -79,7 +80,9 @@ export class GameService {
    for(const p of [...room.players.filter(p=>p.left),...removed])statements.push(this.q('UPDATE members SET active=0 WHERE room_id=? AND user_id=? AND '+guard,room.id,p.id,room.id,next,token));
    if(finalizing)for(const p of room.players)statements.push(this.q("INSERT OR IGNORE INTO results(room_id,user_id,nickname,score,win,created) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM rooms WHERE id=? AND revision=? AND phase='finished' AND json_extract(data,'$.writeToken')=?)",room.id+':'+room.round,p.id,p.name,p.score,room.winner===p.id?1:0,resultAt,room.id,next,token));
    // The weekly race keeps its own receipt, written with the result it belongs to and never twice.
-   if(finalizing)for(const p of room.players){const points=leaguePoints(room,p.score,p.left);if(points)statements.push(this.q('INSERT OR IGNORE INTO league_points(match_id,user_id,points,created) SELECT ?,?,?,? WHERE '+guard,room.id+':'+room.round,p.id,points,resultAt,room.id,next,token));}
+   // It counts in the week it is written: a match over just before Monday was shown to nobody yet.
+   const racers:string[]=[];
+   if(finalizing)for(const p of room.players){const points=leaguePoints(room,p.score,p.left);if(points)racers.push(p.id);if(points)statements.push(this.q('INSERT OR IGNORE INTO league_points(match_id,user_id,points,created) SELECT ?,?,?,? WHERE '+guard,room.id+':'+room.round,p.id,points,now,room.id,next,token));}
    if(finalizing&&room.kind==='quick'&&!room.mode&&room.players.length===2){
     const [a,b]=room.players as [DuelPlayer,DuelPlayer],ra=await this.rating(a.id),rb=await this.rating(b.id),result=room.winner===null?0.5:room.winner===a.id?1:0;
     const delta=eloChange(ra.value,rb.value,result),event=room.id+':'+room.round;
@@ -89,7 +92,12 @@ export class GameService {
     }
     statements.push(this.q("INSERT OR IGNORE INTO rating_events(room_id,created) SELECT ?,? WHERE EXISTS(SELECT 1 FROM rooms WHERE id=? AND revision=? AND phase='finished' AND json_extract(data,'$.writeToken')=?)",event,now,room.id,next,token));
    }
-   try{const result=await this.db.batch(statements);return result[updateIndex]?.meta.changes===1;}catch(e){const message=safetyFailure(e);if(message)throw new GameError(message,409);throw e;}
+   try{
+    const result=await this.db.batch(statements),written=result[updateIndex]?.meta.changes===1;
+    // A place in the race must never cost the match its result: the race page seats whoever is missing.
+    if(written&&racers.length)await new LeagueService(this.db,this.clock).settle(racers).catch(()=>{});
+    return written;
+   }catch(e){const message=safetyFailure(e);if(message)throw new GameError(message,409);throw e;}
  }
  private settle(room:Room,now:number){if(room.phase==='active'&&room.ends!==null&&now>=room.ends){room.phase='finished';room.reason='Süre doldu';room.winner=this.leader(room);}}
  /** Highest score among players still in the room; a tie at the top is a draw. */

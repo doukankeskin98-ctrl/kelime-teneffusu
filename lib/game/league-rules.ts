@@ -39,6 +39,8 @@ export interface LeagueView {
  /** Last week's own result, for the welcome after a promotion. */
  last:{week:number;tier:number;rank:number;promoted:boolean}|null;
 }
+/** An older server or an ended session answers 200 with something else: that is a failed read, never a league. */
+export const isLeagueView=(value:unknown):value is LeagueView=>!!value&&typeof value==='object'&&Array.isArray((value as {players?:unknown}).players);
 /** The rows around you: the one ahead, you, the one behind. Without a score yet, the first three. */
 export function nearbyPlayers(players:readonly LeaguePlayer[],size=3){
  const at=players.findIndex(p=>p.you);

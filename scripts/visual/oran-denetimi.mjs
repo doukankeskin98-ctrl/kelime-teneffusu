@@ -79,7 +79,9 @@ export function ratioAudit(insets={top:0,bottom:0}){
   const pc=getComputedStyle(p);const kids=[...p.children].filter(e=>!skip(e)&&shown(e)&&(painted(e)||e.matches('button,[role=button],a')));
   const groups={};for(const k of kids)(groups[kind(k)]??=[]).push(k);
   for(const g of Object.values(groups)){
-   if(g.length<2)continue;const rs=g.map(e=>e.getBoundingClientRect());
+   if(g.length<2)continue;
+   // A stamp printed at an angle keeps its own size; only its bounding box grows.
+   const rs=g.map(e=>{const r=e.getBoundingClientRect();if(!tilted(e))return r;const w=e.offsetWidth,h=e.offsetHeight,x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;return {left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2,width:w,height:h};});
    for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++){
     const a=rs[i],b=rs[j];
     const sameRow=Math.abs(a.top-b.top)<=2||Math.abs(a.bottom-b.bottom)<=2;

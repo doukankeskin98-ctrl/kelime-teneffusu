@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
-import type {LeagueView} from '@/lib/game/league-rules';
+import {isLeagueView,type LeagueView} from '@/lib/game/league-rules';
 import {getApi} from './common';
 
 const REFRESH_MS=20000;
@@ -11,7 +11,7 @@ export function useLeague(enabled:boolean){
   if(!enabled)return;
   const c=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;
   const read=async()=>{
-   if(!document.hidden)try{const next=await getApi<LeagueView>('?action=league',c.signal);if(c.signal.aborted)return;setLeague(next);setFailed(false);}catch{if(c.signal.aborted)return;setFailed(true);}
+   if(!document.hidden)try{const next=await getApi<unknown>('?action=league',c.signal);if(c.signal.aborted)return;if(!isLeagueView(next))throw new Error('Not a league');setLeague(next);setFailed(false);}catch{if(c.signal.aborted)return;setFailed(true);}
    timer=setTimeout(()=>void read(),REFRESH_MS);
   };
   void read();

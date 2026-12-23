@@ -4,7 +4,7 @@ import {fixture} from './fixtures.ts';
 import {LeagueService} from '../lib/game/league.ts';
 import {ErasureService} from '../lib/auth/erasure.ts';
 import {GameError} from '../lib/game/server.ts';
-import {LEAGUE_GROUP,LEAGUE_OPENS_AT,LEAGUE_WEEK_MS,TOP_TIER,leaguePoints,leagueWeek,nearbyPlayers,promotedPlaces,timeLeft} from '../lib/game/league-rules.ts';
+import {LEAGUE_GROUP,LEAGUE_OPENS_AT,LEAGUE_WEEK_MS,TOP_TIER,leaguePoints,leagueWeek,nearbyPlayers,promotedPlaces,timeLeft,isLeagueView} from '../lib/game/league-rules.ts';
 
 /** A smaller opening size than the real one keeps these stories readable; the rule is the same. */
 const OPENS=10;
@@ -13,7 +13,7 @@ type F=ReturnType<typeof fixture>;
 const setup=(at=MONDAY+3600000)=>{const f=fixture(at);return {...f,league:new LeagueService(f.db,f.clock,OPENS)};};
 const player=async(f:F,id:string)=>{await f.game.profile(id);f.sqlite.prepare('UPDATE players SET nickname=? WHERE id=?').run(id,id);};
 let receipt=0;
-const score=async(f:F,id:string,points:number,at=f.clock())=>{await player(f,id);f.sqlite.prepare('INSERT INTO league_points(match_id,user_id,points,created) VALUES(?,?,?,?)').run('m'+receipt++,id,points,at);};
+const score=async(f:F,id:string,points:number,at=f.clock())=>{await player(f,id);f.sqlite.prepare('INSERT INTO league_points(match_id,user_id,points,created) VALUES(?,?,?,?)').run('m'+receipt++,id,points,at);if(leagueWeek(at)===leagueWeek(f.clock()))await new LeagueService(f.db,f.clock,OPENS).settle([id]);};
 const tierOf=(f:F,id:string,week:number)=>(f.sqlite.prepare('SELECT tier FROM league_seats WHERE user_id=? AND week=?').get(id,week) as {tier:number}|undefined)?.tier;
 
 describe('weekly league rules',()=>{
@@ -36,6 +36,10 @@ describe('weekly league rules',()=>{
  });
 });
 describe('weekly league on the server',()=>{
+ it('an ended session or an older server is a failed read, never a league',async()=>{
+  const f=setup();for(const other of [{authenticated:false},{authenticated:true,id:'ada',nickname:'Ada'},null,undefined,'',[],{players:null}])assert.equal(isLeagueView(other),false,JSON.stringify(other));
+  assert.equal(isLeagueView(await f.league.view('ada')),true);
+ });
  it('real finished matches write one receipt each, a private room none, and the finished view says what was added',async()=>{
   const f=setup();const first=(await f.game.enter('ada','quick',undefined,true))!;await f.game.enter('bora','quick',undefined,true);
   await f.game.ready('ada',first.id,1,true);await f.game.ready('bora',first.id,1,true);f.advance(5000);
@@ -72,6 +76,29 @@ describe('weekly league on the server',()=>{
  it('somebody who took a seat but scored nothing is never promoted',async()=>{
   const f=setup();for(let i=0;i<10;i++)await score(f,'o'+i,100-i);await f.league.view('o0');f.sqlite.prepare("DELETE FROM league_points WHERE user_id<>'o0'").run();
   f.advance(LEAGUE_WEEK_MS);await score(f,'o1',5);assert.equal((await f.league.view('o1')).tier,0);
+ });
+ it('a match that is settled just after Monday counts in the new week, for a player who never opened the race as well',async()=>{
+  const f=setup();for(let i=0;i<OPENS;i++)await score(f,'o'+i,100-i);await f.league.view('o0');
+  const room=(await f.game.enter('o0','quick',undefined,true))!;await f.game.enter('o1','quick',undefined,true);await f.game.ready('o0',room.id,1,true);await f.game.ready('o1',room.id,1,true);f.advance(5000);
+  const word=f.puzzle(room.id).placements[0]!;await f.game.claim('o0',room.id,word.a,word.b,1);
+  const monday=leagueWeek(f.clock())+LEAGUE_WEEK_MS,ends=f.room(room.id).ends!,shift=monday-15000-ends;
+  const data=f.room(room.id);data.ends!+=shift;data.starts!+=shift;f.sqlite.prepare('UPDATE rooms SET data=? WHERE id=?').run(JSON.stringify(data),room.id);f.advance(monday+5000-f.clock());
+  const view=await f.game.state('o0',room.id);assert.equal(view!.phase,'finished');assert(view!.weekly!>0);
+  assert.equal(tierOf(f,'o0',monday),1,'seated by the match itself, in the league last week earned');
+  assert.equal((await f.league.view('o0')).me!.points,view!.weekly);
+ });
+ it('a rival who deletes their account later never hands out a promotion',async()=>{
+  const f=setup();for(let i=0;i<12;i++)await score(f,'o'+i,1000-i*10);await f.league.view('o0');f.advance(LEAGUE_WEEK_MS);await score(f,'o3',10);
+  assert.equal((await f.league.view('o3')).last!.promoted,false);await new ErasureService(f.db,f.clock).erase('o1',null,'a'.repeat(64));
+  const after=await f.league.view('o3');assert.equal(after.tier,0);assert.equal(after.last!.promoted,false);
+ });
+ it('one look stays far below the number of queries one request may make, on the opening day and later',async()=>{
+  for(const later of [false,true]){
+   const f=setup();for(let i=0;i<45;i++)await score(f,'o'+i,1000-i);if(later){await f.league.view('o0');for(let i=0;i<45;i++)await f.league.view('o'+i);f.advance(LEAGUE_WEEK_MS);for(let i=0;i<45;i++)f.sqlite.prepare('INSERT INTO league_points(match_id,user_id,points,created) VALUES(?,?,?,?)').run('n'+i,'o'+i,5,f.clock());}
+   let queries=0;const counted={prepare:(sql:string)=>{queries++;return f.db.prepare(sql);},batch:f.db.batch.bind(f.db)} as typeof f.db,league=new LeagueService(counted,f.clock,OPENS);
+   const view=await league.view('o40');assert(view.me,'the viewer is seated first');assert(queries<=20,`${queries} queries`);
+   queries=0;await league.view('o40');assert(queries<=6,`a seated viewer never scans the week: ${queries}`);
+  }
  });
  it('fills groups of thirty and seats simultaneous lookers once',async()=>{
   const f=setup();for(let i=0;i<LEAGUE_GROUP+5;i++)await score(f,'o'+String(i).padStart(2,'0'),500-i,f.clock()+i);
