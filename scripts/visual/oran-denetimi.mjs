@@ -3,6 +3,7 @@
 //  - kayık ortalama: a lone box or a centred label that sits 1.5–40 px off its parent's centre
 //  - kenar kayması: two wide blocks whose left or right edges differ by 1–4 px
 //  - asimetrik kenar: a wide block with unequal left and right margins in its window
+//  - kayık liste: a list drawn without markers that still keeps the marker indent, so its row sits to the right
 //  - düzensiz boy: same-kind siblings in one row with different heights, or grid tiles of different widths
 //  - düzensiz aralık: same-kind stacked siblings with uneven gaps
 //  - kayık düğme yazısı: a text-only button whose label is off its vertical or horizontal centre
@@ -70,6 +71,11 @@ export function ratioAudit(insets={top:0,bottom:0}){
   // The last chip of a wrapped group stands alone on its line without being a lone block.
   if(p&&getComputedStyle(p).flexWrap==='wrap'&&p.children.length>1)continue;
   if(L>=0&&R>=0&&Math.abs(L-R)>1.5&&Math.min(L,R)<40)add('asimetrik kenar',e,`sol ${Math.round(L)} / sağ ${Math.round(R)} px`);
+ }
+ // Kayık liste: the indent of a bulleted list left on a drawn row (the four chest steps, 23 December 2026).
+ for(const e of all){
+  if(!e.matches('ul,ol')||[...e.children].some(li=>getComputedStyle(li).display==='list-item'&&getComputedStyle(li).listStyleType!=='none'))continue;
+  const c=getComputedStyle(e),L=parseFloat(c.paddingLeft),R=parseFloat(c.paddingRight);if(Math.abs(L-R)>1.5)add('kayık liste',e,`iç boşluk sol ${Math.round(L)} / sağ ${Math.round(R)} px`);
  }
  // Düzensiz boy ve düzensiz aralık: same-kind siblings.
  // A tile placed across several columns on purpose (the Arena door) is not an odd one out.

@@ -11,7 +11,7 @@ try{
  await page.goto(pathToFileURL(path.join(here,'bozuk.html')).href,400);
  const broken=await page.evaluate(`(${ratioAudit})({top:47,bottom:34})`);
  const kinds=new Set(broken.map(x=>x.kind));
- for(const k of ['kayık ortalama','kenar kayması','asimetrik kenar','düzensiz boy','düzensiz aralık','kayık düğme yazısı','küçük dokunma alanı','güvenli alan','yazı düğmeye değiyor'])
+ for(const k of ['kayık ortalama','kenar kayması','asimetrik kenar','kayık liste','düzensiz boy','düzensiz aralık','kayık düğme yazısı','küçük dokunma alanı','güvenli alan','yazı düğmeye değiyor'])
   if(!kinds.has(k)){bad++;console.log('✗ bozuk girdide yakalanmadı:',k);}else console.log('✓ yakalandı:',k);
  // Exemptions must not hide these: each [kind, text] must be reported on delik.html.
  await page.goto(pathToFileURL(path.join(here,'delik.html')).href,400);
