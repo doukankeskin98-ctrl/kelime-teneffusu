@@ -139,12 +139,12 @@
   width:fit-content;max-width:100%;padding:0 8px;border-radius:10px;
   color:#fff;background:var(--berrak-deep);text-align:center;font:700 var(--f1)/1.12 var(--sans);
 }
-&.has-selection .board-action-notice{visibility:hidden}
+&[data-selection] .board-action-notice{visibility:hidden}
 & .play-controls .journey-skip-reward{border:0;box-shadow:var(--berrak-press);
 }
 &[data-tall-targets] .target-topic{position:relative}
 &[data-tall-targets] .target-topic .play-feedback-rail{position:absolute;inset:0;height:100%;width:100%}
-&[data-tall-targets].has-selection:not(.has-finger-word) .target-topic h1, &[data-tall-targets] .target-topic:has(.board-action-notice) h1{opacity:0}
+&[data-tall-targets][data-selection]:not([data-finger-word]) .target-topic h1, &[data-tall-targets] .target-topic:has(.board-action-notice) h1{opacity:0}
 }
 @media(max-width:1199px) and (orientation:portrait){
   .game-app .scenic-play {
@@ -213,7 +213,7 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
   }
   & .target-topic .play-feedback-rail {position:absolute;inset:0;height:100%;width:100%;margin:0}
   }
-  .scenic-play[data-journey-frame].has-selection:not(.has-finger-word) .target-topic h1,
+  .scenic-play[data-journey-frame][data-selection]:not([data-finger-word]) .target-topic h1,
   .scenic-play[data-journey-frame] .target-topic:has(.board-action-notice) h1 {opacity:0}
   .game-app .scenic-play[data-journey-frame] {
   & .target-rack {
@@ -271,7 +271,7 @@ html[data-reduce-motion=true] .game-app .scenic-play .letter-grid span.letter-se
   .scenic-play[data-journey-frame] {
   & .target-topic {position:relative}
   & .target-topic .play-feedback-rail {position:absolute;inset:0;width:100%;height:100%;margin:0}
-  &.has-selection:not(.has-finger-word) .target-topic h1, & .target-topic:has(.board-action-notice) h1 {opacity:0}
+  &[data-selection]:not([data-finger-word]) .target-topic h1, & .target-topic:has(.board-action-notice) h1 {opacity:0}
   }
 }
 @media (min-width:341px) { .scenic-play { --rack-type:15px } }

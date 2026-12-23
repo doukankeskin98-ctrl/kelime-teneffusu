@@ -36,9 +36,13 @@ export function shatterCanvas(screen:HTMLElement){
  let canvas:HTMLCanvasElement|undefined,context:CanvasRenderingContext2D|null=null,frame=0,ratio=1;
  type Work={draw:(now:number)=>boolean};
  const works=new Set<Work>();
+ let width=0,height=0;
+ const measure=()=>{width=screen.clientWidth;height=screen.clientHeight;};
  const open=()=>{
+  // Before the canvas is added: afterwards the same question makes the browser lay the screen out again.
+  if(!width||!height)measure();
   if(!canvas){canvas=document.createElement('canvas');canvas.className='shatter-layer';canvas.setAttribute('aria-hidden','true');context=canvas.getContext?.('2d')??null;screen.appendChild(canvas);}
-  const width=screen.clientWidth,height=screen.clientHeight;ratio=Math.min(2,window.devicePixelRatio||1);
+  ratio=Math.min(2,window.devicePixelRatio||1);
   if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);}
  };
  const wipe=()=>{context?.setTransform(1,0,0,1,0,0);if(canvas)context?.clearRect(0,0,canvas.width,canvas.height);};
@@ -51,6 +55,10 @@ export function shatterCanvas(screen:HTMLElement){
  };
  const add=(work:Work)=>{open();if(!context)return ()=>{};works.add(work);if(!frame)frame=requestAnimationFrame(tick);return ()=>{works.delete(work);};};
  return {
+  /** The size of the screen, read together with the caller's other measurements. */
+  measure,
+  /** Builds the empty canvas ahead of the first break. */
+  prepare(){measure();open();wipe();},
   word(job:WordBreak){
    const {cells,cell,start,step,breakAfter}=job,first=cells[0]!,last=cells.at(-1)!,ink=parse(job.color);
    const tones={ink:job.color,light:mix(ink,WHITE,.55),deep:mix(ink,NIGHT,.24),gold:GOLD,crack:mix(ink,NIGHT,.5)},shell=mix(ink,WHITE,.4);

@@ -29,7 +29,12 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     // on-screen letter wave, then "Güm-güm" (two beats, the second stronger) as the ink settles.
     // Core Haptics only for the reward; letter ticks keep their original generator and strength.
     private let supportsCore = CHHapticEngine.capabilitiesForHardware().supportsHaptics
+    // Creating, starting and loading the engine are blocking calls to the haptic server. They used to run
+    // on the main thread at the very moment a finger went down, so the first drawing after a pause for
+    // thought waited for them. Everything about the engine now lives on this queue, and only there.
+    private let core = DispatchQueue(label: "chat.healica.kelime.haptics", qos: .userInteractive)
     private var engine: CHHapticEngine?
+    private var engineRunning = false
     private var rewardPlayer: CHHapticPatternPlayer?
     /// Media time until which the reward's Güm-güm must not be cut by the next drag.
     private var rewardBeatsEnd: CFTimeInterval = 0
@@ -42,7 +47,7 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     deinit { if let observer = inactiveObserver { NotificationCenter.default.removeObserver(observer) } }
 
     private func reset() {
-        stopReward(); engine?.stop(completionHandler: nil); engine = nil
+        core.async { self.stopReward(); self.engine?.stop(completionHandler: nil); self.engineRunning = false }
         selecting = false
         letter = nil; wordImpact = nil; menuImpact = nil; landingImpact = nil; success = nil
         lastLetter = -Double.infinity
@@ -62,14 +67,21 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
         onMain(call) {
             // A new drag cuts the rest of a reward still ringing, but never its Güm-güm:
             // a fast player starts the next word before the ripple's beats have landed.
-            self.stopRewardAfterBeats()
             self.selecting = true
             self.letter = self.letter ?? UIImpactFeedbackGenerator(style: .rigid)
-            self.wordImpact = self.wordImpact ?? UIImpactFeedbackGenerator(style: .medium)
-            self.success = self.success ?? UINotificationFeedbackGenerator()
-            self.letter?.prepare(); self.wordImpact?.prepare(); self.success?.prepare()
-            // Warm the reward engine off the main thread so the word reward never waits for it.
-            self.coreEngine()?.start(completionHandler: nil)
+            self.letter?.prepare()
+            guard self.supportsCore else {
+                // Without Core Haptics these two are the word reward itself; keep them ready.
+                self.wordImpact = self.wordImpact ?? UIImpactFeedbackGenerator(style: .medium)
+                self.success = self.success ?? UINotificationFeedbackGenerator()
+                self.wordImpact?.prepare(); self.success?.prepare()
+                return
+            }
+            self.core.async {
+                self.stopRewardAfterBeats()
+                // Warm here, so the word reward never waits for the engine.
+                self.runEngine()
+            }
         }
     }
     @objc func selectionChanged(_ call: CAPPluginCall) {
@@ -78,11 +90,12 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
             guard self.selecting, now - self.lastLetter >= 0.045 else { return }
             self.lastLetter = now
             self.letter?.impactOccurred(intensity: 0.78)
-            self.letter?.prepare(); self.wordImpact?.prepare()
+            self.letter?.prepare(); if !self.supportsCore { self.wordImpact?.prepare() }
         }
     }
     @objc func selectionEnd(_ call: CAPPluginCall) {
-        onMain(call) { self.selecting = false; self.letter = nil }
+        // The generator is kept: the next stroke only prepares it again instead of building a new one.
+        onMain(call) { self.selecting = false }
     }
     @objc func word(_ call: CAPPluginCall) {
         onMain(call, pulse: true) {
@@ -93,7 +106,7 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
             let level = min(2, max(0, call.getInt("level") ?? 0))
             let letters = min(13, max(0, call.getInt("letters") ?? 0))
             let accent = call.getBool("accent") ?? false
-            if !self.playPattern(self.wordReward(level: level, letters: letters, accent: accent), keep: Self.beatsEnd(letters: letters)) {
+            self.playReward(keep: Self.beatsEnd(letters: letters), { self.wordReward(level: level, letters: letters, accent: accent) }) {
                 self.wordImpact?.impactOccurred(intensity: 1)
                 self.wordImpact?.prepare()
             }
@@ -110,7 +123,7 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
         onMain(call, pulse: true) {
             self.selecting = false
             let letters = min(13, max(0, call.getInt("letters") ?? 0))
-            if !self.playPattern(self.completeReward(letters: letters), keep: Self.beatsEnd(letters: letters)) {
+            self.playReward(keep: Self.beatsEnd(letters: letters), { self.completeReward(letters: letters) }) {
                 self.success = self.success ?? UINotificationFeedbackGenerator()
                 self.success?.notificationOccurred(.success)
             }
@@ -125,25 +138,43 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     // MARK: Core Haptics reward patterns (ripple ≤ 0.48 s, then at most 0.48 s)
+    /// Plays the pattern from the haptics queue; `fallback` runs on the main thread if the engine cannot.
+    private func playReward(keep: TimeInterval, _ events: @escaping () -> [CHHapticEvent], fallback: @escaping () -> Void) {
+        guard supportsCore else { fallback(); return }
+        core.async { [weak self] in
+            guard let self = self else { return }
+            if !self.playPattern(events(), keep: keep) { DispatchQueue.main.async(execute: fallback) }
+        }
+    }
+    // Everything below down to `beatsEnd` runs on `core` only.
+    /// One engine for the life of the app. An idle stop or a trip to the background only stops it;
+    /// it is started again, not rebuilt. A reset of the haptic server is the one case that drops it.
     private func coreEngine() -> CHHapticEngine? {
-        guard supportsCore else { return nil }
         if let engine = engine { return engine }
-        do {
-            let created = try CHHapticEngine()
-            created.playsHapticsOnly = true
-            created.isAutoShutdownEnabled = true
-            // A late callback from an old engine must not drop a newer one.
-            let forget: () -> Void = { [weak self, weak created] in
-                DispatchQueue.main.async {
-                    guard let self = self, self.engine === created else { return }
-                    self.engine = nil; self.rewardPlayer = nil
-                }
+        guard supportsCore, let created = try? CHHapticEngine() else { return nil }
+        created.playsHapticsOnly = true
+        created.isAutoShutdownEnabled = true
+        // A late callback from an old engine must not touch a newer one.
+        created.stoppedHandler = { [weak self, weak created] _ in
+            self?.core.async {
+                guard let self = self, self.engine === created else { return }
+                self.engineRunning = false; self.rewardPlayer = nil
             }
-            created.resetHandler = { forget() }
-            created.stoppedHandler = { _ in forget() }
-            engine = created
-            return created
-        } catch { return nil }
+        }
+        created.resetHandler = { [weak self, weak created] in
+            self?.core.async {
+                guard let self = self, self.engine === created else { return }
+                self.engine = nil; self.engineRunning = false; self.rewardPlayer = nil
+            }
+        }
+        engine = created
+        return created
+    }
+    /// The running engine, started if it was idle; nil when the phone refuses it.
+    @discardableResult private func runEngine() -> CHHapticEngine? {
+        guard let engine = coreEngine() else { return nil }
+        if engineRunning { return engine }
+        do { try engine.start(); engineRunning = true; return engine } catch { self.engine = nil; return nil }
     }
     private func stopReward() {
         try? rewardPlayer?.stop(atTime: CHHapticTimeImmediate)
@@ -152,30 +183,32 @@ public class GameHapticsPlugin: CAPPlugin, CAPBridgedPlugin {
     private func stopRewardAfterBeats() {
         let wait = rewardBeatsEnd - CACurrentMediaTime()
         guard wait > 0, let player = rewardPlayer else { stopReward(); return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in
+        core.asyncAfter(deadline: .now() + wait) { [weak self] in
             guard let self = self, self.rewardPlayer === player else { return }
             self.stopReward()
         }
+    }
+    private func playPattern(_ events: [CHHapticEvent], keep: TimeInterval) -> Bool {
+        // The engine may have stopped a moment ago without its callback having arrived yet: a failed
+        // first try starts it again once before giving up.
+        for _ in 0..<2 {
+            guard let engine = runEngine() else { return false }
+            do {
+                let player = try engine.makePlayer(with: try CHHapticPattern(events: events, parameters: []))
+                stopReward()
+                try player.start(atTime: CHHapticTimeImmediate)
+                rewardPlayer = player
+                rewardBeatsEnd = CACurrentMediaTime() + keep
+                return true
+            } catch { engineRunning = false }
+        }
+        engine = nil
+        return false
     }
     /// When the reward's two beats have rung out: thunk + second beat + its ring.
     static func beatsEnd(letters: Int) -> TimeInterval {
         let step = waveStep(letters: letters)
         return (step > 0 ? Double(letters - 1) * step + 0.05 : 0) + 0.11 + 0.12
-    }
-    private func playPattern(_ events: [CHHapticEvent], keep: TimeInterval = 0) -> Bool {
-        guard let engine = coreEngine() else { return false }
-        do {
-            try engine.start()
-            let player = try engine.makePlayer(with: try CHHapticPattern(events: events, parameters: []))
-            stopReward()
-            try player.start(atTime: CHHapticTimeImmediate)
-            rewardPlayer = player
-            rewardBeatsEnd = CACurrentMediaTime() + keep
-            return true
-        } catch {
-            self.engine = nil
-            return false
-        }
     }
     private func beat(_ time: TimeInterval, intensity: Float, sharpness: Float, ring: TimeInterval) -> [CHHapticEvent] {
         [

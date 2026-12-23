@@ -1,6 +1,6 @@
 'use client';
 import {Button} from '../ui/GameUI';
-import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {Grid3X3,Play,RefreshCw,Settings,Sparkles} from '@/components/ui/icons';
 import {presentationBoard} from '@/lib/game/journey-presentation';
 import {BONUS_DURATION,BONUS_WORDS,advanceBonus,bonusBoard,cleanBonusSave,freshBonus,mergeBonusSave,selectBonus,type BonusSave} from '@/lib/game/journey-bonus';
@@ -9,28 +9,42 @@ import {collectionStats,type Progress} from '@/lib/game/progress';
 import type {Cell} from '@/lib/game/engine';
 import {sceneForRoute} from '@/lib/game/scene';
 import {gameIsActive} from '@/lib/platform/runtime';
+import {afterFrame} from '@/lib/game/after-frame';
+import {boardIsHeld} from '@/lib/game/viewport';
 import {observeGameActivity} from '@/lib/platform/activity';
 import {GameToolsSheet,Modal,PlayLayout,useChime} from './common';
 import {useResultPresentation} from './useResultPresentation';
 
+/** The dial moves every second, but the whole progress is stored far less often: with every word, pause and leave. */
+const CLOCK_SAVE_MS=10_000;
 export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue}:{worldId:string;progress:Progress;onProgress:Dispatch<SetStateAction<Progress>>;onBack:()=>void;onHome?:()=>void;onContinue:()=>void}){
  const world=EXPEDITIONS.find(w=>w.id===worldId)!,word=BONUS_WORDS[worldId]!,scene=sceneForRoute(worldId,expeditionTheme(world));
  const {canonicalBoard,board}=useMemo(()=>{const canonicalBoard=bonusBoard(worldId);return {canonicalBoard,board:presentationBoard(canonicalBoard,'bonus:'+worldId)};},[worldId]);
  const [save,setSave]=useState(()=>{const old=cleanBonusSave(worldId,progress.bonuses?.[worldId]);return old&&!old.finished?old:freshBonus((old?.attempt??0)+1,old?.best??0);});
  const background=useRef(false),current=useRef(save),running=useRef(false),at=useRef(0),[started,setStarted]=useState(false),[paused,setPaused]=useState(false),[help,setHelp]=useState(false),[tools,setTools]=useState(false),toolsOpen=useRef(false),resumeAfterTools=useRef(false),[preview,setPreview]=useState(''),[message,setMessage]=useState(''),[review,setReview]=useState(false);
  const result=useResultPresentation(save.finished,worldId+':'+save.attempt),chime=useChime(progress.sound,progress.haptics);
- const publish=(next:BonusSave)=>{
+ const stored=useRef({elapsed:save.elapsed,waiting:null as (()=>void)|null});
+ const store=()=>{
+  const held=stored.current,now=current.current;held.waiting?.();held.waiting=null;held.elapsed=now.elapsed;
+  // The live clock keeps its precision. Stored checkpoints use whole milliseconds.
+  const checkpoint={...now,elapsed:Math.floor(now.elapsed)};
+  onProgress(p=>({...p,bonuses:{...p.bonuses,[worldId]:p.bonuses?.[worldId]?mergeBonusSave(p.bonuses[worldId]!,checkpoint):checkpoint}}));
+ };
+ const latestStore=useRef(store);useLayoutEffect(()=>{latestStore.current=store;});
+ // A word that still waits for its frame, and the seconds of a running round, are stored on the way out.
+ useLayoutEffect(()=>{const held=stored.current;return ()=>{if(held.waiting||running.current)latestStore.current();};},[]);
+ /** `later`: the found word is painted first and stored right after that frame. */
+ const publish=(next:BonusSave,when:'now'|'later'|'never'='now')=>{
   const previous=current.current;
   current.current=next;
   setSave(next);
-  // The live clock keeps its precision. Stored checkpoints use whole milliseconds.
-  const checkpoint={...next,elapsed:Math.floor(next.elapsed)};
-  onProgress(p=>({...p,bonuses:{...p.bonuses,[worldId]:p.bonuses?.[worldId]?mergeBonusSave(p.bonuses[worldId]!,checkpoint):checkpoint}}));
+  if(when==='now'||next.finished)store();
+  else if(when==='later'){stored.current.waiting?.();stored.current.waiting=afterFrame(()=>latestStore.current());}
   if(next.finished&&!previous.finished){running.current=false;chime('finish');}
  };
  const tick=()=>{if(!running.current)return current.current;const now=performance.now(),next=advanceBonus(current.current,now-at.current);at.current=now;const previous=current.current;
   if(next.finished&&!previous.finished)result.prepare(false);
-  if(next.finished||Math.floor(next.elapsed/1000)!==Math.floor(previous.elapsed/1000))publish(next);else current.current=next;
+  if(next.finished||Math.floor(next.elapsed/1000)!==Math.floor(previous.elapsed/1000))publish(next,boardIsHeld()||Math.abs(next.elapsed-stored.current.elapsed)<CLOCK_SAVE_MS?'never':'now');else current.current=next;
   return next;};
  const pause=()=>{tick();running.current=false;setPaused(true);setPreview('');if(!current.current.finished)publish(current.current);};
  const resume=()=>{if(current.current.finished||document.hidden||!gameIsActive())return;at.current=performance.now();running.current=true;setStarted(true);setPaused(false);setMessage('');};
@@ -42,7 +56,7 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
  useEffect(()=>{const remote=progress.bonuses?.[worldId];if(!remote)return;const merged=mergeBonusSave(current.current,remote);if(merged.attempt>current.current.attempt||(merged.attempt===current.current.attempt&&(merged.finished!==current.current.finished||merged.found.join('|')!==current.current.found.join('|')||merged.elapsed>current.current.elapsed+1000))){running.current=false;current.current=merged;setSave(merged);setPaused(true);background.current=true;setMessage('Diğer cihazındaki bonus kaydı yüklendi.');if(started&&!help&&!toolsOpen.current&&!document.hidden&&gameIsActive()){background.current=false;resume();}}else if(merged.best!==current.current.best){current.current={...current.current,best:merged.best};setSave(current.current);}},[progress.bonuses?.[worldId]]);
  const commit=(a:Cell,b:Cell)=>{if(!running.current||paused||help||toolsOpen.current)return;const latest=tick();if(latest.finished)return;const path=board.placements.find(p=>(p.a[0]===a[0]&&p.a[1]===a[1]&&p.b[0]===b[0]&&p.b[1]===b[1])||(p.b[0]===a[0]&&p.b[1]===a[1]&&p.a[0]===b[0]&&p.a[1]===b[1]));
   const original=canonicalBoard.placements.find(p=>p.id===path?.id);
-  const selected=original?selectBonus(canonicalBoard,latest,original.a,original.b):{save:latest,accepted:false};if(!selected.accepted){setMessage('Aynı kelimenin başka bir yerini bul.');return;}if(selected.save.finished)result.prepare();publish(selected.save);if(!selected.save.finished)chime('word');setMessage('');};
+  const selected=original?selectBonus(canonicalBoard,latest,original.a,original.b):{save:latest,accepted:false};if(!selected.accepted){setMessage('Aynı kelimenin başka bir yerini bul.');return;}if(selected.save.finished)result.prepare();publish(selected.save,'later');if(!selected.save.finished)chime('word');setMessage('');};
  const back=()=>{if(started&&!current.current.finished)pause();onBack();};
  const replay=()=>{running.current=false;const next=freshBonus(current.current.attempt+1,current.current.best);current.current=next;setSave(next);setStarted(false);setPaused(false);setReview(false);setMessage('');result.skip();};
  const openTools=()=>{resumeAfterTools.current=running.current;toolsOpen.current=true;if(started&&!current.current.finished)pause();setTools(true);};

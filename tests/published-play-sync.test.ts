@@ -111,7 +111,7 @@ function harness(owner:string,mode:'reject'|'timeout'|'success',initial:SavedLev
  const exports:Record<string,unknown>={},queueExports:Record<string,unknown>={};
  const jsx=(type:unknown,props:Record<string,unknown>,key?:unknown)=>({type,props,key});
  const modules:Record<string,unknown>={
-  react:hooks,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},
+  react:{...hooks,useLayoutEffect:hooks.useEffect},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},
   '@/lib/game/progress':progress,'@/lib/studio/content':content,
   '@/lib/studio/chapter-progress':chapterProgress,
   '@/lib/studio/chapter-save-queue':queueExports,

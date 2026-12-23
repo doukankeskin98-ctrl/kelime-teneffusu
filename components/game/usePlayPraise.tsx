@@ -4,6 +4,7 @@ import {useEffect,useLayoutEffect,useRef,useCallback} from 'react';
 import {match,wordAccent,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
 import type {WordInk} from '@/lib/game/stroke-color';
 import {playPraiseLedger,praiseFontSize,streakLabel,PRAISE_VISIBLE_MS,type PraiseMoment} from '@/lib/game/play-praise';
+import {writeTogether} from '@/lib/game/after-frame';
 import {observeGameActivity} from '@/lib/platform/activity';
 import {gameIsActive} from '@/lib/platform/runtime';
 
@@ -30,19 +31,18 @@ export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,termi
  },[scope,confirmed,unavailable,terminal,dismiss,breakChain,interrupt]);
  const help=hint??demonstration?.a,helpRow=help?.[0],helpColumn=help?.[1];
  useLayoutEffect(()=>{if(helpRow!==undefined&&helpColumn!==undefined){ledger.current.assist([helpRow,helpColumn]);dismiss();breakChain();}},[scope,helpRow,helpColumn,dismiss,breakChain]);
- const showPraise=useCallback((moment:PraiseMoment)=>{
+ const showPraise=useCallback((moment:PraiseMoment,width?:number)=>{
   const praise=node.current!,text=praise.firstElementChild!,badge=praise.querySelector<HTMLElement>('small');
-  dismiss();
+  const showing=!praise.hidden;dismiss();
   text.textContent=moment.text.toLocaleUpperCase(LOCALE);
   if(badge){badge.hidden=moment.streak<2;badge.textContent=moment.streak>=2?`SERİ ${streakLabel(moment.streak)}`:'';}
   if(praise.dataset)praise.dataset['tier']=String(moment.tier);
-  const width=praise.parentElement?.clientWidth;
   if(width)praise.style.setProperty('--ps',praiseFontSize(moment.text,moment.tier,width)+'px');
   // Restart the entrance even when the previous word's praise is still on screen.
-  void praise.offsetWidth;
+  if(showing)void praise.offsetWidth;
   praise.hidden=false;timer.current=setTimeout(dismiss,PRAISE_VISIBLE_MS);
  },[dismiss]);
- const showChain=useCallback((moment:PraiseMoment,now:number)=>{
+ const showChain=useCallback((moment:PraiseMoment,now:number,board?:{left:number;top:number;width:number;height:number;radius:string})=>{
   const root=chain.current;
   if(!root)return;
   if(moment.streak<2){breakChain();return;}
@@ -58,12 +58,11 @@ export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,termi
    // From ×3 the board itself answers with a pulse in the chain's colour.
    // The halo is its own layer animating opacity and scale only: the board under the
    // player's next stroke is never repainted (an animated box-shadow repainted it every frame).
-   const stage=node.current?.parentElement,letters=stage?.querySelector<HTMLElement>('.letter-board');
-   if(moment.tier>=3&&stage&&letters){
-    const colour=getComputedStyle(root).getPropertyValue('--c').trim()||'var(--gold)';
-    const box=letters.getBoundingClientRect(),frame=stage.getBoundingClientRect(),halo=document.createElement('span');
-    halo.className='board-pulse';halo.setAttribute('aria-hidden','true');
-    Object.assign(halo.style,{position:'absolute',zIndex:'3',left:box.left-frame.left+'px',top:box.top-frame.top+'px',width:box.width+'px',height:box.height+'px',borderRadius:getComputedStyle(letters).borderRadius,boxShadow:`0 0 0 7px ${colour}`,pointerEvents:'none',opacity:'0'});
+   const stage=node.current?.parentElement;
+   if(board&&stage){
+    const halo=document.createElement('span');
+    halo.className='board-pulse';halo.setAttribute('aria-hidden','true');halo.dataset['tier']=String(moment.tier);
+    Object.assign(halo.style,{position:'absolute',zIndex:'3',left:board.left+'px',top:board.top+'px',width:board.width+'px',height:board.height+'px',borderRadius:board.radius,pointerEvents:'none',opacity:'0'});
     stage.appendChild(halo);
     const pulse=halo.animate([{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.01)'}],{duration:620,easing:'ease-out'});
     pulse.onfinish=pulse.oncancel=()=>halo.remove();
@@ -79,9 +78,12 @@ export function usePlayPraise({scope,board,veils,ink,confirmed,unavailable,termi
   // An unearned word (restored, assisted, too late) resets the ledger; the chip must not outlive it.
   if(!moment){if(!ledger.current.streak)breakChain();return;}
   // The chain keeps running while the player is already drawing the next word; only the big word waits.
-  showChain(moment,now);
-  if(selectionSinceAttempt.current||!node.current?.firstElementChild)return;
-  showPraise(moment);
+  // Measured here, with the other effects of this word; written together with them.
+  const stage=node.current?.parentElement,width=stage?.clientWidth,letters=moment.tier>=3&&!calm()?stage?.querySelector<HTMLElement>('.letter-board'):null;
+  let pulse:Parameters<typeof showChain>[2];
+  if(stage&&letters){const box=letters.getBoundingClientRect(),frame=stage.getBoundingClientRect();pulse={left:box.left-frame.left,top:box.top-frame.top,width:box.width,height:box.height,radius:getComputedStyle(letters).borderRadius};}
+  const speak=!selectionSinceAttempt.current&&!!node.current?.firstElementChild;
+  writeTogether(()=>{if(!node.current&&!chain.current)return;showChain(moment,now,pulse);if(speak&&node.current)showPraise(moment,width);});
  },[confirmed,scope,unavailable,terminal,board.size,board.targets,veils,ink,showPraise,showChain,breakChain]);
  return {
   beginSelection(){selectionSinceAttempt.current=true;dismiss();},

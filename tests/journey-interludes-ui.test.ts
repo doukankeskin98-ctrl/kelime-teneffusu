@@ -13,10 +13,12 @@ import * as bonus from '../lib/game/journey-bonus.ts';import * as flow from '../
 import {playModules} from './play-modules.ts';
 const compile=(file:string)=>ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
 type N={type:any;props:Record<string,any>};const nodes=(v:any):N[]=>Array.isArray(v)?v.flatMap(nodes):v&&typeof v==='object'?[v,...['children','aside','footer','headerAction','effect'].flatMap(k=>nodes(v.props?.[k]))]:[];const text=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(text).join(''):v&&typeof v==='object'?text(v.props?.['children']):'';
+/** Whether a finger is on the board. */
+const held={now:false};
 function harness(file:string,name:string,props:Record<string,any>,extra:Record<string,any>={}){
  let tree:any,cursor=0,dirty=true,now=0,id=0;const slots:any[]=[],effects:(()=>void)[]=[],intervals=new Map<number,()=>void>(),timeouts=new Map<number,()=>void>(),exports:Record<string,any>={},doc=Object.assign(new EventTarget(),{hidden:false,documentElement:{dataset:{}},getElementById:()=>null}),browser=Object.assign(new EventTarget(),{matchMedia:()=>({matches:true})});
  const hooks={useState(initial:any){const s=slots[cursor++]??={value:typeof initial==='function'?initial():initial};return[s.value,(u:any)=>{const next=typeof u==='function'?u(s.value):u;if(!Object.is(next,s.value)){s.value=next;dirty=true;}}];},useRef(initial:any){return(slots[cursor++]??={}).ref??={current:initial};},useMemo(fn:()=>any,deps:any[]){const s=slots[cursor++]??={};if(!s.deps||deps.some((d,i)=>!Object.is(d,s.deps[i]))){s.value=fn();s.deps=deps;}return s.value;},useEffect(fn:()=>any,deps:any[]){const s=slots[cursor++]??={};if(!s.deps||deps.some((d,i)=>!Object.is(d,s.deps[i]))){s.deps=deps;effects.push(()=>{s.cleanup?.();s.cleanup=fn();});}}};
- const jsx=(type:any,props:any):{type:unknown;props:Record<string,unknown>}=>typeof type==='function'&&['Segmented','Row','RowGroup','Button'].includes(type.name)?type(props):({type,props}),modules:Record<string,any>={'../ui/GameUI':testGameUi(jsx),'@/lib/game/engine':gameEngine,'@/lib/game/glossary':glossary,'@/lib/game/word-notebook':wordNotebook,'@/lib/game/journey-presentation':safePresentation,'@/lib/game/board-quality':boardQuality,react:hooks,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},'@/components/ui/icons':new Proxy({},{get:(_t,k)=>String(k)}),'@/lib/game/journey-bonus':bonus,'@/lib/game/journey-flow':flow,'@/lib/game/discovery':discovery,'@/lib/game/scene':scene,'@/lib/game/progress':progress,'@/lib/game/content':content,'@/lib/platform/activity':activity,'@/lib/platform/runtime':{gameIsActive:()=>true},'./common':{PlayLayout:'PlayLayout',Modal:'Modal',GameToolsSheet:'GameToolsSheet',useChime:()=>()=>{}},...extra};
+ const jsx=(type:any,props:any):{type:unknown;props:Record<string,unknown>}=>typeof type==='function'&&['Segmented','Row','RowGroup','Button'].includes(type.name)?type(props):({type,props}),modules:Record<string,any>={'../ui/GameUI':testGameUi(jsx),'@/lib/game/viewport':{boardIsHeld:()=>held.now},'@/lib/game/engine':gameEngine,'@/lib/game/glossary':glossary,'@/lib/game/word-notebook':wordNotebook,'@/lib/game/journey-presentation':safePresentation,'@/lib/game/board-quality':boardQuality,react:{...hooks,useLayoutEffect:hooks.useEffect},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'Fragment'},'@/components/ui/icons':new Proxy({},{get:(_t,k)=>String(k)}),'@/lib/game/journey-bonus':bonus,'@/lib/game/journey-flow':flow,'@/lib/game/discovery':discovery,'@/lib/game/scene':scene,'@/lib/game/progress':progress,'@/lib/game/content':content,'@/lib/platform/activity':activity,'@/lib/platform/runtime':{gameIsActive:()=>true},'./common':{PlayLayout:'PlayLayout',Modal:'Modal',GameToolsSheet:'GameToolsSheet',useChime:()=>()=>{}},...extra};
  const context={exports,require:(n:string)=>modules[n]??playModules[n]??new Proxy({},{get:(_t,k)=>String(k)}),window:browser,document:doc,performance:{now:()=>now},setInterval:(fn:()=>void)=>{intervals.set(++id,fn);return id;},clearInterval:(i:number)=>intervals.delete(i),setTimeout:(fn:()=>void)=>{timeouts.set(++id,fn);return id;},clearTimeout:(i:number)=>timeouts.delete(i)};
  const result:Record<string,any>={};vm.runInNewContext(compile('components/game/useResultPresentation.ts'),{...context,exports:result,require:(n:string)=>n==='react'?hooks:n==='@/lib/platform/runtime'?{gameIsActive:()=>true}:feedback});modules['./useResultPresentation']=result;vm.runInNewContext(compile(file),context);
  const paint=()=>{for(let i=0;dirty&&i<50;i++){dirty=false;cursor=0;tree=exports[name](props);while(effects.length)effects.shift()!();}return tree;};
@@ -60,6 +62,18 @@ it('keeps fractional clock precision during play and restores whole-millisecond 
    assert.equal(restored.value.bonuses!['uzay']!.found.length,3);
   }finally{restored.h.close();}
  }finally{r.h.close();}
+});
+it('the bonus dial moves every second, but the whole progress is stored every ten, and never under the finger',()=>{
+ const r=round();
+ try{
+  r.start();const dial=()=>text(nodes(r.h.tree).find(n=>n.props['role']==='timer')),before=r.writes.length,first=dial();
+  for(let i=0;i<9;i++)r.h.time(1000);
+  assert.notEqual(dial(),first);assert.equal(r.writes.length,before,'nine seconds, nothing stored');
+  r.h.time(1000);assert.equal(r.writes.length,before+1);assert.equal(r.value.bonuses!['uzay']!.elapsed,10000);
+  held.now=true;for(let i=0;i<12;i++)r.h.time(1000);assert.equal(r.writes.length,before+1,'a drawing finger is never held back');
+  held.now=false;r.h.time(1000);assert.equal(r.writes.length,before+2);assert.equal(r.value.bonuses!['uzay']!.elapsed,23000);
+  r.h.time(3000);r.h.hide();assert.equal(r.value.bonuses!['uzay']!.elapsed,26000,'leaving the app stores the exact time');
+ }finally{held.now=false;r.h.close();}
 });
 it('near-time remote completion stops play instead of pooling two devices',()=>{
  const r=round();try{r.start();r.h.time(1000);r.claim(0);const finished=bonus.cleanBonusSave('uzay',{attempt:1,elapsed:900,found:bonus.bonusBoard('uzay').targets.map(t=>t.id)})!;r.h.update({progress:{...r.value,bonuses:{uzay:finished}}});r.h.flush();assert(r.h.find('PlayLayout').props['readOnly']);const count=r.writes.length;r.claim(1);assert.equal(r.writes.length,count);}finally{r.h.close();}

@@ -215,7 +215,8 @@ export function PlayLayout({headerVersus,taken,special,hintLine,finale,competiti
   const locked=readOnly||inputBlocked||paused,root=selectionRef.current;if(!root){if(!locked)onPreview(text);return;}if(locked)text='';
   const valid=/^[A-ZÄÇĞİÖŞÜ0-9]+$/u.test(text),characters=[...text];
   const update=(selector:string,value:string,shown:boolean)=>{const nodes=screenRef.current?Array.from(screenRef.current.querySelectorAll<HTMLElement>(selector)):[root.querySelector<HTMLElement>(selector)];for(const node of nodes)if(node){if(node.textContent!==value)node.textContent=value;if(node.hidden===shown)node.hidden=!shown;}};
-  screenRef.current?.classList.toggle('has-selection',!!text);
+  // An attribute, not a class: a class change on the screen asks for a new board fit (attachPlayFit) after every stroke.
+  screenRef.current?.toggleAttribute('data-selection',!!text);
   update('[data-selection-message]',instruction,!text);update('[data-selection-word]',text,!!text);
   update('[data-selection-count]',`${characters.length} harf`,valid);
   update('[data-selection-loupe]',characters.at(-1)??'',valid&&board.size>=10&&!zoom);

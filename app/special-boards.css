@@ -15,7 +15,7 @@
  & .hint-beam{animation:hint-dim .3s .18s ease-out both}
  & .hint-light{transform-box:fill-box;transform-origin:center;animation:hint-focus .6s .25s ease-out 2 both}
 }
-.has-selection .hint-moment{opacity:0}
+[data-selection] .hint-moment{opacity:0}
 [data-hinting] .board-ink .hint-ring{display:none}
 .letter-grid span[data-look~=hint]{--cell-ink:#fff;background:radial-gradient(circle,var(--k-purple) 0 66%,transparent 68%)}
 [data-hinting] :is(.solo-control-dock,.kt-world-progress,.side-guide){opacity:.001}

@@ -4,6 +4,7 @@ import * as feedback from '../lib/game/word-feedback.ts';
 const {wordFeedbackLedger,wordFlightPlan,WORD_FLIGHT_MS,WORD_RESULT_DELAY_MS}=feedback;
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {instantFrame} from './play-modules.ts';
 import ts from 'typescript';
 import * as colors from '../lib/game/stroke-color.ts';
 
@@ -48,7 +49,7 @@ function harness(initial:string[]=[],measured=false,labelText='KALE',bonus=false
  const win=Object.assign(new EventTarget(),{matchMedia:()=>motion});
  const hooks={useLayoutEffect:(fn:()=>any,deps:any[])=>hooks.useEffect(fn,deps),useRef(value:any){return slots[cursor++]??={current:value};},useEffect(fn:()=>any,deps:any[]){const i=cursor++,slot=slots[i];if(!slot||deps.some((d,j)=>!Object.is(d,slot.deps[j]))){slots[i]={deps,cleanup:slot?.cleanup};effects.push(()=>{slots[i].cleanup?.();slots[i].cleanup=fn();});}}};
  const exports:any={};
- vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordFeedback.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>name==='react'?hooks:name==='@/lib/game/word-feedback'?feedback:name==='@/lib/game/stroke-color'?colors:name==='@/lib/platform/runtime'?{gameIsActive:()=>active}:name==='@/lib/game/haptics'?{playHaptic:(cue:string,enabled:boolean)=>{if(enabled)haptics.push(cue);}}:name==='./PlayPreferences'?{usePlayHapticsEnabled:()=>hapticsEnabled}:{},window:win,document:doc,getComputedStyle:(el:any)=>({fontSize:el===label?'14px':'38px',fontFamily:'Nunito Sans',fontWeight:'800',color:'#173e36'}),setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
+ vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordFeedback.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>name==='@/lib/game/after-frame'?instantFrame:name==='react'?hooks:name==='@/lib/game/word-feedback'?feedback:name==='@/lib/game/stroke-color'?colors:name==='@/lib/platform/runtime'?{gameIsActive:()=>active}:name==='@/lib/game/haptics'?{playHaptic:(cue:string,enabled:boolean)=>{if(enabled)haptics.push(cue);}}:name==='./PlayPreferences'?{usePlayHapticsEnabled:()=>hapticsEnabled}:{},window:win,document:doc,getComputedStyle:(el:any)=>({fontSize:el===label?'14px':'38px',fontFamily:'Nunito Sans',fontWeight:'800',color:'#173e36'}),setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
  const stroke=(id:string)=>({id,a:[0,0],b:[0,3]});
  const props:any={root:{current:screen},scope:'A',board:{size:6,grid:Array.from({length:6},()=>[...'KALEXX']),targets:Array.from({length:8},(_,i)=>({id:String(i),group:0,text:'KALE',label:'KALE'}))},confirmed:initial.map(stroke),turned:false,paused:false};
  const render=(changes:any={})=>{Object.assign(props,changes);cursor=0;wrote=false;exports.WordFeedback(props);while(effects.length)effects.shift()!();};render();

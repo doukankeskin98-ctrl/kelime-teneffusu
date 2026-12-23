@@ -20,9 +20,9 @@ export function fingerWord(board:HTMLElement){
    }
    if(tile!==place.tile){tile=place.tile;node.style.setProperty('--tile',tile+'px');}
    node.style.transform=`translate3d(${place.x}px,${place.y}px,0)`;
-   if(node.hidden){node.hidden=false;screen?.classList.add('has-finger-word');}
+   if(node.hidden){node.hidden=false;screen?.setAttribute('data-finger-word','');}
   },
-  hide(){if(!bubble||bubble.hidden)return;bubble.hidden=true;shown='';screen?.classList.remove('has-finger-word');},
+  hide(){if(!bubble||bubble.hidden)return;bubble.hidden=true;shown='';screen?.removeAttribute('data-finger-word');},
   remove(){this.hide();bubble?.remove();bubble=undefined;letters=[];tile=0;},
  };
 }

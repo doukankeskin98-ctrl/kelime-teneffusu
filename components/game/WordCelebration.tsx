@@ -6,6 +6,8 @@ import {viewCell} from '@/lib/game/board-view';
 import {wordFeedbackLedger,WORD_FLIGHT_MS} from '@/lib/game/word-feedback';
 import {inkColor,type WordInk} from '@/lib/game/stroke-color';
 import {gameIsActive} from '@/lib/platform/runtime';
+import {boardIsHeld} from '@/lib/game/viewport';
+import {writeTogether} from '@/lib/game/after-frame';
 import {shatterCanvas} from './shatterCanvas';
 import type {ChainTier} from '@/lib/game/play-praise';
 import type {SceneKind} from '@/lib/game/scene';
@@ -18,7 +20,7 @@ const SVG='http://www.w3.org/2000/svg',STAR='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6
 export const WORD_FLYING='kt:word-flying',WORD_LANDED='kt:word-landed';
 /** Earlier bars crack faster than a fresh word; the board follows the last of them; everything is
  * held until the result window covers the screen (WORD_RESULT_DELAY_MS + BOARD_FINALE_EXTRA_MS + RESULT_EXIT_MS). */
-const FINALE_CRACK_MS=70,SHEET_AFTER_MS=150,FINALE_HOLD_MS=1700;
+const CANVAS_READY_MS=900,STARS_EARLY_MS=90,FINALE_CRACK_MS=70,SHEET_AFTER_MS=150,FINALE_HOLD_MS=1700;
 const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset['reduceMotion']==='true';
 
 /** Decoration around a found word: the letters pop in a wave while a candy shell cracks over them and
@@ -43,6 +45,16 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
   return ()=>{clear();breaker.current?.remove();breaker.current=null;motion.removeEventListener?.('change',preference);observer?.disconnect();document.removeEventListener('visibilitychange',hide);window.removeEventListener('blur',blur);window.removeEventListener('pagehide',blur);window.removeEventListener('orientationchange',blur);window.removeEventListener('resize',blur);};
  },[]);
  useEffect(()=>{if(dismissed)clear();},[dismissed]);
+ // The breaking canvas covers the whole screen. Building it with the first found word held that word back,
+ // so it is made ready in a quiet moment after the board has opened.
+ useEffect(()=>{
+  let timer=setTimeout(function ready(){
+   const screen=root.current;if(!screen||breaker.current||reducedMotion())return;
+   if(boardIsHeld()||document.hidden){timer=setTimeout(ready,300);return;}
+   (breaker.current=shatterCanvas(screen)).prepare();
+  },CANVAS_READY_MS);
+  return ()=>clearTimeout(timer);
+ },[root]);
  useLayoutEffect(()=>{
   const changedTurn=previousTurn.current!==turned;previousTurn.current=turned;
   const interrupted=changedTurn||document.hidden||!gameIsActive(),visible=!paused&&!interrupted;
@@ -89,13 +101,24 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
   const sheet=finale==='board'&&!ink&&plans.some(plan=>plan.last)?letterBoard.getBoundingClientRect():null,stage=sheet?letterBoard.closest('.board-stage'):null,paper=stage?getComputedStyle(stage,'::before'):null;
   const printed=sheet?[...letterBoard.querySelectorAll<HTMLElement>('[data-cell]')].map(letter=>{const rect=letter.getBoundingClientRect();return {text:letter.textContent??'',x:rect.left-sheet.left+rect.width/2,y:rect.top-sheet.top+rect.height/2};}).filter(letter=>letter.text):[];
   const type=sheet?getComputedStyle(letterBoard.querySelector<HTMLElement>('[data-cell]')!):null;
-  for(const plan of plans){
-   const n=plan.letters.length,step=waveStep(n),thunk=thunkAt(n);
-   const animations:Animation[]=[],nodes:Element[]=[],timers:ReturnType<typeof setTimeout>[]=[],halts:(()=>void)[]=[];
+  const glass=breaker.current??=shatterCanvas(screen);glass.measure();
+  const works=plans.map(plan=>{
+   const animations:Animation[]=[],nodes:Element[]=[],timers:ReturnType<typeof setTimeout>[]=[],halts:(()=>void)[]=[],stars=goal?.width&&counter?starLetters(plan.letters.length):[];
    live.current.get(plan.id)?.stop();
-   let landing:(()=>void)|undefined;
-   const work={stop(){for(const t of timers)clearTimeout(t);for(const a of animations)a.cancel();for(const node of nodes)node.remove();for(const halt of halts)halt();landing?.();if(live.current.get(plan.id)===work)live.current.delete(plan.id);}};
+   const work={open:true,landing:undefined as (()=>void)|undefined,stop(){work.open=false;for(const t of timers)clearTimeout(t);for(const a of animations)a.cancel();for(const node of nodes)node.remove();for(const halt of halts)halt();work.landing?.();if(live.current.get(plan.id)===work)live.current.delete(plan.id);}};
    live.current.set(plan.id,work);
+   // The counter hears of the flight here, while React is still confirming the word. Told any later, it would
+   // show the new number, take it back and count again when the stars land.
+   if(stars.length&&counter){
+    const detail={group:plan.target.group};
+    counter.dispatchEvent(new CustomEvent(WORD_FLYING,{detail}));
+    work.landing=()=>{work.landing=undefined;counter.dispatchEvent(new CustomEvent(WORD_LANDED,{detail}));};
+   }
+   return {plan,animations,nodes,timers,halts,stars,work};
+  });
+  writeTogether(()=>{for(const {plan,animations,nodes,timers,halts,stars,work} of works){
+   if(!work.open)continue;
+   const n=plan.letters.length,step=waveStep(n),thunk=thunkAt(n);
    const own=(animation:Animation)=>{animations.push(animation);return animation;};
    try{
     // 1. Letter wave, in the order the word reads on the board.
@@ -112,7 +135,7 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
      own(shine.animate([{strokeDashoffset:String(dash),opacity:0},{opacity:.9,offset:.15},{opacity:.9,offset:.8},{strokeDashoffset:String(-length),opacity:0}],{duration:Math.max(220,thunk),easing:'cubic-bezier(.3,0,.6,1)',fill:'both'}));
     }
     // 3. The shell over the word cracks with the wave and breaks on the thunk.
-    const glass=breaker.current??=shatterCanvas(screen),begin=performance.now();
+    const begin=performance.now();
     halts.push(glass.word({cells:plan.rects.map(middle),cell:plan.rects[0]!.width,color:colors.get(plan.id)!,seed:plan.target.id+':'+scope,special:!!plan.accent,start:begin,step,breakAfter:thunk,tier}));
     // The world's own air bursts out with it: more for a long or hidden word, most for the last one.
     halts.push(glass.air({cells:plan.rects.map(middle),cell:plan.rects[0]!.width,air:worldAir(scene),count:plan.last?34:n+(plan.accent?9:4),seed:plan.target.id+':'+scope,start:begin+thunk}));
@@ -153,15 +176,13 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
     },WORD_FLIGHT_MS));
     // 6. Stars lift off the letters on the thunk and fly into the word counter, which counts the
     // word only when the last one lands; a cancelled flight hands the word over at once.
-    const stars=goal?.width&&counter?starLetters(n):[];
     if(stars.length&&counter&&goal){
-     const detail={group:plan.target.group};
-     counter.dispatchEvent(new CustomEvent(WORD_FLYING,{detail}));
-     landing=()=>{landing=undefined;counter.dispatchEvent(new CustomEvent(WORD_LANDED,{detail}));};
      // The last word's stars hurry: the counter must read full before the result opens.
      const flightMs=plan.last?LAST_STAR_FLIGHT_MS:STAR_FLIGHT_MS,stagger=plan.last?LAST_STAR_STAGGER_MS:STAR_STAGGER_MS;
      const tx=goal.left-bounds.left+goal.width/2,ty=goal.top-bounds.top+goal.height/2;
-     stars.forEach((letter,i)=>{
+     // They are built just before they show: the frame of the found word has enough to draw.
+     const early=Math.max(0,thunk-STARS_EARLY_MS);
+     timers.push(setTimeout(()=>{const wait=Math.max(0,thunk-(performance.now()-begin));stars.forEach((letter,i)=>{
       const rect=plan.rects[letter]!,x=rect.left-bounds.left+rect.width/2,y=rect.top-bounds.top+rect.height/2,dx=tx-x,dy=ty-y;
       const star=document.createElementNS(SVG,'svg'),path=document.createElementNS(SVG,'path');
       star.setAttribute('class','word-star');star.setAttribute('viewBox','0 0 24 24');star.setAttribute('aria-hidden','true');path.setAttribute('d',STAR);star.appendChild(path);
@@ -169,17 +190,17 @@ export function WordCelebration({scene='garden',root,scope,board,confirmed,ink,v
       screen.appendChild(star);nodes.push(star);
       // Pop up off the letter, then arc into the counter, shrinking as it is caught.
       const bend=(i-(stars.length-1)/2)*14;
-      const flight=own(star.animate([{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:0,offset:0,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translate(0,-30px) scale(1.25) rotate(25deg)',opacity:1,offset:.22,easing:'cubic-bezier(.5,0,.75,.4)'},{transform:`translate(${dx*.45+bend}px,${dy*.4-24}px) scale(1) rotate(110deg)`,opacity:1,offset:.6,easing:'cubic-bezier(.4,0,1,1)'},{transform:`translate(${dx}px,${dy}px) scale(.5) rotate(200deg)`,opacity:.9,offset:1}],{duration:flightMs,delay:thunk+i*stagger,fill:'both'}));
+      const flight=own(star.animate([{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:0,offset:0,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translate(0,-30px) scale(1.25) rotate(25deg)',opacity:1,offset:.22,easing:'cubic-bezier(.5,0,.75,.4)'},{transform:`translate(${dx*.45+bend}px,${dy*.4-24}px) scale(1) rotate(110deg)`,opacity:1,offset:.6,easing:'cubic-bezier(.4,0,1,1)'},{transform:`translate(${dx}px,${dy}px) scale(.5) rotate(200deg)`,opacity:.9,offset:1}],{duration:flightMs,delay:wait+i*stagger,fill:'both'}));
       if(i===stars.length-1)flight.onfinish=()=>{
-       landing?.();
+       work.landing?.();
        if(counter.isConnected&&typeof counter.animate==='function')counter.animate([{transform:'scale(1)'},{transform:'scale(1.4)',background:'var(--gold)',color:'var(--berrak-ink)',offset:.35},{transform:'scale(1)'}],{duration:360,easing:'ease-out'});
       };
-     });
+     });},early));
     }
     const longest=Math.max(thunk+1820,WORD_FLIGHT_MS+440,stars.length?starsLandAt(n,plan.last)+40:0,plan.last&&(closing.length||sheet)?FINALE_HOLD_MS:0);
     timers.push(setTimeout(()=>work.stop(),longest));
    }catch{work.stop();}
-  }
+  }});
  },[root,scope,confirmed,preview,turned,paused,board,ink,veils,finale,scene]);
  return null;
 }

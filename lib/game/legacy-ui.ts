@@ -45,7 +45,9 @@ export function openGameDialog(dialog:HTMLDialogElement,onClose:()=>void,view:Vi
  dialog.addEventListener('keydown',key);
  if(!native){dialog.tabIndex=-1;dialog.focus();}
  const observer=typeof view.ResizeObserver==='function'?new view.ResizeObserver(fit):null;observer?.observe(dialog);
- const mutation=typeof view.MutationObserver==='function'?new view.MutationObserver(fit):null;mutation?.observe(dialog,{subtree:true,childList:true,characterData:true});doc.fonts?.ready.then(fit);
+ // Text that counts up changes many times a second, and every fit asks for the layout again. A window that really
+ // grows tells the size observer; only an engine without one has to watch the content itself.
+ const mutation=!observer&&typeof view.MutationObserver==='function'?new view.MutationObserver(fit):null;mutation?.observe(dialog,{subtree:true,childList:true,characterData:true});doc.fonts?.ready.then(fit);
  view.addEventListener('resize',fit);view.addEventListener('orientationchange',fit);view.visualViewport?.addEventListener('resize',fit);view.visualViewport?.addEventListener('scroll',fit);fit();
  return ()=>{disposed=true;observer?.disconnect();mutation?.disconnect();view.removeEventListener('resize',fit);view.removeEventListener('orientationchange',fit);view.visualViewport?.removeEventListener('resize',fit);view.visualViewport?.removeEventListener('scroll',fit);dialog.removeEventListener('keydown',key);overlay?.remove();if(native&&dialog.open)dialog.close();dialog.removeAttribute('open');doc.body.style.overflow=overflow;if(previous?.isConnected){try{previous.focus({preventScroll:true});}catch{previous.focus();}}};
 }

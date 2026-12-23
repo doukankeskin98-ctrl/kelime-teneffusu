@@ -23,7 +23,7 @@ import {observeGameActivity} from '@/lib/platform/activity';
 import {LIVING_STORIES,livingStory,storyStage} from '@/lib/game/story-content';
 import {StoryHud,StoryResult} from './OptionalGameScreens';
 import {RIDDLE_CHAPTERS,isRiddleChapter} from '@/lib/game/riddle-content';
-import {useEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type ReactNode} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type ReactNode} from 'react';
 import {Clock,Compass,Flag,Grid3X3,RefreshCw,Star,Trophy} from '@/components/ui/icons';
 import {findTheme,LEVEL_NAMES} from '@/lib/game/catalog';
 import {BOARD_FINALE_EXTRA_MS} from '@/lib/game/word-feedback';
@@ -39,6 +39,7 @@ import {chapterCredit} from '@/lib/game/original-content';
 import {mainChapter,nextMainChapter,FIRST_TEN_LESSONS,nextChapterLabel} from '@/lib/game/main-journey';
 import {newerDefinitionNote,readDefinitionNote,writeDefinitionNote,type DefinitionNote} from '@/lib/game/definition-notes';
 import {boardIsHeld} from '@/lib/game/viewport';
+import {afterFrame} from '@/lib/game/after-frame';
 import {sceneForJourney,type SceneKind} from '@/lib/game/scene';
 import {worldChapter,chapterVeils,veilInstruction} from '@/lib/game/world-presentation';
 import {SceneArt} from './SceneArt';
@@ -58,6 +59,22 @@ import {dailyIntentStore} from '@/lib/game/daily-pending';
 import {requestDaily} from './daily-transport';
 import {DailyActionNotice} from './DailyActionNotice';
 import {Help,Modal,PlayControls,PlayLayout,useChime,WordList} from './common';
+/** The clock is not on screen while playing; only a best time and the "Devam et" card read it. */
+const CLOCK_SAVE_SECONDS=10;
+interface PlayClock {/** Below zero while the board is not being played. */at:number;tick:number;active:boolean}
+/** Whole seconds of play since the last count; the saved time takes them exactly once. */
+const playedSeconds=(c:PlayClock)=>{if(c.at<0)return 0;const tick=Math.floor((performance.now()-c.at)/1000),delta=tick-c.tick;c.tick=tick;return delta;};
+/** Adds the seconds played since the last count. Every count draws the screen again and saves the whole
+ * progress, and nobody sees the clock while playing: so it goes along with a word, a pause or a leave,
+ * and on its own only every CLOCK_SAVE_SECONDS. */
+const countClock=(c:PlayClock,setSave:Dispatch<SetStateAction<SavedLevel>>,least=1)=>{
+ if(c.at<0||!c.active||Math.floor((performance.now()-c.at)/1000)-c.tick<least)return;
+ const delta=playedSeconds(c);setSave(s=>s.complete?s:{...s,elapsed:s.elapsed+delta});
+};
+/** Storing a word draws the app again and writes the save twice. The word itself is painted first; the
+ * writing follows right after that frame, and at once when the board is finished, hidden or left. */
+interface PlaySave {save:SavedLevel;store:(save:SavedLevel)=>void;unsaved:SavedLevel|null;opened:boolean}
+const settleSave=(p:PlaySave)=>{const waiting=p.unsaved;p.unsaved=null;if(waiting)p.store(waiting);};
 export interface SoloExternal {board:Puzzle;presentationKey?:string;save?:SavedLevel;resume?:SavedLevel;personalBestKnown?:boolean;title:string;note:string;/** `finishedOn` is the day only when the last word was found just now, never for a restored save. */onSave:(save:SavedLevel,finishedOn:string|null)=>void;result?:(save:SavedLevel)=>ReactNode;stage?:SoloStage}
 /** A chapter from outside the journey that is played on the journey's own stage: same board frame, hints and finale. */
 export interface SoloStage {number:number;label:string;kicker:string;scene:SceneKind;veils:Record<number,WordVeil>;clues?:Record<string,string>;finale:'words'|'board';strip?:ReactNode;pieces?:boolean[];resultTitle:string;continueLabel:string;result:(save:SavedLevel,fresh:boolean)=>ReactNode}
@@ -132,10 +149,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const [toolsPaused,setPaused]=useState(false),[foreground,setForeground]=useState(true),[hint,setHint]=useState<Cell|null>(null),[preview,setPreview]=useState(''),[message,setMessage]=useState(''),[help,setHelp]=useState(false),[review,setReview]=useState(false),[exit,setExit]=useState(false);
  const guideFeedback=message&&!/ bulundu|tamamlandı|^Tekrar dene\.$/.test(message)?message:undefined;
  const paused=toolsPaused||!foreground;
- const clock=useRef({at:-1,tick:0,active:true});
- /** Whole seconds of play since the last count; the saved time takes them exactly once. */
- const clockSeconds=(c:{at:number;tick:number})=>{const tick=Math.floor((performance.now()-c.at)/1000),delta=tick-c.tick;c.tick=tick;return delta;};
- useEffect(()=>observeGameActivity(document,window,gameIsActive,active=>{clock.current={at:performance.now(),tick:0,active};setForeground(active);if(!active){choosingHint.current=false;setHintPicker(false);}}),[]);
+ const clock=useRef<PlayClock>({at:-1,tick:0,active:true}),playSave=useRef<PlaySave>({save,store:()=>{},unsaved:null,opened:false});
+ useEffect(()=>observeGameActivity(document,window,gameIsActive,active=>{if(!active){countClock(clock.current,setSave);settleSave(playSave.current);}clock.current={at:clock.current.at<0?-1:performance.now(),tick:0,active};setForeground(active);if(!active){choosingHint.current=false;setHintPicker(false);}}),[]);
  const chime=useChime(progress.sound,progress.haptics),foundRef=useRef(save.strokes),started=useRef(0),completionTracked=useRef(false);foundRef.current=save.strokes;
  useEffect(()=>{started.current=performance.now();},[]);
  const [dailyAction,setDailyAction]=useState<DailyActionState>({phase:'idle',intent:null}),dailySession=useRef<DailyActionSession|null>(null),dailyOwner=useRef(ownerId),liveOwner=useRef(ownerId),dailyRetired=useRef(false);liveOwner.current=ownerId;if(daily&&ownerId!==dailyOwner.current)dailyRetired.current=true;
@@ -161,15 +176,12 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(daily){const timer=setInterval(()=>setDailyNow(Date.now()),250);return ()=>clearInterval(timer);}
   if(paused||completed||help||exit||mechanic)return;
   clock.current={at:performance.now(),tick:0,active:foreground};
-  // Counting a second also saves the whole progress. While a finger draws, that work waits for the finger
-  // to lift; the seconds are counted from the clock, so none is lost.
-  const timer=setInterval(()=>{const c=clock.current;if(!c.active||document.hidden||!gameIsActive()||boardIsHeld())return;const delta=clockSeconds(c);
-   if(delta>0)setSave(s=>s.complete?s:{...s,elapsed:s.elapsed+delta});},1000);
-  return ()=>clearInterval(timer);
+  // While a finger draws, the count waits for it to lift; the seconds are read from the clock, so none is lost.
+  const timer=setInterval(()=>{if(!document.hidden&&gameIsActive()&&!boardIsHeld())countClock(clock.current,setSave,CLOCK_SAVE_SECONDS);},1000);
+  return ()=>{clearInterval(timer);countClock(clock.current,setSave);clock.current.at=-1;};
  },[paused,completed,help,exit,mechanic,!!daily]);
- useEffect(()=>{
+ const store=(save:SavedLevel)=>{
   if(external){external.onSave(save,playFinish.current);return;}
-  if(daily){if(daily.finished!==null&&dailyOwner.current&&!dailyRetired.current&&liveOwner.current===dailyOwner.current)onProgress(p=>p.days.includes(daily.day)?p:{...p,days:[...p.days,daily.day]});return;}
   if(config.tutorial){if(save.complete)onProgress(p=>({...p,tutorialDone:true}));return;}
   if(config.classic&&legacyState){if(config.practice)return;legacyState.round=config.level;legacyState.strokes[config.level]=save.strokes;legacyState.found[config.level]=save.strokes.map(s=>s.id);legacyState.hints[config.level]=save.hints;legacyState.elapsed[config.level]=save.elapsed;legacyState.sound=progress.sound;legacyState.zoom=progress.zoom;try{localStorage.setItem(legacy.SAVE_KEY,JSON.stringify(legacyState));}catch{}}
   else if(!config.practice||save.complete)onProgress(p=>{
@@ -178,7 +190,23 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
    const calendar=save.complete&&playFinish.current?recordPlayDay(p.calendar,playFinish.current):p.calendar;
    return {...merged,...(weekly?{weekly}:{}),...(calendar?{calendar}:{}),last:story?p.last:{themeId:config.themeId,level:config.level,...(journey?{journey:journey.id}:{})}};
   });
+ };
+ useLayoutEffect(()=>{playSave.current.save=save;playSave.current.store=store;});
+ useEffect(()=>{
+  if(daily){if(daily.finished!==null&&dailyOwner.current&&!dailyRetired.current&&liveOwner.current===dailyOwner.current)onProgress(p=>p.days.includes(daily.day)?p:{...p,days:[...p.days,daily.day]});return;}
+  const p=playSave.current;p.unsaved=save;
+  if(save.complete||!p.opened||document.hidden||!gameIsActive()){p.opened=true;settleSave(p);return;}
+  return afterFrame(()=>settleSave(p));
  },[save,daily?.finished,localNote]);
+ // Leaving: the seconds of the last stretch and a word still waiting for its frame are stored now.
+ useLayoutEffect(()=>{
+  const p=playSave.current;
+  return ()=>{
+   const c=clock.current,late=!c.active||p.save.complete?0:playedSeconds(c);c.at=-1;
+   if(late>0)p.unsaved={...p.save,elapsed:p.save.elapsed+late};
+   settleSave(p);
+  };
+ },[]);
  useEffect(()=>{if(completed&&!completionTracked.current){completionTracked.current=true;if(pilotChapter&&!creditedBefore?.complete)pilotMetric(pilotChapter,'finishes',save.elapsed);track('level_complete',save.elapsed*1000);if(main&&!creditedBefore?.complete)track('chapter_finish',main.number);window.dispatchEvent(new Event('kt-sync-now'));}},[completed]);
  const acceptDaily=(result:DailyView)=>{foundRef.current=result.strokes;setDaily(result);dailyOffset.current=result.serverNow-Date.now();setSave(s=>({...s,strokes:result.strokes,hints:result.hints,complete:result.finished!==null,stars:result.finished!==null?3-Math.min(2,result.hints):0}));};
  const dailyCallbacks=useRef({receive:acceptDaily,confirmed:(_intent:DailyIntent,_reply:DailyReply)=>{}});
@@ -229,7 +257,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(finish&&!daily){result.prepare();if(main&&!external)weeklyFinish.current=istanbulDay();if(!config.tutorial)playFinish.current=istanbulDay();}
   if(!daily)chime(finish,0,{letters:[...target.text].length,accent:wordAccent(target,veils)!==null});if(!daily&&!foundRef.current.length)track('first_word',performance.now()-started.current);
   if(daily){setHint(null);setHintEnd(null);void dailySession.current?.act({kind:'claim',stroke,label:target.label});}
-  else{if(story){track('story_step');if(finish)track('story_complete');}const strokes=[...foundRef.current,stroke],drawn=clock.current.at<0?0:clockSeconds(clock.current);foundRef.current=strokes;setSave(s=>{const latest=[...s.strokes,...(s.strokes.some(found=>found.id===stroke.id)?[]:[stroke])],complete=latest.length===board.targets.length;return {...s,strokes:latest,elapsed:s.elapsed+drawn,complete,stars:complete?3-Math.min(2,s.hints):0};});setMessage(story?story.steps.find(step=>step.word===target.text)!.reveal:finish?'Bölüm tamamlandı!':config.tutorial?'Kelime bulundu. Sıradakini bul.':`${foundLabel} bulundu · ${wordListProgress(board,strokes).remaining} kelime kaldı`);}
+  else{if(story){track('story_step');if(finish)track('story_complete');}const strokes=[...foundRef.current,stroke],drawn=playedSeconds(clock.current);foundRef.current=strokes;setSave(s=>{const latest=[...s.strokes,...(s.strokes.some(found=>found.id===stroke.id)?[]:[stroke])],complete=latest.length===board.targets.length;return {...s,strokes:latest,elapsed:s.elapsed+drawn,complete,stars:complete?3-Math.min(2,s.hints):0};});setMessage(story?story.steps.find(step=>step.word===target.text)!.reveal:finish?'Bölüm tamamlandı!':config.tutorial?'Kelime bulundu. Sıradakini bul.':`${foundLabel} bulundu · ${wordListProgress(board,strokes).remaining} kelime kaldı`);}
   setHint(null);setHintEnd(null);
  };
  const requestHint=async(group=preferredGroup)=>{

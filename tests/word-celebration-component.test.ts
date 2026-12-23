@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {describe,it} from 'node:test';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {instantFrame} from './play-modules.ts';
 import ts from 'typescript';
 import * as engine from '../lib/game/engine.ts';
 import * as projection from '../lib/game/board-projection.ts';
@@ -18,9 +19,9 @@ type Stroke={id:string;a:[number,number];b:[number,number]};
 type Props=Record<string,unknown>;
 type Break={cells:readonly (readonly [number,number])[];seed:string;start:number;breakAfter:number;special?:boolean;color:string;letters?:{text:string}[];onBreak?:()=>void;sheet:boolean;live:boolean};
 /** Runs the real WordCelebration component against a small fake DOM: 6×6 board, word i on row i. */
-function harness({initial=[] as string[],targets=2,mine=(id:string)=>id.length>0,counter=false}={}){
- const slots:Slot[]=[],effects:(()=>void)[]=[],timers=new Map<number,()=>void>(),animations:Anim[]=[],nodes=new Set<object>();
- const breaks:Break[]=[],bursts:Record<string,unknown>[]=[];let cursor=0,time=0,reduced=false,removed=0;
+function harness({initial=[] as string[],targets=2,mine=(id:string)=>id.length>0,counter=false,wait=true,queue=undefined as (()=>void)[]|undefined}={}){
+ const slots:Slot[]=[],effects:(()=>void)[]=[],timers=new Map<number,{fn:()=>void;ms:number}>(),animations:Anim[]=[],nodes=new Set<object>();
+ const breaks:Break[]=[],bursts:Record<string,unknown>[]=[];let cursor=0,time=0,reduced=false,removed=0,measured=0,prepared=0;
  const active=true;
  const animate=function(this:Anim['target']){const a:Anim={target:this,cancelled:false,cancel(){this.cancelled=true;}};animations.push(a);return a;};
  const rect=(r:number,c:number)=>({left:c*50,top:150+r*50,width:50,height:50});
@@ -38,19 +39,36 @@ function harness({initial=[] as string[],targets=2,mine=(id:string)=>id.length>0
  const motion=Object.defineProperty(new EventTarget(),'matches',{get:()=>reduced});
  const win=Object.assign(new EventTarget(),{matchMedia:()=>motion});
  const hooks={useLayoutEffect:(fn:()=>(()=>void)|void,deps:unknown[])=>hooks.useEffect(fn,deps),useRef(value:unknown){return slots[cursor++]??={current:value};},useEffect(fn:()=>(()=>void)|void,deps:unknown[]){const i=cursor++,slot=slots[i];if(!slot||deps.some((d,j)=>!Object.is(d,slot.deps?.[j]))){slots[i]={deps,cleanup:slot?.cleanup};effects.push(()=>{slots[i]!.cleanup?.();slots[i]!.cleanup=fn();});}}};
- const modules:Record<string,unknown>={react:hooks,'@/lib/game/engine':engine,'@/lib/game/board-projection':projection,'@/lib/game/board-view':view,'@/lib/game/word-feedback':feedback,'@/lib/game/stroke-color':colors,'@/lib/game/word-celebration':celebration,'@/lib/game/shatter':shatter,'@/lib/game/world-air':air,'./shatterCanvas':{shatterCanvas:()=>({word(job:Break){const b={...job,sheet:false,live:true};breaks.push(b);return ()=>{b.live=false;};},sheet(job:Break){const b={...job,sheet:true,live:true};breaks.push(b);return ()=>{b.live=false;};},air(job:Record<string,unknown>){bursts.push(job);return ()=>{};},clear(){for(const b of breaks)b.live=false;},remove(){this.clear();removed++;}})},'@/lib/platform/runtime':{gameIsActive:()=>active}};
+ const modules:Record<string,unknown>={react:hooks,'@/lib/game/after-frame':queue?{...instantFrame,writeTogether:(write:()=>void)=>queue.push(write)}:instantFrame,'@/lib/game/viewport':{boardIsHeld:()=>false},'@/lib/game/engine':engine,'@/lib/game/board-projection':projection,'@/lib/game/board-view':view,'@/lib/game/word-feedback':feedback,'@/lib/game/stroke-color':colors,'@/lib/game/word-celebration':celebration,'@/lib/game/shatter':shatter,'@/lib/game/world-air':air,'./shatterCanvas':{shatterCanvas:()=>({measure(){measured++;},prepare(){prepared++;},word(job:Break){const b={...job,sheet:false,live:true};breaks.push(b);return ()=>{b.live=false;};},sheet(job:Break){const b={...job,sheet:true,live:true};breaks.push(b);return ()=>{b.live=false;};},air(job:Record<string,unknown>){bursts.push(job);return ()=>{};},clear(){for(const b of breaks)b.live=false;},remove(){this.clear();removed++;}})},'@/lib/platform/runtime':{gameIsActive:()=>active}};
  const exports:{WordCelebration?:(props:Props)=>unknown}={};
- vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordCelebration.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>{if(!(name in modules))throw new Error('unmapped '+name);return modules[name];},window:win,document:doc,performance:{now:()=>1000},getComputedStyle:(node:object,pseudo?:string)=>pseudo?{borderTopLeftRadius:'20px',backgroundColor:'rgb(255, 255, 255)'}:{stroke:'rgb(1, 2, 3)',fontWeight:'700',fontSize:'26px',fontFamily:'Manrope',color:'rgb(23, 25, 36)'},MutationObserver:undefined,CustomEvent,CSS:{escape:(s:string)=>s},setTimeout:(fn:()=>void)=>{timers.set(++time,fn);return time;},clearTimeout:(id:number)=>timers.delete(id)});
+ vm.runInNewContext(ts.transpileModule(readFileSync('components/game/WordCelebration.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText,{exports,require:(name:string)=>{if(!(name in modules))throw new Error('unmapped '+name);return modules[name];},window:win,document:doc,performance:{now:()=>1000},getComputedStyle:(node:object,pseudo?:string)=>pseudo?{borderTopLeftRadius:'20px',backgroundColor:'rgb(255, 255, 255)'}:{stroke:'rgb(1, 2, 3)',fontWeight:'700',fontSize:'26px',fontFamily:'Manrope',color:'rgb(23, 25, 36)'},MutationObserver:undefined,CustomEvent,CSS:{escape:(s:string)=>s},setTimeout:(fn:()=>void,ms:number)=>{timers.set(++time,{fn,ms});return time;},clearTimeout:(id:number)=>timers.delete(id)});
  const stroke=(id:string):Stroke=>({id,a:[Number(id),0],b:[Number(id),3]});
  const props:Props={root:{current:screen},scope:'A',board:{size:6,grid:Array.from({length:6},()=>[...'KALEXX']),targets:Array.from({length:targets},(_,i)=>({id:String(i),group:i,text:'KALE',label:'KALE'}))},confirmed:initial.map(stroke),ink:{color:()=>'#ff0000',mine:(id:string)=>mine(id)},turned:false,paused:false};
  const render=(changes:Props={})=>{Object.assign(props,changes);cursor=0;exports.WordCelebration!(props);while(effects.length)effects.shift()!();};render();
+ /** Runs what is due within `ms`; the clock of the board itself does not move. */
+ const elapse=(ms:number)=>{for(const [id,t] of [...timers])if(t.ms<=ms&&timers.delete(id))t.fn();};if(wait)elapse(1000);
  const live=()=>animations.filter(a=>!a.cancelled);
- return {render,stroke,props,animations,live,nodes,timers,events,breaks,screen,get removed(){return removed;},
+ return {render,stroke,props,animations,live,nodes,timers,events,breaks,screen,get removed(){return removed;},get prepared(){return prepared;},get measured(){return measured;},
   cellsAnimated:()=>[...new Set(live().filter(a=>a.target?.dataset?.cell).map(a=>a.target.dataset!.cell))].sort(),
-  reduce(){reduced=true;},expire(){for(const fn of [...timers.values()])fn();},close(){for(const slot of slots)slot.cleanup?.();}};
+  reduce(){reduced=true;},elapse,expire(){for(const t of [...timers.values()])t.fn();},close(){for(const slot of slots)slot.cleanup?.();}};
 }
 
 describe('WordCelebration component',()=>{
+ it('tells the counter about the flight before anything is drawn, so a new number never shows and drops back',()=>{
+  const queue:(()=>void)[]=[],h=harness({counter:true,queue});
+  try{
+   h.render({confirmed:[h.stroke('0')]});
+   assert.deepEqual(h.events,['flying:0'],'the drawing still waits');assert.equal(h.animations.length,0);
+   queue.splice(0).forEach(write=>write());assert(h.animations.length>0);assert.deepEqual(h.events,['flying:0']);
+   h.expire();assert.deepEqual(h.events,['flying:0','landed:0']);
+  }finally{h.close();}
+ });
+ it('gives the count back and draws nothing when the board closes before its drawing begins',()=>{
+  const queue:(()=>void)[]=[],h=harness({counter:true,queue});
+  h.render({confirmed:[h.stroke('0')]});h.close();
+  assert.deepEqual(h.events,['flying:0','landed:0']);
+  queue.splice(0).forEach(write=>write());assert.equal(h.live().length,0);assert.equal(h.breaks.length,0);
+ });
  it('pops exactly the found word\'s letters, adds the shine, and cleans everything up when it ends',()=>{
   const h=harness();
   try{
@@ -102,6 +120,7 @@ describe('WordCelebration component',()=>{
   try{
    h.render({confirmed:[h.stroke('0')]});
    assert.deepEqual(h.events,['flying:0']);
+   assert.equal(h.nodes.size,1,'the frame of the found word builds no stars');h.elapse(celebration.thunkAt(4));
    const flights=h.live().filter(a=>a.onfinish);assert.equal(flights.length,1,'the last of the stars carries the landing');
    assert.equal(h.nodes.size,1+celebration.starCount(4),'shine plus four stars for a four-letter word');
    flights[0]!.onfinish!();assert.deepEqual(h.events,['flying:0','landed:0']);
@@ -117,6 +136,12 @@ describe('WordCelebration component',()=>{
   try{calm.reduce();calm.render({confirmed:[calm.stroke('0')]});assert.deepEqual(calm.events,[]);}finally{calm.close();}
   const back=harness({counter:true,initial:['0']});
   try{back.render();assert.deepEqual(back.events,[]);}finally{back.close();}
+ });
+ it('makes the breaking canvas ready before the first word, and measures it with the word, not after it',()=>{
+  const h=harness();
+  try{assert.equal(h.prepared,1);assert.equal(h.measured,0);h.render({confirmed:[h.stroke('0')]});assert.equal(h.measured,1);assert.equal(h.breaks.length,1);}finally{h.close();}
+  const quick=harness({wait:false});
+  try{quick.render({confirmed:[quick.stroke('0')]});quick.elapse(1000);assert.equal(quick.breaks.length,1);assert.equal(quick.prepared,0,'a word found sooner keeps its canvas: preparing would wipe the break');}finally{quick.close();}
  });
  it('star plan: at most five, spread from the first to the last letter, landing before cleanup',()=>{
   assert.deepEqual(celebration.starLetters(4),[0,1,2,3]);assert.deepEqual(celebration.starLetters(9),[0,2,4,6,8]);assert.deepEqual(celebration.starLetters(1),[0]);assert.deepEqual(celebration.starLetters(0),[]);

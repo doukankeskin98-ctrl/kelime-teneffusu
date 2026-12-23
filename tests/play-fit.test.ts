@@ -161,6 +161,20 @@ describe('dialog safe viewport bounds',()=>{
  });
 });
 
+it('a window whose numbers count up is not measured again for every number; its real growth still recentres it',()=>{
+ for(const sized of [true,false]){
+  const {view}=browser(932),dialog=element(430,400),old=element();old.focus=()=>{};let grew:()=>void=()=>{},wrote:(()=>void)|null=null,reads=0;
+  if(sized)view.ResizeObserver=class{constructor(callback:()=>void){grew=callback;}observe(){}disconnect(){}};else delete view.ResizeObserver;
+  view.MutationObserver=class{constructor(callback:()=>void){wrote=callback;}observe(){}disconnect(){}};
+  const doc={activeElement:old,body:{style:{overflow:''},appendChild(){}},createElement:()=>Object.assign(element(),{remove(){}})};dialog.ownerDocument=doc;
+  Object.defineProperty(dialog,'offsetHeight',{get:()=>{reads++;return dialog.rect.height;}});dialog.showModal=()=>{dialog.open=true;};dialog.close=()=>{};
+  const stop=openGameDialog(dialog,()=>{},view),top=dialog.style.top,first=reads;
+  if(sized){assert.equal(wrote,null,'the size observer is enough');dialog.rect.height=600;grew();assert.equal(reads,first+1);}
+  else{assert.ok(wrote,'without one the content is watched');dialog.rect.height=600;(wrote as ()=>void)();}
+  assert.notEqual(dialog.style.top,top);stop();
+ }
+});
+
 it('a mid-turn visual bounding box never expands the physical board or font size',()=>{
  const b=browser(),board=element(300,0);Object.defineProperty(board,'offsetWidth',{value:300});
  const clean=attachBoardSize(board,{rows:8,columns:6},false,()=>{},b.view);

@@ -1,4 +1,5 @@
 'use client';
+import {boardIsHeld} from '@/lib/game/viewport';
 import {useEffect,useReducer,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {ArrowLeft,ArrowRight,Flame,RefreshCw,Star,Trophy,Volume2,VolumeX,Zap} from '@/components/ui/icons';
 import {CHAIN_WINDOW,freshSprint,parseSprintBest,sprintBestKey,parseSprintHistory,sprintHistoryKey,mergeSprintHistory,sprintReducer,SPRINT_DURATION} from '@/lib/game/sprint';
@@ -10,6 +11,7 @@ export function Sprint({owner,progress,onProgress,onBack,onHome}:{owner?:string;
  useEffect(()=>setSeed(crypto.getRandomValues(new Uint32Array(1))[0]!),[]);
  return <SprintRun key={run+':'+seed} seed={seed+run*7919} owner={owner} progress={progress} onProgress={onProgress} onBack={onBack} onHome={onHome??onBack} onReplay={()=>setRun(r=>r+1)}/>;
 }
+const HELD_TICK_MS=250;
 function SprintRun({seed,owner,progress,onProgress,onBack,onHome,onReplay}:{seed:number;owner?:string;progress:Progress;onProgress:Dispatch<SetStateAction<Progress>>;onBack:()=>void;onHome:()=>void;onReplay:()=>void}){
  const [state,dispatch]=useReducer(sprintReducer,seed,freshSprint),[preview,setPreview]=useState(''),[best,setBest]=useState(0),[exit,setExit]=useState<false|true|'home'>(false),[storageError,setStorageError]=useState(false);
  const initialBest=useRef(0),started=useRef(false),preparedRound=useRef(-1),stored=useRef(false),chime=useChime(progress.sound,progress.haptics),lastWords=useRef(0),recordKey=sprintBestKey(owner);
@@ -17,7 +19,10 @@ function SprintRun({seed,owner,progress,onProgress,onBack,onHome,onReplay}:{seed
  const readHistory=()=>{try{return mergeSprintHistory(stateRef.current.history,parseSprintHistory(localStorage.getItem(sprintHistoryKey(owner))));}catch{setStorageError(true);return stateRef.current.history;}};
  const persistHistory=(value:typeof state.history)=>{try{const merged=mergeSprintHistory(parseSprintHistory(localStorage.getItem(sprintHistoryKey(owner))),value);localStorage.setItem(sprintHistoryKey(owner),JSON.stringify(merged));}catch{setStorageError(true);}};
  useEffect(()=>{try{const value=parseSprintBest(localStorage.getItem(recordKey));setBest(value);initialBest.current=value;}catch{setStorageError(true);}},[recordKey]);
- useEffect(()=>{if(state.phase==='ready'||state.phase==='finished')return;const tick=()=>{const now=performance.now(),current=stateRef.current;const action={type:'tick' as const,now,...(current.nextAt&&now>=current.nextAt&&now<current.ends?{history:readHistory()}:{})};if(action.history&&preparedRound.current!==current.round){preparedRound.current=current.round;persistHistory(sprintReducer(current,action).history);}dispatch(action);};const timer=setInterval(tick,80);document.addEventListener('visibilitychange',tick);return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick);};},[state.phase]);
+ useEffect(()=>{if(state.phase==='ready'||state.phase==='finished')return;const tick=()=>{const now=performance.now(),current=stateRef.current;
+  // Every tick draws the whole screen. While a finger draws a word a slower one is enough for the ring.
+  if(boardIsHeld()&&current.phase==='active'&&now<current.ends&&now-current.now<HELD_TICK_MS)return;
+  const action={type:'tick' as const,now,...(current.nextAt&&now>=current.nextAt&&now<current.ends?{history:readHistory()}:{})};if(action.history&&preparedRound.current!==current.round){preparedRound.current=current.round;persistHistory(sprintReducer(current,action).history);}dispatch(action);};const timer=setInterval(tick,80);document.addEventListener('visibilitychange',tick);return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick);};},[state.phase]);
  useEffect(()=>{if(state.words>lastWords.current){chime(state.nextAt?'reveal':'word');lastWords.current=state.words;}},[state.words]);
  useEffect(()=>{if(state.phase!=='finished'||stored.current)return;stored.current=true;try{const value=Math.max(state.score,parseSprintBest(localStorage.getItem(recordKey)));localStorage.setItem(recordKey,JSON.stringify(value));setBest(value);}catch{setStorageError(true);}},[state.phase]);
  const soundPhase=useRef(state.phase);

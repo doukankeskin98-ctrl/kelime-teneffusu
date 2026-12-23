@@ -3,6 +3,7 @@ import {useEffect,useLayoutEffect,useRef,type RefObject} from 'react';
 import type {Puzzle,Stroke} from '@/lib/game/engine';
 import {wordFeedbackLedger,wordFlightPlan,wordFlightFrames,WORD_FLIGHT_MS,WORD_LANDING_MS,WORD_RESULT_DELAY_MS} from '@/lib/game/word-feedback';
 import {inkColor,type WordInk} from '@/lib/game/stroke-color';
+import {writeTogether} from '@/lib/game/after-frame';
 import {gameIsActive} from '@/lib/platform/runtime';
 import {playHaptic} from '@/lib/game/haptics';
 import {usePlayHapticsEnabled} from './PlayPreferences';
@@ -41,7 +42,7 @@ export function WordFeedback({root,scope,board,confirmed,ink,preview,turned,paus
   const candidates=Array.from(screen.querySelectorAll<HTMLElement>('[data-word-group]'));
   const measured=new Map<HTMLElement,DOMRect>();
   const measure=(element:HTMLElement)=>{let rect=measured.get(element);if(!rect){rect=element.getBoundingClientRect();measured.set(element,rect);}return rect;};
-  const flights=[];
+  const flights:{id:string;plan:NonNullable<ReturnType<typeof wordFlightPlan>>;destination:HTMLElement;color:string}[]=[];
   for(const id of fresh.filter(id=>!ink||ink.mine(id)).slice(-4)){
    const stroke=confirmed.find(s=>s.id===id)??(preview?.id===id?preview:undefined),target=board.targets.find(t=>t.id===id);if(!stroke||!target)continue;
    const bonusSink=screen.querySelector<HTMLElement>('[data-bonus-sink]');
@@ -53,7 +54,7 @@ export function WordFeedback({root,scope,board,confirmed,ink,preview,turned,paus
    const plan=wordFlightPlan(board,stroke,target,turned,rect,bounds,dest);
    if(plan)flights.push({id,plan,destination,color:inkColor(ink,id,board.targets.indexOf(target))});
   }
-  for(const {id,plan,destination,color} of flights){
+  if(flights.length)writeTogether(()=>{for(const {id,plan,destination,color} of flights){
    while(work.current.size>=4)work.current.values().next().value?.();
    arrivals.current.set(destination,(arrivals.current.get(destination)??0)+1);destination.dataset['wordArriving']='true';
    let arrived=false;
@@ -72,7 +73,7 @@ export function WordFeedback({root,scope,board,confirmed,ink,preview,turned,paus
     if(destination.hasAttribute('data-word-group')||destination.hasAttribute('data-bonus-sink'))animations.push(destination.animate([{transform:'scale(1)'},{transform:'scale(1.07)',offset:.35},{transform:'scale(1)'}],{delay:WORD_FLIGHT_MS,duration:WORD_LANDING_MS,easing:'ease-out'}));
     timer=setTimeout(stop,WORD_RESULT_DELAY_MS+60);
    }catch{stop();}
-  }
+  }});
  },[scope,confirmed,preview,turned,paused,board]);
  return null;
 }

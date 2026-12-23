@@ -45,7 +45,7 @@ const compiled=ts.transpileModule(readFileSync('components/game/Solo.tsx','utf8'
  {compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
 type Node={type:unknown;props:Record<string,unknown>};
 type Update=unknown|((previous:unknown)=>unknown);
-type Slot={value?:unknown;ref?:{current:unknown};deps?:unknown[];cleanup?:()=>void;updates?:Update[]};
+type Slot={layout?:boolean;value?:unknown;ref?:{current:unknown};deps?:unknown[];cleanup?:()=>void;updates?:Update[]};
 function nodes(value:unknown):Node[]{
  if(Array.isArray(value))return value.flatMap(nodes);
  if(!value||typeof value!=='object')return [];
@@ -56,7 +56,7 @@ function textOf(value:unknown):string{
  if(Array.isArray(value))return value.map(textOf).join(' ');
  return value&&typeof value==='object'?['children','footer'].map(key=>textOf((value as Node).props?.[key])).join(' '):'';
 }
-function harness({initial=saved([]),practice=false,known=false,reduced=true,journeyId}:{initial?:SavedLevel;practice?:boolean;known?:boolean;reduced?:boolean;journeyId?:string}={}){
+function harness({initial=saved([]),practice=false,known=false,reduced=true,journeyId,frames=false}:{initial?:SavedLevel;practice?:boolean;known?:boolean;reduced?:boolean;journeyId?:string;/** Holds back what waits for a painted frame until paint(). */frames?:boolean}={}){
  let player=progress.emptyProgress();if(journeyId){player.guideDone=true;player.saves['route:'+journeyId]=initial;}
  const slots:Slot[]=[],effects:(()=>void)[]=[],writes:SavedLevel[]=[];
  const timers=new Map<number,{fn:()=>void;repeat:boolean;at:number}>();
@@ -79,7 +79,7 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
  const documentTarget=Object.assign(new EventTarget(),{hidden:false,documentElement:{dataset:{}}});
  const modules:Record<string,unknown>={
   '@/lib/game/board-quality':boardQuality,'@/lib/game/journey-presentation':safePresentation,
-  react:hooks,'react/jsx-runtime':{jsx:(type:unknown,props:Record<string,unknown>)=>({type,props}),jsxs:(type:unknown,props:Record<string,unknown>)=>({type,props}),Fragment:'Fragment'},
+  react:{...hooks,useLayoutEffect(effect:()=>void|(()=>void),deps:unknown[]){const at=cursor;hooks.useEffect(effect,deps);slots[at]!.layout=true;}},'react/jsx-runtime':{jsx:(type:unknown,props:Record<string,unknown>)=>({type,props}),jsxs:(type:unknown,props:Record<string,unknown>)=>({type,props}),Fragment:'Fragment'},
   '@/lib/game/story-content':stories,'./OptionalGameScreens':{StoryHud:'StoryHud',StoryResult:'StoryResult'},'@/lib/game/riddle-content':riddleContent,'@/lib/game/catalog':catalog,'@/lib/game/engine':engine,'@/lib/game/content':content,
   '@/lib/game/progress':progress,'@/lib/game/achievement-view':achievementView,'@/lib/game/word-feedback':wordFeedback,'@/lib/game/word-card':goalWordCard,'@/lib/game/discovery':discovery,
   '@/lib/studio/chapter-progress':chapterProgress,'@/lib/game/telemetry':{track(){},pilotMetric},
@@ -87,11 +87,12 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
   './common':{PlayLayout:'PlayLayout',PlayControls:'PlayControls',WordList:'WordList',Modal:'Modal',Help:'Help',useChime:()=>()=>{}},
   './AchievementLoop':{JourneyObjective:'JourneyObjective',VictorySummary:'VictorySummary',NextJourneyPreview:'NextJourneyPreview'}
  };
+ const waiting=new Set<()=>void>(),heldFrame={afterFrame(run:()=>void){waiting.add(run);return ()=>{waiting.delete(run);};}};
  const resultHook:Record<string,unknown>={};
  vm.runInNewContext(ts.transpileModule(readFileSync('components/game/useResultPresentation.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:resultHook,require:(n:string)=>n==='react'?hooks:n==='@/lib/platform/runtime'?{gameIsActive:()=>true}:wordFeedback,window:windowTarget,document:documentTarget,performance:{now:()=>now},setTimeout:timer(false),clearTimeout:(id:number)=>timers.delete(id)});
  modules['./useResultPresentation']=resultHook;
  const exports:Record<string,unknown>={};
- vm.runInNewContext(compiled,{exports,require:(name:string)=>name in playModules?playModules[name]:name==='@/lib/game/viewport'?viewport:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/authored-journey'?authoredJourney:name==='@/lib/game/journey-revisions'?journeyRevisions:name==='@/lib/game/progress-storage'?progressStorage:name==='@/lib/game/progress-codec'?progressCodec:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/navigation'?navigation:name==='@/lib/game/first-play'?firstPlay:name==='./FirstPlayGuide'?{FirstPlayGuide:'FirstPlayGuide'}:name==='@/lib/game/world-presentation'?worldPresentation:name==='@/lib/game/scene'?scenePresentation:name==='@/lib/game/board-view'?boardPresentation:modules[name]??{},
+ vm.runInNewContext(compiled,{exports,require:(name:string)=>frames&&name==='@/lib/game/after-frame'?heldFrame:name in playModules?playModules[name]:name==='@/lib/game/viewport'?viewport:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/authored-journey'?authoredJourney:name==='@/lib/game/journey-revisions'?journeyRevisions:name==='@/lib/game/progress-storage'?progressStorage:name==='@/lib/game/progress-codec'?progressCodec:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/navigation'?navigation:name==='@/lib/game/first-play'?firstPlay:name==='./FirstPlayGuide'?{FirstPlayGuide:'FirstPlayGuide'}:name==='@/lib/game/world-presentation'?worldPresentation:name==='@/lib/game/scene'?scenePresentation:name==='@/lib/game/board-view'?boardPresentation:modules[name]??{},
   window:windowTarget,document:documentTarget,performance:{now:()=>now},Event,
   setInterval:timer(true),setTimeout:timer(false),clearInterval:(id:number)=>timers.delete(id),clearTimeout:(id:number)=>timers.delete(id)
  });
@@ -127,13 +128,15 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
   has:(type:string)=>nodes(tree).some(n=>n.type===type),
   hasBurst:()=>nodes(tree).some(n=>n.props?.['className']==='word-success-burst'),
   text:()=>textOf(tree),
-  close(){for(const slot of slots)slot.cleanup?.();timers.clear();}
+  paint(){for(const run of [...waiting]){waiting.delete(run);run();}},
+  // React runs layout cleanups first when a screen goes away.
+  close(){for(const layout of [true,false])for(const slot of slots)if(!!slot.layout===layout){slot.cleanup?.();delete slot.cleanup;}timers.clear();}
  };
 }
 
 describe('Solo live account resumption',()=>{
  it('excludes background time even when hide and show are batched before React paints',async()=>{
-  const page=harness({initial:saved([],7)});try{await page.settle();page.hide();page.tick(20);page.show();await page.settle();assert.equal(page.save.elapsed,7);page.tick(2);await page.settle();assert.equal(page.save.elapsed,9);}finally{page.close();}
+  const page=harness({initial:saved([],7)});try{await page.settle();page.hide();page.tick(20);page.show();await page.settle();assert.equal(page.save.elapsed,7);page.tick(10);await page.settle();assert.equal(page.save.elapsed,17);}finally{page.close();}
  });
  it('keeps a newly found local word and adds a different cloud word without a new run',async()=>{
   const page=harness({initial:saved([0],5)});
@@ -156,23 +159,23 @@ describe('Solo live account resumption',()=>{
  it('advances from a hydrated elapsed time and preserves pause/resume timing',async()=>{
   const page=harness({initial:saved([0],2)});
   try{
-   await page.settle();page.tick(1);await page.settle();assert.equal(page.save.elapsed,3);
+   await page.settle();page.tick(10);await page.settle();assert.equal(page.save.elapsed,12);
    page.setResume(saved([1],45,2));await page.settle();assert.equal(page.save.elapsed,45);
-   page.tick(1);await page.settle();assert.equal(page.save.elapsed,46);
-   page.pause();await page.settle();page.tick(5);await page.settle();assert.equal(page.save.elapsed,46);
-   page.pause();await page.settle();page.tick(2);await page.settle();assert.equal(page.save.elapsed,48);
+   page.tick(1);await page.settle();assert.equal(page.save.elapsed,45,'a second alone is not worth a save');
+   page.pause();await page.settle();assert.equal(page.save.elapsed,46,'a pause counts it');page.tick(5);await page.settle();assert.equal(page.save.elapsed,46);
+   page.pause();await page.settle();page.tick(10);await page.settle();assert.equal(page.save.elapsed,56);
    assert.equal(page.save.hints,2);
   }finally{page.close();}
  });
  it('waits with the clock while a finger draws and then counts every second once',async()=>{
   const page=harness({initial:saved([0],2)}),finger={} as HTMLElement,view={Event,dispatchEvent:()=>true} as unknown as Window&typeof globalThis;
   try{
-   await page.settle();viewport.setBoardDrawing(finger,true,view);page.tick(2);await page.settle();assert.equal(page.save.elapsed,2);
-   viewport.setBoardDrawing(finger,false,view);page.tick(1);await page.settle();assert.equal(page.save.elapsed,5);
-   page.tick(1);await page.settle();assert.equal(page.save.elapsed,6);
-   viewport.setBoardDrawing(finger,true,view);page.tick(3);await page.settle();assert.equal(page.save.elapsed,6);
-   page.commit(1);viewport.setBoardDrawing(finger,false,view);await page.settle();assert.equal(page.save.elapsed,9);
-   page.tick(1);await page.settle();assert.equal(page.save.elapsed,10);
+   await page.settle();viewport.setBoardDrawing(finger,true,view);page.tick(12);await page.settle();assert.equal(page.save.elapsed,2);
+   viewport.setBoardDrawing(finger,false,view);page.tick(1);await page.settle();assert.equal(page.save.elapsed,15);
+   page.tick(1);await page.settle();assert.equal(page.save.elapsed,15);
+   viewport.setBoardDrawing(finger,true,view);page.tick(3);await page.settle();assert.equal(page.save.elapsed,15);
+   page.commit(1);viewport.setBoardDrawing(finger,false,view);await page.settle();assert.equal(page.save.elapsed,19);
+   page.tick(10);await page.settle();assert.equal(page.save.elapsed,29);
   }finally{viewport.setBoardDrawing(finger,false,view);page.close();}
  });
  it('does not turn account history into a fresh word burst or overlap an open help view',async()=>{
@@ -244,9 +247,34 @@ it('saves the last word immediately while the result waits for its visible landi
  const page=harness({initial:saved([0,1,2]),reduced:false});try{await page.settle();page.commit(3);await page.settle();assert.equal(page.save.complete,true);assert.equal(page.layout().props['readOnly'],true);assert.equal(page.hasModal(),false);page.advance(wordFeedback.WORD_RESULT_DELAY_MS-1);await page.settle();assert.equal(page.hasModal(),false);page.advance(1);await page.settle();assert.equal(page.layout().props['departing'],true);assert.equal(page.hasModal(),false);page.advance(wordFeedback.RESULT_EXIT_MS);await page.settle();assert.equal(page.hasModal(),true);}finally{page.close();}
 });
 it('resumes local play automatically after background without counting hidden time or closing help',async()=>{
- const page=harness({initial:saved([],5)});try{await page.settle();page.tick(2);await page.settle();assert.equal(page.save.elapsed,7);page.hide();await page.settle();assert.equal(page.layout().props['paused'],true);page.tick(30);await page.settle();assert.equal(page.save.elapsed,7);page.show();await page.settle();assert.equal(page.layout().props['paused'],false);page.tick(2);await page.settle();assert.equal(page.save.elapsed,9);page.help();await page.settle();page.hide();await page.settle();page.show();await page.settle();assert.equal(page.has('Help'),true);assert.equal(page.layout().props['paused'],true);page.closeHelp();await page.settle();assert.equal(page.layout().props['paused'],false);}finally{page.close();}
+ const page=harness({initial:saved([],5)});try{await page.settle();page.tick(2);await page.settle();assert.equal(page.save.elapsed,5);page.hide();await page.settle();assert.equal(page.save.elapsed,7);assert.equal(page.layout().props['paused'],true);page.tick(30);await page.settle();assert.equal(page.save.elapsed,7);page.show();await page.settle();assert.equal(page.layout().props['paused'],false);page.tick(2);await page.settle();page.help();await page.settle();assert.equal(page.save.elapsed,9);await page.settle();page.hide();await page.settle();page.show();await page.settle();assert.equal(page.has('Help'),true);assert.equal(page.layout().props['paused'],true);page.closeHelp();await page.settle();assert.equal(page.layout().props['paused'],false);}finally{page.close();}
 });
 
+
+it('saves at most once every ten seconds while nothing is found, and loses no second on the way out',async()=>{
+ const page=harness({initial:saved([],5)});
+ await page.settle();const before=page.writes.length;
+ for(let i=0;i<9;i++){page.tick(1);await page.settle();}
+ assert.equal(page.writes.length,before,'nine quiet seconds store nothing');
+ page.tick(1);await page.settle();assert.equal(page.writes.length,before+1);assert.equal(page.save.elapsed,15);
+ page.tick(4);await page.settle();assert.equal(page.save.elapsed,15);page.close();assert.equal(page.save.elapsed,19,'leaving stores the rest');
+ const after=page.writes.length;page.close();assert.equal(page.writes.length,after);
+ const idle=harness({initial:saved([],5)});await idle.settle();idle.pause();await idle.settle();idle.tick(30);const kept=idle.writes.length;idle.close();
+ assert.equal(idle.writes.length,kept,'a paused board has nothing to add');assert.equal(idle.save.elapsed,5);
+});
+it('paints a found word before storing it; hiding, leaving and the last word never wait',async()=>{
+ const ids=(page:ReturnType<typeof harness>)=>page.save.strokes.length;
+ const page=harness({initial:saved([0]),frames:true});
+ try{
+  await page.settle();assert.equal(ids(page),1,'opening a chapter stores it at once');
+  page.commit(1);await page.settle();assert.equal(page.layout().props['strokes']&&(page.layout().props['strokes'] as unknown[]).length,2,'on the board');assert.equal(ids(page),1);
+  page.paint();assert.equal(ids(page),2);
+  page.commit(2);await page.settle();assert.equal(ids(page),2);page.hide();assert.equal(ids(page),3,'the app goes to the background');page.show();await page.settle();
+  page.commit(3);await page.settle();assert.equal(page.save.complete,true,'the last word is stored with its own frame');
+ }finally{page.close();}
+ const left=harness({initial:saved([0]),frames:true});await left.settle();left.commit(1);await left.settle();assert.equal(ids(left),1);left.close();assert.equal(ids(left),2,'leaving stores the waiting word');
+ left.paint();assert.equal(ids(left),2);
+});
 
 it('resumes a legacy alternate stroke on the safe board, hints there, and persists new finds in canonical coordinates',async()=>{
  const j=mainJourney.MAIN_JOURNEY[5]!.chapter,canonical=content.journeyBoard(j);
@@ -258,7 +286,7 @@ it('resumes a legacy alternate stroke on the safe board, hints there, and persis
   await page.settle();const display=page.layout().props['board'] as engine.Puzzle;
   assert.deepEqual(boardQuality.boardIssues(display),[]);assert.notDeepEqual(display.grid,canonical.grid);
   assert.deepEqual(JSON.parse(JSON.stringify(page.save.strokes)),old.strokes);
-  page.tick(1);await page.settle();assert.equal(page.save.elapsed,15);
+  page.tick(10);await page.settle();assert.equal(page.save.elapsed,24);
   const next=goalWordCard.hintTarget(display,page.save.strokes,null)!;
   page.hint();await page.settle();assert.deepEqual(page.layout().props['hint'],display.placements.find(p=>p.id===next.id)!.a);
   for(let i=0;i<display.placements.length;i++){page.commit(i);await page.settle();}

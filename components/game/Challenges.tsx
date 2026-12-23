@@ -41,7 +41,9 @@ export function Challenges({authenticated,onLogin,onHome,progress,onProgress,inv
  };
  useEffect(()=>{
   if(!view||view.finished!==null)return;
-  const t=setInterval(()=>setNow(Date.now()+offset.current),200),online=()=>void recover(),visible=()=>{if(!document.hidden)void recover();};
+  // Only what is on screen redraws the board: the whole second and the rival's words.
+  const shown=(at:number)=>{const passed=Math.max(0,at-view.starts);return Math.floor(passed/1000)+':'+(view.ghost?.timeline.filter(t=>t<=passed).length??0);};
+  const t=setInterval(()=>setNow(old=>{const next=Date.now()+offset.current;return shown(next)===shown(old)?old:next;}),200),online=()=>void recover(),visible=()=>{if(!document.hidden)void recover();};
   window.addEventListener('online',online);window.addEventListener('kt-app-resume',online);document.addEventListener('visibilitychange',visible);
   return ()=>{clearInterval(t);window.removeEventListener('online',online);window.removeEventListener('kt-app-resume',online);document.removeEventListener('visibilitychange',visible);};
  },[view?.id,view?.finished]);
