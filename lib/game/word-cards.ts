@@ -9,12 +9,12 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'MERKÜR':['Güneş’e en yakın gezegen.','Bir yılı yalnızca 88 Dünya günü sürer.']},
  'turkiye':{
   'SÜMELA':['Trabzon’da kayalığa kurulmuş manastır.','Vadi tabanından yaklaşık 300 metre yukarıdadır.'],
-  'NEMRUT':['Adıyaman’da dev heykelleriyle ünlü dağ.','Tepedeki taş başları yaklaşık 2.000 yıl önce Kral Antiokhos yaptırdı.'],
+  'SALDA':['Burdur’da bembeyaz kıyılı göl.','Derinliği 180 metreyi geçer; Türkiye’nin en derin göllerindendir.'],
   'KERVAN':['Yük hayvanlarıyla yol alan yolcu topluluğu.','Kervansaraylar çoğu yerde birer günlük yol arayla kurulurdu.']},
  'hababam':{
   'SİLGİ':['Kalem izini silen küçük araç.','Silgiden önce kurşun kalem izi ekmek içiyle silinirdi.'],
   'SEKSEK':['Tek ayakla kareler üzerinde oynanan oyun.','Yere tebeşirle çizilen birkaç kare yeter.'],
-  'MİSKET':['Çocukların oynadığı küçük cam bilye.','Yöresine göre gülle, cicoz ya da zıpzıp da denir.']},
+  'FELSEFE':['Varlığı ve bilgiyi sorgulayan düşünce alanı.','Adı Yunancada “bilgelik sevgisi” demektir.']},
  'hayvanlar':{
   'KİRPİ':['Sırtı dikenlerle kaplı küçük memeli.','Yetişkin bir kirpinin beş binden fazla dikeni vardır.'],
   'BAYKUŞ':['Geceleri avlanan, yuvarlak yüzlü kuş.','Gözlerini oynatamaz; başını 270 dereceye kadar çevirir.']},
@@ -25,13 +25,13 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'PİYANO':['Tuşlarına basılarak çalınan büyük çalgı.','Tam boy bir piyanoda 88 tuş bulunur.'],
   'NAKARAT':['Şarkının tekrar eden bölümü.','Bir şarkıdan aklımızda en çok o kalır.']},
  'dunya':{
-  'EVEREST':['Himalayalar’da, dünyanın en yüksek dağı.','Yüksekliği 8.849 metredir ve her yıl birkaç milimetre uzar.'],
+  'ATAKAMA':['Şili’de, dünyanın en kurak çöllerinden biri.','Bazı yerlerine yıllarca tek damla yağmur düşmediği olur.'],
   'EKVATOR':['Dünya’yı iki eşit yarıya bölen hayalî çizgi.','Uzunluğu yaklaşık 40.000 kilometredir.']},
  'bilim':{
   'NÖTRON':['Atom çekirdeğindeki yüksüz parçacık.','1932’de James Chadwick tarafından bulundu.'],
   'HİPOTEZ':['Deneyle sınanmayı bekleyen açıklama.','Yanlış çıkması da işe yarar: Bilim böyle ilerler.']},
  'teknoloji':{
-  'EMOJİ':['Yazıya duygu katan küçük resim.','Adı Japoncadır: “e” resim, “moji” harf demektir.'],
+  'MODEM':['Evi internete bağlayan kutu.','Adı “modülatör” ile “demodülatör” sözcüklerinin birleşmesidir.'],
   'YONGA':['Küçücük bir parçaya sığan elektronik devre.','Ana maddesi silisyumdur; o da kumdan elde edilir.']},
  'doksanlar':{
   'TOPAÇ':['Döndürülerek oynanan koni biçimli oyuncak.','Hızla dönerken dimdik durur, yavaşlayınca sallanıp devrilir.'],
@@ -40,7 +40,7 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'DERBİ':['Aynı kentin takımları arasındaki maç.','Adını İngiltere’deki bir at yarışından aldığı söylenir.'],
   'OFSAYT':['Hücum oyuncusunun kural dışı ileride durması.','İngilizcedeki “off side” sözünden gelir.']},
  'basketbol':{
-  'PİVOT':['Potaya en yakın oynayan oyuncu.','Çoğu zaman takımın en uzunudur.'],
+  'MARATON':['42 kilometre 195 metrelik yol koşusu.','Adını, zafer haberinin Atina’ya koşularak taşındığı söylenen Marathon’dan alır.'],
   'TURNİKE':['Adımlayıp potaya bırakılan basket atışı.','Basketbol 1891’de şeftali sepetleriyle oynanmaya başladı.']},
  'sinema':{
   'KADRAJ':['Kameranın gördüğü çerçeve.','Aynı yerde duran iki kişi, iki farklı kadraj kurar.'],

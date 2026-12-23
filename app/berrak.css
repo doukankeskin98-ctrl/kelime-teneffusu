@@ -3,7 +3,7 @@
  --berrak-ink:var(--k-ink); --berrak-muted:var(--k-muted); --berrak-ink-done:var(--k-muted);
  --berrak-gold:var(--k-gold); --berrak-surface:#fff; --berrak-hud:#fffffff2;
  --berrak-wash:var(--k-wash); --berrak-line:var(--k-line); --berrak-deep:var(--k-ink);
- --berrak-cta:linear-gradient(var(--k-play) 0%,var(--k-pine) 38%,var(--k-pine) 100%);
+ --berrak-cta:linear-gradient(var(--k-play),var(--k-pine));
  --berrak-cta-shadow:0 5px 0 var(--k-forest),0 10px 20px #1d163833;
  --berrak-press:0 4px 0 var(--berrak-ui-dark); --berrak-radius:18px;
  --berrak-font:var(--sans);

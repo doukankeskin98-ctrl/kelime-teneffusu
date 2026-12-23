@@ -27,7 +27,7 @@ export function strayColours(source:string){
 
 test('the interface has one small palette',()=>{
  assert.ok(interfaceColours.size<=32,`${interfaceColours.size} interface colours`);
- assert.equal(contentColours.size,15);
+ assert.equal(contentColours.size,16);
  assert.equal(new Set(all.values()).size,all.size,'two names for one colour');
 });
 

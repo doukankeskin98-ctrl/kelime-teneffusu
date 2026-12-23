@@ -38,7 +38,7 @@ describe('personal board paper and compatible persistence',()=>{
   const palette=new Map([...readFileSync('app/palette.css','utf8').matchAll(/--k-([a-z]+):(#[a-f0-9]{6})/g)].map(m=>[m[1]!,m[2]!])),css=readFileSync('app/game-ink.css','utf8'),fills=[...css.matchAll(/--word-\d+:var\(--k-([a-z]+)\)/g)].map(m=>palette.get(m[1]!)!);
   assert(fills.length>=24);for(const fill of fills)assert(ratio('#17382c',fill)>=4.5,fill);
   const base=readFileSync('app/base.css','utf8'),shown=paper.BOARD_COLORS.filter(c=>c.id!=='white').map(c=>palette.get(new RegExp(`\\[data-board-color=${c.id}\\]\\{--board-paper:var\\(--k-([a-z]+)\\)`).exec(base)?.[1]??''));
-  assert.equal(new Set(shown).size,3,'each paper choice gives its own paper');for(const p of shown)assert(p&&ratio('#17382c',p)>=4.5,p);
+  assert.deepEqual(shown,paper.BOARD_COLORS.filter(c=>c.id!=='white').map(c=>c.paper),'the preview is the paper the board gets');for(const p of shown)assert(p&&ratio('#17382c',p)>=4.5,p);
   for(const c of paper.BOARD_COLORS){assert(ratio('#17382c',c.paper)>=4.5,c.id);if(c.id!=='white')assert(ratio('#244c3e',c.paper)>=3,c.id);}
  });
 });

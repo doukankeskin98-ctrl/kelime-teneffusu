@@ -11,7 +11,7 @@ import {Button,Window,Row,RowGroup} from '../ui/GameUI';
 import {BirdState} from './BirdState';
 
 import {completedWorldCount} from '@/lib/game/discovery';
-import {errorScreen} from '@/lib/game/telemetry';
+import {errorScreen,metricsConsent} from '@/lib/game/telemetry';
 import type {ErrorScreen} from '@/lib/game/error-place';
 import {RefreshCw,ShieldCheck,Trophy} from '@/components/ui/icons';
 import {RULES_COPY} from '@/lib/game/rules-copy';
@@ -136,7 +136,9 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   const markErased=()=>{tearingDown.current=true;profileEpoch.current++;progressBackup().retire();setDeleting(true);};
   void (async()=>{
    try{const backup=progressBackup(),erasure=readErasure(localStorage);if(erasure?.erased){markErased();await backup.forget(erasure.owner,true);setSettings(true);setPrivacy(true);}
-    selectOwner(await backup.bootOwner());const loaded=await backup.open(bootOwner.current);if(!cancelled)setProgress(loaded);}
+    selectOwner(await backup.bootOwner());const loaded=await backup.open(bootOwner.current);if(!cancelled){
+     // Known before the first drawing of the save, so a save that breaks that drawing is still counted.
+     metricsConsent(loaded.analytics);setProgress(loaded);}}
    catch{if(cancelled)return;setStorageError(true);try{if(readErasure(localStorage)?.erased){markErased();selectOwner('');setProgress(emptyProgress());setSettings(true);setPrivacy(true);}else {selectOwner(localStorage.getItem(PROGRESS_KEY+':last-user')??'');setProgress(readStoredProgress(localStorage,bootOwner.current));}}catch{/* Preserve unreadable originals; writeStoredProgress refuses to overwrite them. */}}
    if(cancelled)return;
    const route=gameRoute(location.search);setNav(allowedNav(route.nav));setArenaTab(route.section);setInvites(route.invites);setReady(true);

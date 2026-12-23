@@ -27,6 +27,11 @@ test('a card is given by a chapter that shows its word today',()=>{
  for(const world of EXPEDITIONS)for(const card of worldCards(world.id))
   assert.ok(AUTHORED_JOURNEY[card.chapterId]!.placements.some(([word])=>word===card.word),`${world.id} ${card.word} ${card.chapterId}`);
 });
+test('a chapter gives one card: the result screen shows only one',()=>{
+ const count=new Map<string,number>();for(const world of EXPEDITIONS)for(const card of worldCards(world.id))count.set(card.chapterId,(count.get(card.chapterId)??0)+1);
+ // Two pairs were given out before this rule and stay where players have them.
+ assert.deepEqual([...count].filter(([,n])=>n>1).map(([id])=>id).sort(),['doga-bahce-5','hayvanlar-atlas-3']);
+});
 test('the notebook is ready without laying a single board out',()=>{
  const source=readFileSync(new URL('../lib/game/word-notebook.ts',import.meta.url),'utf8');
  assert.doesNotMatch(source,/journeyBoard|makeCustomPuzzle|authoredBoard/);

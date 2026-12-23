@@ -14,7 +14,8 @@ export function keepFaultMaps(root,{store=path.join(root,FAULT_MAPS)}={}){
   const folder=path.join(options.dir,'assets'),target=path.join(store,buildName(root));
   const maps=existsSync(folder)?readdirSync(folder).filter(name=>name.endsWith('.js.map')):[];
   if(!maps.length)return;
-  rmSync(target,{recursive:true,force:true});mkdirSync(target,{recursive:true});
+  // Added, never cleared: another build under the same number must not lose the maps of the one players have.
+  mkdirSync(target,{recursive:true});
   for(const name of maps){
    const file=path.join(folder,name),{sourcesContent:_,...map}=JSON.parse(readFileSync(file,'utf8'));
    writeFileSync(path.join(target,name+'.gz'),gzipSync(JSON.stringify(map)));rmSync(file);

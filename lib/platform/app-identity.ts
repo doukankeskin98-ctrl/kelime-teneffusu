@@ -4,4 +4,4 @@ export const GAME_CENTER_BUNDLE_IDS:readonly string[]=['com.kelimeteneffusu.game
 export const PUBLISHER_NAME='Doğukan Keskin';
 /** Support address for the App Store listing. Empty until the owner provides one; pages then point to in-app support. */
 export const SUPPORT_EMAIL='h8scompany@gmail.com';
-export const POLICY_UPDATED='9 Aralık 2026';
+export const POLICY_UPDATED='23 Aralık 2026';

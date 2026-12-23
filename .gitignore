@@ -45,6 +45,8 @@ next-env.d.ts
 !/build/connector-preview-worker.mjs
 !/build/sites-vite-plugin.LICENSE
 !/build/fault-maps.mjs
+!/build/i18n-plugin.mjs
+!/build/i18n-transform.mjs
 !/build/sites-vite-plugin.ts
 !/build/sites-worker.ts
 
