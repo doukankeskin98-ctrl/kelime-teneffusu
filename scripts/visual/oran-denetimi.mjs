@@ -93,7 +93,9 @@ export function ratioAudit(insets={top:0,bottom:0}){
  // Kayık düğme yazısı: text-only buttons.
  for(const e of all){
   if(!e.matches('button,[role=button],a.button'))continue;
-  if([...e.querySelectorAll('*')].some(k=>shown(k)&&(k.matches('svg,img,picture,i,[aria-hidden=true]')||k.children.length)))continue;
+  // A picture scrolled out of the window still makes this a card, not a text-only button.
+  const drawn=k=>{const q=k.getBoundingClientRect();return q.width>0&&q.height>0&&getComputedStyle(k).display!=='none'&&k.matches('svg,img,picture')};
+  if([...e.querySelectorAll('*')].some(k=>drawn(k)||shown(k)&&(k.matches('svg,img,picture,i,[aria-hidden=true]')||k.children.length)))continue;
   const label=e.textContent.trim();if(!label)continue;
   const range=document.createRange();range.selectNodeContents(e);const t=range.getBoundingClientRect(),r=e.getBoundingClientRect();
   if(t.height<1||t.height>r.height*.8)continue;

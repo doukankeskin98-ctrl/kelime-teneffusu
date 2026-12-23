@@ -8,7 +8,7 @@ export const arenaModules=(jsx:Jsx):Readonly<Record<string,unknown>>=>{
  const button=(label:string,onClick:unknown,disabled:unknown=false)=>jsx('button',{children:label,onClick,disabled:!!disabled});
  const modal=(props:Record<string,unknown>,...children:unknown[])=>jsx('Modal',{...props,children});
  return {
-  '@/lib/game/match-feel':matchFeel,
+  '@/lib/game/match-feel':matchFeel,'@/lib/game/phone-room':{phoneRoom:()=>null},'@/lib/platform/phone':{showPhoneRoom:async()=>undefined},
   './MatchVersus':{MatchVersus:'MatchVersus',ReactionTray:'ReactionTray',PlayerFace:'PlayerFace',ReactionFace:'ReactionFace'},
   './BirdState':{BirdState:'BirdState'},'./GameArt':{Bird:'Bird'},
   './ArenaEntrance':{ArenaEntrance:(p:Props)=>jsx('section',{children:[p['notice'],button('Hızlı eşleş',p['onQuick'],p['busy']||!p['online']),button('Dereceli düello',p['onDuel'],p['busy']||!p['online']),button('Özel oda',p['onRoom']),button('Sıralama',p['onRankings']),button('Kurallar',p['onRules']),p['preferences'],p['children']]})},

@@ -138,7 +138,7 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
  }
 }
 .berrak-result .reward-light{position:fixed;pointer-events:none;z-index:3;overflow:visible}
-@media(orientation:portrait) and (max-width:759px){
+@media(orientation:portrait) and (max-width:1199px){
  .modal.journey-outcome .result-stars-total,.modal.journey-outcome>.modal-head>.icon-button{position:fixed}
  .modal.journey-outcome .result-stars-total{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 38px) / 2);left:max(3.56vw,env(safe-area-inset-left));width:88px;height:38px;min-height:38px}
  .modal.journey-outcome .result-stars-total::before{inset:0}

@@ -49,7 +49,8 @@ describe('Arena result board',()=>{
   const podium=out.slice(out.indexOf('arena-podium'),out.indexOf('arena-field'));
   assert.deepEqual([...podium.matchAll(/data-place="(\d)"/g)].map(m=>m[1]),['1','2','3']);
   const css=readFileSync('app/arena-outcome.css','utf8');
-  for(const [place,order] of [['1',2],['2',1],['3',3]])assert.match(css,new RegExp(`\\[data-place="${place}"\\]\\{order:${order};`));
+  for(const [seat,order] of [['first-child',2],['nth-child(2)',1],['nth-child(3)',3]])assert(css.includes(`&:${seat}{order:${order}}`));
+  assert.doesNotMatch(css,/\[data-place="\d"\]\{order/,'a tie shares a rank, so the rank never picks the seat');
   const field=out.slice(out.indexOf('arena-field'));
   assert.deepEqual([...field.matchAll(/<em>(\d+)<\/em>/g)].map(m=>m[1]),['4','5','6']);
   assert.match(field,/class="is-you"/);assert.match(field,/Ayrıldı/);

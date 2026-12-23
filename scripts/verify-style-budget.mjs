@@ -26,7 +26,8 @@ const files=styles(root).map(file=>{
 // scan found nothing else to remove): 180 KB.
 // 0.14.0 premium look (living home, sticker album, postcards, world map, league): the old home rules in
 // five files were deleted first; what is left buys new screens, not repeats. 250 KB while it is built.
-const MAX_BYTES=250000;
+// 0.14: a real tablet layout (app/wide.css) on top of the phone screens.
+const MAX_BYTES=265000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
 console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));

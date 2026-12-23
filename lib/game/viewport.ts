@@ -4,7 +4,7 @@ export function fittedBoardSize(width:number,availableHeight:number,cells:BoardS
  const safeWidth=Math.max(0,Math.floor(width));
  const {rows,columns}=dimensions(cells),ratio=rows/columns||1;
  const readableMinimum=Math.min(safeWidth,columns*26+insets);
- return Math.max(readableMinimum,Math.min(safeWidth,720,Math.floor((availableHeight-insets)/ratio+insets)));
+ return Math.max(readableMinimum,Math.min(safeWidth,900,Math.floor((availableHeight-insets)/ratio+insets)));
 }
 
 /** Height reserved by HUD, targets and controls is measured, not a device guess. */
@@ -87,7 +87,8 @@ export function attachPlayFit(screen:HTMLElement,stage:HTMLElement,cells:BoardSh
    const pad=pixels(frame.getPropertyValue('--paper-padding'));
    const gap=pixels(frame.getPropertyValue('--paper-gap'));
    const panel=screen.querySelector<HTMLElement>('.viewport-targets');
-   const paperWidth=panel?.getBoundingClientRect().width||stage.clientWidth;
+   // Beside the words the board owns its whole column; under them it shares their width.
+   const paperWidth=frame.getPropertyValue('--paper-source').trim()==='stage'?stage.clientWidth:panel?.getBoundingClientRect().width||stage.clientWidth;
    // clientHeight is rounded; the dock and pseudo-element use fractional CSS
    // pixels. Leave one pixel beyond the required four at their closest point.
    const room=stage.clientHeight-gap-2*pad-5;
@@ -133,7 +134,7 @@ export function attachBoardSize(element:HTMLElement,cells:BoardShape,zoom:boolea
   else set(element,'width','100%');
   // CSS rotation changes the visual bounding box, never the layout width.
   const width=Math.floor(element.offsetWidth??element.getBoundingClientRect().width);if(width<=0)return;
-  set(element,'height',Math.round(width*rows/columns)+'px');set(element,'--board-letter-size',Math.max(zoom?24:13,Math.min(zoom?48:42,Math.floor((width-2)/columns*(element.closest?.('[data-journey-frame]') ? .63 : .57))))+'px');
+  set(element,'height',Math.round(width*rows/columns)+'px');set(element,'--board-letter-size',Math.max(zoom?24:13,Math.min(zoom?48:60,Math.floor((width-2)/columns*(element.closest?.('[data-journey-frame]') ? .63 : .57))))+'px');
   const rect=element.getBoundingClientRect();if(previous&&(force||rect.width!==previous.width||rect.height!==previous.height||rect.top!==previous.top||rect.left!==previous.left))onResize(rect,reason);previous=rect;
  };
  const layout=()=>update('layout'),viewport=(event:Event)=>{

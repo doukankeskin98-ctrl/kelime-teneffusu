@@ -11,8 +11,9 @@ test('short viewport and enlarged text preserve legible cells with natural overf
  assert.equal(fittedBoardSize(240,100,13),240);
  assert.equal(fittedBoardSize(345,-10,6),156);
 });
-test('desktop board remains comfortably bounded; fractional sizes cannot overflow',()=>{
- assert.equal(fittedBoardSize(900,900,13),720);
+test('a tablet board fills its column up to 900 px; fractional sizes cannot overflow',()=>{
+ assert.equal(fittedBoardSize(900,900,13),900);
+ assert.equal(fittedBoardSize(1200,1200,13),900);
  assert.equal(fittedBoardSize(344.8,301.7,10),301);
  assert.equal(fittedBoardSize(0,500,10),0);
 });

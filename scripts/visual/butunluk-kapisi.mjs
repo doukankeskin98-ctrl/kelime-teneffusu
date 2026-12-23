@@ -24,7 +24,11 @@ const VIEWS=[
  {name:'430-safari',w:430,h:775,insets:{top:0,bottom:0,left:0,right:0}},
  {name:'393-uygulama',w:393,h:852,insets:{top:59,bottom:34,left:0,right:0}},
  {name:'320',w:320,h:568,insets:{top:20,bottom:0,left:0,right:0}},
-].filter(v=>!process.env.VIEWS||process.env.VIEWS.split(',').includes(v.name));
+ // Tablets and the unfolded phone are measured when named: VIEWS=ipad-dik,ipad-yatay,duo-ic
+ {name:'ipad-dik',w:820,h:1180,insets:{top:24,bottom:20,left:0,right:0},asked:true},
+ {name:'ipad-yatay',w:1180,h:820,insets:{top:24,bottom:20,left:0,right:0},asked:true},
+ {name:'duo-ic',w:951,h:669,insets:{top:24,bottom:21,left:0,right:0},asked:true},
+].filter(v=>process.env.VIEWS?process.env.VIEWS.split(',').includes(v.name):!v.asked);
 // buttonKinds 9 (0.9.2; 0.9.0–0.9.1 shipped with 13): white round icon, plain row, home orbit on the
 // scene, green play, white secondary, soft tile, purple primary, swatch/chip selected (2 px ring),
 // round purple hint. 0.14 adds one: the home screen's big play pill. Any further look fails the gate.
@@ -87,7 +91,14 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
 if(!(await (await fetch(base)).text()).includes('Kelime Teneffüsü'))throw new Error(base+' bu oyunun sunucusu değil.');
 const page=await launch({port:Number(process.env.CHROME_PORT??0)});
 const rows=[],errors=[];
-async function fresh(v){await page.viewport(v.w,v.h,2,v.insets);await page.freshContext();
+// League and friends look different once the player has a name: one local guest per run opens them.
+let member='';
+async function signIn(){
+ if(!member){const origin=new URL(base).origin,r=await fetch(origin+'/api/session',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({name:'Kapı'})});
+  if(!r.ok)throw new Error('Misafir açılamadı: '+r.status);member=r.headers.getSetCookie()[0].split(';')[0];}
+ const at=member.indexOf('=');await page.send('Network.setCookie',{name:member.slice(0,at),value:member.slice(at+1),url:new URL(base).origin,path:'/',secure:true,httpOnly:true,sameSite:'Lax'});
+}
+async function fresh(v,uye){await page.viewport(v.w,v.h,2,v.insets);await page.freshContext();if(uye)await signIn();
  const {identifier}=await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window===top)localStorage.setItem(${JSON.stringify(fx.key)},${JSON.stringify(JSON.stringify(fx.progress))});`});
  await page.goto(base,1800);await page.send('Page.removeScriptToEvaluateOnNewDocument',{identifier});
  for(let i=0;i<40;i++){if(await page.evaluate(`!!document.querySelector('.native-shell[data-ready="true"]')`))break;await sleep(100);}}
@@ -100,7 +111,7 @@ async function tap(re){
  if(guideButton){await page.touch([guideButton]);await sleep(300);}
  return true;}
 for(const v of VIEWS)for(const s of SCREENS){
- const tag=`${v.name} · ${s.ad}`;await fresh(v);let ok=true;
+ const tag=`${v.name} · ${s.ad}`;await fresh(v,s.uye);let ok=true;
  for(const re of s.yol){if(!await tap(re)){ok=false;break;}}
  if(!ok){errors.push(`${tag}: AÇILAMADI`);console.log('✗',tag,'açılamadı');continue;}
  await sleep(300);
@@ -186,6 +197,7 @@ if(process.env.KAPSAM==='0.58.3'){
  const full=!process.env.ONLY&&!process.env.SURFACES_ONLY;
  // 0.9.1: the two Günlük screens left with the hidden daily puzzle (53 → 51).
  // 0.14: the passport's account page and the word notebook are screens of their own (51 → 53).
- const incomplete=full && (SCREENS.length!==53 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
+ // Then the weekly league (54), and the league and friends as a named player sees them (56).
+ const incomplete=full && (SCREENS.length!==56 || rows.filter(r=>r.ad).length!==VIEWS.length*SCREENS.length);
  process.exitCode=errors.length||incomplete||(full&&release.errors.length)?1:0;
 }

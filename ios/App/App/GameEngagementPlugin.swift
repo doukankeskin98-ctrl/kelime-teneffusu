@@ -3,7 +3,7 @@ import UserNotifications
 import StoreKit
 import Capacitor
 
-/// Device-local opt-in reminders and the system review sheet. No server or player ID.
+/// Device-local, opt-in letters from the swallow and the system review sheet. No server or player ID.
 @objc(GameEngagementPlugin)
 public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "GameEngagementPlugin"
@@ -11,36 +11,78 @@ public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setReminder", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "setLetters", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "dismissOffer", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise)
     ]
+    /// Until 0.13 one sentence repeated every evening under this name. Letters replace it.
     private let reminderID = "kt.daily.reminder"
+    private let letterIDs = ["kt.letter.0", "kt.letter.1", "kt.letter.2"]
     private let defaults = UserDefaults.standard
     private let prefix = "kt.engagement."
     private var reminderBusy = false
     private var reminderGeneration = 0
-
-    public override func load() { recordDay(); refreshReminderText() }
-    private func reminderContent() -> UNMutableNotificationContent {
-        let content = UNMutableNotificationContent()
-        content.title = "Kelime Teneffüsü"
-        content.body = "Bugünkü damgan seni bekliyor. Bir bölüm bitir, takvimini doldur."
-        return content
+    private struct Letter: Codable { var at: Double; var title: String; var body: String }
+    /// nil until the player (or an older build's reminder) has decided.
+    private var wanted: Bool? {
+        get { defaults.object(forKey: prefix + "letters") as? Bool }
+        set { defaults.set(newValue, forKey: prefix + "letters") }
     }
-    /// A reminder scheduled by an older build keeps its old text until replaced.
-    /// Re-adding with the same identifier swaps the text and keeps the 19:00 trigger.
-    private func refreshReminderText() {
+    private var letters: [Letter] {
+        guard let data = defaults.data(forKey: prefix + "letterText") else { return [] }
+        return (try? JSONDecoder().decode([Letter].self, from: data)) ?? []
+    }
+
+    public override func load() { recordDay() }
+    /// Replaces every waiting letter with the current ones: at most three, never repeating. Main thread only.
+    private func deliver(_ generation: Int, done: @escaping (Error?) -> Void) {
+        let center = UNUserNotificationCenter.current(), now = Date()
+        let coming = letters.map { (Date(timeIntervalSince1970: $0.at / 1000), $0) }.filter { $0.0 > now && $0.0.timeIntervalSince(now) < 31 * 86400 }.prefix(letterIDs.count)
+        center.removePendingNotificationRequests(withIdentifiers: letterIDs + [reminderID])
+        let group = DispatchGroup()
+        var failure: Error?
+        for (id, item) in zip(letterIDs, coming) {
+            let content = UNMutableNotificationContent()
+            content.title = item.1.title
+            content.body = item.1.body
+            let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: item.0)
+            group.enter()
+            center.add(UNNotificationRequest(identifier: id, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false))) { error in
+                DispatchQueue.main.async { failure = failure ?? error; group.leave() }
+            }
+        }
+        group.notify(queue: .main) {
+            // The player turned letters off meanwhile: OFF wins.
+            if generation != self.reminderGeneration && self.wanted != true { center.removePendingNotificationRequests(withIdentifiers: self.letterIDs) }
+            done(failure)
+        }
+    }
+    /// New sentences from the game after every finished chapter. Never asks for permission.
+    @objc func setLetters(_ call: CAPPluginCall) {
+        guard let raw = call.getArray("letters") as? [[String: Any]], raw.count <= letterIDs.count else { call.reject("Invalid letters"); return }
+        let next = raw.compactMap { item -> Letter? in
+            guard let at = item["at"] as? Double, let title = item["title"] as? String, let body = item["body"] as? String,
+                  (1...60).contains(title.count), (1...160).contains(body.count) else { return nil }
+            return Letter(at: at, title: title, body: body)
+        }
+        guard next.count == raw.count, let data = try? JSONEncoder().encode(next) else { call.reject("Invalid letters"); return }
+        DispatchQueue.main.async {
+            self.defaults.set(data, forKey: self.prefix + "letterText")
+            self.settle { on in
+                guard on, !self.reminderBusy else { call.resolve(); return }
+                self.deliver(self.reminderGeneration) { _ in call.resolve() }
+            }
+        }
+    }
+    /// Reads the player's choice; an evening reminder scheduled by an older build counts as a yes.
+    private func settle(_ done: @escaping (Bool) -> Void) {
         let center = UNUserNotificationCenter.current()
-        center.getPendingNotificationRequests { requests in
-            DispatchQueue.main.async {
-                guard let old = requests.first(where: { $0.identifier == self.reminderID }),
-                    old.content.body != self.reminderContent().body, !self.reminderBusy else { return }
-                let generation = self.reminderGeneration
-                center.add(UNNotificationRequest(identifier: self.reminderID, content: self.reminderContent(), trigger: old.trigger)) { _ in
-                    // The player turned the reminder off meanwhile: OFF wins.
-                    DispatchQueue.main.async {
-                        if generation != self.reminderGeneration { center.removePendingNotificationRequests(withIdentifiers: [self.reminderID]) }
-                    }
+        center.getNotificationSettings { settings in
+            let granted = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
+            center.getPendingNotificationRequests { requests in
+                DispatchQueue.main.async {
+                    if self.wanted == nil, requests.contains(where: { $0.identifier == self.reminderID }) { self.wanted = true }
+                    done(granted && self.wanted == true)
                 }
             }
         }
@@ -51,10 +93,10 @@ public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
         if !days.contains(day) { defaults.set(Array((days + [day]).suffix(3)), forKey: prefix + "days") }
     }
     private func state(_ call: CAPPluginCall) {
-        UNUserNotificationCenter.current().getNotificationSettings { settings in
-            UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
+        settle { on in
+            UNUserNotificationCenter.current().getNotificationSettings { settings in
                 let granted = settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
-                call.resolve(["available": true, "enabled": granted && requests.contains { $0.identifier == self.reminderID },
+                call.resolve(["available": true, "enabled": on,
                     "permission": granted ? "granted" : settings.authorizationStatus == .denied ? "denied" : "unknown",
                     "offered": self.defaults.bool(forKey: self.prefix + "offered") || settings.authorizationStatus != .notDetermined])
             }
@@ -67,11 +109,12 @@ public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
             let center = UNUserNotificationCenter.current()
             self.defaults.set(true, forKey: self.prefix + "offered")
             // OFF supersedes an in-flight permission/add request. A late callback
-            // cannot re-arm a reminder after account erasure or explicit opt-out.
+            // cannot re-arm a letter after account erasure or explicit opt-out.
             guard call.getBool("enabled") == true else {
                 self.reminderGeneration += 1
-                center.removePendingNotificationRequests(withIdentifiers: [self.reminderID])
-                center.removeDeliveredNotifications(withIdentifiers: [self.reminderID])
+                self.wanted = false
+                center.removePendingNotificationRequests(withIdentifiers: self.letterIDs + [self.reminderID])
+                center.removeDeliveredNotifications(withIdentifiers: self.letterIDs + [self.reminderID])
                 self.state(call); return
             }
             guard !self.reminderBusy else { call.reject("Bir işlem sürüyor."); return }
@@ -83,17 +126,10 @@ public class GameEngagementPlugin: CAPPlugin, CAPBridgedPlugin {
                     guard generation == self.reminderGeneration, granted, error == nil else {
                         self.reminderBusy = false; self.state(call); return
                     }
-                    let content = self.reminderContent()
-                    let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: 19, minute: 0), repeats: true)
-                    center.add(UNNotificationRequest(identifier: self.reminderID, content: content, trigger: trigger)) { error in
-                        DispatchQueue.main.async {
-                            self.reminderBusy = false
-                            if generation != self.reminderGeneration {
-                                center.removePendingNotificationRequests(withIdentifiers: [self.reminderID])
-                                self.state(call)
-                            } else if let error = error { call.reject(error.localizedDescription) }
-                            else { self.state(call) }
-                        }
+                    self.wanted = true
+                    self.deliver(generation) { error in
+                        self.reminderBusy = false
+                        if let error = error { call.reject(error.localizedDescription) } else { self.state(call) }
                     }
                 }
             }

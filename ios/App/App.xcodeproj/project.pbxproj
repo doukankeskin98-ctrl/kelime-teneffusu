@@ -23,7 +23,39 @@
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		A05200010000000000000001 /* GameEngagementPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05200020000000000000001 /* GameEngagementPlugin.swift */; };
 		A05800010000000000000001 /* GameProgressPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05800020000000000000001 /* GameProgressPlugin.swift */; };
+		A01400210000000000000001 /* PhoneCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01400010000000000000001 /* PhoneCards.swift */; };
+		A01400220000000000000001 /* GamePhonePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01400020000000000000001 /* GamePhonePlugin.swift */; };
+		A01400230000000000000001 /* PhoneCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01400010000000000000001 /* PhoneCards.swift */; };
+		A01400240000000000000001 /* KelimeWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01400030000000000000001 /* KelimeWidget.swift */; };
+		A01400250000000000000001 /* RoomActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01400040000000000000001 /* RoomActivity.swift */; };
+		A01400260000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A01400050000000000000001 /* Assets.xcassets */; };
+		A01400270000000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A01400080000000000000001 /* PrivacyInfo.xcprivacy */; };
+		A01400280000000000000001 /* KelimeWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A01400090000000000000001 /* KelimeWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A01400400000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A01400300000000000000001;
+			remoteInfo = KelimeWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A01400340000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A01400280000000000000001 /* KelimeWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A03640020000000000000001 /* GameSharingPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSharingPlugin.swift; sourceTree = "<group>"; };
@@ -44,6 +76,15 @@
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		A05200020000000000000001 /* GameEngagementPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameEngagementPlugin.swift; sourceTree = "<group>"; };
 		A05800020000000000000001 /* GameProgressPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProgressPlugin.swift; sourceTree = "<group>"; };
+		A01400010000000000000001 /* PhoneCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneCards.swift; sourceTree = "<group>"; };
+		A01400020000000000000001 /* GamePhonePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePhonePlugin.swift; sourceTree = "<group>"; };
+		A01400030000000000000001 /* KelimeWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KelimeWidget.swift; sourceTree = "<group>"; };
+		A01400040000000000000001 /* RoomActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomActivity.swift; sourceTree = "<group>"; };
+		A01400050000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A01400060000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A01400070000000000000001 /* KelimeWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KelimeWidget.entitlements; sourceTree = "<group>"; };
+		A01400080000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A01400090000000000000001 /* KelimeWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KelimeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,6 +96,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A01400320000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -63,6 +111,8 @@
 			children = (
 				958DCC722DB07C7200EA8C5F /* debug.xcconfig */,
 				504EC3061FED79650016851F /* App */,
+				A01400500000000000000001 /* Shared */,
+				A01400510000000000000001 /* KelimeWidget */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -71,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				A01400090000000000000001 /* KelimeWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -83,6 +134,7 @@
 				A05000020000000000000001 /* GameCenterPlugin.swift */,
 				A05200020000000000000001 /* GameEngagementPlugin.swift */,
 				A05800020000000000000001 /* GameProgressPlugin.swift */,
+				A01400020000000000000001 /* GamePhonePlugin.swift */,
 				A03400020000000000000002 /* GameBridgeViewController.swift */,
 				9582B6822FE993A50072D4E8 /* SceneDelegate.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
@@ -98,6 +150,27 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		A01400500000000000000001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A01400010000000000000001 /* PhoneCards.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A01400510000000000000001 /* KelimeWidget */ = {
+			isa = PBXGroup;
+			children = (
+				A01400030000000000000001 /* KelimeWidget.swift */,
+				A01400040000000000000001 /* RoomActivity.swift */,
+				A01400050000000000000001 /* Assets.xcassets */,
+				A01400060000000000000001 /* Info.plist */,
+				A01400070000000000000001 /* KelimeWidget.entitlements */,
+				A01400080000000000000001 /* PrivacyInfo.xcprivacy */,
+			);
+			path = KelimeWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -108,10 +181,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				A01400340000000000000001 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A01400410000000000000001 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -120,6 +195,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A01400300000000000000001 /* KelimeWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A01400600000000000000001 /* Build configuration list for PBXNativeTarget "KelimeWidget" */;
+			buildPhases = (
+				A01400310000000000000001 /* Sources */,
+				A01400320000000000000001 /* Frameworks */,
+				A01400330000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KelimeWidget;
+			productName = KelimeWidget;
+			productReference = A01400090000000000000001 /* KelimeWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -133,6 +225,10 @@
 					504EC3031FED79650016851F = {
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
+						ProvisioningStyle = Automatic;
+					};
+					A01400300000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -155,6 +251,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				A01400300000000000000001 /* KelimeWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -174,6 +271,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A01400330000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A01400260000000000000001 /* Assets.xcassets in Resources */,
+				A01400270000000000000001 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -187,12 +293,32 @@
 				A05000010000000000000001 /* GameCenterPlugin.swift in Sources */,
 				A05200010000000000000001 /* GameEngagementPlugin.swift in Sources */,
 				A05800010000000000000001 /* GameProgressPlugin.swift in Sources */,
+				A01400210000000000000001 /* PhoneCards.swift in Sources */,
+				A01400220000000000000001 /* GamePhonePlugin.swift in Sources */,
 				A03400010000000000000002 /* GameBridgeViewController.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A01400310000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A01400230000000000000001 /* PhoneCards.swift in Sources */,
+				A01400240000000000000001 /* KelimeWidget.swift in Sources */,
+				A01400250000000000000001 /* RoomActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A01400410000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A01400300000000000000001 /* KelimeWidget */;
+			targetProxy = A01400400000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC30B1FED79650016851F /* Main.storyboard */ = {
@@ -344,7 +470,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -367,7 +493,59 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A01400610000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = KelimeWidget/KelimeWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 82;
+				DEVELOPMENT_TEAM = 84743J44GW;
+				INFOPLIST_FILE = KelimeWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelimeteneffusu.game.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A01400620000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = KelimeWidget/KelimeWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 82;
+				DEVELOPMENT_TEAM = 84743J44GW;
+				INFOPLIST_FILE = KelimeWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelimeteneffusu.game.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -388,6 +566,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A01400600000000000000001 /* Build configuration list for PBXNativeTarget "KelimeWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A01400610000000000000001 /* Debug */,
+				A01400620000000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

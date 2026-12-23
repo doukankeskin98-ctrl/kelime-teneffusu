@@ -1,7 +1,7 @@
 .daily-studio-copy{display:grid;gap:12px;padding:16px}
 .account-settings,.quest-collection,.release-stamp,.quick-entry,.privacy-copy,.riddle-shelf {padding:14px}
 .bonus-library,.riddle-chapter-list,.clue-copy,.victory-mastery,.victory-stats,.story-result {display:grid;gap:10px}
-.event-menu,.journey-map-all,.install-setting,.auth-submit {margin-top:12px}
+.event-menu,.install-setting,.auth-submit {margin-top:12px}
 .journey-map .journey-map-back,.support-preview-toggle {justify-self:start}
 .chapter-lock-note,.search-box,.sprint-footer,.sprint-best,.weekly-pips,
 .standings-personal,.victory-stars,.victory-record,.story-result-stars,.story-result-stats,.release-stamp {display:flex;align-items:center;gap:8px}
@@ -47,7 +47,6 @@
 .play-screen,.board-word-access,.search-box input {min-width:0}
 .clue-face {grid-area:1/1;min-width:0;overflow-wrap:anywhere}
 .stroke-outline {stroke:var(--board-rim,transparent)}
-.word-flight {pointer-events:none}
 .game-message {min-height:1.3em;text-align:center}
 .clue-copy {gap:0}
 .search-box {width:100%}
@@ -59,7 +58,7 @@
 .kt-body :is(.board-color-options,.palette-options) button {display:grid;justify-items:center;align-content:start;gap:4px;padding:8px;min-width:0}
 .kt-body .chapter-source-switch [aria-pressed=true] {background:var(--ui);color:white}
 .settings-window .board-color-preview {padding:2px 4px}
-.section-heading,.mechanic-guide .kt-body,.room-entry-sheet .kt-body {overflow-wrap:break-word}
+.section-heading,.mechanic-guide .kt-body{overflow-wrap:break-word}
 .bonus-controls,.riddle-chapter-list button {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .riddle-chapter-list button {min-height:44px;text-align:left}
 #kelime-oyunu .riddle-shelf>header h2 {flex:1;min-width:0;margin:0;font-size:var(--f4)}

@@ -1,4 +1,7 @@
 'use client';
+import {usePhoneToday} from './usePhoneToday';
+import {LetterOffer} from './LetterOffer';
+import {useGameCenterRecords} from './useGameCenterRecords';
 import {appFetch} from '@/lib/platform/runtime';
 import {BrandMark} from '@/components/ui/BrandMark';
 import {takeGameCenterAdopt,setGameCenterBusy,releaseGameCenterRefresh,gameCenterSettled} from '@/lib/platform/game-center';
@@ -155,10 +158,15 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   return ()=>c.abort();
  },[ready,deleting,membership.ready,membership.revision,nav,online,profileRetry]);
  useEffect(()=>{if(!ready)return;const timer=setTimeout(()=>{void BonusRound.preload().catch(()=>{});},1200);return()=>clearTimeout(timer);},[ready]);
- const {stars}=collectionStats(progress);
+ const {stars,completed:finishedChapters}=collectionStats(progress);
+ // A board, a match or a sprint on screen: the phone card waits, and a widget tap never closes it.
+ const onBoard=!!(solo||mystery||daily||sprint||extra||bonus||playing);
+ usePhoneToday(progress,ready,onBoard);
+ useGameCenterRecords(progress,ready&&!deleting,onBoard,account.profile?.id);
+ useEffect(()=>{const root=document.documentElement;if(onBoard)root.dataset['playing']='true';else delete root.dataset['playing'];return ()=>{delete root.dataset['playing'];};},[onBoard]);
  const selectArena=(next:ArenaTab)=>{cancelOnlineProfile();setArenaTab(next);setError('');history.replaceState(null,'',gameRouteUrl(location.href,'arena',next));const route=gameRoute(location.search);setInvites(route.invites);window.scrollTo({top:0});};
  const selectNav=(requested:Nav)=>{const next=allowedNav(requested);cancelOnlineProfile();if(next==='profil')setProfileVisit(v=>v+1);setProfileOpen(false);cancelDailyLaunch();setBrowseReturn(undefined);setNav(next);setError('');setPlaying(false);if(next!=='arena')setInvites({challenge:'',friend:''});history.replaceState(null,'',gameRouteUrl(location.href,next,arenaTab));window.scrollTo({top:0});window.dispatchEvent(new Event('kt-sync-now'));};
- useEffect(()=>{const restore=()=>{cancelOnlineProfile();setAuthReturn(safeReturnTo(location.pathname+location.search));setArenaEntry(v=>v+1);const route=gameRoute(location.search);cancelDailyLaunch();setNav(allowedNav(route.nav));setArenaTab(route.section);setInvites(route.invites);setSolo(null);setBonus(null);setMystery(null);setDaily(null);setSprint(false);setExtra(null);setPlaying(false);};window.addEventListener('popstate',restore);return ()=>window.removeEventListener('popstate',restore);},[]);
+ useEffect(()=>{const restore=()=>{cancelOnlineProfile();setAuthReturn(safeReturnTo(location.pathname+location.search));setArenaEntry(v=>v+1);const route=gameRoute(location.search);cancelDailyLaunch();setNav(allowedNav(route.nav));setArenaTab(route.section);setInvites(route.invites);if(route.chest){setRewardsOpen(true);history.replaceState(null,'',gameRouteUrl(location.href,'kesfet'));}setSolo(null);setBonus(null);setMystery(null);setDaily(null);setSprint(false);setExtra(null);setPlaying(false);};window.addEventListener('popstate',restore);return ()=>window.removeEventListener('popstate',restore);},[]);
  const rememberJourneyView=(view:'stories'|'journey')=>{setJourneyView(view);try{localStorage.setItem('kt-journey-view-v1:'+(account.profile?.id||bootOwner.current||'device'),view);}catch{/* Navigation remains usable without storage. */}};
  useEffect(()=>{if(!ready)return;let view:'stories'|'journey'='journey';try{const saved=localStorage.getItem('kt-journey-view-v1:'+(account.profile?.id||bootOwner.current||'device'));if(saved==='stories'||saved==='journey')view=saved;}catch{}setJourneyView(view);try{setLastStoryId(localStorage.getItem('kt-last-story-v1:'+(account.profile?.id||bootOwner.current||'device'))??undefined);}catch{}},[ready,account.profile?.id]);
  const playSolo=(config:SoloConfig)=>{cancelOnlineProfile();if(livingStory(config.journey)){rememberJourneyView('stories');setLastStoryId(config.journey);try{localStorage.setItem('kt-last-story-v1:'+(account.profile?.id||bootOwner.current||'device'),config.journey!);}catch{}}else if(config.campaign)rememberJourneyView('journey');setBrowseReturn(undefined);if(theme&&!config.campaign)themeReturn.current=theme.id;setTheme(null);setMystery(null);setSolo({...config,run:Date.now()});setDaily(null);window.scrollTo({top:0});};
@@ -262,13 +270,14 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   </main></div>
 
   {mapWorld!==null&&<ChapterPicker progress={progress} worldId={mapWorld||undefined} onAlbums={()=>{setMapWorld(null);setAlbumsOpen(true);}} onPlay={openSolo} onClose={()=>setMapWorld(null)}/>}
+  {ready&&<LetterOffer progress={progress} completed={finishedChapters} home={nav==='kesfet'&&!onBoard&&!settings&&!rewardsOpen&&!albumsOpen&&!rewardsInfo&&!profileOpen&&!help&&!theme&&!authMode&&mapWorld===null}/>}
   {rewardsOpen&&<RewardCalendar progress={progress} onProgress={setProgress} onClose={()=>setRewardsOpen(false)}/>}
   {albumsOpen&&<Modal title="Albümlerim" className="game-library-sheet" onClose={()=>setAlbumsOpen(false)}><JourneyAlbums progress={progress} account={account} releases={releases} onExtra={openExtra} onPlay={openSolo} browseReturn={browseReturn} onMap={id=>{setAlbumsOpen(false);returnToMap(id);}}/></Modal>}
   {rewardsInfo&&<Window title="Yıldızların" compact className="stars-window" onClose={()=>setRewardsInfo(false)} footer={<><Button onClick={()=>setRewardsInfo(false)}>Anladım</Button><Button kind="text" onClick={()=>{setRewardsInfo(false);setAlbumsOpen(true);}}>Albümlerime bak</Button></>}>
    <div className="kt-gold-total"><Star fill="currentColor"/><b>{stars}</b></div>
    <RowGroup><Row icon={<Star/>} title="Bölüm yıldızları" note="İpucusuz 3, bir ipucuyla 2, daha fazlasıyla 1 yıldız"/><Row icon={<BookOpen/>} title="Albüm çıkartmaları" note="Bölümleri bitirdikçe dünyanın albümüne çıkartma gelir"/><Row icon={<Trophy/>} title="Madalyalar" note="Yolculuğun ilerledikçe kazan, pasaportunda topla"/></RowGroup>
   </Window>}
-  {settings&&<div className="pointer-events-none fixed inset-0" aria-hidden="true"><SceneArt theme={nav==='arena'?'futbol':progress.last?.themeId??'uzay'} journeyId={nav==='arena'?undefined:progress.last?.journey} eager/></div>}
+  {settings&&<div className="pointer-events-none fixed inset-0 [&>img]:size-full [&>img]:object-cover" aria-hidden="true"><SceneArt theme={nav==='arena'?'futbol':progress.last?.themeId??'uzay'} journeyId={nav==='arena'?undefined:progress.last?.journey} eager/></div>}
   {settings&&<SettingsWindow {...settingsServices} mode="home" initialPrivacy={privacy} installRef={setInstallTarget}
    onClose={()=>{setSettings(false);setPrivacy(false);}} onHome={goHome} onHelp={()=>setHelp(true)}/>}
   {theme&&<Modal title={theme.title} className="game-library-sheet" onClose={()=>setTheme(null)}><p className="muted">Serbest oyun · Zorluğunu seç</p><div className="free-level-list">{LEVEL_NAMES.map((name,l)=>{const saved=progress.saves[`${theme.id}.${l}`];return <button key={l} onClick={()=>openSolo({themeId:theme.id,level:l,practice:saved?.complete})}><span><b>{name}</b><small>{5+l} kelime · {l<2?'Rahat':l<4?'Dengeli':'Ustalık'}</small></span>{saved?.complete?<span aria-label={`${saved.stars} yıldız`}>{[0,1,2].map(i=><Star key={i} size={13} fill={saved.stars>i?'currentColor':'none'}/>)}</span>:<ArrowRight size={18}/>}</button>;})}</div></Modal>}

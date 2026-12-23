@@ -51,7 +51,8 @@
    "^Hesap$",
    "^ArenaKelime yarışına k"
   ],
-  "surface": "arena"
+  "surface": "arena",
+  "anahtar": true
  },
  {
   "ad": "Oyuncu profilini aç › Hesap › Profil oluştur",
@@ -238,10 +239,20 @@
   "yol": [
    "^Arena$"
   ],
-  "surface": "arena"
+  "surface": "arena",
+  "anahtar": true
  },
  {
   "ad": "Arena › Haftalık yarış",
+  "yol": [
+   "^Arena$",
+   "^(Haftanın ilk puanı|Bu hafta|Adını seç)"
+  ],
+  "surface": "menu"
+ },
+ {
+  "ad": "Arena › Haftalık yarış · üye",
+  "uye": true,
   "yol": [
    "^Arena$",
    "^(Haftanın ilk puanı|Bu hafta|Adını seç)"
@@ -254,7 +265,8 @@
    "^Arena$",
    "^Araya bilmece ekle"
   ],
-  "surface": "arena"
+  "surface": "arena",
+  "anahtar": true
  },
  {
   "ad": "Arena › Özel oda",
@@ -276,6 +288,15 @@
    "^Arena$",
    "^Arkadaşlarım$"
   ]
+ },
+ {
+  "ad": "Arena › Arkadaşlarım · üye",
+  "uye": true,
+  "yol": [
+   "^Arena$",
+   "^Arkadaşlarım$"
+  ],
+  "surface": "arena"
  },
  {
   "ad": "Arena › Meydan okuma",

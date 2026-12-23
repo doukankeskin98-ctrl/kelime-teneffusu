@@ -14,11 +14,17 @@ export function invitationRoute(raw:string):string|null {
  }catch{return null;}
 }
 
+/** Taps on our own widget and Lock Screen card. Three fixed doors; anything else is ignored. */
+export function phoneRoute(raw:string):string|null {
+ const door=/^kelimeteneffusu:\/\/(yolculuk|sandik|arena)\/?$/.exec(raw)?.[1];
+ return door==='sandik'?'/?ac=sandik':door==='arena'?'/?sekme=arena':door?'/?sekme=kesfet':null;
+}
+
 /** Attach the retained warm-event listener before querying the cold URL. A later
  * event wins over a stale getLaunchUrl response; repeated future invites work. */
 export async function attachIncomingLinks(port:{listen:(receive:(url:string)=>void)=>Promise<{remove:()=>Promise<void>}>;launch:()=>Promise<{url?:string}>},navigate:(route:string)=>void){
  let generation=0,closed=false;
- const receive=(url:string)=>{if(closed)return;generation++;const route=invitationRoute(url);if(route)navigate(route);};
+ const receive=(url:string)=>{if(closed)return;generation++;const route=invitationRoute(url)??phoneRoute(url);if(route)navigate(route);};
  const listener=await port.listen(receive);
  try{const launch=await port.launch();if(!closed&&generation===0&&launch.url)receive(launch.url);}catch{/* Warm invitations still work when launch metadata is unavailable. */}
  return ()=>{closed=true;void listener.remove();};

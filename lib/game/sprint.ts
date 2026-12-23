@@ -32,4 +32,5 @@ export function sprintReducer(s:SprintState,a:SprintAction):SprintState{
  const complete=s.strokes.length+1===s.board.targets.length,award=target.text.length*10*multiplier+(complete?100:0);
  return {...s,strokes:[...s.strokes,{id:target.id,a:a.a,b:a.b}],words:s.words+1,score:s.score+award,chain,bestChain:Math.max(chain,s.bestChain),lastAt:a.now,award,label:complete?'Tahta tamam! +100':target.label,round:s.round+(complete?1:0),nextAt:complete?a.now+650:0,now:a.now};
 }
+export const sprintBestKey=(owner?:string)=>'kt-sprint-best-v1:'+(owner??'device');
 export function parseSprintBest(value:string|null){try{const n=JSON.parse(value??'0');return typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n<1000000?n:0;}catch{return 0;}}

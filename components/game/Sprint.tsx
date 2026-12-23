@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useReducer,useRef,useState,type Dispatch,type SetStateAction} from 'react';
 import {ArrowLeft,ArrowRight,Flame,RefreshCw,Star,Trophy,Volume2,VolumeX,Zap} from '@/components/ui/icons';
-import {CHAIN_WINDOW,freshSprint,parseSprintBest,parseSprintHistory,sprintHistoryKey,mergeSprintHistory,sprintReducer,SPRINT_DURATION} from '@/lib/game/sprint';
+import {CHAIN_WINDOW,freshSprint,parseSprintBest,sprintBestKey,parseSprintHistory,sprintHistoryKey,mergeSprintHistory,sprintReducer,SPRINT_DURATION} from '@/lib/game/sprint';
 import type {Progress} from '@/lib/game/progress';
 import {match} from '@/lib/game/engine';
 import {Modal,PlayLayout,MatchTools,useChime,WordList} from './common';
@@ -12,7 +12,7 @@ export function Sprint({owner,progress,onProgress,onBack,onHome}:{owner?:string;
 }
 function SprintRun({seed,owner,progress,onProgress,onBack,onHome,onReplay}:{seed:number;owner?:string;progress:Progress;onProgress:Dispatch<SetStateAction<Progress>>;onBack:()=>void;onHome:()=>void;onReplay:()=>void}){
  const [state,dispatch]=useReducer(sprintReducer,seed,freshSprint),[preview,setPreview]=useState(''),[best,setBest]=useState(0),[exit,setExit]=useState<false|true|'home'>(false),[storageError,setStorageError]=useState(false);
- const initialBest=useRef(0),started=useRef(false),preparedRound=useRef(-1),stored=useRef(false),chime=useChime(progress.sound,progress.haptics),lastWords=useRef(0),recordKey='kt-sprint-best-v1:'+(owner??'device');
+ const initialBest=useRef(0),started=useRef(false),preparedRound=useRef(-1),stored=useRef(false),chime=useChime(progress.sound,progress.haptics),lastWords=useRef(0),recordKey=sprintBestKey(owner);
  const stateRef=useRef(state);stateRef.current=state;
  const readHistory=()=>{try{return mergeSprintHistory(stateRef.current.history,parseSprintHistory(localStorage.getItem(sprintHistoryKey(owner))));}catch{setStorageError(true);return stateRef.current.history;}};
  const persistHistory=(value:typeof state.history)=>{try{const merged=mergeSprintHistory(parseSprintHistory(localStorage.getItem(sprintHistoryKey(owner))),value);localStorage.setItem(sprintHistoryKey(owner),JSON.stringify(merged));}catch{setStorageError(true);}};

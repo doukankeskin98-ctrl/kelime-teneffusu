@@ -6,7 +6,7 @@ export default function Privacy(){return <LegalPage title="Gizlilik" updated={PO
  <H2>Oyun kayıtların</H2>
  <p>Bölümler, yıldızlar ve tercihler önce cihazında saklanır. Bir oyuncu profilin olduğunda ilerlemen, Arena sonuçların ve günlük bulmaca kayıtların sunucuyla eşitlenir; böylece telefon değiştirdiğinde ya da oyunu yeniden yüklediğinde kaybolmaz. iPhone’da Game Center açıksa oyun ilk açılışta senin için adsız bir oyuncu profili oluşturur ve ilerlemeni bu profile yedekler.</p>
  <H2>Game Center</H2>
- <p>iPhone’da Game Center’a girişliysen oyun, Apple’ın imzaladığı ve yalnız bu geliştiriciye özel bir oyuncu numarasını sunucumuzda doğrular. Sunucuda yalnız bu numara saklanır ve ilerlemeni doğru profile geri getirmek için oyuncu profiline bağlanır. Game Center adın, e-posta adresin, fotoğrafın ve arkadaş listen alınmaz; numara diğer oyunculara gösterilmez.</p>
+ <p>iPhone’da Game Center’a girişliysen oyun, Apple’ın imzaladığı ve yalnız bu geliştiriciye özel bir oyuncu numarasını sunucumuzda doğrular. Sunucuda yalnız bu numara saklanır ve ilerlemeni doğru profile geri getirmek için oyuncu profiline bağlanır. Game Center adın, e-posta adresin, fotoğrafın ve arkadaş listen alınmaz; numara diğer oyunculara gösterilmez. Kazandığın madalyalar ile yıldız, kelime ve Hızlı tur rekorların Game Center’a iletilir; bunları kimlerin göreceğini Apple’ın Game Center ayarlarından sen belirlersin.</p>
  <H2>Diğer oyuncular</H2>
  <p>Seçtiğin oyuncu adı ve oyun sonuçların Arena’da görülebilir. Arkadaş bağlantıları, engellemeler ve gönderdiğin bildirimler oyun güvenliği için işlenir.</p>
  <H2>İsteğe bağlı ölçüm</H2>

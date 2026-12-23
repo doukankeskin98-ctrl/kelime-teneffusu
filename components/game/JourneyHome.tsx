@@ -45,7 +45,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  // The app's launch cover reads this to open onto the place the player left.
  const place=story?.title??world.title;useEffect(()=>{try{localStorage.setItem('kt-boot-place',JSON.stringify({scene,title:place}));}catch{/* The plain cover is complete on its own. */}},[scene,place]);
  return <section className="berrak-landing" aria-labelledby="journey-home-title">
-  <div className="berrak-landscape" aria-hidden="true"><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/><WorldAir scene={scene}/></div>
+  <div className="berrak-landscape" aria-hidden="true" style={{'--focus':sceneFocus(scene)+'%'} as CSSProperties}><SceneArt theme={theme} scene={story?.scene} worldId={world.id} eager/><WorldAir scene={scene}/></div>
   <div className="berrak-world"><span>{story?'Hikâyeler':`Dünya ${world.place}`}</span><h1 id="journey-home-title">{story?.title??world.title}</h1></div>
   <div className="berrak-places">
    <button type="button" className="berrak-orbit" onClick={onDetails} aria-label="Yolculuğum: bölümler ve albümler" aria-haspopup="dialog">

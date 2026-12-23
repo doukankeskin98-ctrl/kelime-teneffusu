@@ -1,0 +1,513 @@
+{
+ "achievements": [
+  {
+   "id": "kt.medal.kasif.1",
+   "points": 20,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/kasif-1.png",
+   "text": {
+    "tr": {
+     "title": "Kâşif I",
+     "before": "3 dünya bitir",
+     "after": "3 dünya bitir"
+    },
+    "en-US": {
+     "title": "Explorer I",
+     "before": "Finish 3 worlds",
+     "after": "Finish 3 worlds"
+    },
+    "de-DE": {
+     "title": "Entdecker I",
+     "before": "Schließe 3 Welten ab",
+     "after": "Schließe 3 Welten ab"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.kasif.2",
+   "points": 50,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/kasif-2.png",
+   "text": {
+    "tr": {
+     "title": "Kâşif II",
+     "before": "25 dünya bitir",
+     "after": "25 dünya bitir"
+    },
+    "en-US": {
+     "title": "Explorer II",
+     "before": "Finish 25 worlds",
+     "after": "Finish 25 worlds"
+    },
+    "de-DE": {
+     "title": "Entdecker II",
+     "before": "Schließe 25 Welten ab",
+     "after": "Schließe 25 Welten ab"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.kasif.3",
+   "points": 80,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/kasif-3.png",
+   "text": {
+    "tr": {
+     "title": "Kâşif III",
+     "before": "60 dünya bitir",
+     "after": "60 dünya bitir"
+    },
+    "en-US": {
+     "title": "Explorer III",
+     "before": "Finish 60 worlds",
+     "after": "Finish 60 worlds"
+    },
+    "de-DE": {
+     "title": "Entdecker III",
+     "before": "Schließe 60 Welten ab",
+     "after": "Schließe 60 Welten ab"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.yildiz.1",
+   "points": 20,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/yildiz-1.png",
+   "text": {
+    "tr": {
+     "title": "Yıldız avcısı I",
+     "before": "50 yıldız topla",
+     "after": "50 yıldız topla"
+    },
+    "en-US": {
+     "title": "Star Hunter I",
+     "before": "Collect 50 stars",
+     "after": "Collect 50 stars"
+    },
+    "de-DE": {
+     "title": "Sternenjäger I",
+     "before": "Sammle 50 Sterne",
+     "after": "Sammle 50 Sterne"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.yildiz.2",
+   "points": 50,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/yildiz-2.png",
+   "text": {
+    "tr": {
+     "title": "Yıldız avcısı II",
+     "before": "500 yıldız topla",
+     "after": "500 yıldız topla"
+    },
+    "en-US": {
+     "title": "Star Hunter II",
+     "before": "Collect 500 stars",
+     "after": "Collect 500 stars"
+    },
+    "de-DE": {
+     "title": "Sternenjäger II",
+     "before": "Sammle 500 Sterne",
+     "after": "Sammle 500 Sterne"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.yildiz.3",
+   "points": 80,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/yildiz-3.png",
+   "text": {
+    "tr": {
+     "title": "Yıldız avcısı III",
+     "before": "1.500 yıldız topla",
+     "after": "1.500 yıldız topla"
+    },
+    "en-US": {
+     "title": "Star Hunter III",
+     "before": "Collect 1,500 stars",
+     "after": "Collect 1,500 stars"
+    },
+    "de-DE": {
+     "title": "Sternenjäger III",
+     "before": "Sammle 1.500 Sterne",
+     "after": "Sammle 1.500 Sterne"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.defter.1",
+   "points": 20,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/defter-1.png",
+   "text": {
+    "tr": {
+     "title": "Kelime defteri I",
+     "before": "100 kelime bul",
+     "after": "100 kelime bul"
+    },
+    "en-US": {
+     "title": "Word Notebook I",
+     "before": "Find 100 words",
+     "after": "Find 100 words"
+    },
+    "de-DE": {
+     "title": "Wörterheft I",
+     "before": "Finde 100 Wörter",
+     "after": "Finde 100 Wörter"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.defter.2",
+   "points": 50,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/defter-2.png",
+   "text": {
+    "tr": {
+     "title": "Kelime defteri II",
+     "before": "1.000 kelime bul",
+     "after": "1.000 kelime bul"
+    },
+    "en-US": {
+     "title": "Word Notebook II",
+     "before": "Find 1,000 words",
+     "after": "Find 1,000 words"
+    },
+    "de-DE": {
+     "title": "Wörterheft II",
+     "before": "Finde 1.000 Wörter",
+     "after": "Finde 1.000 Wörter"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.defter.3",
+   "points": 80,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/defter-3.png",
+   "text": {
+    "tr": {
+     "title": "Kelime defteri III",
+     "before": "4.000 kelime bul",
+     "after": "4.000 kelime bul"
+    },
+    "en-US": {
+     "title": "Word Notebook III",
+     "before": "Find 4,000 words",
+     "after": "Find 4,000 words"
+    },
+    "de-DE": {
+     "title": "Wörterheft III",
+     "before": "Finde 4.000 Wörter",
+     "after": "Finde 4.000 Wörter"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.uzak.1",
+   "points": 20,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/uzak-1.png",
+   "text": {
+    "tr": {
+     "title": "Uzak yolcu I",
+     "before": "Dünya turunda ilk şehrini bitir",
+     "after": "Dünya turunda ilk şehrini bitir"
+    },
+    "en-US": {
+     "title": "Far Traveller I",
+     "before": "Finish your first city of the world tour",
+     "after": "Finish your first city of the world tour"
+    },
+    "de-DE": {
+     "title": "Weit gereist I",
+     "before": "Beende deine erste Stadt der Weltreise",
+     "after": "Beende deine erste Stadt der Weltreise"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.uzak.2",
+   "points": 50,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/uzak-2.png",
+   "text": {
+    "tr": {
+     "title": "Uzak yolcu II",
+     "before": "Dünya turunda 7 yer bitir",
+     "after": "Dünya turunda 7 yer bitir"
+    },
+    "en-US": {
+     "title": "Far Traveller II",
+     "before": "Finish 7 places of the world tour",
+     "after": "Finish 7 places of the world tour"
+    },
+    "de-DE": {
+     "title": "Weit gereist II",
+     "before": "Beende 7 Orte der Weltreise",
+     "after": "Beende 7 Orte der Weltreise"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.uzak.3",
+   "points": 80,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/uzak-3.png",
+   "text": {
+    "tr": {
+     "title": "Uzak yolcu III",
+     "before": "Dünya turunda 21 yer bitir",
+     "after": "Dünya turunda 21 yer bitir"
+    },
+    "en-US": {
+     "title": "Far Traveller III",
+     "before": "Finish 21 places of the world tour",
+     "after": "Finish 21 places of the world tour"
+    },
+    "de-DE": {
+     "title": "Weit gereist III",
+     "before": "Beende 21 Orte der Weltreise",
+     "after": "Beende 21 Orte der Weltreise"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.bilmece.1",
+   "points": 20,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/bilmece-1.png",
+   "text": {
+    "tr": {
+     "title": "Bilmece ustası I",
+     "before": "3 bilmece bölümü bitir",
+     "after": "3 bilmece bölümü bitir"
+    },
+    "en-US": {
+     "title": "Riddle Solver I",
+     "before": "Finish 3 riddle levels",
+     "after": "Finish 3 riddle levels"
+    },
+    "de-DE": {
+     "title": "Rätselprofi I",
+     "before": "Schließe 3 Rätsel-Level ab",
+     "after": "Schließe 3 Rätsel-Level ab"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.bilmece.2",
+   "points": 50,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/bilmece-2.png",
+   "text": {
+    "tr": {
+     "title": "Bilmece ustası II",
+     "before": "30 bilmece bölümü bitir",
+     "after": "30 bilmece bölümü bitir"
+    },
+    "en-US": {
+     "title": "Riddle Solver II",
+     "before": "Finish 30 riddle levels",
+     "after": "Finish 30 riddle levels"
+    },
+    "de-DE": {
+     "title": "Rätselprofi II",
+     "before": "Schließe 30 Rätsel-Level ab",
+     "after": "Schließe 30 Rätsel-Level ab"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.bilmece.3",
+   "points": 80,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/bilmece-3.png",
+   "text": {
+    "tr": {
+     "title": "Bilmece ustası III",
+     "before": "100 bilmece bölümü bitir",
+     "after": "100 bilmece bölümü bitir"
+    },
+    "en-US": {
+     "title": "Riddle Solver III",
+     "before": "Finish 100 riddle levels",
+     "after": "Finish 100 riddle levels"
+    },
+    "de-DE": {
+     "title": "Rätselprofi III",
+     "before": "Schließe 100 Rätsel-Level ab",
+     "after": "Schließe 100 Rätsel-Level ab"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.hafta.1",
+   "points": 20,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/hafta-1.png",
+   "text": {
+    "tr": {
+     "title": "Yol arkadaşı I",
+     "before": "1 haftanın kartpostalını kazan",
+     "after": "1 haftanın kartpostalını kazan"
+    },
+    "en-US": {
+     "title": "Travel Companion I",
+     "before": "Earn a weekly postcard",
+     "after": "Earn a weekly postcard"
+    },
+    "de-DE": {
+     "title": "Reisegefährte I",
+     "before": "Verdiene eine Wochenpostkarte",
+     "after": "Verdiene eine Wochenpostkarte"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.hafta.2",
+   "points": 50,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/hafta-2.png",
+   "text": {
+    "tr": {
+     "title": "Yol arkadaşı II",
+     "before": "5 haftanın kartpostalını kazan",
+     "after": "5 haftanın kartpostalını kazan"
+    },
+    "en-US": {
+     "title": "Travel Companion II",
+     "before": "Earn 5 weekly postcards",
+     "after": "Earn 5 weekly postcards"
+    },
+    "de-DE": {
+     "title": "Reisegefährte II",
+     "before": "Verdiene 5 Wochenpostkarten",
+     "after": "Verdiene 5 Wochenpostkarten"
+    }
+   }
+  },
+  {
+   "id": "kt.medal.hafta.3",
+   "points": 80,
+   "hidden": false,
+   "repeatable": false,
+   "image": "gorseller/hafta-3.png",
+   "text": {
+    "tr": {
+     "title": "Yol arkadaşı III",
+     "before": "20 haftanın kartpostalını kazan",
+     "after": "20 haftanın kartpostalını kazan"
+    },
+    "en-US": {
+     "title": "Travel Companion III",
+     "before": "Earn 20 weekly postcards",
+     "after": "Earn 20 weekly postcards"
+    },
+    "de-DE": {
+     "title": "Reisegefährte III",
+     "before": "Verdiene 20 Wochenpostkarten",
+     "after": "Verdiene 20 Wochenpostkarten"
+    }
+   }
+  }
+ ],
+ "leaderboards": [
+  {
+   "id": "kt.board.tur",
+   "format": "Integer",
+   "submission": "Best score",
+   "sort": "High to low",
+   "range": [
+    1,
+    999999
+   ],
+   "challenge": true,
+   "text": {
+    "tr": {
+     "title": "Hızlı tur rekoru",
+     "unit": "puan"
+    },
+    "en-US": {
+     "title": "Quick Tour record",
+     "unit": "points"
+    },
+    "de-DE": {
+     "title": "Schnelle Tour",
+     "unit": "Punkte"
+    }
+   }
+  },
+  {
+   "id": "kt.board.yildiz",
+   "format": "Integer",
+   "submission": "Best score",
+   "sort": "High to low",
+   "range": [
+    1,
+    999999
+   ],
+   "challenge": false,
+   "text": {
+    "tr": {
+     "title": "En çok yıldız",
+     "unit": "yıldız"
+    },
+    "en-US": {
+     "title": "Most stars",
+     "unit": "stars"
+    },
+    "de-DE": {
+     "title": "Meiste Sterne",
+     "unit": "Sterne"
+    }
+   }
+  },
+  {
+   "id": "kt.board.kelime",
+   "format": "Integer",
+   "submission": "Best score",
+   "sort": "High to low",
+   "range": [
+    1,
+    999999
+   ],
+   "challenge": false,
+   "text": {
+    "tr": {
+     "title": "En çok kelime",
+     "unit": "kelime"
+    },
+    "en-US": {
+     "title": "Most words",
+     "unit": "words"
+    },
+    "de-DE": {
+     "title": "Meiste Wörter",
+     "unit": "Wörter"
+    }
+   }
+  }
+ ]
+}

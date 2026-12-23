@@ -1,0 +1,161 @@
+import UIKit
+import WidgetKit
+import ActivityKit
+import Capacitor
+
+/// The game's card on the Home Screen and a private room on the Lock Screen.
+/// JavaScript sends finished sentences and numbers; nothing here reads the save or talks to the server.
+@objc(GamePhonePlugin)
+public class GamePhonePlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "GamePhonePlugin"
+    public let jsName = "GamePhone"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "today", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "clear", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "room", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "closeRoom", returnType: CAPPluginReturnPromise)
+    ]
+    private let io = DispatchQueue(label: "kelime.phone", qos: .utility)
+    private var openRoom: (id: String, code: String, since: Double)?
+    private var background = UIBackgroundTaskIdentifier.invalid
+
+    public override func load() {
+        // A room left on the Lock Screen by a killed app has nobody to update it.
+        if #available(iOS 16.2, *) {
+            Task { for old in Activity<RoomAttributes>.activities { await old.end(nil, dismissalPolicy: .immediate) } }
+            NotificationCenter.default.addObserver(self, selector: #selector(keepWatching), name: UIApplication.didEnterBackgroundNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(stopWatching), name: UIApplication.willEnterForegroundNotification, object: nil)
+        }
+    }
+
+    @objc func today(_ call: CAPPluginCall) {
+        guard let raw = call.getString("card"), raw.utf8.count < 16_000, let data = raw.data(using: .utf8),
+              let card = try? JSONDecoder().decode(TodayCard.self, from: data), card.v == 1 else { call.reject("Invalid card"); return }
+        io.async {
+            guard let defaults = PhoneCards.defaults else { call.resolve(["shown": false]); return }
+            let old = PhoneCards.load()
+            if old == card, let url = PhoneCards.pictureURL, FileManager.default.fileExists(atPath: url.path) { call.resolve(["shown": true]); return }
+            if old?.scene != card.scene || PhoneCards.pictureURL.map({ !FileManager.default.fileExists(atPath: $0.path) }) ?? true { self.paint(card) }
+            defaults.set(data, forKey: PhoneCards.key)
+            WidgetCenter.shared.reloadAllTimelines()
+            call.resolve(["shown": true])
+        }
+    }
+
+    /// The world's own scene, cut to the widget's wide shape. Read from the game's files, never from an address.
+    private func paint(_ card: TodayCard) {
+        guard let url = PhoneCards.pictureURL else { return }
+        guard card.scene.range(of: "^[a-z-]{2,40}$", options: .regularExpression) != nil,
+              let path = Bundle.main.path(forResource: card.scene + "-v1", ofType: "webp", inDirectory: "public/art/scenes"),
+              let image = UIImage(contentsOfFile: path), image.size.width > 0 else { try? FileManager.default.removeItem(at: url); return }
+        let size = CGSize(width: 1092, height: 520), scale = size.width / image.size.width, height = image.size.height * scale
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1; format.opaque = true
+        // The same rule as the game's own round pictures (scripts/make-pins.mjs).
+        let top = max(0, height - size.height) * CGFloat(min(100, max(0, card.focus)) / 100)
+        let jpeg = UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.82) { _ in
+            image.draw(in: CGRect(x: 0, y: -top, width: size.width, height: height))
+        }
+        try? jpeg.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    /// Account erasure: the phone forgets the journey together with the game.
+    @objc func clear(_ call: CAPPluginCall) {
+        io.async {
+            PhoneCards.defaults?.removeObject(forKey: PhoneCards.key)
+            if let url = PhoneCards.pictureURL { try? FileManager.default.removeItem(at: url) }
+            WidgetCenter.shared.reloadAllTimelines()
+            call.resolve()
+        }
+        closeAll()
+    }
+
+    // MARK: Private room on the Lock Screen
+
+    @objc func room(_ call: CAPPluginCall) {
+        guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else { call.resolve(["shown": false]); return }
+        guard let code = call.getString("code"), code.range(of: "^[A-HJ-NP-Z2-9]{8}$", options: .regularExpression) != nil,
+              let phase = call.getString("phase"), ["waiting", "ready", "active", "finished"].contains(phase),
+              let since = call.getDouble("since"), let raw = call.getArray("seats") as? [[String: Any]], !raw.isEmpty, raw.count <= 12 else { call.reject("Invalid room"); return }
+        let seats = raw.map { RoomAttributes.Seat(name: String((($0["name"] as? String) ?? "?").prefix(24)), ready: $0["ready"] as? Bool == true, you: $0["you"] as? Bool == true) }
+        let state = RoomAttributes.ContentState(phase: phase, seats: seats, open: min(4, max(0, call.getInt("open") ?? 0)),
+            since: Date(timeIntervalSince1970: since / 1000), ends: call.getDouble("ends").map { Date(timeIntervalSince1970: $0 / 1000) })
+        if let id = call.getString("id"), id.range(of: "^[A-Za-z0-9-]{8,64}$", options: .regularExpression) != nil, ["waiting", "ready"].contains(phase) {
+            DispatchQueue.main.async { self.openRoom = (id, code, since) }
+        } else { DispatchQueue.main.async { self.openRoom = nil } }
+        // A room nobody refreshed for a while says so instead of showing an old list as if it were live.
+        let content = ActivityContent(state: state, staleDate: state.ends ?? Date().addingTimeInterval(120))
+        Task {
+            let running = Activity<RoomAttributes>.activities
+            for other in running where other.attributes.code != code { await other.end(nil, dismissalPolicy: .immediate) }
+            if let current = running.first(where: { $0.attributes.code == code && $0.activityState != .dismissed && $0.activityState != .ended }) {
+                if current.content.state != state || phase == "waiting" { await current.update(content) }
+                call.resolve(["shown": true]); return
+            }
+            do { _ = try Activity.request(attributes: RoomAttributes(code: code), content: content, pushType: nil); call.resolve(["shown": true]) }
+            catch { call.resolve(["shown": false]) }
+        }
+    }
+    @objc func closeRoom(_ call: CAPPluginCall) { closeAll(); call.resolve() }
+    private func closeAll() {
+        DispatchQueue.main.async { self.openRoom = nil }
+        guard #available(iOS 16.2, *) else { return }
+        Task { for activity in Activity<RoomAttributes>.activities { await activity.end(nil, dismissalPolicy: .immediate) } }
+    }
+
+    // The player leaves to send the invitation: iOS lets the game finish what it is doing for about half a
+    // minute. The room is read during that time so friends who sit down at once appear on the Lock Screen.
+    @objc private func keepWatching() {
+        guard #available(iOS 16.2, *), let room = openRoom, background == .invalid,
+              let origin = getConfigOrigin(), let url = URL(string: origin + "/api/game?action=room&id=" + room.id) else { return }
+        background = UIApplication.shared.beginBackgroundTask(withName: "Özel oda") { [weak self] in self?.stopWatching() }
+        guard background != .invalid else { return }
+        watch(url, room, origin)
+    }
+    @objc private func stopWatching() {
+        guard background != .invalid else { return }
+        let task = background; background = .invalid
+        UIApplication.shared.endBackgroundTask(task)
+    }
+    private func getConfigOrigin() -> String? {
+        guard let raw = getConfig().getString("publicOrigin"), let parts = URLComponents(string: raw), parts.scheme == "https", parts.host != nil, parts.user == nil else { return nil }
+        return raw.hasSuffix("/") ? String(raw.dropLast()) : raw
+    }
+    @available(iOS 16.2, *)
+    private func watch(_ url: URL, _ room: (id: String, code: String, since: Double), _ origin: String) {
+        guard background != .invalid, openRoom?.id == room.id, UIApplication.shared.backgroundTimeRemaining > 6 else { stopWatching(); return }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
+        request.setValue(origin, forHTTPHeaderField: "Origin")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        // The same cookie store the game's own requests use; the session never passes through JavaScript.
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, _ in
+            DispatchQueue.main.async {
+                guard let self = self, self.background != .invalid else { return }
+                if (response as? HTTPURLResponse)?.statusCode == 200, let data = data,
+                   let view = try? JSONDecoder().decode(RoomPeek.self, from: data) {
+                    guard ["waiting", "ready", "active"].contains(view.phase) else { self.closeAll(); self.stopWatching(); return }
+                    self.show(view, room)
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) { self.watch(url, room, origin) }
+            }
+        }.resume()
+    }
+    private struct RoomPeek: Decodable {
+        struct Player: Decodable { var id: String; var name: String; var ready: Bool; var left: Bool? }
+        var phase: String
+        var you: Player
+        var players: [Player]?
+        var ends: Double?
+    }
+    @available(iOS 16.2, *)
+    private func show(_ view: RoomPeek, _ room: (id: String, code: String, since: Double)) {
+        let players = (view.players ?? [view.you]).filter { $0.left != true }.sorted { a, _ in a.id == view.you.id }.prefix(12)
+        let state = RoomAttributes.ContentState(phase: view.phase, seats: players.map { .init(name: String($0.name.prefix(24)), ready: $0.ready, you: $0.id == view.you.id) },
+            open: max(0, 4 - players.count), since: Date(timeIntervalSince1970: room.since / 1000), ends: view.ends.map { Date(timeIntervalSince1970: $0 / 1000) })
+        Task {
+            for activity in Activity<RoomAttributes>.activities where activity.attributes.code == room.code && activity.content.state != state {
+                await activity.update(ActivityContent(state: state, staleDate: state.ends ?? Date().addingTimeInterval(120)))
+            }
+        }
+    }
+}

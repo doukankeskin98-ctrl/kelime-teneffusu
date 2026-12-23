@@ -1,4 +1,6 @@
 'use client';
+import {showPhoneRoom} from '@/lib/platform/phone';
+import {phoneRoom} from '@/lib/game/phone-room';
 import {seatColor,type WordInk} from '@/lib/game/stroke-color';
 import {Button,Toggle,Group} from '../ui/GameUI';
 import {BirdState} from './BirdState';
@@ -79,6 +81,9 @@ export function Arena({authenticated,ownerId,onLogin,progress,onProgress,practic
   }).catch(e=>{if(isCurrent(stamp)&&e.name!=='AbortError')setError(e.message);});return ()=>{mounted.current=false;controller.abort();};}
   return ()=>{mounted.current=false;};
  },[authenticated,ownerId,online]);
+ // A private room stays on the Lock Screen while its owner is away inviting friends.
+ useEffect(()=>{void showPhoneRoom(phoneRoom(room,joinedAt,offset.current));},[room,joinedAt]);
+ useEffect(()=>()=>{void showPhoneRoom(null);},[]);
  useEffect(()=>{onPlaying?.(!!room);return ()=>onPlaying?.(false);},[room?.id]);
  // Same board-turn control as the main game; every new match starts upright.
  const matchKey=room?room.id+':'+room.round:'',[turnedFor,setTurnedFor]=useState('');

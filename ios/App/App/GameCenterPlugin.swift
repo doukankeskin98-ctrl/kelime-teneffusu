@@ -12,7 +12,8 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "status", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "authenticate", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openDashboard", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "identityProof", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "identityProof", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "report", returnType: CAPPluginReturnPromise)
     ]
     private var pending: CAPPluginCall?
     private var timeout: DispatchWorkItem?
@@ -105,6 +106,31 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
                     ])
                 }
             })
+        }
+    }
+    /// Medals and best scores. Rejects as a whole when Apple does not take them, so the game sends them again later.
+    @objc func report(_ call: CAPPluginCall) {
+        let medals = (call.getArray("medals") ?? []).compactMap { item -> GKAchievement? in
+            guard let item = item as? [String: Any], let id = item["id"] as? String, id.hasPrefix("kt.medal."), let percent = item["percent"] as? Double, (0...100).contains(percent) else { return nil }
+            let medal = GKAchievement(identifier: id)
+            medal.percentComplete = percent
+            medal.showsCompletionBanner = call.getBool("banner") == true && percent == 100
+            return medal
+        }
+        let scores = (call.getArray("scores") ?? []).compactMap { item -> (String, Int)? in
+            guard let item = item as? [String: Any], let id = item["id"] as? String, id.hasPrefix("kt.board."), let value = item["value"] as? Int, value > 0 else { return nil }
+            return (id, value)
+        }
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.configured, GKLocalPlayer.local.isAuthenticated else { call.reject("signedOut"); return }
+            let player = GKLocalPlayer.local
+            Task { @MainActor in
+                do {
+                    if !medals.isEmpty { try await GKAchievement.report(medals) }
+                    for (id, value) in scores { try await GKLeaderboard.submitScore(value, context: 0, player: player, leaderboardIDs: [id]) }
+                    call.resolve()
+                } catch { call.reject("unavailable") }
+            }
         }
     }
 }

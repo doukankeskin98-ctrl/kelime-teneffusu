@@ -12,16 +12,22 @@ import {nativeApiTransport} from '@/lib/platform/native-transport';
 import {nativeHaptics,type NativeHapticDriver} from '@/lib/platform/native-haptics';
 import {setHapticsAdapter,stopHapticSelection} from '@/lib/game/haptics';
 import {installNativeGameCenter} from './game-center';
+import {installPhone} from './phone';
 import {installNativeSharing} from './sharing';
 import '@/app/game-styles.css';
 import './native.css';
+/** An invitation or a tap on our own widget. A board or a room on screen is never closed by a widget tap: the player is already where they want to be. */
+const openRoute=(route:string)=>{
+ if(!/[?&](?:oda|meydan|arkadas)=/.test(route)&&document.documentElement.dataset['playing'])return;
+ history.replaceState(null,'',route);window.dispatchEvent(new PopStateEvent('popstate'));
+};
 if(Capacitor.isNativePlatform()){
  if(Capacitor.isPluginAvailable('GameProgress')){
   const store=registerPlugin<{read(options:{keys:string[]}):Promise<{values:Record<string,string|null>}>;change(options:{expected:Record<string,string|null>;values:Record<string,string|null>}):Promise<{changed:boolean}>}>('GameProgress');
   setNativeProgressStore({read:keys=>store.read({keys}).then(r=>r.values),change:(expected,values)=>store.change({expected,values}).then(r=>r.changed)});
  }
  setNativeTransport(nativeApiTransport(options=>CapacitorHttp.request(options)));
- installNativeSharing();
+ installNativeSharing();installPhone();
  if(Capacitor.getPlatform()==='ios'&&Capacitor.isPluginAvailable('GameEngagement'))setEngagementAdapter(registerPlugin<EngagementAdapter>('GameEngagement'));
  const driver=Capacitor.getPlatform()==='ios'&&Capacitor.isPluginAvailable('GameHaptics')
   ?registerPlugin<NativeHapticDriver>('GameHaptics')
@@ -34,7 +40,7 @@ if(Capacitor.isNativePlatform()){
   if(isActive){window.dispatchEvent(new Event('kt-sync-now'));window.dispatchEvent(new Event('kt-app-resume'));}
  });
  void App.addListener('pause',()=>window.dispatchEvent(new Event('kt-progress-flush')));
- window.addEventListener('kt-game-ready',()=>{void attachIncomingLinks({listen:receive=>App.addListener('appUrlOpen',event=>receive(event.url)),launch:()=>App.getLaunchUrl().then(value=>value??{})},route=>{history.replaceState(null,'',route);window.dispatchEvent(new PopStateEvent('popstate'));}).catch(()=>{/* The game remains playable without invitation metadata. */});},{once:true});
+ window.addEventListener('kt-game-ready',()=>{void attachIncomingLinks({listen:receive=>App.addListener('appUrlOpen',event=>receive(event.url)),launch:()=>App.getLaunchUrl().then(value=>value??{})},openRoute).catch(()=>{/* The game remains playable without invitation metadata. */});},{once:true});
  document.documentElement.dataset['nativeApp']='true';
 }
 const catalogue=releaseCatalogue();

@@ -61,5 +61,6 @@ class GameBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(GameCenterPlugin())
         bridge?.registerPluginInstance(GameEngagementPlugin())
         bridge?.registerPluginInstance(GameProgressPlugin())
+        bridge?.registerPluginInstance(GamePhonePlugin())
     }
 }

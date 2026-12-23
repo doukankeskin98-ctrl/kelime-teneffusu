@@ -56,7 +56,9 @@ export function releaseAcceptance(screens, views, rows, errors) {
       const prefix = view + ' · ' + row.ad + ': ';
       failures.push(...errors.filter(error => error.startsWith(prefix)));
       if (!row.dialog || row.heads.length === 0) failures.push(prefix + 'pencere başlığı bulunamadı');
-      if (row.toggles.length === 0) failures.push(prefix + 'anahtar bulunamadı');
+      // Lists and rules have no switch of their own; the settings sheet and the Arena entry always do.
+      const needsSwitch = row.surface === 'settings' || screens.find(screen => screen.ad === row.ad)?.anahtar;
+      if (needsSwitch && row.toggles.length === 0) failures.push(prefix + 'anahtar bulunamadı');
     }
     const keys = field => new Set(scoped.map(row => row.heads[0]?.[field]).filter(Boolean));
     const switches = scoped.flatMap(row => row.toggles);

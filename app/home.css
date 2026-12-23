@@ -71,7 +71,7 @@
 @keyframes home-light{from{opacity:.35;transform:translateX(-5%)}to{opacity:1;transform:translateX(5%)}}
 @keyframes home-bird{0%,100%{transform:translate3d(-26vw,4px,0) rotate(-4deg)}50%{transform:translate3d(22vw,-10px,0) rotate(5deg)}}
 @keyframes home-invite{0%,65%,100%{transform:scale(1)}80%{transform:scale(1.025)}}
-@media(orientation:portrait) and (max-width:759px){
+@media(orientation:portrait) and (max-width:1199px){
  #kelime-oyunu .berrak-landing{
   & .berrak-world{position:fixed;top:15.2svh;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw}
   & .berrak-places{position:fixed;inset:0;display:block;pointer-events:none;& button{pointer-events:auto;position:absolute}}
@@ -84,7 +84,7 @@
   & .berrak-enter{position:fixed;inset:72.535svh 0 auto}
  }
 }
-@media(orientation:portrait) and (max-width:759px) and (max-height:700px){
+@media(orientation:portrait) and (max-width:1199px) and (max-height:700px){
  #kelime-oyunu .berrak-landing{& .berrak-world h1{font-size:var(--f6);-webkit-text-stroke-width:6px}& .home-bird{width:68px;margin-left:-34px;margin-top:-2svh}& .home-next{min-height:48px;& .kt-sticker{width:38px;height:38px}}}
 }
 @media(max-width:340px){#kelime-oyunu .berrak-landing{& .berrak-shortcut>b{padding-inline:7px;font-size:var(--f1)}& .home-next b{font-size:var(--f1)}}}
