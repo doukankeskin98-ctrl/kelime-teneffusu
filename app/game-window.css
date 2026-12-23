@@ -5,11 +5,10 @@ dialog.kt-window[data-kt-surface] {
   --line: #e2dbff;
   --ink: #15131f;
   --ink-2: #5d5a75;
-  --font: -apple-system, "SF Pro Text", system-ui, sans-serif;
-  --rounded: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
-  --t-row: 700 17px/1.2 var(--font);
-  --t-callout: 500 14px/1.3 var(--font);
-  --t-caption: 750 13px/1.2 var(--rounded);
+  --font: var(--sans);
+  --t-row: 700 var(--f3)/1.2 var(--font);
+  --t-callout: 500 var(--f2)/1.3 var(--font);
+  --t-caption: 750 var(--f1)/1.2 var(--rounded);
   --kit-control: 56px;
   --kit-row: 64px;
   inset: calc(env(safe-area-inset-top) + 16px) 12px auto;
@@ -24,9 +23,9 @@ dialog.kt-window[data-kt-surface] {
   &::backdrop {background:rgba(18,12,40,.52);backdrop-filter:blur(3px)}
   & > .kt-head {
   flex: 0 0 72px; height:72px; min-height:0;
-  background:linear-gradient(#7347ff,var(--ui));box-shadow:inset 0 -4px var(--ui-ink);
+  background:linear-gradient(#7a4cff,var(--ui));box-shadow:inset 0 -4px var(--ui-ink);
 }
-  & > .kt-head h2 {font:800 22px/1 var(--rounded);letter-spacing:.06em}
+  & > .kt-head h2 {font:800 var(--f5)/1 var(--rounded);letter-spacing:.06em}
   & > .kt-head h2:focus {outline:0;box-shadow:none}
   & > .kt-head button {width:44px;height:44px;top:14px;right:14px;color:var(--ui)}
   & > .kt-body {
@@ -45,7 +44,7 @@ dialog.kt-window[data-kt-surface] {
 }
   & .kt-icon {
   background:white;color:var(--ui);width:44px;height:44px;border-radius:13px;
-  display:grid;place-items:center;box-shadow:0 2px #e7e1ff;
+  display:grid;place-items:center;box-shadow:0 2px #e2dbff;
 }
   & .kt-icon svg {width:22px;height:22px;transform:none}
   & .kt-label b {font:var(--t-row);color:var(--ink)}
@@ -57,7 +56,7 @@ dialog.kt-window[data-kt-surface] {
 }
 .kt-row .kt-toggle {
   display:block;position:relative;box-sizing:border-box;flex:none;width:52px;height:32px;
-  background:#d6d0ec;border:0;border-radius:99px;box-shadow:inset 0 2px 3px rgba(30,16,80,.18);
+  background:#e2dbff;border:0;border-radius:99px;box-shadow:inset 0 2px 3px rgba(30,16,80,.18);
 }
 .kt-toggle::after {
   content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;
@@ -65,23 +64,23 @@ dialog.kt-window[data-kt-surface] {
 }
 .kt-row[aria-checked=true] > .kt-toggle {background:#5b2ee0}
 .kt-row[aria-checked=true] > .kt-toggle::after {left:23px}
-.kt-window[data-kt-surface] .kt-notice {margin:0;padding:12px 14px;display:flex;align-items:center;gap:10px;border-radius:16px;background:var(--surface-2);color:var(--ui-ink);font:600 14px/1.3 var(--font)}
+.kt-window[data-kt-surface] .kt-notice {margin:0;padding:12px 14px;display:flex;align-items:center;gap:10px;border-radius:16px;background:var(--surface-2);color:var(--ui-ink);font:600 var(--f2)/1.3 var(--font)}
 .kt-notice svg {width:20px;height:20px;flex:none}
 .kt-window[data-kt-surface] {
-  & .kt-notice[data-running] {background:#fff4d6;color:#805300}
+  & .kt-notice[data-running] {background:#fff3d1;color:#7a4e00}
   & > .kt-foot {flex:none;padding:12px 16px 18px;gap:6px}
   & .kt-foot .kt-btn {
   min-height:var(--kit-control);margin:0;padding:6px 10px;border:0;border-radius:18px;
-  font:800 18px/1.15 var(--rounded);white-space:nowrap;
+  font:800 var(--f4)/1.15 var(--rounded);white-space:nowrap;
 }
-  & .kt-foot .kt-secondary {background:white;color:var(--ui);box-shadow:inset 0 0 0 2px #e7e1ff,0 4px #e7e1ff}
-  & .kt-foot .kt-play {background:linear-gradient(#117b46,#106e40);color:white;text-shadow:0 2px #095233;box-shadow:0 5px #0f7a45}
+  & .kt-foot .kt-secondary {background:white;color:var(--ui);box-shadow:inset 0 0 0 2px #e2dbff,0 4px #e2dbff}
+  & .kt-foot .kt-play {background:linear-gradient(#17803f,#126733);color:white;text-shadow:0 2px #095529;box-shadow:0 5px #0f7a35}
 }
 .kt-return-actions {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px}
 .kt-window[data-kt-surface] {
   & .kt-foot-links {gap:16px;display:flex;justify-content:center}
-  & .kt-foot-links button {min-height:44px;font:700 14px var(--font);color:var(--ui);background:none;border:0}
-  & .kt-version {font:600 13px/1.3 var(--font);color:var(--ink-2)}
+  & .kt-foot-links button {min-height:44px;font:700 var(--f2) var(--font);color:var(--ui);background:none;border:0}
+  & .kt-version {font:600 var(--f1)/1.3 var(--font);color:var(--ink-2)}
   & :is(button,a,input):focus-visible {outline:3px solid var(--ui-ink);outline-offset:-3px}
   & .kt-tiles {gap:12px}
   & .kt-tile {
@@ -97,16 +96,16 @@ dialog.kt-window[data-kt-surface] {
 .kt-hero {
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
   min-height:92px;padding:16px 18px;text-align:start;color:white;border:0;border-radius:24px;
-  background:linear-gradient(#147b48,#106c40);box-shadow:0 5px #0f7a45;
+  background:linear-gradient(#17803f,#126733);box-shadow:0 5px #0f7a35;
 }
-.kt-hero b {display:block;font:900 26px/1.05 var(--rounded);text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px #095233}
-.kt-hero small {display:block;margin-top:6px;font:700 14px/1.3 var(--font);text-shadow:0 1px 2px #074629}
+.kt-hero b {display:block;font:900 var(--f6)/1.05 var(--rounded);text-transform:uppercase;letter-spacing:.02em;text-shadow:0 2px #095529}
+.kt-hero small {display:block;margin-top:6px;font:700 var(--f2)/1.3 var(--font);text-shadow:0 1px 2px #244c3e}
 .kt-hero i {width:54px;height:54px;display:grid;place-items:center;background:#ffffff38;border-radius:50%}
 .kt-hero i svg {width:28px;height:28px;fill:currentColor}
 .kt-hero:active:not(:disabled) {transform:translateY(2px)}
 .kt-hero:disabled {background:var(--line);color:var(--ink-2);box-shadow:none}
-.palette-swatches[data-palette-choice=classic]{--sw1:#e7bc59;--sw2:#83b7a2;--sw3:#c797bc}
-.palette-swatches[data-palette-choice=ocean]{--sw1:#94cacc;--sw2:#a6bbd2;--sw3:#d6c58b}
+.palette-swatches[data-palette-choice=classic]{--sw1:#e7bc59;--sw2:#92c1b4;--sw3:#bba5d2}
+.palette-swatches[data-palette-choice=ocean]{--sw1:#92c1b4;--sw2:#a6bbd2;--sw3:#d6c58b}
 .palette-swatches[data-palette-choice=orchid]{--sw1:#d5b4cb;--sw2:#bba5d2;--sw3:#92c1b4}
 .palette-swatches[data-palette-choice] i:nth-child(1){background:var(--sw1)}
 .palette-swatches[data-palette-choice] i:nth-child(2){background:var(--sw2)}
@@ -120,13 +119,13 @@ dialog.kt-window[data-kt-surface] {
 }
   .kt-return-actions {grid-template-columns:minmax(0,1fr) 52px}
   .kt-return-actions .game-home-action span {display:none}
-  .kt-hero b {font-size:22px}
+  .kt-hero b {font-size:var(--f5)}
 }
 .settings-window .sound-options :is(label,output,small),
 .settings-window .board-color-settings :is(legend,p,b,small),
 .settings-window .palette-options :is(b,small) {font:var(--t-callout);color:var(--ink-2)}
 .settings-window .sound-options .sound-slider-row label {font:var(--t-callout);color:var(--ink)}
-.settings-window .board-color-preview {font:700 17px/1.15 var(--font)}
+.settings-window .board-color-preview {font:700 var(--f3)/1.15 var(--font)}
 .settings-window .palette-options button:disabled {opacity:1;background:var(--surface-2)}
 .settings-window .sound-preview:disabled {opacity:1;background:var(--line);color:var(--ink-2)}
 .settings-window .kt-icon svg {margin:0}

@@ -12,14 +12,14 @@ import {journeyBoard} from '../lib/game/content.ts';
 import {emptyProgress,cleanSave} from '../lib/game/progress.ts';
 import * as activity from '../lib/platform/activity.ts';
 
-function harness({reduced=false,hidden=false,fresh=true}={}){
+function harness({reduced=false,hidden=false,fresh=true,postcard=false}={}){
  const doc=Object.assign(new EventTarget(),{hidden,documentElement:{dataset:{reduceMotion:'false'}}});
  const media=Object.assign(new EventTarget(),{matches:reduced});
  const win=Object.assign(new EventTarget(),{matchMedia:()=>media});
  let active=true,cancels=0,disconnects=0,preference=()=>{};
  const sequences:unknown[][]=[];
- const elements={star:{name:'star'},portrait:{name:'portrait'},piece:{name:'piece'},stamp:{name:'stamp'},caption:{name:'caption'}};
- const root={querySelectorAll:()=>[elements.star],querySelector:(s:string)=>s.includes('sticker')||s.includes('slot')?null:s.includes('art')?elements.portrait:s.includes('just-earned')?fresh?elements.piece:null:s.includes('count')?elements.stamp:elements.caption};
+ const elements={star:{name:'star'},portrait:{name:'portrait'},piece:{name:'piece'},stamp:{name:'stamp'},caption:{name:'caption'},card:{name:'card'},mark:{name:'mark'},courier:{name:'courier'}};
+ const root={querySelectorAll:()=>[elements.star],querySelector:(s:string)=>s.includes('postcard')?postcard?(elements as Record<string,unknown>)[s.includes('mark')?'mark':s.includes('courier')?'courier':'card']:null:s.includes('sticker')||s.includes('slot')?null:s.includes('art')?elements.portrait:s.includes('just-earned')?fresh?elements.piece:null:s.includes('count')?elements.stamp:elements.caption};
  const exports:Record<string,(root:unknown)=>()=>void>={};
  const source=ts.transpileModule(readFileSync('lib/game/result-motion.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  vm.runInNewContext(source,{exports,document:doc,window:win,MutationObserver:class{constructor(fn:()=>void){preference=fn;}observe(){}disconnect(){disconnects++;}},require:(n:string)=>n==='motion'?{animate:(sequence:unknown[])=>{sequences.push(sequence);return{cancel(){cancels++;}};}}:n.includes('activity')?activity:{gameIsActive:()=>active}});
@@ -37,6 +37,11 @@ it('result presentation has one timeline, earned segment follows the real world 
   assert(Math.max(...sequence.map(s=>s[2].at+s[2].duration))<1);
   h.cleanup();assert.equal(h.cancels,1);assert.equal(h.disconnects,1);
  }
+});
+it('a finished world lands its card first, then the postmark, and is still over in under two seconds',()=>{
+ const h=harness({postcard:true}),sequence=h.sequences[0] as [unknown,unknown,{at:number;duration:number}][],step=(name:'card'|'mark'|'courier')=>sequence.find(s=>s[0]===h.elements[name])![2];
+ assert(step('card').at+step('card').duration<=step('mark').at);assert(step('mark').at<step('courier').at);
+ assert(Math.max(...sequence.map(s=>s[2].at+s[2].duration))<2);h.cleanup();
 });
 it('reduced motion or a background mount never starts an animation',()=>{
  for(const options of [{reduced:true},{hidden:true}]){const h=harness(options);assert.equal(h.sequences.length,0);h.cleanup();assert.equal(h.cancels,0);}
@@ -61,7 +66,7 @@ it('actual result view shows saved stars and six earned segments; replay never c
  const save=value.saves['route:'+chapter.id]!,after=achievement.journeyGoal(value,chapter.id)!;
  type Node={type:unknown;props:Record<string,unknown>};const nodes=(n:unknown):Node[]=>{if(Array.isArray(n))return n.flatMap(nodes);if(!n||typeof n!=='object'||!('props' in n))return [];const node=n as Node;return [node,...nodes(node.props?.['children'])];};
  const exports:Record<string,(props:unknown)=>Node>={};const jsx=(type:unknown,props:Node['props'])=>({type,props});
- const modules:Record<string,unknown>={'react':{useRef:()=>({current:null}),useLayoutEffect:()=>{}},'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{Star:'Star',Check:'Check'},'@/lib/game/world-ring':worldRing,'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':main,'@/lib/game/world-presentation':worlds,'@/lib/game/engine':engine,'./SceneArt':{SceneArt:'SceneArt'},'./GameArt':{Bird:'Bird',StickerArt:'StickerArt',WorldAir:'WorldAir'},'@/lib/game/result-motion':{playResultSequence(){throw Error('SSR must not animate');}}};
+ const modules:Record<string,unknown>={'react':{useRef:()=>({current:null}),useLayoutEffect:()=>{},useState:(v:unknown)=>[typeof v==='function'?v():v,()=>{}]},'./Postcard':{PostcardArt:'PostcardArt'},'@/lib/game/postcards':{datePostcard:()=>'2026-12-23'},'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{Star:'Star',Check:'Check'},'@/lib/game/world-ring':worldRing,'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':main,'@/lib/game/world-presentation':worlds,'@/lib/game/engine':engine,'./SceneArt':{SceneArt:'SceneArt'},'./GameArt':{Bird:'Bird',StickerArt:'StickerArt',WorldAir:'WorldAir'},'@/lib/game/result-motion':{playResultSequence(){throw Error('SSR must not animate');}}};
  vm.runInNewContext(ts.transpileModule(readFileSync('components/game/JourneyResult.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:(n:string)=>modules[n]});
  for(const fresh of [true,false]){
   const tree=exports['JourneyResult']!({before,after,save,rewards:fresh?[{id:`piece:${after.state.expedition.id}:${after.position}`,kind:'piece'}]:[]}),all=nodes(tree);

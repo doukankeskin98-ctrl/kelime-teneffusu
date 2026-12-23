@@ -30,7 +30,7 @@ it('keeps historical stars, badge themes, album pieces and all preferences while
 });
 it('keeps title thresholds and separates all three achievement ladders',()=>{
  const words=WORD_TRAIL.map(t=>t.title);assert.equal(new Set([...PROFILE_TITLES,...ARENA_TITLES,...words]).size,PROFILE_TITLES.length+ARENA_TITLES.length+words.length);
- assert.deepEqual([0,11,12,47,48].map(profileTitle),['Yeni gezgin','Yeni gezgin','Meraklı gezgin','Meraklı gezgin','Usta gezgin']);
+ assert.deepEqual([0,11,12,47,48,399,400].map(profileTitle),['Yeni gezgin','Yeni gezgin','Meraklı gezgin','Meraklı gezgin','Usta gezgin','Usta gezgin','Dünya gezgini']);
  assert.deepEqual([1199,1200,1499,1500].map(arenaTitle),['Meraklı yarışmacı','Keskin bakış','Keskin bakış','Arena ustası']);
 });
 it('anonymous guest completes a server-verified daily and names that same result without replay',async()=>{

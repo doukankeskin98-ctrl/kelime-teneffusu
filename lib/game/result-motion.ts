@@ -24,6 +24,11 @@ export function playResultSequence(root:HTMLElement,traceBoard=false){
  // A new album sticker spins in over the ring, then its copy travels down to its own slot.
  const sticker=root.querySelector<HTMLElement>('.result-sticker'),slot=root.querySelector<HTMLElement>('.result-slot.is-new'),copy=slot?.firstElementChild;
  if(sticker)sequence.push([sticker,{transform:['perspective(700px) scale(.2) rotateY(-200deg)','perspective(700px) scale(1.12) rotateY(12deg)','perspective(700px) scale(1) rotateY(0deg)'],opacity:[0,1,1]},{at:landing+.16,duration:.62,ease:[.16,1,.3,1]}]);
+ // A finished world: the card drops on the table, then the postmark comes down on it.
+ const card=root.querySelector<SVGElement>('svg.postcard'),mark=root.querySelector<SVGElement>('.postcard-mark'),courier=root.querySelector<HTMLElement>('.postcard-courier');
+ if(card)sequence.push([card,{transform:['translateY(-46px) rotate(7deg) scale(1.14)','translateY(0) rotate(-2.6deg) scale(1)'],opacity:[0,1]},{at:.24,duration:.42,ease:[.16,1,.3,1]}]);
+ if(mark)sequence.push([mark,{transform:['scale(1.7)','scale(.96)','scale(1)'],opacity:[0,1,.88]},{at:.86,duration:.26,ease:'easeIn'}]);
+ if(courier)sequence.push([courier,{transform:['translate(-90px,-60px) rotate(-14deg)','translate(0,0) rotate(0deg)'],opacity:[0,1]},{at:1.02,duration:.5,ease:[.16,1,.3,1]}]);
  if(piece)sequence.push([piece,{opacity:[0,1]},{at:landing||.5,duration:.08}]);
  const stamp=root.querySelector<HTMLElement>('.result-world-count');
  if(stamp)sequence.push([stamp,{transform:['translateX(-50%) translateY(8px) scale(.85)','translateX(-50%) translateY(0) scale(1)'],opacity:[0,1]},{at:.52,duration:.26,ease:[.16,1,.3,1]}]);

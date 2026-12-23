@@ -18,7 +18,7 @@
  margin:0;border:0;background:transparent;
 }
 .modal.berrak-result>.modal-head h2{
- color:var(--result-gold);font-size:clamp(30px,11.2vw,44px);line-height:1.12;font-weight:800;
+ color:var(--result-gold);font-size:var(--f7);line-height:1.12;font-weight:800;
  text-transform:uppercase;letter-spacing:.005em;text-shadow:0 4px 0 #1720367a;
  -webkit-text-stroke:.12em var(--result-ink);paint-order:stroke fill;
  animation:berrak-result-in 240ms cubic-bezier(.2,.8,.25,1) both;
@@ -39,11 +39,11 @@
 }
 .modal.berrak-result .modal-actions .result-continue{
  display:grid;grid-template-columns:1fr;place-content:center;place-items:center;text-align:center;width:min(100%,max(250px,68%));min-height:clamp(54px,8.7svh,74px);margin:0;padding:9px 22px;
- border:0;border-radius:99px;background:var(--berrak-cta,linear-gradient(#209448,#13803b));color:white;
- box-shadow:var(--berrak-cta-shadow,0 6px 0 #0f7136);text-shadow:0 2px 0 #0b5a27;
- font-size:clamp(22px,8.15vw,32px);line-height:1.08;font-weight:800;text-transform:uppercase;
+ border:0;border-radius:99px;background:var(--berrak-cta,linear-gradient(#26904a,#17803f));color:white;
+ box-shadow:var(--berrak-cta-shadow,0 6px 0 #0f7a35);text-shadow:0 2px 0 #095529;
+ font-size:var(--f7);line-height:1.08;font-weight:800;text-transform:uppercase;
 }
-.modal.berrak-result:not(.journey-outcome) .modal-actions .result-continue{font-size:clamp(18px,5vw,24px)}
+.modal.berrak-result:not(.journey-outcome) .modal-actions .result-continue{font-size:var(--f5)}
 .berrak-result .result-shortcuts{display:flex;justify-content:center;gap:20px;padding-top:clamp(2px,calc(7svh - 30px),30px)}
 .berrak-result .result-shortcuts button{
  width:46px;height:46px;display:grid;place-items:center;
@@ -54,7 +54,7 @@
 .berrak-result .result-bonus+.result-shortcuts{padding-top:0}
 .berrak-result .journey-result.world-reward{display:flex;flex-direction:column;align-items:center;gap:0;color:white}
 .berrak-result .result-subtitle,.berrak-result .result-unlock-notice{
- margin:0;padding:0;color:white;font-size:clamp(14px,2.4svh,18px);line-height:1.3;font-weight:700;text-align:center;
+ margin:0;padding:0;color:white;font-size:var(--f4);line-height:1.3;font-weight:700;text-align:center;
 }
 .modal.berrak-result .world-reward .result-star-stage{
  flex:none;display:flex;align-items:end;justify-content:center;gap:10px;
@@ -67,9 +67,9 @@
 .berrak-result .world-reward .result-star:nth-child(2){
  width:clamp(35px,5.7svh,49px);height:clamp(35px,5.7svh,49px);margin:0 0 5px;
 }
-.berrak-result .world-reward .result-star.earned{color:var(--result-gold);filter:drop-shadow(0 2px 0 #845b1a)}
+.berrak-result .world-reward .result-star.earned{color:var(--result-gold);filter:drop-shadow(0 2px 0 #7a4e00)}
 .berrak-result .world-reward .result-star svg{width:100%;height:100%}
-.modal.berrak-result .journey-result-details{width:100%;margin:0;background:transparent;color:white;font-size:13px}
+.modal.berrak-result .journey-result-details{width:100%;margin:0;background:transparent;color:white;font-size:var(--f1)}
 .modal.berrak-result .journey-result-details summary{
  display:block;padding:0;margin:0 auto;width:fit-content;max-width:100%;font-size:inherit;text-align:center;
  text-decoration:none;list-style:none;color:white;border:0;background:transparent;opacity:1;
@@ -84,21 +84,21 @@
 .result-world-pieces{position:absolute;inset:0;width:100%;height:100%}
 .world-piece{fill:none;stroke:#ffffff55;stroke-width:8;stroke-linecap:round}
 .world-piece.earned{stroke:var(--result-gold)}
-.world-piece.just-earned{stroke:#ffe084}
+.world-piece.just-earned{stroke:#ffe08b}
 .result-world-count{
  position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);
  padding:3px 13px;min-width:60px;border-radius:20px;background:var(--result-paper);color:var(--result-ink);
- font-size:clamp(16px,2.6svh,22px);font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 #0003;
+ font-size:var(--f5);font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 #0003;
 }
 .result-world-caption{display:grid;gap:2px;margin:clamp(9px,2.8svh,26px) 0 0;line-height:1.25}
-.result-world-caption b{font-size:clamp(16px,2.5svh,20px)}
-.result-world-caption small{font-size:13px;color:white}
-.berrak-result .result-record{margin:12px auto;padding:12px 16px;max-width:340px;border-radius:16px;background:var(--result-paper);color:var(--result-ink);font-size:14px}
+.result-world-caption b{font-size:var(--f4)}
+.result-world-caption small{font-size:var(--f1);color:white}
+.berrak-result .result-record{margin:12px auto;padding:12px 16px;max-width:340px;border-radius:16px;background:var(--result-paper);color:var(--result-ink);font-size:var(--f2)}
 .berrak-result .result-record p{color:inherit;margin:4px 0}
 .berrak-result .bonus-discovery-medal{color:var(--result-gold);height:clamp(145px,31svh,220px);width:clamp(145px,31svh,220px);margin:4svh auto 2svh}
 .berrak-result .bonus-discovery-medal circle{stroke:#ffffff55}.berrak-result .bonus-discovery-medal .bonus-medal-fill{stroke:var(--result-gold)}
 .berrak-result .bonus-discovery-medal small,.berrak-result .bonus-discovery-medal>span,.berrak-result .bonus-personal-best{color:white}
-.berrak-result .bonus-personal-best{font-size:15px;margin:0}
+.berrak-result .bonus-personal-best{font-size:var(--f3);margin:0}
 @keyframes berrak-result-in{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 @media(max-height:740px){
  .modal.berrak-result.has-bonus-choice{--result-inset:4px}
@@ -121,7 +121,7 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
 .berrak-result.journey-outcome .result-world-medallion { --medal-size: clamp(80px, 20vh, 180px); }
 .berrak-result.journey-outcome .result-world-caption { margin-top: 19px; }
 .modal.berrak-result.bonus-outcome > .modal-head h2 {
-  font-size: clamp(24px, 7.7vw, 36px);
+  font-size: var(--f7);
 }
 @supports (height: 1cqh) {
  .modal.berrak-result .world-reward .result-star-stage {
@@ -145,10 +145,10 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
  .modal.journey-outcome>.modal-head>.icon-button{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 44px) / 2);right:max(3.56vw,env(safe-area-inset-right))}
 }
 .berrak-result .result-shortcuts button{position:relative}
-.berrak-result .result-shortcuts button>small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:13px;line-height:18px;white-space:nowrap;color:white;pointer-events:auto}
+.berrak-result .result-shortcuts button>small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:var(--f1);line-height:18px;white-space:nowrap;color:white;pointer-events:auto}
 .berrak-result .result-star-stage{position:relative}
-.berrak-result .result-best{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;line-height:18px;color:white}
-.berrak-result .result-world-caption .result-unlock-notice{font-size:13px;line-height:1.3;max-width:270px;margin:4px auto 0}
+.berrak-result .result-best{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:var(--f1);line-height:18px;color:white}
+.berrak-result .result-world-caption .result-unlock-notice{font-size:var(--f1);line-height:1.3;max-width:270px;margin:4px auto 0}
 .berrak-result .journey-result:has(.result-best) .result-star-stage{margin-bottom:24px}
 .berrak-result.journey-outcome .result-world-medallion{--medal-size:clamp(80px,calc(20vh - var(--reward-extra-space,0px)),180px)}
 @supports(height:1cqh){
@@ -160,7 +160,7 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
  .berrak-result .result-shortcuts button>small{top:25px;line-height:18px;color:var(--berrak-ink)}
 }
 
-.celebration-particles{position:absolute;top:165px;left:50%;width:0;height:0;pointer-events:none;z-index:0}.celebration-particles>i{position:absolute;width:7px;height:11px;border-radius:2px;background:#f7d27b;opacity:0;animation:reward-particle 1000ms ease-out var(--delay) both}.celebration-particles>i:nth-child(3n){background:#83bea1;width:6px;height:6px;border-radius:50%}.celebration-particles>i:nth-child(3n+1){background:#e8e6c3}.celebration-halo{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border:1px solid #f7d78077;border-radius:50%;animation:reward-halo 800ms ease-out both}
+.celebration-particles{position:absolute;top:165px;left:50%;width:0;height:0;pointer-events:none;z-index:0}.celebration-particles>i{position:absolute;width:7px;height:11px;border-radius:2px;background:#ffe08b;opacity:0;animation:reward-particle 1000ms ease-out var(--delay) both}.celebration-particles>i:nth-child(3n){background:#92c1b4;width:6px;height:6px;border-radius:50%}.celebration-particles>i:nth-child(3n+1){background:#ecdcb4}.celebration-halo{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border:1px solid #f7d78077;border-radius:50%;animation:reward-halo 800ms ease-out both}
 @keyframes reward-particle{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--turn)) scale(.6)}}
 @keyframes reward-halo{from{opacity:.6;transform:scale(.2)}to{opacity:0;transform:scale(1.5)}}
 .scenic-play.is-celebrating{visibility:hidden;pointer-events:none}
@@ -179,15 +179,15 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
 .berrak-result .journey-result:has(.result-unlock-notice){--reward-extra-space:calc(var(--slot,0px) + 32px)}
 .berrak-result .journey-result:has(.result-best){--reward-extra-space:calc(var(--slot,0px) + 24px)}
 .berrak-result.journey-outcome .result-world-caption{margin-top:15px}
-.modal.berrak-result.has-long-title>.modal-head h2{font-size:clamp(27px,9.1vw,38px)}
+.modal.berrak-result.has-long-title>.modal-head h2{font-size:var(--f7)}
 .result-stickers{display:flex;justify-content:center;gap:clamp(5px,1.8vw,8px);margin-top:9px}
-.result-slot{display:grid;position:relative;place-items:center;width:var(--slot,42px);height:var(--slot,42px);border-radius:28%;border:2px dashed #ffffff73;background:#ffffff14;color:#ffffffb8;font-size:16px;font-weight:800;
+.result-slot{display:grid;position:relative;place-items:center;width:var(--slot,42px);height:var(--slot,42px);border-radius:28%;border:2px dashed #ffffff73;background:#ffffff14;color:#ffffffb8;font-size:var(--f3);font-weight:800;
  &.is-earned{border:2px solid var(--berrak-gold);background:#fff}
  & .kt-sticker{width:84%;height:84%;filter:none}
  &.is-new{z-index:2}
 }
 .result-sticker.kt-sticker{position:absolute;inset:-15%;width:130%;height:130%;filter:drop-shadow(0 8px 10px #0b053e73)}
-.has-new-sticker .result-world-art{background:#4a24b8;box-shadow:0 0 0 4px #fff,0 0 44px 12px #ffd76e8f;& .scene-art{opacity:.3}}
+.has-new-sticker .result-world-art{background:#4e2cb4;box-shadow:0 0 0 4px #fff,0 0 44px 12px #ffd76e8f;& .scene-art{opacity:.3}}
 .has-new-sticker .result-world-count{z-index:1}
 .result-bird.kt-bird{position:absolute;right:-31%;bottom:-6%;width:46%;height:46%;object-fit:contain;animation:result-bird 900ms ease-in-out 3 both}
 .result-glow{position:absolute;inset:0;z-index:0;pointer-events:none;& .world-air{position:fixed}}
@@ -198,9 +198,22 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
 @media(prefers-reduced-motion:reduce){.result-rays,.result-bird.kt-bird{animation:none}}
 html[data-reduce-motion=true] :is(.result-rays,.result-bird.kt-bird){animation:none}
 /* "Yıldızlar nasıl kazanılıyor?": a 44 pt row that opens. */
-.star-rule{margin:8px 0 4px;font-size:14px}
+.star-rule{margin:8px 0 4px;font-size:var(--f2)}
 .star-rule>summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;font-weight:600}
 .star-rule>summary::-webkit-details-marker{display:none}
 .star-rule>summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .star-rule[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
 .star-rule>p{margin:0 auto;max-width:34ch;text-align:center;line-height:1.4}
+/* A finished world: its dated postcard lands on the table and is stamped. The card is drawn in one
+ * 360×312 box; its height follows the room between the stars and the buttons. */
+.modal.berrak-result .journey-result.has-postcard{--card-room:calc(100cqh - 112px);
+ &.has-next-stop{--card-room:calc(100cqh - 170px)}
+ & .result-star-stage{height:32px;margin-block:4px 12px}
+ & .result-star,& .result-star:nth-child(2){width:30px;height:30px;margin:0}
+ & .result-postcard{position:relative;width:min(100%,clamp(170px,calc(var(--card-room)*1.154),400px))}
+}
+.postcard{display:block;width:100%;height:auto;aspect-ratio:360/312;font-family:var(--rounded);filter:drop-shadow(0 12px 18px #0b053e8c);transform:rotate(-2.6deg);user-select:none;-webkit-user-select:none}
+.postcard-mark{transform-box:fill-box;transform-origin:center}
+.postcard-courier.kt-bird{position:absolute;left:-8%;top:-11%;width:29%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 5px #0b053e66)}
+.postcard-next{display:grid;gap:1px;margin:14px 0 0;color:#fff;& span{font:700 var(--f1)/1.3 var(--rounded);opacity:.86}& b{font:800 var(--f4)/1.2 var(--rounded)}}
+.modal.berrak-result.has-bonus-choice .modal-actions .result-continue{font-size:var(--f6);white-space:nowrap}

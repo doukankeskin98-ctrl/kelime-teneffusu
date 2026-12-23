@@ -15,8 +15,9 @@
 @import "./competition.css";
 @import "./game-controls.css";
 @import "./screen-content.css";
-@import "./reward-calendar.css";
 @import "./arena-outcome.css";
 @import "./arena-lobby.css";
 @import "./home.css";
 @import "./album.css";
+@import "./world-map.css";
+@import "./travel.css";

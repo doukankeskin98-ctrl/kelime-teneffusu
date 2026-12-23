@@ -41,7 +41,7 @@ try{
    await page.evaluate('document.fonts.ready.then(()=>true)');await sleep(500);
    // Each screen starts again from the home screen; the seeded save stays in this context.
    const screens=[['ana-ekran',[]],['oyun',['^Bölüm \\d+']]];
-   if(state!=='yeni')screens.push(['odul-takvimi',['^Ödül takvimi']]);
+   if(state!=='yeni')screens.push(['yol-sandigi',['^Yol sandığı']]);
    if(['final','bitti'].includes(state))screens.push(['albumler',['^Albümlerim']],['oyunlar',['^Oyunlar$']],['ayarlar',['^Ayarları aç$']],['arena',['^Arena$']]);
    for(const [screen,steps] of screens){
     if(screen!=='ana-ekran'){

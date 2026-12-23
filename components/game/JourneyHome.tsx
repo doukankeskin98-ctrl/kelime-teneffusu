@@ -33,7 +33,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const shortcuts:{label:string;name:string;item:ItemKind;action?:()=>void;badge?:string;ready?:boolean}[]=[
   DAILY_PUZZLE_ENABLED
    ?{label:'Günlük',name:'Günlük bulmaca',item:'suitcase',action:onDaily,badge:progress.days.includes(today)?(run?`${run} gün`:undefined):'Yeni',ready:!progress.days.includes(today)}
-   :{label:'Ödül',name:'Ödül takvimi'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),item:reward.ready?'suitcase-open':'suitcase',action:onRewards,badge:reward.ready?'Aç':chest&&reward.stamps?`${reward.stamps}/${chest.at}`:undefined,ready:reward.ready>0},
+   :{label:'Sandık',name:'Yol sandığı'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),item:reward.ready?'suitcase-open':'suitcase',action:onRewards,badge:reward.ready?'Aç':chest&&reward.stamps?`${reward.stamps}/${chest.at}`:undefined,ready:reward.ready>0},
   {label:'Albüm',name:'Albümlerim'+(goal?` · ${goal.state.expedition.title}: ${goal.state.pieces} / 6 çıkartma`:''),item:'album',action:onAlbums,badge:goal?.state.pieces?`${goal.state.pieces}/6`:undefined},
   {label:'Arena',name:'Arena',item:'trophy',action:onArena},
   {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks',action:onExplore},

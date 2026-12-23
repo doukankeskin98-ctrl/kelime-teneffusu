@@ -33,7 +33,7 @@ import {hash,makePuzzle,match,timeLabel,type Cell,type Puzzle,type Stroke} from 
 import {collectionStats,mergeProgress,cleanSave,type Progress,type SavedLevel} from '@/lib/game/progress';
 import {mergeChapterSave} from '@/lib/studio/chapter-progress';
 import {track,pilotMetric} from '@/lib/game/telemetry';
-import {EXPEDITIONS,discoveryRewards,nextJourneyAfter} from '@/lib/game/discovery';
+import {EXPEDITIONS,discoveryRewards,expeditionForChapter,nextJourneyAfter} from '@/lib/game/discovery';
 import {chapterCredit} from '@/lib/game/original-content';
 import {mainChapter,nextMainChapter,FIRST_TEN_LESSONS,nextChapterLabel} from '@/lib/game/main-journey';
 import {newerDefinitionNote,readDefinitionNote,writeDefinitionNote,type DefinitionNote} from '@/lib/game/definition-notes';
@@ -42,6 +42,7 @@ import {sceneForJourney} from '@/lib/game/scene';
 import {worldChapter,chapterVeils,veilInstruction} from '@/lib/game/world-presentation';
 import {SceneArt} from './SceneArt';
 import {JourneyResult,StickerGlow} from './JourneyResult';
+import {SharePostcard} from './Postcard';
 import {journeyGoal} from '@/lib/game/achievement-view';
 import {nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress} from '@/lib/game/word-card';
 import {WorldBar} from './WorldBar';
@@ -286,8 +287,10 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const stepReward=!!main&&rewards.some(r=>r.kind==='piece'&&EXPEDITIONS.some(e=>e.pieceSteps&&r.id.startsWith(`piece:${e.id}:`)));
  useEffect(()=>{if(!main||!completed||!resultReady||review||help||exit||config.practice||!reviewMilestone)return;const timer=setTimeout(()=>{if(!document.hidden)void requestGameReview();},1800);return ()=>clearTimeout(timer);},[main,completed,resultReady,review,help,exit,config.practice,reviewMilestone]);
  const resultTitle=daily?'Günlük tamamlandı':story?'Hikâye tamamlandı':reviewMilestone?'Dünya tamam!':config.practice?'Yine başardın!':main&&stepReward?'Yeni çıkartma!':main?chapterPraise(save.stars,save.elapsed,board.targets.length,main.number):'Tebrikler!';
+ // Finishing a world is a departure: the button names the flight, the card names the next stop.
+ const nextWorldTitle=reviewMilestone&&nextJourney?expeditionForChapter(nextJourney.id)?.title:undefined;
  const nextNumber=main&&nextJourney?mainChapter(nextJourney.id)?.number:null;
- const continueLabel=bonusWorld?'Bonus turu':main?(nextNumber?`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:uzay-1']?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
+ const continueLabel=bonusWorld?'Bonus turu':main?(nextNumber?nextWorldTitle?'Uçalım!':`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:uzay-1']?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
  const goal=journeyGoal(progressAtStart.current,journey?.id),resultGoal=journeyGoal(resultProgress,journey?.id),nextGoal=journeyGoal(resultProgress,nextJourney?.id);
  const quietNotice=/ bulundu|tamamlandı|^Tekrar dene\.$/.test(message);
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
@@ -318,14 +321,15 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   glow={main&&rewards.some(r=>r.kind==='piece')?<StickerGlow scene={sceneForJourney(journey?.id,config.themeId)}/>:undefined}
   onClose={onHome??(main?onBack:()=>setReview(true))}
   footer={<>
-   <button className="button primary full result-continue" aria-label={!bonusWorld&&nextNumber&&nextJourney?`${continueLabel} · ${worldChapter(nextJourney.id,nextJourney.revision)?.topic??nextJourney.title}`:undefined} onClick={bonusWorld?startBonus:daily?onBack:next}>{continueLabel}</button>
+   <button className="button primary full result-continue" aria-label={!bonusWorld&&nextNumber&&nextJourney?`${continueLabel} · ${nextWorldTitle?`Bölüm ${nextNumber} · `:''}${worldChapter(nextJourney.id,nextJourney.revision)?.topic??nextJourney.title}`:undefined} onClick={bonusWorld?startBonus:daily?onBack:next}>{continueLabel}</button>
    {bonusWorld&&<Button kind="secondary" className="result-bonus" onClick={next}>Bonusu geç, {nextJourney?'yolculuğa devam et':'yolculuğa dön'}</Button>}
    <div className="result-shortcuts">
+    {main&&reviewMilestone&&<SharePostcard title={expeditionForChapter(main.chapter.id)?.title??'Dünya'}/>}
     {!daily&&!config.tutorial&&<button type="button" aria-label="Bir daha oyna" onClick={()=>onNext({...config,arrivalWorld:undefined,practice:true})}><RefreshCw aria-hidden="true"/><small>Tekrar</small></button>}
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
    </div>
   </>}>
-  {story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult animateReward={!!result.animateReward} reward={<TrailResult before={progressAtStart.current} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
+  {story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={progressAtStart.current} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 

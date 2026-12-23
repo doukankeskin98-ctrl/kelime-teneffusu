@@ -6,7 +6,8 @@ public class GameSharingPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "GameSharingPlugin"
     public let jsName = "GameSharing"
     public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "share", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "share", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareImage", returnType: CAPPluginReturnPromise)
     ]
     private var sharing = false
 
@@ -27,6 +28,20 @@ public class GameSharingPlugin: CAPPlugin, CAPBridgedPlugin {
               code.range(of: item.name == "oda" ? "^[A-HJ-NP-Z2-9]{8}$" : "^[A-HJ-NP-Z2-9]{10}$", options: .regularExpression) != nil,
               let url = parts.url else { call.resolve(["status": "failed"]); return }
         let title = String((call.getString("title") ?? "Kelime Teneffüsü").prefix(140))
+        // A single text item keeps the address attached to its title when copied.
+        // Separate text/URL items can paste only the title into plain-text fields.
+        present([title + "\n" + url.absoluteString], for: call)
+    }
+
+    /// A finished world's postcard: one picture painted by the game itself, never a file path.
+    @objc func shareImage(_ call: CAPPluginCall) {
+        guard let raw = call.getString("image"), raw.count < 8_000_000,
+              let data = Data(base64Encoded: raw), let image = UIImage(data: data),
+              image.size.width <= 2160, image.size.height <= 2700 else { call.resolve(["status": "failed"]); return }
+        present([image], for: call)
+    }
+
+    private func present(_ items: [Any], for call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
             guard let self = self, !self.sharing,
                   UIApplication.shared.applicationState == .active,
@@ -36,10 +51,7 @@ public class GameSharingPlugin: CAPPlugin, CAPBridgedPlugin {
                 call.resolve(["status": "failed"]); return
             }
             self.sharing = true
-            // A single text item keeps the address attached to its title when copied.
-            // Separate text/URL items can paste only the title into plain-text fields.
-            let invitation = title + "\n" + url.absoluteString
-            let sheet = UIActivityViewController(activityItems: [invitation], applicationActivities: nil)
+            let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
             sheet.completionWithItemsHandler = { [weak self] activity, completed, _, error in
                 self?.sharing = false
                 let status = error != nil ? "failed" : !completed ? "cancelled" : activity == .copyToPasteboard ? "copied" : "shared"

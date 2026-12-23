@@ -2,11 +2,11 @@
 :root{--motion-turn:280ms;--game-ease:cubic-bezier(.2,.75,.25,1)}
 .board-ink .active-selection{opacity:0;pointer-events:none}
 .board-ink .active-selection[data-active=true]{opacity:1}
-.viewport-play .selection-preview{position:absolute;inset:0;display:flex;min-width:0;align-items:center;justify-content:center;gap:8px;min-height:26px;padding:3px 9px;background:#123b48cd;color:white;border-radius:10px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
-.selection-bubble .selection-loupe{display:grid;place-items:center;width:26px;height:26px;background:white;color:#244c3e;border-radius:50%;font:700 20px/1 var(--sans)}
+.viewport-play .selection-preview{position:absolute;inset:0;display:flex;min-width:0;align-items:center;justify-content:center;gap:8px;min-height:26px;padding:3px 9px;background:#123b48cd;color:white;border-radius:10px;font-size:var(--f2);line-height:1.35;overflow-wrap:anywhere}
+.selection-bubble .selection-loupe{display:grid;place-items:center;width:26px;height:26px;background:white;color:#244c3e;border-radius:50%;font:700 var(--f4)/1 var(--sans)}
 .selection-bubble [hidden]{display:none}
 .quiet-play:not(.is-zoomed) .selection-preview{display:none}
-.word-flight-tile{position:absolute;left:0;top:0;z-index:15;pointer-events:none;white-space:nowrap;color:#201939;padding:4px 10px;border-radius:10px;font:800 18px/1.1 var(--sans);box-shadow:0 2px 4px #20193950}
+.word-flight-tile{position:absolute;left:0;top:0;z-index:15;pointer-events:none;white-space:nowrap;color:#14233a;padding:4px 10px;border-radius:10px;font:800 var(--f4)/1.1 var(--sans);box-shadow:0 2px 4px #20193950}
 .board-entering{animation:board-fade-in 280ms var(--game-ease) both}
 @media(prefers-reduced-motion:no-preference){html:not([data-reduce-motion=true]) .chapter-play .board-stage:has(.board-entering)::before{animation:board-card-in 280ms var(--game-ease) both}}
 .board-entering .letter-grid span{animation:board-letters-in 210ms var(--game-ease) var(--letter-enter-delay,0ms) both}
@@ -30,12 +30,12 @@ html[data-reduce-motion=true] .board-entering{animation:board-fade-in 140ms ease
 .draw-guide{position:absolute;inset:0;z-index:5;pointer-events:none;--guide-loop:2600ms}
 .draw-guide[hidden],.letter-board[data-selecting=true] .draw-guide{display:none}
 .draw-guide-path{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.draw-guide-path line{stroke:#7a55ff;stroke-opacity:.32;stroke-width:.74;stroke-dasharray:1;animation:guide-line var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
+.draw-guide-path line{stroke:#7a4cff;stroke-opacity:.32;stroke-width:.74;stroke-dasharray:1;animation:guide-line var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
 .draw-guide-path circle{fill:none;stroke:#5b2ee0;stroke-width:.05;opacity:.8}
 .draw-guide-traveller{position:absolute;left:var(--guide-x);top:var(--guide-y);width:0;height:0;pointer-events:none;animation:guide-travel var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
 .draw-guide-hand{position:absolute;left:0;top:0;width:42px;height:48px;overflow:visible;transform-origin:9px 8px;transform:translate(-9px,-8px) rotate(var(--guide-turn-start,0deg));filter:drop-shadow(0 2px 2px #092c4640);animation:guide-touch var(--guide-loop) infinite ease-in-out,guide-turn var(--guide-loop) infinite cubic-bezier(.4,0,.25,1)}
-.draw-guide-hand path{fill:#ffd9b8;stroke:#7a3f1f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.draw-guide-touch{fill:#e4dcfb;stroke:#5b2ee0;stroke-width:1;opacity:.5}
+.draw-guide-hand path{fill:#ecdcb4;stroke:#7a4e00;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.draw-guide-touch{fill:#e2dbff;stroke:#5b2ee0;stroke-width:1;opacity:.5}
 @media(prefers-reduced-motion:reduce){.draw-guide *{animation:none;transition:none}.draw-guide-path line{stroke-dashoffset:0;stroke-dasharray:.12 .12;opacity:1}}
 html[data-reduce-motion=true] .draw-guide *{animation:none;transition:none}
 html[data-reduce-motion=true] .draw-guide-path line{stroke-dashoffset:0;stroke-dasharray:.12 .12;opacity:1}
@@ -49,7 +49,7 @@ html[data-reduce-motion=true] .draw-guide-path line{stroke-dashoffset:0;stroke-d
 @keyframes guide-touch{0%,8%{opacity:0}18%,74%{opacity:1}88%,100%{opacity:0}}
 
 .rejected-selection{pointer-events:none;animation:selection-reject 240ms ease-out both}
-.rejected-selection line{stroke:#c77951}.rejected-selection .active-stroke-outline{stroke:#fff6df}
+.rejected-selection line{stroke:#c77951}.rejected-selection .active-stroke-outline{stroke:#fff3d1}
 .letter-board .hint-ring{animation:hint-focus .6s ease-out 2;transform-box:fill-box;transform-origin:center}
 .letter-board .hint-guide{animation:hint-path .3s ease-out both}
 @keyframes selection-reject{0%{opacity:.8}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}100%{opacity:0;transform:translateX(0)}}

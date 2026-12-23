@@ -10,24 +10,24 @@
   ]
  },
  {
-  "ad": "Oyuncu profilini aç › Profil",
+  "ad": "Oyuncu profilini aç › Pasaport",
   "yol": [
    "^Oyuncu profilini aç$",
-   "^Profil$"
+   "^Pasaport$"
   ]
  },
  {
-  "ad": "Oyuncu profilini aç › Yolculuk",
+  "ad": "Oyuncu profilini aç › Yolculuğum",
   "yol": [
    "^Oyuncu profilini aç$",
-   "^Yolculuk$"
+   "^Yolculuğum"
   ]
  },
  {
-  "ad": "Oyuncu profilini aç › Başarımlar",
+  "ad": "Oyuncu profilini aç › Madalyalar",
   "yol": [
    "^Oyuncu profilini aç$",
-   "^Başarımlar$"
+   "^Madalyalar$"
   ]
  },
  {
@@ -143,77 +143,77 @@
   ]
  },
  {
-  "ad": "Yolculuğum: bölümler ve albümler › Dünya 19: Kıyı Patikası · Tamamlandı",
+  "ad": "Yolculuğum: bölümler ve albümler › Avrupa",
   "yol": [
    "^Yolculuğum: bölümler v",
-   "^Dünya 19: Kıyı Patikas"
+   "^Avrupa$"
   ]
  },
  {
-  "ad": "Yolculuğum: bölümler ve albümler › Dünya 20: Fenerde Akşam · 3/6 bölüm",
+  "ad": "Yolculuğum: bölümler ve albümler › Amerika",
   "yol": [
    "^Yolculuğum: bölümler v",
-   "^Dünya 20: Fenerde Akşa"
+   "^Amerika$"
   ]
  },
  {
-  "ad": "Yolculuğum: bölümler ve albümler › Dünya 21: Bahçede İlkbahar · 0/6 bölüm",
+  "ad": "Yolculuğum: bölümler ve albümler › Asya",
   "yol": [
    "^Yolculuğum: bölümler v",
-   "^Dünya 21: Bahçede İlkb"
+   "^Asya$"
   ]
  },
  {
-  "ad": "Yolculuğum: bölümler ve albümler › Bütün dünyaları gör",
+  "ad": "Yolculuğum: bölümler ve albümler › Bölümler",
   "yol": [
    "^Yolculuğum: bölümler v",
-   "^\\d+ dünyayı gör$"
+   "^Bölümler$"
   ]
  },
  {
-  "ad": "Ödül takvimi",
+  "ad": "Yol sandığı",
   "yol": [
-   "^Ödül takvimi"
+   "^Yol sandığı"
   ]
  },
  {
   "ad": "Albümlerim",
   "yol": [
-   "^Albümlerim$"
+   "^Albümlerim · "
   ]
  },
  {
-  "ad": "Albümlerim › Albüm tamam · TAMAMLANDIYıldız İskelesi al",
+  "ad": "Albümlerim › Yıldız İskelesi albümü · tamamlandı",
   "yol": [
-   "^Albümlerim$",
-   "^Albüm tamamTAMAMLANDIY"
+   "^Albümlerim · ",
+   "^Yıldız İskelesi albümü · tamamlandı"
   ]
  },
  {
-  "ad": "Albümlerim › 456ALBÜMFenerde Akşam albümü · Altı bölümd",
+  "ad": "Albümlerim › Fenerde Akşam albümü · 3/6",
   "yol": [
-   "^Albümlerim$",
-   "^456ALBÜMFenerde Akşam "
+   "^Albümlerim · ",
+   "^Fenerde Akşam albümü · 3/6"
   ]
  },
  {
-  "ad": "Albümlerim › 123456ALBÜMBahçede İlkbahar albümü · Altı ",
+  "ad": "Albümlerim › Bahçede İlkbahar albümü · kapalı",
   "yol": [
-   "^Albümlerim$",
-   "^123456ALBÜMBahçede İlk"
+   "^Albümlerim · ",
+   "^Bahçede İlkbahar albümü · "
   ]
  },
  {
   "ad": "Albümlerim › Bölümleri aç",
   "yol": [
-   "^Albümlerim$",
+   "^Albümlerim · ",
    "^Bölümleri aç$"
   ]
  },
  {
   "ad": "Albümlerim › Önceki damgaları yükle",
   "yol": [
-   "^Albümlerim$",
+   "^Albümlerim · ",
    "^Önceki damgaları yükle$"
   ]
  },
@@ -282,52 +282,52 @@
   ]
  },
  {
-  "ad": "Oyunlar › Ödül takvimi",
+  "ad": "Oyunlar › Yol sandığı",
   "yol": [
    "^Oyunlar$",
-   "^Ödül takvimi"
+   "^Yol sandığı"
   ]
  },
  {
-  "ad": "Oyunlar › Hızlı tur60 saniyede en çok",
+  "ad": "Oyunlar › Hızlı tur",
   "yol": [
    "^Oyunlar$",
-   "^Hızlı tur60 saniyede e"
+   "^Hızlı tur"
   ]
  },
  {
-  "ad": "Oyunlar › Hikâyeler · Beş kısa hikâye",
+  "ad": "Oyunlar › Hikâyeler",
   "yol": [
    "^Oyunlar$",
-   "^HikâyelerBeş kısa hikâ"
+   "^Hikâyeler"
   ]
  },
  {
-  "ad": "Oyunlar › İpucu avı · Tanımdan kelimeye",
+  "ad": "Oyunlar › İpucu avı",
   "yol": [
    "^Oyunlar$",
-   "^İpucu avıTanımdan keli"
+   "^İpucu avı$"
   ]
  },
  {
   "ad": "Oyunlar › Serbest oyun · Konu ve zorluk seç",
   "yol": [
    "^Oyunlar$",
-   "^Serbest oyunKonu ve zo"
+   "^Serbest oyun"
   ]
  },
  {
-  "ad": "Oyunlar › Ek bölümler · Tarih ve konuya göre bütün e",
+  "ad": "Oyunlar › Ek bölümler",
   "yol": [
    "^Oyunlar$",
-   "^Ek bölümlerTarih ve ko"
+   "^Ek bölümler$"
   ]
  },
  {
-  "ad": "Oyunlar › Alıştırma · Çizmeyi baştan dene",
+  "ad": "Oyunlar › Alıştırma",
   "yol": [
    "^Oyunlar$",
-   "^AlıştırmaÇizmeyi başta"
+   "^Alıştırma$"
   ]
  },
  {

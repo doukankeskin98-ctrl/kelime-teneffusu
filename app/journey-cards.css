@@ -11,10 +11,10 @@
 }
 .journey-map-world-copy :is(small,strong,span),.chapter-world-cover span {color:white}
 .journey-map-world-copy>span {justify-self:start;background:#19152ed9;padding:0 5px;border-radius:4px}
-.journey-map-world-copy strong {font-size:20px}
+.journey-map-world-copy strong {font-size:var(--f4)}
 .chapter-picker-grid button>span,.collection-ribbon {display:flex;align-items:center;gap:5px}
 .journey-map-dots span,.album-piece-dots i {display:grid;place-items:center;min-width:22px;height:22px;border:1px solid;border-radius:50%;font-style:normal}
-.journey-map-dots .now,.album-piece-dots .earned {background:var(--berrak-gold);color:#34243b}
+.journey-map-dots .now,.album-piece-dots .earned {background:var(--berrak-gold);color:#352854}
 .chapter-picker .chapter-picker-grid {grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr));margin:0}
 .chapter-picker-grid>button {display:grid;grid-template-columns:1fr;align-content:start;gap:5px;min-height:48px;padding:6px;text-align:center;min-width:0;background:var(--control-soft)}
 .chapter-picker-grid button>span {justify-content:center;min-height:34px;border-radius:12px}
@@ -37,6 +37,6 @@
 .story-collection {min-width:0}
 .published-chapters>.section-title {display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .published-chapters>.section-title>svg {flex:none;margin-top:18px;color:var(--control-ui)}
-.published-chapter-card>div>span:first-child {display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.published-chapter-card>div>span:first-child {display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:var(--f1);font-weight:600}
 .published-chapter-card>div>span:first-child>i {font-style:normal;font-weight:600;color:var(--control-ui);white-space:nowrap}
 #kelime-oyunu .published-chapter-card>div>b {display:inline-flex;align-items:center;gap:6px;color:var(--control-ui)}

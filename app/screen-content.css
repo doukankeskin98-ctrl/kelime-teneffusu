@@ -9,10 +9,10 @@
 .world-welcome {min-height:100dvh;padding-block:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
 .world-welcome,.arena-result {--btn-h:44px}
 .world-welcome small,.arena-result small,.countdown-overlay small {color:inherit}
-.world-welcome-art {position:fixed;inset:0;z-index:-1;background:#261e3e}
+.world-welcome-art {position:fixed;inset:0;z-index:-1;background:#14233a}
 .world-welcome-art img,.story-result-art img {width:100%;height:100%;object-fit:cover}
 .world-welcome-art>div {position:absolute;inset:0;background:linear-gradient(#1d163c99,transparent 45%,#19172bcc)}
-.world-welcome-copy {padding-top:8svh;text-shadow:0 2px 4px #17132c}
+.world-welcome-copy {padding-top:8svh;text-shadow:0 2px 4px #15131f}
 .world-welcome-dock {margin-top:24px}
 .achievement-modal .modal-content,.celebration-outcome .modal-content {overscroll-behavior:contain}
 .arena-result .modal-content,.victory-keepsake,.victory-mastery,.victory-stats,.story-result,.challenge-code {text-align:center}
@@ -27,7 +27,7 @@
 .countdown-overlay,.sprint-countdown {position:fixed;inset:0;z-index:60;display:grid;align-content:center;justify-items:center;background:#24193deb;color:white}
 .countdown-overlay b,.sprint-countdown b,.sprint-intro-art>span {font-size:clamp(48px,14vw,80px);line-height:1.1}
 .sprint-intro-art>span {padding:10px 18px;background:var(--berrak-ui);border-radius:22px;transform:rotate(-8deg)}
-.sprint-intro-art i {position:absolute;top:6%;left:8%;padding:2px 9px;background:white;border-radius:6px;font-weight:bold;transform:rotate(-9deg)}
+.sprint-intro-art i {position:absolute;top:6%;left:8%;width:32px;text-align:center;padding:2px 0;background:white;border-radius:6px;font-weight:bold;transform:rotate(-9deg)}
 .sprint-intro-art i:nth-child(3) {right:6%;left:auto;transform:rotate(8deg)}
 .sprint-intro-art i:last-child {top:auto;bottom:6%;left:auto;right:8%}
 .sprint-clock {position:relative;width:50px;height:50px;display:grid;place-items:center}
@@ -39,7 +39,7 @@
 .chain-meter i,.word-trail-meter i,.weekly-pips .earned {display:block;height:100%;background:var(--gold)}
 .weekly-pips i {flex:1}
 .sprint-best,.victory-record,.victory-stars,.story-result-stars,.story-result-stats {justify-content:center;flex-wrap:wrap}
-.victory-stars,.story-result-stars {color:#f6c646}
+.victory-stars,.story-result-stars {color:#ffc83d}
 .victory-medal,.auth-mail-icon {display:grid;place-items:center}
 .victory-scene {width:min(85%,250px)}
 .story-result-stats>span,.week-dots>span {display:inline-flex;align-items:center;justify-content:center;gap:3px}
@@ -63,11 +63,11 @@
 .section-heading,.mechanic-guide .kt-body,.room-entry-sheet .kt-body {overflow-wrap:break-word}
 .bonus-controls,.riddle-chapter-list button {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .riddle-chapter-list button {min-height:44px;text-align:left}
-#kelime-oyunu .riddle-shelf>header h2 {flex:1;min-width:0;margin:0;font-size:20px}
-#kelime-oyunu .riddle-shelf>header>span {font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--control-ui)}
-#kelime-oyunu .riddle-shelf>p {margin:0;font-size:15px;line-height:1.5}
+#kelime-oyunu .riddle-shelf>header h2 {flex:1;min-width:0;margin:0;font-size:var(--f4)}
+#kelime-oyunu .riddle-shelf>header>span {font-size:var(--f2);font-weight:700;font-variant-numeric:tabular-nums;color:var(--control-ui)}
+#kelime-oyunu .riddle-shelf>p {margin:0;font-size:var(--f3);line-height:1.5}
 #kelime-oyunu .riddle-shelf>.button {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 16px;border-radius:18px;background:var(--control-soft);text-align:left;white-space:normal}
-#kelime-oyunu .riddle-shelf>.button>span {display:grid;gap:2px;min-width:0;font-size:17px;font-weight:700;color:var(--control-ink)}
-#kelime-oyunu .riddle-shelf>.button small {font-size:13px;font-weight:500;color:var(--control-ui)}
+#kelime-oyunu .riddle-shelf>.button>span {display:grid;gap:2px;min-width:0;font-size:var(--f3);font-weight:700;color:var(--control-ink)}
+#kelime-oyunu .riddle-shelf>.button small {font-size:var(--f1);font-weight:500;color:var(--control-ui)}
 #kelime-oyunu .riddle-shelf>.button>svg {flex:none;color:var(--control-ui)}
 #kelime-oyunu .riddle-chapter-list button {padding:10px 14px;border-radius:18px;background:var(--control-soft)}

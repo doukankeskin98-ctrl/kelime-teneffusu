@@ -271,3 +271,8 @@ export const paint = {
   violet65: '#a396b5',
   violet75: '#c1b4cb',
 } as const;
+/** Paper, ink and stamp of the postcard. They are written into the drawing itself, because the
+ * same drawing is also painted as a picture that leaves the game. */
+export const POSTCARD_INK={shade:'#1c1140',paper:'#fffdf6',title:'#fff',outline:'#24104f',note:'#3b2508',stamp:'#e2d8ff',sky:'#cfe6ff',mark:'#5b2ee0'} as const;
+/** Ink pads of the passport stamps. */
+export const STAMP_INKS=['#b3243f','#1c62ad','#1d7a3d','#6a3fc0','#b05a0c'] as const;

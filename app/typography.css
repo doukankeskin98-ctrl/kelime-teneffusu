@@ -14,8 +14,15 @@
   src: url(/fonts/manrope-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-:root,.app-shell,.game-app{--sans:Teneffus,Arial,sans-serif;--serif:Teneffus,Arial,sans-serif;--font-heading:Teneffus,Arial,sans-serif}
+/* One voice: the system face for reading, its rounded cut for titles, and seven sizes. Letters on the
+   board, word tiles and one-off numerals follow the board, not this scale. Teneffus serves devices
+   without the system face. */
+:root{
+  --f1:13px;--f2:14px;--f3:16px;--f4:18px;--f5:22px;--f6:clamp(23px,7vw,28px);--f7:clamp(28px,9vw,36px);
+  --rounded:ui-rounded,"SF Pro Rounded",-apple-system,Teneffus,system-ui,sans-serif;
+}
+:root,.app-shell,.game-app{--sans:-apple-system,BlinkMacSystemFont,Teneffus,system-ui,sans-serif;--serif:var(--sans);--font-heading:var(--rounded)}
 .app-shell,.game-app{font-family:var(--sans);font-synthesis:none;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 :is(.app-shell,.game-app) :is(button,input,select){font-family:inherit}
-:is(.app-shell,.game-app) :is(h1,h2,h3){font-family:var(--font-heading);font-weight:800;letter-spacing:-.035em}
+:is(.app-shell,.game-app) :is(h1,h2,h3){font-family:var(--font-heading);font-weight:800;letter-spacing:-.01em}
 .game-app .letter-grid{font-family:var(--sans);font-weight:700;letter-spacing:0}

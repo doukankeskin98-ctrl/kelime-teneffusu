@@ -1,11 +1,11 @@
 export const screens = [
  ['01-ana',[], 'Bahçede İlkbahar'],
- ['02-yolculugum',['Yolculuğum'], 'Yakın dünyalar'],
+ ['02-yolculugum',['Yolculuğum'], 'Başlangıç'],
  ['03-52-dunya',['Yolculuğum','dünyayı gör'], 'Bütün dünyalar'],
  ['04-albumlerim',['Albümlerim'], 'Dünya albümleri'],
  ['05-album-parca',['Albümlerim','Parçaları gör'], 'Yıldız İskelesi albümü'],
  ['06-profil',['Oyuncu profilini aç'], 'Kelime avcısı'],
- ['07-basarimlar',['Oyuncu profilini aç','^Başarımlar'], 'Haftanın kartpostalı'],
+ ['07-basarimlar',['Oyuncu profilini aç','^Madalyalar'], 'Haftanın kartpostalı'],
  ['08-yildiz-bilgi',['yıldız. Başarı bilgisi'], 'Yıldızların'],
  ['09-ayarlar',['Ayarları aç'], 'Ayarlar'],
  ['11-profil-yolculuk',['Oyuncu profilini aç','^Yolculuk$'], 'Dünyalarım'],

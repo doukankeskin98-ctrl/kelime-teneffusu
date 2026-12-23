@@ -1,11 +1,13 @@
 'use client';
 import {Star} from 'lucide-react';
-import {useLayoutEffect,useRef,type ReactNode} from 'react';
+import {useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {journeyGoal,masteryCopy} from '@/lib/game/achievement-view';
 import type {DiscoveryReward} from '@/lib/game/discovery';
 import type {SavedLevel} from '@/lib/game/progress';
 import {mainChapter} from '@/lib/game/main-journey';
-import {timeLabel} from '@/lib/game/engine';
+import {istanbulDay,timeLabel} from '@/lib/game/engine';
+import {datePostcard} from '@/lib/game/postcards';
+import {PostcardArt} from './Postcard';
 import type {SceneKind} from '@/lib/game/scene';
 import {SceneArt} from './SceneArt';
 import {Bird,StickerArt,WorldAir} from './GameArt';
@@ -14,7 +16,7 @@ import {playResultSequence} from '@/lib/game/result-motion';
 
 /** Light and the world's own petals or snow, behind the result of a chapter that gave a sticker. */
 export function StickerGlow({scene}:{scene:SceneKind}){return <div className="result-glow" aria-hidden="true"><span className="result-rays"/><WorldAir scene={scene} count={14}/></div>;}
-export function JourneyResult({before,after,rewards,save,best,reward,animateReward=true}:{animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
+export function JourneyResult({before,after,rewards,save,best,reward,nextStop,animateReward=true}:{/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
  const root=useRef<HTMLDivElement>(null);
  // The rays sit behind the whole window; they are aimed at the medallion once it has its place.
  useLayoutEffect(()=>{
@@ -23,6 +25,9 @@ export function JourneyResult({before,after,rewards,save,best,reward,animateRewa
   const aim=()=>{const a=medal.getBoundingClientRect(),b=dialog.getBoundingClientRect();if(a.height)dialog.style.setProperty('--glow-y',Math.round(a.y+a.height/2-b.y)+'px');};
   const seen=new ResizeObserver(aim);seen.observe(medal);return ()=>seen.disconnect();
  },[after?.chapter.id]);
+ // The world this very chapter finished: its dated postcard takes the place of the world ring.
+ const finishedWorld=after&&rewards.some(r=>r.kind==='album')?after.state.expedition.id:null;
+ const [postDay]=useState(()=>finishedWorld?datePostcard(finishedWorld,istanbulDay()):undefined);
  useLayoutEffect(()=>root.current&&animateReward?playResultSequence(root.current,true):undefined,[after?.chapter.id,animateReward]);
  if(!after)return null;
  const pieceReward=rewards.find(r=>r.id.startsWith(`piece:${after.state.expedition.id}:`)),newPiece=!!pieceReward;
@@ -34,6 +39,18 @@ export function JourneyResult({before,after,rewards,save,best,reward,animateRewa
  const unlocks=rewards.filter(r=>r.kind!=='piece'),openedWorld=unlocks.find(r=>r.kind==='world');
  const mastery=masteryCopy(save.hints),chapter=mainChapter(after.chapter.id);
  const subtitle=!newPiece?(newChapter?`Bölüm ${chapter?.number} tamamlandı.`:'Bölümü yeniden tamamladın.'):after.state.pieces===6?'Albüm tamamlandı.':`${['','İlk','İkinci','Üçüncü','Dördüncü','Beşinci'][after.state.pieces]} çıkartma senin!`;
+ if(finishedWorld){
+  const {chapters,bonus}=after.state,all=[...chapters,bonus];
+  return <div ref={root} className={'journey-result world-reward has-postcard has-new-piece'+(nextStop?' has-next-stop':'')}>
+   <p className="result-subtitle">Kartpostalın hazır</p>
+   <div className="result-star-stage" aria-label={`Bu tur ${save.stars} / 3 yıldız`}>{[0,1,2].map(i=><div className={'result-star'+(i<save.stars?' earned':'')} key={i}><Star fill={i<save.stars?'currentColor':'none'} aria-hidden="true"/></div>)}</div>
+   <details className="journey-result-details">
+    <summary className="result-postcard" aria-label={`${world.title} kartpostalı · Albüm ve tur ayrıntıları`}><PostcardArt worldId={world.id} chapters={total} words={all.reduce((sum,c)=>sum+c.words.length,0)} day={postDay}/><Bird pose="fly" className="postcard-courier"/></summary>
+    <div className="result-record">{chapter&&<p>Bölüm {chapter.number} tamamlandı</p>}{newPiece&&<p>Son çıkartman · {pieceName}</p>}<p>{timeLabel(save.elapsed)} · {save.hints} ipucu</p>{reward}<p>{mastery.label}. {mastery.rule}</p></div>
+   </details>
+   {nextStop&&<p className="postcard-next"><span>Sıradaki dünya</span><b>{nextStop}</b></p>}
+  </div>;
+ }
  return <div ref={root} className={'journey-result world-reward'+(newChapter?' has-new-piece':'')+(newPiece?' has-new-sticker':'')}>
   <p className="result-subtitle">{subtitle}</p>
   <div className="result-star-stage" aria-label={`Bu tur ${save.stars} / 3 yıldız`}>

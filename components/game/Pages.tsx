@@ -1,17 +1,24 @@
 'use client';
-import {Group,Row,RowGroup,Window,Tile,Segmented} from '../ui/GameUI';
+import {Button,Group,Row,RowGroup,Window,Segmented} from '../ui/GameUI';
 import {chatGptSignIn} from '@/lib/platform/runtime';
 import {gameCenterBoundUser} from '@/lib/platform/game-center';
 import {NetworkState} from './NetworkState';
 import {arenaTitle,GAME_TERMS} from '@/lib/game/glossary';
-import {completedWorldCount} from '@/lib/game/discovery';
+import {discoveryState} from '@/lib/game/discovery';
+import {LIVING_STORIES} from '@/lib/game/story-content';
+import type {SceneKind} from '@/lib/game/scene';
+import {medalStates} from '@/lib/game/medals';
+import {readClaims} from '@/lib/game/medal-claims';
+import {MedalArt,Medals} from './Medals';
+import {PassportCard,StampPages} from './Passport';
+import {Bird,ItemArt} from './GameArt';
 import {SectionHeading} from './SectionHeading';
 import {BonusLibrary} from './BonusLibrary';
 import {WeeklyKeepsakes} from './WeeklyKeepsakes';
-import {WordTrail,TrailBadge} from './WordTrail';
+import {WordTrail} from './WordTrail';
 import {wordTrail} from '@/lib/game/journey-flow';
 import {MechanicGuide} from './MechanicGuide';
-import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useState,type ReactNode} from 'react';
 import {Gift,Hand,ArrowRight,BookOpen,CalendarDays,Check,Clock,Compass,Flame,Lightbulb,LoaderCircle,Search,Settings,Sparkles,Star,Swords,Trophy,User} from 'lucide-react';
 import {ACTIVE_THEMES as THEMES,findTheme,LEVEL_NAMES,type Theme} from '@/lib/game/catalog';
 import {JOURNEYS,MYSTERIES} from '@/lib/game/content';
@@ -35,6 +42,10 @@ import type {ProgressSaveStatus} from '@/lib/game/progress-sync';
 import type {ChapterBrowseReturn,ChapterSelection} from '@/lib/studio/chapter-browse';
 export type Account={authenticated:boolean;kind?:'guest'|'native'|'email';nativeSession?:boolean;needsUsername?:boolean;needsVerification?:boolean;username?:string;email?:string;profile?:{id:string;nickname:string};stats?:{played:number;wins:number;score:number};rating?:{value:number;played:number}};
 export type LibraryPanel='riddles'|'themes'|'chapters'|'bonus'|'stories'|'other'|null;
+/** One game as a painted door: its place, its object, its name and what waits inside. */
+function GameDoor({scene,art,title,note,badge,wide,onClick}:{scene:SceneKind;art:ReactNode;title:string;note:string;badge?:string;wide?:boolean;onClick:()=>void}){
+ return <button type="button" className="game-door" data-wide={wide||undefined} onClick={onClick}><SceneArt scene={scene} theme="uzay"/><span className="door-art" aria-hidden="true">{art}</span>{badge&&<em>{badge}</em>}<span className="door-copy"><b>{title}</b><small>{note}</small></span></button>;
+}
 export function Explore({onRewards,onDetails,onAlbums,journeyView,onJourneyView,lastStoryId,libraryPanel=null,onLibraryPanel,library=false,releases,releaseCounts={},onSprint,userId,progress,setTheme,openSolo,setNav,classic,onMystery,onChallenge,onExtra,browseReturn}:{onRewards:()=>void;onAlbums:()=>void;onDetails:()=>void;lastStoryId?:string;libraryPanel?:LibraryPanel;onLibraryPanel?:(panel:LibraryPanel)=>void;journeyView?:'stories'|'journey';onJourneyView?:(view:'stories'|'journey')=>void;library?:boolean;releases:ReleaseSummary[];releaseCounts?:Record<string,number>;onSprint:()=>void;userId?:string;progress:Progress;setTheme:(t:Theme)=>void;openSolo:(c:SoloConfig)=>void;setNav:(n:'kesfet'|'arsiv'|'arena'|'gunluk'|'profil')=>void;classic:()=>void;onMystery:(id:string)=>void;onChallenge:()=>void;onExtra:ChapterSelection;browseReturn?:ChapterBrowseReturn}){
  const [chapterCollection,setChapterCollection]=useState<'studio'|'releases'>(browseReturn?.collection??'releases');
  const [localPanel,setLocalPanel]=useState<LibraryPanel>(null),panel=onLibraryPanel?libraryPanel:localPanel,setPanel=onLibraryPanel??setLocalPanel;
@@ -43,22 +54,29 @@ export function Explore({onRewards,onDetails,onAlbums,journeyView,onJourneyView,
  const reward=rewardStatus(progress);
  const nextMystery=MYSTERIES.find(m=>!progress.saves['mystery:'+m.id]?.complete)??MYSTERIES[0]!;
  if(!library)return <JourneyHome onArena={()=>setNav('arena')} onAlbums={onAlbums} onDetails={onDetails} lastStoryId={lastStoryId} initialView={journeyView} onViewChange={onJourneyView} progress={progress} onPlay={openSolo} onExplore={()=>setNav('arsiv')} onDaily={()=>setNav('gunluk')} onRewards={onRewards}/>;
- return <Window title="Oyunlar" className="games-window" onClose={()=>setNav('kesfet')}>
- <div className="kt-tiles">
-  {DAILY_PUZZLE_ENABLED?<Tile icon={<CalendarDays/>} tone="purple" badge={progress.days.includes(istanbulDay())?undefined:'BUGÜN'} title="Günlük bulmaca" note={progress.days.includes(istanbulDay())?'Bugün tamamlandı':'Herkese aynı tahta'} onClick={()=>setNav('gunluk')}/>
-   :<Tile icon={<Gift/>} tone="purple" badge={reward.ready?'SANDIK':undefined} title="Ödül takvimi" note={reward.stamps?`Bu ay ${reward.stamps} gün damga`:'Bölüm bitir, damga topla'} onClick={onRewards}/>}
-  <Tile icon={<Flame/>} tone="gold" title="Hızlı tur" note="60 saniyede en çok" onClick={onSprint}/>
-  <Tile icon={<BookOpen/>} tone="teal" title="Hikâyeler" note="Beş kısa hikâye" onClick={()=>setPanel('stories')}/>
-  {MYSTERY_ENABLED?<Tile icon={<Lightbulb/>} tone="rose" title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
-   :<Tile icon={<Sparkles/>} tone="rose" title="Bonus turları" note="Bir kelime, 60 saniye" onClick={()=>setPanel('bonus')}/>}
-  <Tile icon={<Search/>} tone="blue" title="İpucu avı" note="Tanımdan kelimeye" onClick={()=>setPanel('riddles')}/>
-  <Tile icon={<Compass/>} tone="green" title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>
+ // What waits inside each game, read from the saves: an unfinished run is always named first.
+ const halfStory=LIVING_STORIES.find(s=>{const save=progress.saves['route:'+s.id];return save&&!save.complete&&save.strokes.length>0;});
+ const storiesDone=LIVING_STORIES.filter(s=>progress.saves['route:'+s.id]?.complete).length;
+ const bonusOpen=discoveryState(progress).filter(s=>s.complete),halfBonus=bonusOpen.find(s=>{const run=progress.bonuses?.[s.expedition.id];return run&&!run.finished&&run.elapsed>0;});
+ const bonusLeft=bonusOpen.filter(s=>!progress.bonuses?.[s.expedition.id]?.finished).length;
+ return <Window title="Oyunlar" className="travel-window games-window" onClose={()=>setNav('kesfet')}>
+ <div className="game-doors">
+  <GameDoor wide scene="stadium" art={<ItemArt item="trophy"/>} title="Arena" note="Canlı rakiple aynı tahta" onClick={()=>setNav('arena')}/>
+  <GameDoor scene="paris" art={<Bird pose="fly"/>} title="Meydan oku" note="Arkadaşına bölüm yolla" onClick={onChallenge}/>
+  <GameDoor scene="london" art={<ItemArt item="album"/>} title="Hikâyeler" note={halfStory?`Yarım kaldı: ${halfStory.title}`:storiesDone?`${storiesDone}/${LIVING_STORIES.length} hikâye bitti`:'Beş kısa hikâye'} onClick={()=>setPanel('stories')}/>
+  <GameDoor scene="rio" art={<MedalArt art={3} struck/>} title="Hızlı tur" note="60 saniye, en çok kelime" onClick={onSprint}/>
+  {MYSTERY_ENABLED?<GameDoor scene="jaipur" art={<ItemArt item="suitcase-open"/>} title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
+   :<GameDoor scene="jaipur" art={<ItemArt item="lantern"/>} title="Bonus turları" note={halfBonus?`Yarım kaldı: ${halfBonus.expedition.title}`:bonusLeft?`${bonusLeft} tur seni bekliyor`:'Bir kelime, 60 saniye'} onClick={()=>setPanel('bonus')}/>}
+  <GameDoor scene="valley" art={<ItemArt item="blocks"/>} title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>
+  {DAILY_PUZZLE_ENABLED?<GameDoor scene="harbor" art={<ItemArt item="suitcase"/>} title="Günlük bulmaca" note={progress.days.includes(istanbulDay())?'Bugün tamamlandı':'Herkese aynı tahta'} onClick={()=>setNav('gunluk')}/>
+   :<GameDoor scene="harbor" art={<ItemArt item={reward.ready?'suitcase-open':'suitcase'}/>} badge={reward.ready?'SANDIK':undefined} title="Yol sandığı" note={reward.stamps?`Bu ay ${reward.stamps} gün damga`:'Her gün bir damga'} onClick={onRewards}/>}
  </div>
- <RowGroup>
-  <Row icon={<CalendarDays/>} title="Ek bölümler" note="Tarih ve konuya göre bütün ek bölümler" onClick={()=>setPanel('chapters')}/>
-  <Row icon={<Hand/>} title="Alıştırma" note="Çizmeyi baştan dene" onClick={()=>openSolo({themeId:'uzay',level:0,tutorial:true})}/>
-  {MYSTERY_ENABLED&&<Row icon={<Flame/>} title="Bonus turları" onClick={()=>setPanel('bonus')}/>}
- </RowGroup>
+ <div className="game-more">
+  <Button kind="secondary" onClick={()=>setPanel('riddles')}>İpucu avı</Button>
+  <Button kind="secondary" onClick={()=>setPanel('chapters')}>Ek bölümler</Button>
+  <Button kind="secondary" onClick={()=>openSolo({themeId:'uzay',level:0,tutorial:true})}>Alıştırma</Button>
+ </div>
+ {MYSTERY_ENABLED&&<RowGroup><Row icon={<Flame/>} title="Bonus turları" onClick={()=>setPanel('bonus')}/></RowGroup>}
 
  {panel==='bonus'&&<Modal title="Bonus turları" className="game-library-sheet" onClose={()=>setPanel(null)}><BonusLibrary progress={progress} onPlay={openSolo}/></Modal>}
  {panel==='stories'&&<Modal title="Hikâyeler" className="game-library-sheet" onClose={()=>setPanel(null)}><StoryCollection progress={progress} onPlay={openSolo}/></Modal>}
@@ -77,24 +95,35 @@ export function DailyPage({progress,onProgress,busy,error,start}:{authenticated:
  <div className="daily-week grid gap-3 p-4"><div className="flex items-center gap-3 [&_small]:block"><Flame size={24}/><span><b>{streak(progress.days,today)} günlük seri</b><small>Oynadığın günler burada işaretlenir.</small></span></div><div className="week-dots grid grid-cols-7 gap-1">{days.map(day=><span className={progress.days.includes(day)?'done':day===today?'today':''} key={day} title={day}>{progress.days.includes(day)?<Check size={17}/>:new Intl.DateTimeFormat('tr-TR',{weekday:'narrow'}).format(new Date(day+'T12:00:00Z'))}</span>)}</div></div><Rankings daily/>{intro&&<MechanicGuide kind="daily" onClose={()=>setIntro(false)} onStart={()=>{setIntro(false);onProgress?.({...progress,mechanicGuides:[...new Set([...(progress.mechanicGuides??[]),'daily' as const])]});start();}}/>}</section>;
 }
 export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openProfile=false,onPlay,account,releases,onExtra,setAccount,onLogin,onLogout,progress,onProgress,syncStatus='local',onMap,onSettings,browseReturn}:{serviceError?:string;onServiceRetry?:()=>void;openProfile?:boolean;onPlay?:(config:SoloConfig)=>void;account:Account;releases:ReleaseSummary[];onExtra:ChapterSelection;browseReturn?:ChapterBrowseReturn;onLogin:()=>void;onLogout:()=>Promise<void>;setAccount:(a:Account)=>void;progress:Progress;onProgress:(p:Progress)=>void;syncStatus?:ProgressSaveStatus;onMap:(worldId?:string)=>void;onSettings?:()=>void;onHome?:()=>void;onArena?:()=>void}){
- const [tab,setTab]=useState<'profile'|'journey'|'achievements'>('profile');
+ const [tab,setTab]=useState<'profile'|'achievements'|'account'>('profile');
  useEffect(()=>{setTab('profile');},[openProfile]);
  const stats=collectionStats(progress),[logoutError,setLogoutError]=useState('');
  const words=useMemo(()=>foundWordCount(progress.saves),[progress.saves]);
  const nickname=account.profile?.nickname||'Kelime avcısı';
- return <Window className="profile-window" title="Profil" onClose={()=>onHome?.()} footer={<ProgressCloudStatus status={syncStatus} onRetry={()=>window.dispatchEvent(new Event('kt-sync-now'))}/>}>
- <header className="kt-profile-card"><span className="kt-profile-avatar">{progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?<TrailBadge id={progress.trailBadge} size={34}/>:nickname.charAt(0)}</span><div><h3>{nickname}</h3>{account.username&&<small>@{account.username}</small>}</div></header>
- <Segmented label="Profil bölümleri" items={[{id:'profile',label:'Profil'},{id:'journey',label:'Yolculuk'},{id:'achievements',label:'Başarımlar'}] as const} value={tab} onChange={setTab}/>
- {tab==='journey'&&<section role="tabpanel" id="collection-panel-journey" aria-labelledby="collection-tab-journey"><RowGroup title="Yolculuk"><Row icon={<Compass/>} title="Dünyalarım" note={completedWorldCount(progress)+' dünya tamamlandı'} onClick={()=>onMap()}/></RowGroup></section>}
+ const states=useMemo(()=>discoveryState(progress),[progress]),done=states.filter(s=>s.complete).length,[allStamps,setAllStamps]=useState(false);
+ const badge=progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?progress.trailBadge:undefined;
+ const medals=tab==='profile'?medalStates(progress,readClaims()):[],shown=[...medals].sort((a,b)=>b.waiting-a.waiting||b.tier-a.tier).slice(0,3),waiting=medals.filter(m=>m.waiting>0).length;
+ const firsts=[{name:'İlk bölüm',note:'İlk bölümünü tamamla.',earned:stats.completed>0,Icon:Star},{name:'Gezgin Ruh',note:'Üç farklı konuda bölüm tamamla.',earned:stats.worlds>=3,Icon:Compass},{name:'Bağlantı Ustası',note:'İki Gizli tema tamamla.',earned:MYSTERIES.filter(m=>progress.saves['mystery:'+m.id]?.complete).length>=2,Icon:Lightbulb},{name:'İlk Düello',note:'Bir Arena galibiyeti kazan.',earned:(account.stats?.wins??0)>0,Icon:Swords}].filter(b=>b.earned||MYSTERY_ENABLED||b.name!=='Bağlantı Ustası');
+ return <Window className="travel-window profile-window" title="Pasaportun" onClose={()=>onHome?.()} footer={<ProgressCloudStatus status={syncStatus} onRetry={()=>window.dispatchEvent(new Event('kt-sync-now'))}/>}>
+ <Segmented label="Pasaport bölümleri" items={[{id:'profile',label:'Pasaport'},{id:'achievements',label:'Madalyalar'},{id:'account',label:'Hesap'}] as const} value={tab} onChange={setTab}/>
  {tab==='profile'&&<section role="tabpanel" id="collection-panel-profile" aria-labelledby="collection-tab-profile">
- <h3 className="kt-caption">İstatistikler</h3><div className="kt-stats">{[
-  {Icon:BookOpen,value:stats.completed,label:'Tamamlanan bölüm'},{Icon:Star,value:stats.stars,label:'Kazanılan yıldız'},
-  {Icon:Compass,value:words,label:'Bulunan kelime'},DAILY_PUZZLE_ENABLED?{Icon:Flame,value:streak(progress.days,istanbulDay())+' gün',label:'Günlük seri'}:{Icon:Gift,value:rewardStatus(progress).stamps+' gün',label:'Bu ay damga'}
- ].map(({Icon,value,label})=><div key={label}><span className="kt-icon"><Icon/></span><strong>{value}</strong><small>{label}</small></div>)}</div>
- <RowGroup title="Arena">{serviceError?<NetworkState compact onRetry={onServiceRetry??(()=>{})}/>:<Row icon={<Trophy/>} title={account.rating?arenaTitle(account.rating.value)+' · '+account.rating.value+' puan':'Arena'} note={account.stats?account.stats.wins+' galibiyet · '+account.stats.played+' maç':'Kelime yarışına katıl'} onClick={onArena}/>}</RowGroup>
+  <PassportCard name={nickname} username={account.username} badge={badge} completed={stats.completed} worlds={done} stars={stats.stars}/>
+  <section className="travel-paper stamp-paper" aria-labelledby="stamps-title"><header><h3 id="stamps-title">Damgalarım</h3><span>{done} dünya</span></header>
+   {done?<StampPages states={states} limit={allStamps?undefined:6}/>:<p className="stamp-empty">Bir dünyayı bitirince damgası buraya basılır.</p>}
+   {done>6&&<Button kind="text" onClick={()=>setAllStamps(!allStamps)}>{allStamps?'Son damgalar':'Bütün damgalar'}</Button>}
+  </section>
+  <div className="medal-strip">{shown.map(({family,tier,waiting:ready})=><button key={family.id} type="button" aria-label={`${family.title} madalyası${ready?', toplanmayı bekliyor':''}`} onClick={()=>setTab('achievements')}><MedalArt art={family.art} struck={tier>0}/><b>{family.title}</b>{ready>0&&<em>Topla</em>}</button>)}</div>
+  {waiting>3&&<p className="travel-line">{waiting} madalya toplanmayı bekliyor.</p>}
+  <Group><Row icon={<Compass/>} title="Yolculuğum" note={`${words.toLocaleString('tr-TR')} kelime buldun`} onClick={()=>onMap()}/></Group>
+ </section>}
+ {tab==='achievements'&&<section role="tabpanel" id="collection-panel-achievements" aria-labelledby="collection-tab-achievements">
+  <Medals progress={progress}/><WeeklyKeepsakes progress={progress}/><WordTrail progress={progress} onSelect={id=>onProgress({...progress,trailBadge:id})}/>
+  <section className="travel-paper firsts"><header><h3>İlkler</h3></header><div>{firsts.map(b=><div key={b.name} className={b.earned?'earned':''}><b.Icon aria-hidden="true"/><span><b>{b.name}</b><small>{b.note}</small></span>{b.earned&&<Check size={16} aria-label="Kazanıldı"/>}</div>)}</div></section>
+ </section>}
+ {tab==='account'&&<section role="tabpanel" id="collection-panel-account" aria-labelledby="collection-tab-account">
+ {serviceError?<NetworkState compact onRetry={onServiceRetry??(()=>{})}/>:<RowGroup title="Arena"><Row icon={<Trophy/>} title={account.rating?arenaTitle(account.rating.value)+' · '+account.rating.value+' puan':'Arena'} note={account.stats?account.stats.wins+' galibiyet · '+account.stats.played+' maç':'Kelime yarışına katıl'} onClick={onArena}/></RowGroup>}
  <section className="settings-card account-settings"><h2><User size={22}/>Oyuncu profilin</h2>{account.profile?<Nickname current={account.profile.nickname} onChange={nickname=>setAccount({...account,profile:{...account.profile!,nickname}})}/>:<><p>Bir ad seçip arkadaşlarınla yarışabilirsin.</p><button className="button primary" onClick={onLogin}>Profil oluştur</button></>}{account.authenticated&&<div className="auth-account">{account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id?<><small>GAME CENTER İLE BAĞLI</small><p>Oyunu bu iPhone’da ya da yeni telefonunda açtığında ilerlemen kendiliğinden gelir. Bu cihazda başka biri oynayacaksa iPhone Ayarlar › Game Center’dan çıkış yapılmalı.</p></>:account.kind==='guest'?<><small>MİSAFİR PROFİLİ</small><p>Bu profil bu cihazda hatırlanır. Çıkış yaptığında tekrar açamazsın.</p>{chatGptSignIn()&&<button className="button secondary" onClick={onLogin}>Kalıcı hesabımla devam et</button>}</>:<><small>{account.kind==='email'?'E-POSTA ADRESİN':'CHATGPT İLE BAĞLI'}</small><p>{account.email}</p></>}{!(account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id)&&<button className="text-button" onClick={async()=>{try{await onLogout();}catch{setLogoutError('Çıkış yapılamadı. Tekrar dene.');}}}>Bu profilden çıkış yap</button>}{logoutError&&<p role="alert">{logoutError}</p>}</div>}</section>
-</section>}{tab==='achievements'&&<section role="tabpanel" id="collection-panel-achievements" aria-labelledby="collection-tab-achievements"><WeeklyKeepsakes progress={progress}/><WordTrail progress={progress} onSelect={id=>onProgress({...progress,trailBadge:id})}/>
- <section className="mt-4 space-y-3"><div className="section-title"><h2>Küçük başarıların</h2><Sparkles size={23}/></div><div className="achievement-row grid grid-cols-2 gap-2 [&>div]:grid [&>div]:gap-1 [&>div]:rounded-xl [&>div]:p-3">{[{name:'İlk bölüm',note:'İlk bölümünü tamamla.',earned:stats.completed>0,Icon:Star},{name:'Gezgin Ruh',note:'Üç farklı konuda bölüm tamamla.',earned:stats.worlds>=3,Icon:Compass},{name:'Bağlantı Ustası',note:'İki Gizli tema tamamla.',earned:MYSTERIES.filter(m=>progress.saves['mystery:'+m.id]?.complete).length>=2,Icon:Lightbulb},{name:'İlk Düello',note:'Bir Arena galibiyeti kazan.',earned:(account.stats?.wins??0)>0,Icon:Swords}].map(b=><div key={b.name} className={b.earned?'earned':''}><b.Icon/><b>{b.name}</b><small>{b.note}</small>{b.earned&&<Check size={14}/>}</div>)}</div></section></section>}
+ </section>}
  <Group><Row icon={<Settings size={21}/>} title="Ayarlar" end={<ArrowRight size={19}/>} onClick={onSettings}/></Group>
 
  </Window>;

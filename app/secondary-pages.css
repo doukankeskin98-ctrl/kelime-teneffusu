@@ -16,7 +16,7 @@
 .auth-field label,.studio-form label { font-weight:700 }
 .auth-field input,.studio-form :is(input,select,textarea) {
   width:100%; min-width:0; min-height:46px; margin-top:4px; padding:9px 12px;
-  border:1px solid #aaa4ba; border-radius:10px; background:white; color:#222036; font-size:16px;
+  border:1px solid #bba5d2; border-radius:10px; background:white; color:#14233a; font-size:var(--f3);
 }
 .auth-password { position:relative }
 .auth-field .auth-password input { padding-right:48px }
@@ -24,7 +24,7 @@
 .auth-options label { min-height:44px }
 .auth-options input { width:18px; height:18px; accent-color:var(--accent) }
 .auth-error,.studio-form .error-box { color:#882437; background:#fff0f1; padding:10px; border-radius:8px }
-.auth-notice,.studio-form .share-notice { background:#eaf4ef; color:#205639; padding:10px }
+.auth-notice,.studio-form .share-notice { background:#e3f6ea; color:#095529; padding:10px }
 .auth-privacy,.auth-description,.or-line { color:var(--muted) }
 .content-studio {
   min-height:100dvh; padding:clamp(15px,4vw,40px) max(15px,calc((100% - 1060px)/2)); background:var(--paper);

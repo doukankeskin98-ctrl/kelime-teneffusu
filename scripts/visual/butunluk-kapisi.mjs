@@ -27,8 +27,8 @@ const VIEWS=[
 ].filter(v=>!process.env.VIEWS||process.env.VIEWS.split(',').includes(v.name));
 // buttonKinds 9 (0.9.2; 0.9.0–0.9.1 shipped with 13): white round icon, plain row, home orbit on the
 // scene, green play, white secondary, soft tile, purple primary, swatch/chip selected (2 px ring),
-// round purple hint. Any further look fails the gate.
-const LIMIT={toggleKinds:1,headKinds:1,buttonKinds:9,fontSizesPerScreen:7};
+// round purple hint. 0.14 adds one: the home screen's big play pill. Any further look fails the gate.
+const LIMIT={toggleKinds:1,headKinds:1,buttonKinds:10,fontSizesPerScreen:7};
 if (!VIEWS.length || !SCREENS.length) throw new Error('Ölçülecek ekran veya görünüm bulunamadı.');
 const fx=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings',path.join(here,'tahta-fixture.ts'),'118'],{encoding:'utf8',maxBuffer:1e8}));
 fx.progress.sound=true; // anahtarlar açık durumda başlar; kapı her birini kapatıp yeniden açar
@@ -75,6 +75,8 @@ const AUDIT=`(()=>{const root=[...document.querySelectorAll('dialog[open]')].pop
  }:null;
  return {settings,typeSamples,buttonSamples,surface:root.dataset.ktSurface??null,context:root.dataset.ktContext??null,dialog:!![...document.querySelectorAll('dialog[open]')].pop(),toggles,heads,rings,buttons,gaps,empties,sizes:sizes.length,overflowX}})()`;
 
+// Another project on the same port would only show up as forty unopened screens; say so at once.
+if(!(await (await fetch(base)).text()).includes('Kelime Teneffüsü'))throw new Error(base+' bu oyunun sunucusu değil.');
 const page=await launch({port:Number(process.env.CHROME_PORT??0)});
 const rows=[],errors=[];
 async function fresh(v){await page.viewport(v.w,v.h,2,v.insets);await page.freshContext();

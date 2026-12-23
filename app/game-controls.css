@@ -1,13 +1,13 @@
 /* Shared button roles keep a stable size when selected. */
 #kelime-oyunu {
-  --control-ink: #352756;
-  --control-ui: #5738c7;
-  --control-focus: #402296;
-  --control-line: #dcd5f0;
-  --control-soft: #f1edfc;
-  --control-selected: #e4dcfb;
-  --control-play: linear-gradient(#167b47, #0e6841);
-  --control-danger: #b32740;
+  --control-ink: #352854;
+  --control-ui: #5b2ee0;
+  --control-focus: #3b1aa6;
+  --control-line: #e2dbff;
+  --control-soft: #f3f0ff;
+  --control-selected: #e2dbff;
+  --control-play: linear-gradient(#17803f, #126733);
+  --control-danger: #aa2030;
   & :where(button,a.button,[role=button]) {
   border-color: transparent;
   border-radius: 18px;
@@ -61,27 +61,27 @@
   background:conic-gradient(var(--berrak-gold) 0 var(--album-fill),#c6bba3 var(--album-fill) 100%);
 }
   & :where(button,a.button):disabled {
-  background:var(--control-soft);color:#56516a;opacity:1;box-shadow:none;text-shadow:none;cursor:default;
+  background:var(--control-soft);color:#5d5a75;opacity:1;box-shadow:none;text-shadow:none;cursor:default;
 }
-  & :is(input,textarea)::placeholder {color:#655e76;opacity:1}
-  & :is(.icon-button,.turn-board,.hint-button):disabled {background:white;color:#615970}
+  & :is(input,textarea)::placeholder {color:#5d5a75;opacity:1}
+  & :is(.icon-button,.turn-board,.hint-button):disabled {background:white;color:#5d5a75}
   & .target-focus-button {background:transparent}
-  & .board-color-preview {color:#17203a}
+  & .board-color-preview {color:#14233a}
   & .kt-group > :not(:first-child) {border-top:0 solid transparent;box-shadow:inset 0 1px var(--control-line)}
   & :is(button,a,input,textarea,select,[tabindex="0"]):focus-visible {
   outline:3px solid var(--control-focus);outline-offset:-3px;
 }
   & :is(h2,h3,time)[tabindex="-1"]:focus {outline:none;box-shadow:none}
   & .kt-window > .kt-head h2 {
-  font:800 22px/1.1 var(--rounded);letter-spacing:.055em;text-align:center;text-transform:uppercase;color:white;
+  font:800 var(--f5)/1.1 var(--rounded);letter-spacing:.055em;text-align:center;text-transform:uppercase;color:white;
 }
   & .kt-window :is(.published-chapters,.release-album-grid,.discovery-album-grid,.profile-window,
- .word-trail) {font-size:15px}
-  & :is(.profile-window,.game-library-sheet) :is(h2,h3,h4) {font-size:22px}
-  & :is(.profile-window,.game-library-sheet) :is(b,strong) {font-size:17px}
-  & :is(.profile-window,.game-library-sheet) :is(p,label,li,button) {font-size:15px}
-  & :is(.profile-window,.game-library-sheet) :is(small,time,em,.eyebrow,span,i) {font-size:13px}
-  & .profile-window .kt-profile-avatar, & .kt-stats strong {font-size:26px}
+ .word-trail) {font-size:var(--f3)}
+  & :is(.profile-window,.game-library-sheet) :is(h2,h3,h4) {font-size:var(--f5)}
+  & :is(.profile-window,.game-library-sheet) :is(b,strong) {font-size:var(--f3)}
+  & :is(.profile-window,.game-library-sheet) :is(p,label,li,button) {font-size:var(--f3)}
+  & :is(.profile-window,.game-library-sheet) :is(small,time,em,.eyebrow,span,i) {font-size:var(--f1)}
+  & .profile-window .kt-profile-avatar, & .kt-stats strong {font-size:var(--f6)}
   & .game-library-sheet .published-chapter-card>.world-art {object-fit:contain}
 }
 
