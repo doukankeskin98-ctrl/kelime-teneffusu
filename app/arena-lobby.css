@@ -1,35 +1,35 @@
 /* Arena lobby. Seats carry the shared-board ink color. */
-.arena-lobby{--al-soft:#e2dbff;position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;min-height:calc(100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;padding:6px max(10px,3vw) 18px;color:#fff;font-family:var(--berrak-font);text-align:center}
-.game-scenery:has(+.arena-lobby)::after{content:'';position:absolute;inset:0;background:linear-gradient(#120b26e6 0,#120b2699 22%,#120b2659 48%,#120b26b3 76%,#120b26f2 100%)}
+.arena-lobby{--al-soft:var(--k-line);position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;min-height:calc(100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:0 auto;padding:6px max(10px,3vw) 18px;color:#fff;font-family:var(--berrak-font);text-align:center}
+.game-scenery:has(+.arena-lobby)::after{content:'';position:absolute;inset:0;background:linear-gradient(#1d1638e6 0,#1d163899 22%,#1d16384d 48%,#1d1638b3 76%,#1d1638f2 100%)}
 .arena-lobby-top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
 #kelime-oyunu .arena-lobby-top>button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%}
 .arena-lobby-top svg{width:22px;height:22px}
-#kelime-oyunu .arena-lobby-back{background:#fff;color:var(--berrak-ui);box-shadow:0 3px 0 #0006}
-#kelime-oyunu .arena-lobby-help{background:#ffffff1f;color:#fff}
-.arena-lobby-kicker{justify-self:center;max-width:100%;margin:0;padding:6px 14px;overflow:hidden;border-radius:99px;background:#130e2bc2;font:800 var(--f1)/1.25 var(--berrak-font);letter-spacing:.07em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+#kelime-oyunu .arena-lobby-back{background:#fff;color:var(--berrak-ui);box-shadow:0 3px 0 #1d163866}
+#kelime-oyunu .arena-lobby-help{background:#ffffff1a;color:#fff}
+.arena-lobby-kicker{justify-self:center;max-width:100%;margin:0;padding:6px 14px;overflow:hidden;border-radius:99px;background:#1d1638cc;font:800 var(--f1)/1.25 var(--berrak-font);letter-spacing:.07em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
 .arena-lobby-stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.9svh,16px);padding:12px 0}
-.arena-lobby .arena-lobby-title{margin:0;color:var(--berrak-gold);font:900 var(--f7)/1.05 var(--kt-round);letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 3px 0 #5a3a06,0 0 26px #ffc83d55}
+.arena-lobby .arena-lobby-title{margin:0;color:var(--berrak-gold);font:900 var(--f7)/1.05 var(--kt-round);letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 3px 0 var(--k-umber),0 0 26px #ffc83d4d}
 .arena-lobby-sub{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 0;color:var(--al-soft);font:700 var(--f3)/1.35 var(--berrak-font)}
 .arena-lobby-live{display:inline-flex;align-items:center;gap:8px}.arena-lobby-live b{color:#fff;font-weight:800}
-.arena-lobby-live::before{content:'';width:9px;height:9px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 4px #3ee07a33;animation:al-live 1.6s ease-in-out infinite}
-.arena-lobby-bench{padding:14px 8px 16px;border:1px solid #ffffff2e;border-radius:24px;background:linear-gradient(#2c1f62f2,#191236f2);box-shadow:0 6px 0 #0c081d8c}
+.arena-lobby-live::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--k-leaf);box-shadow:0 0 0 4px #2fc46933;animation:al-live 1.6s ease-in-out infinite}
+.arena-lobby-bench{padding:14px 8px 16px;border:1px solid #ffffff33;border-radius:24px;background:linear-gradient(#2a1763f2,#1d1638f2);box-shadow:0 6px 0 #1d163880}
 .arena-lobby-bench-head{display:flex;justify-content:space-between;padding:0 8px 12px;color:var(--al-soft);font:800 var(--f1)/1 var(--berrak-font);letter-spacing:.08em;text-transform:uppercase}
 .arena-lobby-bench-head b{color:#fff}
 .arena-lobby-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px;column-gap:4px;margin:0;padding:0;list-style:none}
 .arena-lobby-seats.is-duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:280px;margin:0 auto}
-.arena-seat{--seat:#8a63ff;position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;padding-inline:2px}
-.arena-seat-avatar{position:relative;display:grid;place-items:center;width:clamp(46px,13.6vw,58px);aspect-ratio:1;margin-bottom:6px;border:3px solid #ffffff59;border-radius:50%;background:var(--seat-pattern,radial-gradient(circle at 35% 30%,#fff6,#0000 46%)),var(--seat);color:var(--cell-ink,#111216);font:800 var(--f6)/1 var(--berrak-font);box-shadow:0 4px 0 #0007}
-.arena-seat.is-plain .arena-seat-avatar{background:linear-gradient(#8a63ff,#5b2ee0);color:#fff}
-.arena-seat.is-you .arena-seat-avatar{border-color:#fff;box-shadow:0 4px 0 #0007,0 0 0 4px #ffffff22}
-.arena-seat.is-ready .arena-seat-avatar{border-color:#3ee07a}
-.arena-seat-ok{position:absolute;right:-5px;bottom:-3px;display:grid;place-items:center;width:22px;height:22px;border:2px solid #15131f;border-radius:50%;background:#2fc469;color:#fff}
+.arena-seat{--seat:var(--k-bright);position:relative;display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;padding-inline:2px}
+.arena-seat-avatar{position:relative;display:grid;place-items:center;width:clamp(46px,13.6vw,58px);aspect-ratio:1;margin-bottom:6px;border:3px solid #ffffff4d;border-radius:50%;background:var(--seat-pattern,radial-gradient(circle at 35% 30%,#ffffff66,#0000 46%)),var(--seat);color:var(--cell-ink,var(--k-letter));font:800 var(--f6)/1 var(--berrak-font);box-shadow:0 4px 0 #1d163880}
+.arena-seat.is-plain .arena-seat-avatar{background:linear-gradient(var(--k-bright),var(--k-purple));color:#fff}
+.arena-seat.is-you .arena-seat-avatar{border-color:#fff;box-shadow:0 4px 0 #1d163880,0 0 0 4px #ffffff26}
+.arena-seat.is-ready .arena-seat-avatar{border-color:var(--k-leaf)}
+.arena-seat-ok{position:absolute;right:-5px;bottom:-3px;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--k-ink);border-radius:50%;background:var(--k-leaf);color:#fff}
 .arena-seat-ok svg{width:13px;height:13px;stroke-width:3.4}
-.arena-seat-you{position:absolute;left:50%;bottom:-9px;padding:3px 7px;transform:translateX(-50%);border-radius:99px;background:var(--berrak-gold);box-shadow:0 2px 0 #0006;color:#3b2508;font:900 var(--f1)/1 var(--berrak-font);font-style:normal;letter-spacing:.08em}
+.arena-seat-you{position:absolute;left:50%;bottom:-9px;padding:3px 7px;transform:translateX(-50%);border-radius:99px;background:var(--berrak-gold);box-shadow:0 2px 0 #1d163866;color:var(--k-brown);font:900 var(--f1)/1 var(--berrak-font);font-style:normal;letter-spacing:.08em}
 .arena-seat>b{max-width:100%;margin-top:4px;overflow:hidden;font:800 var(--f2)/1.2 var(--berrak-font);text-overflow:ellipsis;white-space:nowrap}
 .arena-seat>small{max-width:100%;overflow:hidden;color:var(--al-soft);font:700 var(--f1)/1.2 var(--berrak-font);text-overflow:ellipsis;white-space:nowrap}
 #kelime-oyunu .arena-seat>.icon-button{position:absolute;top:-14px;right:-8px;width:44px;height:44px;min-height:44px;border:0;background:transparent;color:var(--al-soft)}
 .arena-seat.is-open .arena-seat-avatar{border:2px dashed var(--seat);background:#ffffff0d;color:var(--seat);box-shadow:none}
-.arena-seat.is-open.is-plain{--seat:#bba5d2}
+.arena-seat.is-open.is-plain{--seat:var(--k-lilac)}
 .arena-seat.is-open .arena-seat-avatar>i{position:absolute;inset:-5px;border:2px solid color-mix(in srgb,var(--seat) 40%,transparent);border-radius:50%;animation:al-ring 2.4s ease-out infinite}
 .arena-seat.is-open .arena-seat-avatar>i+i{inset:-10px;border-color:color-mix(in srgb,var(--seat) 16%,transparent);animation-delay:.6s}
 .arena-seat.is-open>b{color:var(--al-soft)}
@@ -38,23 +38,23 @@
 .arena-lobby-dots i:nth-child(2){animation-delay:.2s}.arena-lobby-dots i:nth-child(3){animation-delay:.4s}
 #kelime-oyunu .arena-lobby-pages{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#fff}#kelime-oyunu .arena-lobby-pages .text-button{color:#fff}
 .arena-lobby-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
-.arena-lobby-facts li{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border:1px solid #ffffff24;border-radius:99px;background:#130e2bc9;font:800 var(--f1)/1 var(--berrak-font)}
+.arena-lobby-facts li{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border:1px solid #ffffff26;border-radius:99px;background:#1d1638cc;font:800 var(--f1)/1 var(--berrak-font)}
 .arena-lobby-facts svg{width:17px;height:17px;color:var(--berrak-gold)}
 .arena-lobby-rule{margin:0;color:var(--al-soft);font:600 var(--f1)/1.35 var(--berrak-font)}.arena-lobby-rule b{color:#fff}
 .arena-lobby-label{margin:4px 0 8px;color:var(--al-soft);font:800 var(--f1)/1 var(--berrak-font);letter-spacing:.1em;text-transform:uppercase}
 .arena-lobby-code{display:flex;align-items:center;justify-content:center;gap:8px}
 .arena-lobby-code>span[aria-hidden]{display:flex;gap:4px}
-.arena-lobby-code i{display:grid;place-items:center;width:clamp(27px,8.2vw,34px);aspect-ratio:.86;border-radius:8px;background:#fff;box-shadow:0 3px 0 #bba5d2;color:var(--cell-ink,#111216);font:800 var(--f5)/1 var(--berrak-font);font-style:normal}
+.arena-lobby-code i{display:grid;place-items:center;width:clamp(27px,8.2vw,34px);aspect-ratio:.86;border-radius:8px;background:#fff;box-shadow:0 3px 0 var(--k-lilac);color:var(--cell-ink,var(--k-letter));font:800 var(--f5)/1 var(--berrak-font);font-style:normal}
 .arena-lobby-code i:nth-child(4){margin-right:6px}
-#kelime-oyunu .arena-lobby-copy{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#ffffff1f;color:#fff}
+#kelime-oyunu .arena-lobby-copy{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#ffffff1a;color:#fff}
 .arena-lobby-copy svg{width:19px;height:19px}
-#kelime-oyunu .arena-lobby-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}#kelime-oyunu .arena-lobby-links .text-button{color:#cfc4f5}
+#kelime-oyunu .arena-lobby-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}#kelime-oyunu .arena-lobby-links .text-button{color:var(--k-lilac)}
 .arena-lobby-foot{display:grid;justify-items:center;gap:12px;padding-top:6px}
-#kelime-oyunu .arena-lobby-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:min(340px,100%);min-height:60px;padding:0 18px;border:0;border-radius:20px;background:var(--berrak-cta);box-shadow:var(--berrak-cta-shadow);color:#fff;font:800 var(--f4)/1 var(--berrak-font);letter-spacing:.01em;text-shadow:0 1px 0 #0005;text-transform:uppercase;white-space:nowrap}
-#kelime-oyunu .arena-lobby-cta.is-gold{background:linear-gradient(#ffc83d,#ffa91f);box-shadow:0 5px 0 #a8770a,0 10px 20px #15102438;color:#3b2508;text-shadow:none}
+#kelime-oyunu .arena-lobby-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:min(340px,100%);min-height:60px;padding:0 18px;border:0;border-radius:20px;background:var(--berrak-cta);box-shadow:var(--berrak-cta-shadow);color:#fff;font:800 var(--f4)/1 var(--berrak-font);letter-spacing:.01em;text-shadow:0 1px 0 #1d16384d;text-transform:uppercase;white-space:nowrap}
+#kelime-oyunu .arena-lobby-cta.is-gold{background:linear-gradient(var(--k-gold),var(--k-amber));box-shadow:0 5px 0 var(--k-bronze),0 10px 20px #1d163833;color:var(--k-brown);text-shadow:none}
 #kelime-oyunu .arena-lobby-cta:disabled{opacity:.62;filter:saturate(.75)}
 .arena-lobby-cta svg{width:22px;height:22px;flex:none}
-#kelime-oyunu .arena-lobby-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 24px;border:0;border-radius:99px;background:#fff;box-shadow:0 3px 0 #0004;color:var(--berrak-ui-dark);font:800 var(--f3)/1 var(--berrak-font)}
+#kelime-oyunu .arena-lobby-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 24px;border:0;border-radius:99px;background:#fff;box-shadow:0 3px 0 #1d16384d;color:var(--berrak-ui-dark);font:800 var(--f3)/1 var(--berrak-font)}
 #kelime-oyunu .arena-lobby-pill:disabled{opacity:.6}
 .arena-lobby-hint,.arena-lobby-alt p{margin:0;color:var(--al-soft);font:700 var(--f2)/1.4 var(--berrak-font)}
 .arena-lobby-alt{display:grid;justify-items:center;gap:10px;max-width:340px}

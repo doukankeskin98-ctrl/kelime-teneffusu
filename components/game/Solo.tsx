@@ -72,7 +72,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const [journey]=useState(()=>playableJourney(config.journey??'',progress));
  const [creditedBefore]=useState(()=>config.campaign&&config.journey?chapterCredit(progress,config.journey):undefined);
  const pilotChapter=journey&&isAuthoredRevision(journey.id,journey.revision)&&!config.practice?journey.id:undefined;
- const story=livingStory(config.journey),main=config.campaign?mainChapter(config.journey):null,progressAtStart=useRef(progress),weeklyFinish=useRef<string|null>(null),playFinish=useRef<string|null>(null);
+ const story=livingStory(config.journey),main=config.campaign?mainChapter(config.journey):null,[startProgress]=useState(progress),weeklyFinish=useRef<string|null>(null),playFinish=useRef<string|null>(null);
  const legacyState=useMemo(()=>{if(!config.classic)return null;try{return legacy.validateSave(JSON.parse(localStorage.getItem(legacy.SAVE_KEY)??'null'))??legacy.freshState(hash('classic-first-game'));}catch{return legacy.freshState(hash('classic-first-game'));}},[config.classic]);
  const [daily,setDaily]=useState(initialDaily),[dailyNow,setDailyNow]=useState(Date.now),dailyOffset=useRef(initialDaily?initialDaily.serverNow-dailyNow:0);
  const canonicalBoard=useMemo(()=>external?.board??daily?.board??(config.tutorial?TUTORIAL:journey?journeyBoard(journey):config.classic?classicBoard(config.level,legacyState!.seed):makePuzzle(config.themeId,config.level,hash(`campaign-v2:${config.themeId}:${config.level}`))),[config.themeId,config.level,config.classic,config.tutorial,journey?.id,legacyState,daily?.id,external?.board]);
@@ -277,9 +277,10 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const improved=(!external||external.personalBestKnown===true)&&completed&&!daily&&!config.classic&&!config.tutorial&&previousBest.current?.complete&&(save.stars>previousBest.current.stars||(save.stars===previousBest.current.stars&&save.elapsed<previousBest.current.elapsed));
  const resultProgress=useMemo(()=>journey&&completed?mergeProgress(progress,{...progress,...(progress.revisionSaves?{revisionSaves:{}}:{}),saves:{[key]:{...save,...(journey.revision?{revision:journey.revision}:{})}}}):progress,[completed,progress,key,save,journey]);
  const starsEarned=Math.max(0,save.stars-(creditedBefore?.complete?creditedBefore.stars:0));
- const rewards=journey&&completed?discoveryRewards(progressAtStart.current,resultProgress):[];
+ const rewards=journey&&completed?discoveryRewards(startProgress,resultProgress):[];
  const riddle=isRiddleChapter(journey?.id);
- const nextJourney=journey?(story?LIVING_STORIES.find(c=>!resultProgress.saves['route:'+c.id]?.complete)??null:riddle?RIDDLE_CHAPTERS.find(c=>!resultProgress.saves['route:'+c.id]?.complete)??null:nextJourneyAfter(resultProgress,journey.id)):null;
+ // The clock redraws this screen every second: whole-journey questions are asked again only when progress changes.
+ const nextJourney=useMemo(()=>journey?(story?LIVING_STORIES.find(c=>!resultProgress.saves['route:'+c.id]?.complete)??null:riddle?RIDDLE_CHAPTERS.find(c=>!resultProgress.saves['route:'+c.id]?.complete)??null:nextJourneyAfter(resultProgress,journey.id)):null,[resultProgress,journey,story,riddle]);
  const next=()=>{if(external){onBack();return;}if(config.tutorial){if(progress.saves['route:uzay-1']?.complete)onBack();else onNext({themeId:'uzay',level:0,journey:'uzay-1',campaign:true});return;}if(journey){if(nextJourney)onNext({themeId:nextJourney.themeId,level:0,journey:nextJourney.id,...(main?{campaign:true}:{})});else onMap();return;}if(config.level<(config.classic?3:5))onNext({...config,practice:false,level:config.level+1});else onBack();};
  const focusGroup=focusedWordGroup(board,save.strokes,preferredGroup);
  const stage=story?storyStage(story,board,save.strokes):null;
@@ -290,7 +291,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const wordList={veils,board,strokes:displayStrokes,...(guide?.target?{guidedGroup:guide.target.group}:{}),clues,
   ...(clues?{definition:{selected:preferredGroup??focusGroup,select:selectDefinition,reveals,success:clueSuccess,miss:clueMiss}}:{}),...(story?{activeOnly:stage?.target?.group??null}:{}),...(canFocus?{focusedGroup:focusGroup,onFocusGroup:setPreferredGroup}:{})};
  const targets=wordListProgress(board,save.strokes),inlineTargets=!daily&&!config.classic&&targets.total<=8;
- const bonusWorld=main&&!config.practice&&onBonus&&completed?bonusOffer(progressAtStart.current,resultProgress,journey!.id):null;
+ const bonusWorld=main&&!config.practice&&onBonus&&completed?bonusOffer(startProgress,resultProgress,journey!.id):null;
  const startBonus=()=>{if(bonusWorld&&onBonus)onBonus(bonusWorld.id,nextJourney?{themeId:nextJourney.themeId,level:0,journey:nextJourney.id,campaign:true}:null);};
  const reviewMilestone=rewards.some(r=>r.kind==='album');
  // Twenty-chapter worlds give a sticker every few chapters: then it is the headline.
@@ -301,7 +302,9 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const nextWorldTitle=reviewMilestone&&nextJourney?expeditionForChapter(nextJourney.id)?.title:undefined;
  const nextNumber=main&&nextJourney?mainChapter(nextJourney.id)?.number:null;
  const continueLabel=staged?staged.continueLabel:bonusWorld?'Bonus turu':main?(nextNumber?nextWorldTitle?'Uçalım!':`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:uzay-1']?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
- const goal=journeyGoal(progressAtStart.current,journey?.id),resultGoal=journeyGoal(resultProgress,journey?.id),nextGoal=journeyGoal(resultProgress,nextJourney?.id);
+ const goal=useMemo(()=>journeyGoal(startProgress,journey?.id),[startProgress,journey?.id]);
+ const [resultGoal,nextGoal]=useMemo(()=>completed?[journeyGoal(resultProgress,journey?.id),journeyGoal(resultProgress,nextJourney?.id)]:[null,null],[completed,resultProgress,journey?.id,nextJourney?.id]);
+ const starTotal=useMemo(()=>collectionStats(resultProgress).stars,[resultProgress]);
  const quietNotice=[' bulundu','tamamlandı'].some(part=>message.includes(part))||message==='Tekrar dene.';
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
  // One cheer where the guide stood, for the very word that ended it; the next word clears it.
@@ -326,7 +329,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   scene={story?.scene??staged?.scene??sceneForJourney(journey?.id,config.themeId)}
   className={'achievement-modal celebration-outcome scene-result berrak-result'+(reviewMilestone&&result.animateReward?' milestone-outcome':' ordinary-outcome')+(staged?' season-outcome':'')+(framed?' journey-outcome':story?' story-outcome':'')+(bonusWorld?' has-bonus-choice':'')+(resultTitle==='Yeni çıkartma!'?' has-long-title':'')}
   title={resultTitle}
-  resultStars={(main||onHome)?collectionStats(resultProgress).stars:undefined}
+  resultStars={(main||onHome)?starTotal:undefined}
   resultStarGain={main&&result.animateReward?starsEarned:0}
   glow={staged?<StickerGlow scene={staged.scene}/>:main&&rewards.some(r=>r.kind==='piece')?<StickerGlow scene={sceneForJourney(journey?.id,config.themeId)}/>:undefined}
   onClose={onHome??(main?onBack:()=>setReview(true))}
@@ -339,7 +342,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
    </div>
   </>}>
-  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult saves={resultProgress.saves} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={progressAtStart.current} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
+  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult saves={resultProgress.saves} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={startProgress} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 

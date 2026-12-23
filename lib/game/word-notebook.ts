@@ -1,7 +1,7 @@
 import {WORD_CARDS} from './word-cards.ts';
 import {EXPEDITIONS,expeditionForChapter} from './discovery.ts';
 import {MAIN_JOURNEY} from './main-journey.ts';
-import {journeyBoard} from './content.ts';
+import {AUTHORED_JOURNEY} from './authored-journey.ts';
 import {chapterCredit} from './original-content.ts';
 import {savedRevision} from './journey-revisions.ts';
 import {progressBoard,type Progress} from './progress.ts';
@@ -11,13 +11,14 @@ export interface WordCard{word:string;meaning:string;fact:string;worldId:string;
 export const WORD_CARD_TOTAL=Object.values(WORD_CARDS).reduce((sum,cards)=>sum+Object.keys(cards).length,0);
 
 let index:Map<string,WordCard[]>|undefined;
-/** Every card at the first chapter of its world whose board has the word. Built once. */
+/** Every card at the first chapter of its world whose board has the word: the board a new game of it gets
+ * today, read as a list. Laying the old puzzles out just to know their words froze the first result screen. */
 function cards(){
  if(index)return index;
  index=new Map();const placed=new Set<string>();
  for(const {chapter,number} of MAIN_JOURNEY){
   const world=expeditionForChapter(chapter.id),own=world&&WORD_CARDS[world.id];if(!world||!own)continue;
-  for(const {label} of journeyBoard(chapter).targets){
+  for(const label of AUTHORED_JOURNEY[chapter.id]?.placements.map(p=>p[0])??chapter.words){
    const text=own[label];if(!text||placed.has(world.id+label))continue;
    placed.add(world.id+label);
    index.set(world.id,[...(index.get(world.id)??[]),{word:label,meaning:text[0],fact:text[1],worldId:world.id,chapter:number,chapterId:chapter.id}]);

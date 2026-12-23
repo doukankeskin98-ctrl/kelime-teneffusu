@@ -1,16 +1,16 @@
 :root {
- --berrak-ui:#7a4cff; --berrak-ui-dark:#4e2cb4;
- --berrak-ink:#14233a; --berrak-muted:#5d5a75; --berrak-ink-done:#68717e;
- --berrak-gold:#ffc83d; --berrak-surface:#fff; --berrak-hud:rgba(255,255,255,.96);
- --berrak-wash:#f3f0ff; --berrak-line:#e2dbff; --berrak-deep:#14233a;
- --berrak-cta:linear-gradient(#26904a 0%,#0f7a35 38%,#126733 100%);
- --berrak-cta-shadow:0 5px 0 #095529,0 10px 20px #15102438;
+ --berrak-ui:var(--k-bright); --berrak-ui-dark:var(--k-violet);
+ --berrak-ink:var(--k-ink); --berrak-muted:var(--k-muted); --berrak-ink-done:var(--k-muted);
+ --berrak-gold:var(--k-gold); --berrak-surface:#fff; --berrak-hud:#fffffff2;
+ --berrak-wash:var(--k-wash); --berrak-line:var(--k-line); --berrak-deep:var(--k-ink);
+ --berrak-cta:linear-gradient(var(--k-play) 0%,var(--k-pine) 38%,var(--k-pine) 100%);
+ --berrak-cta-shadow:0 5px 0 var(--k-forest),0 10px 20px #1d163833;
  --berrak-press:0 4px 0 var(--berrak-ui-dark); --berrak-radius:18px;
  --berrak-font:var(--sans);
 }
 :where(.game-app,.native-shell).contrast-mode{
- --berrak-ui:#4e2cb4;--berrak-ui-dark:#2a1b6e;--berrak-muted:#364252;
- --berrak-ink:#111216;--berrak-ink-done:#4d4766;--berrak-line:#68717e;--berrak-hud:#fff;
+ --berrak-ui:var(--k-violet);--berrak-ui-dark:var(--k-deep);--berrak-muted:var(--k-ink);
+ --berrak-ink:var(--k-letter);--berrak-ink-done:var(--k-muted);--berrak-line:var(--k-muted);--berrak-hud:#fff;
 }
 .native-shell .native-topbar {
  z-index:10;justify-content:flex-start;gap:10px;max-width:600px;
@@ -21,13 +21,13 @@
 .berrak-round,.berrak-profile,.berrak-stars {
  display:inline-flex;align-items:center;justify-content:center;flex:none;
  border:0;border-radius:999px;color:var(--berrak-ink);background:var(--berrak-hud);
- box-shadow:0 3px 0 #14152b3b;font:800 var(--f3)/1 var(--berrak-font);
+ box-shadow:0 3px 0 #1d163833;font:800 var(--f3)/1 var(--berrak-font);
 }
 .berrak-round{width:44px;height:44px;padding:0}
-.berrak-profile{position:relative;width:48px;height:48px;padding:4px;box-shadow:0 0 0 1px #40331a85,0 3px 0 #14152b3b}
-.berrak-profile>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--berrak-ui);color:white;font-size:var(--f4);overflow:hidden}
+.berrak-profile{position:relative;width:48px;height:48px;padding:4px;box-shadow:0 0 0 1px #3b250880,0 3px 0 #1d163833}
+.berrak-profile>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--berrak-ui);color:#fff;font-size:var(--f4);overflow:hidden}
 .berrak-stars{position:relative;min-width:60px;min-height:44px;gap:5px;padding:0 12px 0 6px;background:transparent;box-shadow:none;isolation:isolate}
-.berrak-stars::before{content:'';position:absolute;z-index:-1;inset:4px 0;background:var(--berrak-hud);border-radius:100px;box-shadow:0 3px 0 #14152b3b}
+.berrak-stars::before{content:'';position:absolute;z-index:-1;inset:4px 0;background:var(--berrak-hud);border-radius:100px;box-shadow:0 3px 0 #1d163833}
 .berrak-stars>svg{box-sizing:content-box;width:16px;height:16px;padding:5px;border-radius:50%;background:var(--berrak-gold);color:#fff}
 .native-shell.native-kesfet .main-content{padding:0;max-width:none}
 .native-shell.native-kesfet .main-area{position:relative;isolation:isolate}
@@ -37,33 +37,33 @@
 & .main-content{padding-bottom:max(18px,env(safe-area-inset-bottom))}
 &.scene-subpage .main-content{padding-bottom:max(20px,env(safe-area-inset-bottom))}
 }
-.native-shell.native-profil,.auth-action-page{background:#f3f0ff;color:var(--berrak-ink)}
-.scene-subpage .subpage-scenery>div{background:linear-gradient(#19182e77,#211e3866 42%,#1d1833ef)}
-.native-shell .subpage-heading h1{color:white}
-.auth-action-page .button.primary{border:0;border-radius:26px;background:var(--berrak-cta);color:white;box-shadow:0 3px 0 #095529;font-weight:800}
-.auth-action-page :is(.button.secondary,.button.gold){border:0;border-radius:24px;background:var(--berrak-ui);box-shadow:0 3px 0 var(--berrak-ui-dark);color:white;font-weight:750}
-.native-shell .subpage-heading>p{color:#f3f0ff}
+.native-shell.native-profil,.auth-action-page{background:var(--k-wash);color:var(--berrak-ink)}
+.scene-subpage .subpage-scenery>div{background:linear-gradient(#1d163880,#1d163866 42%,#1d1638f2)}
+.native-shell .subpage-heading h1{color:#fff}
+.auth-action-page .button.primary{border:0;border-radius:26px;background:var(--berrak-cta);color:#fff;box-shadow:0 3px 0 var(--k-forest);font-weight:800}
+.auth-action-page :is(.button.secondary,.button.gold){border:0;border-radius:24px;background:var(--berrak-ui);box-shadow:0 3px 0 var(--berrak-ui-dark);color:#fff;font-weight:750}
+.native-shell .subpage-heading>p{color:var(--k-wash)}
 :is(.native-shell,.game-app,.auth-action-page){
  --ink:var(--berrak-ink);--muted:var(--berrak-muted);--green:var(--berrak-ui);--green-dark:var(--berrak-ui-dark);
- --paper:#fff0f1;--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold);
+ --paper:var(--k-blush);--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold);
 }
 .app-shell :is(.daily-studio-card,.daily-week,.settings-card,.rankings,.auth-account),
 .auth-action-page .auth-action-card{
- background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--berrak-radius);box-shadow:0 3px 0 #201d4818;
+ background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--berrak-radius);box-shadow:0 3px 0 #1d16381a;
  & p {color:var(--muted)}
 }
 .native-shell {
 & :is(.daily-rules,.week-dots,.invite-ticket,.daily-week) svg{color:var(--berrak-ui)}
-& .week-dots .done{background:var(--berrak-ui);color:white}
-& .week-dots .done svg{color:white}
-& .arena-roster>*, & .match-standings li{background:#352854;color:white;border-color:#5d5a75}
-& .competition-hud{background:var(--berrak-deep);color:white;border-color:#8b84a0}
+& .week-dots .done{background:var(--berrak-ui);color:#fff}
+& .week-dots .done svg{color:#fff}
+& .arena-roster>*, & .match-standings li{background:var(--k-deep);color:#fff;border-color:var(--k-muted)}
+& .competition-hud{background:var(--berrak-deep);color:#fff;border-color:var(--k-muted)}
 & :is(.competition-clock,.rank-position,.avatar){color:var(--berrak-ui-dark);background:var(--berrak-wash)}
 }
 .chapter-picker-grid>button em{overflow-wrap:normal;word-break:normal;hyphens:none;font-size:var(--f3)}
-.chapter-picker-grid>button[data-chapter-state=playable]>span{border:2px solid var(--berrak-ui);background:white;color:var(--berrak-ui)}
+.chapter-picker-grid>button[data-chapter-state=playable]>span{border:2px solid var(--berrak-ui);background:#fff;color:var(--berrak-ui)}
 .chapter-picker-grid>button[data-chapter-state=current]>span{outline:3px solid var(--berrak-gold);outline-offset:2px}
-.chapter-picker-grid>button[data-chapter-state=complete]>span{background:var(--berrak-ui);color:white}
+.chapter-picker-grid>button[data-chapter-state=complete]>span{background:var(--berrak-ui);color:#fff}
 .daily-ranking-join{padding:16px;border-radius:16px;background:var(--berrak-surface);color:var(--berrak-ink);text-align:left}.daily-ranking-join p{font-size:var(--f3)}.daily-ranking-join form{display:grid;gap:10px}.daily-ranking-join input{width:100%;font-size:var(--f3);min-height:44px}
 .sound-options>div{padding:0 16px 16px}.sound-options .sound-slider-row{font-size:var(--f3)}.sound-options>div>small{font-size:var(--f1);color:var(--berrak-muted)}
 /* Ses düzeyi: label and value on one line, the preview and the note on lines of their own. */

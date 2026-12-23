@@ -11,6 +11,8 @@ import {Button,Window,Row,RowGroup} from '../ui/GameUI';
 import {BirdState} from './BirdState';
 
 import {completedWorldCount} from '@/lib/game/discovery';
+import {errorScreen} from '@/lib/game/telemetry';
+import type {ErrorScreen} from '@/lib/game/error-place';
 import {RefreshCw,ShieldCheck,Trophy} from '@/components/ui/icons';
 import {RULES_COPY} from '@/lib/game/rules-copy';
 import {encodeProgress} from '@/lib/game/progress-codec';
@@ -35,7 +37,7 @@ import {TrailBadge} from './WordTrail';
 import {Bird} from './GameArt';
 import {livingStory} from '@/lib/game/story-content';
 import {isRiddleChapter} from '@/lib/game/riddle-content';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,Settings,ArrowRight,BookOpen,CalendarDays,Check,ChevronRight,Compass,Flame,HelpCircle,LoaderCircle,Sparkles,Star,User} from '@/components/ui/icons';
 import {EntryPanel} from '@/components/auth/EntryPanel';
 import type {AuthMode} from '@/components/auth/AuthPanel';
@@ -71,6 +73,7 @@ import {useComfort} from './GameSettings';
 import {Solo,type SoloConfig} from './Solo';
 import {Explore,DailyPage,ProfilePage,JourneyAlbums,type Account} from './Pages';
 type Nav='kesfet'|'arsiv'|'arena'|'gunluk'|'profil';
+const HOME_SCREENS:Record<Nav,ErrorScreen>={kesfet:'ana',arsiv:'oyunlar',arena:'arena',gunluk:'gunluk',profil:'profil'};
 /** Günlük is hidden in 0.9.1 (code kept): old links and buttons land on the journey home. */
 const allowedNav=(nav:Nav):Nav=>TRIAL_LANGUAGE?nav==='arena'||nav==='profil'?'profil':'kesfet':!DAILY_PUZZLE_ENABLED&&nav==='gunluk'?'kesfet':nav;
 type ArenaTab='live'|'challenge'|'friends';
@@ -164,9 +167,10 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   return ()=>c.abort();
  },[ready,deleting,membership.ready,membership.revision,nav,online,profileRetry]);
  useEffect(()=>{if(!ready)return;const timer=setTimeout(()=>{void BonusRound.preload().catch(()=>{});},1200);return()=>clearTimeout(timer);},[ready]);
- const {stars,completed:finishedChapters}=collectionStats(progress);
+ const {stars,completed:finishedChapters}=useMemo(()=>collectionStats(progress),[progress]),albumFill=useMemo(()=>completedWorldCount(progress)/EXPEDITIONS.length*100,[progress]);
  // A board, a match or a sprint on screen: the phone card waits, and a widget tap never closes it.
  const onBoard=!!(solo||seasonPlay||mystery||daily||sprint||extra||bonus||playing);
+ errorScreen(!ready?'acilis':bonus?'bonus':sprint?'hizli-tur':extra?'ek-bolum':solo?solo.tutorial?'ogretici':solo.campaign?'bolum':livingStory(solo.journey)?'hikaye':'serbest':seasonPlay?'mevsim':mystery?'gizli':daily?'gunluk-tahta':playing?'arena-mac':settings?'ayarlar':HOME_SCREENS[nav]);
  usePhoneToday(progress,ready,onBoard);
  useGameCenterRecords(progress,ready&&!deleting&&!TRIAL_LANGUAGE,onBoard,account.profile?.id);
  useEffect(()=>{const root=document.documentElement;if(onBoard)root.dataset['playing']='true';else delete root.dataset['playing'];return ()=>{delete root.dataset['playing'];};},[onBoard]);
@@ -265,7 +269,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   <Platform consent={progress.analytics} playing={playing} installTarget={installTarget}/>
   {!playing&&(nav==='arsiv'||nav==='gunluk'||nav==='arena'&&arenaTab!=='live')&&<div className="subpage-scenery" aria-hidden="true"><SceneArt theme={nav==='arena'?'futbol':progress.last?.themeId??'uzay'} journeyId={nav==='arena'?undefined:progress.last?.journey} eager/><div/></div>}
   <div className="main-area" inert={!ready}>{!playing&&<header className="native-topbar">
-   {nav==='kesfet'?<button className="berrak-profile" style={{'--album-fill':`${discoveryState(progress).filter(s=>s.complete).length/EXPEDITIONS.length*100}%`} as React.CSSProperties} onClick={()=>{selectNav('profil');setProfileOpen(true);}} aria-label="Oyuncu profilini aç"><span>{progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?<TrailBadge id={progress.trailBadge}/>:<Bird pose="wave"/>}</span></button>:<button className="berrak-round" onClick={()=>selectNav('kesfet')} aria-label="Yolculuğa dön"><ArrowLeft size={22}/></button>}
+   {nav==='kesfet'?<button className="berrak-profile" style={{'--album-fill':`${albumFill}%`} as React.CSSProperties} onClick={()=>{selectNav('profil');setProfileOpen(true);}} aria-label="Oyuncu profilini aç"><span>{progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?<TrailBadge id={progress.trailBadge}/>:<Bird pose="wave"/>}</span></button>:<button className="berrak-round" onClick={()=>selectNav('kesfet')} aria-label="Yolculuğa dön"><ArrowLeft size={22}/></button>}
    <button className="berrak-stars" data-star-total={stars} onClick={()=>setRewardsInfo(true)} aria-label={`${stars} yıldız. Başarı bilgisi`} aria-haspopup="dialog"><Star size={21} fill="currentColor" aria-hidden="true"/>{stars}</button>
    <button className="berrak-round settings-trigger" onClick={()=>setSettings(true)} aria-label="Ayarları aç"><Settings size={23}/></button>
   </header>}

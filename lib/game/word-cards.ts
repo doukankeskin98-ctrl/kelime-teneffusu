@@ -6,13 +6,15 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
  'uzay':{
   'YÖRÜNGE':['Bir gök cisminin çevresinde izlenen yol.','Dünya, Güneş çevresindeki yolunu yaklaşık 365 günde tamamlar.'],
   'BULUTSU':['Uzayda gaz ve tozdan oluşan dev bulut.','Yeni yıldızlar bu bulutların içinde doğar.'],
-  'GÖZLEMEVİ':['Gökyüzünü incelemek için kurulan yapı.','Kent ışıklarından uzak olsun diye çoğu dağ tepesindedir.']},
+  'MERKÜR':['Güneş’e en yakın gezegen.','Bir yılı yalnızca 88 Dünya günü sürer.']},
  'turkiye':{
   'SÜMELA':['Trabzon’da kayalığa kurulmuş manastır.','Vadi tabanından yaklaşık 300 metre yukarıdadır.'],
-  'GÖBEKLİTEPE':['Şanlıurfa yakınındaki çok eski kutsal alan.','Taş sütunları yaklaşık 11.500 yıllık: piramitlerden çok daha eski.'],
-  'ÇİNİ':['Sırlı, desenli seramik kaplama.','İznik, mercan kırmızısı çinileriyle ünlüdür.']},
+  'NEMRUT':['Adıyaman’da dev heykelleriyle ünlü dağ.','Tepedeki taş başları yaklaşık 2.000 yıl önce Kral Antiokhos yaptırdı.'],
+  'KERVAN':['Yük hayvanlarıyla yol alan yolcu topluluğu.','Kervansaraylar çoğu yerde birer günlük yol arayla kurulurdu.']},
  'hababam':{
-  'KERMES':['Yardım amacıyla kurulan satış şenliği.','Sözcüğün kökü Felemenkçedir; eskiden bir kilise şenliğinin adıydı.']},
+  'SİLGİ':['Kalem izini silen küçük araç.','Silgiden önce kurşun kalem izi ekmek içiyle silinirdi.'],
+  'SEKSEK':['Tek ayakla kareler üzerinde oynanan oyun.','Yere tebeşirle çizilen birkaç kare yeter.'],
+  'MİSKET':['Çocukların oynadığı küçük cam bilye.','Yöresine göre gülle, cicoz ya da zıpzıp da denir.']},
  'hayvanlar':{
   'KİRPİ':['Sırtı dikenlerle kaplı küçük memeli.','Yetişkin bir kirpinin beş binden fazla dikeni vardır.'],
   'BAYKUŞ':['Geceleri avlanan, yuvarlak yüzlü kuş.','Gözlerini oynatamaz; başını 270 dereceye kadar çevirir.']},
@@ -20,20 +22,20 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'TARHANA':['Yoğurt ve unla yapılıp kurutulan çorbalık.','Yazın hazırlanır, kışın çorba olur.'],
   'AŞURE':['Tahıl, bakliyat ve kuru meyveyle yapılan tatlı.','Büyük tencerede pişer ve komşulara dağıtılır.']},
  'muzik':{
-  'BAĞLAMA':['Uzun saplı, telli halk çalgısı.','Gövdesine tekne denir; çoğu kez dut ağacından oyulur.'],
+  'PİYANO':['Tuşlarına basılarak çalınan büyük çalgı.','Tam boy bir piyanoda 88 tuş bulunur.'],
   'NAKARAT':['Şarkının tekrar eden bölümü.','Bir şarkıdan aklımızda en çok o kalır.']},
  'dunya':{
-  'PUSULA':['Yön bulmaya yarayan araç.','İğnesi kuzeyi gösterir, çünkü Dünya dev bir mıknatıs gibidir.'],
+  'EVEREST':['Himalayalar’da, dünyanın en yüksek dağı.','Yüksekliği 8.849 metredir ve her yıl birkaç milimetre uzar.'],
   'EKVATOR':['Dünya’yı iki eşit yarıya bölen hayalî çizgi.','Uzunluğu yaklaşık 40.000 kilometredir.']},
  'bilim':{
   'NÖTRON':['Atom çekirdeğindeki yüksüz parçacık.','1932’de James Chadwick tarafından bulundu.'],
   'HİPOTEZ':['Deneyle sınanmayı bekleyen açıklama.','Yanlış çıkması da işe yarar: Bilim böyle ilerler.']},
  'teknoloji':{
-  'PİKSEL':['Ekrandaki en küçük görüntü noktası.','Adı, İngilizcedeki “resim öğesi” sözünün kısaltmasıdır.'],
+  'EMOJİ':['Yazıya duygu katan küçük resim.','Adı Japoncadır: “e” resim, “moji” harf demektir.'],
   'YONGA':['Küçücük bir parçaya sığan elektronik devre.','Ana maddesi silisyumdur; o da kumdan elde edilir.']},
  'doksanlar':{
-  'MİSKET':['Çocukların oynadığı küçük cam bilye.','Yöresine göre gülle, cicoz ya da zıpzıp da denir.'],
-  'SEKSEK':['Tek ayakla kareler üzerinde oynanan oyun.','Yere tebeşirle çizilen birkaç kare yeter.']},
+  'TOPAÇ':['Döndürülerek oynanan koni biçimli oyuncak.','Hızla dönerken dimdik durur, yavaşlayınca sallanıp devrilir.'],
+  'HALAT':['Kalın ve çok sağlam ip.','Denizcinin en bilinen düğümü izbarço bağıdır: sıkışmaz, kolay çözülür.']},
  'futbol':{
   'DERBİ':['Aynı kentin takımları arasındaki maç.','Adını İngiltere’deki bir at yarışından aldığı söylenir.'],
   'OFSAYT':['Hücum oyuncusunun kural dışı ileride durması.','İngilizcedeki “off side” sözünden gelir.']},
@@ -52,7 +54,7 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'ANKA':['Masallardaki efsanevi dev kuş.','Kaf Dağı’nda yaşadığı anlatılır.'],
   'UMAY':['Eski Türklerde çocukları koruyan kutsal ruh.','Adı Orhun Yazıtları’nda da geçer.']},
  'kiyi-liman':{
-  'HALAT':['Kalın ve çok sağlam ip.','Denizcinin en bilinen düğümü izbarço bağıdır: sıkışmaz, kolay çözülür.'],
+  'PUSULA':['Yön bulmaya yarayan araç.','İğnesi kuzeyi gösterir, çünkü Dünya dev bir mıknatıs gibidir.'],
   'FİLİKA':['Geminin taşıdığı küçük kurtarma teknesi.','Titanik’ten sonra herkese yetecek kadar taşınması zorunlu oldu.']},
  'kiyi-carsi':{
   'SUSAM':['Simidin üstündeki küçük tohum.','Kavrulup ezilince tahin olur.']},
@@ -60,7 +62,7 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'SAKSAĞAN':['Siyah beyaz, uzun kuyruklu zeki kuş.','Aynada kendini tanıyabilen ender hayvanlardandır.'],
   'KOZALAK':['Çam gibi ağaçların tohum taşıyan yapısı.','Nemlenince kapanır, kuruyunca açılır.']},
  'kiyi-fener':{
-  'UFUK':['Gökle yerin birleşir gibi göründüğü çizgi.','Sahilde ayakta duran biri için yalnız beş kilometre uzaktadır.'],
+  'SAMANYOLU':['Güneş’in de içinde bulunduğu gökada.','Işığın bir ucundan öbürüne gitmesi yaklaşık 100.000 yıl sürer.'],
   'PRİZMA':['Işığı renklerine ayıran saydam cisim.','Newton, beyaz ışığın içindeki renkleri onunla gösterdi.']},
  'doga-bahce':{
   'LAVANTA':['Mor çiçekli, güzel kokulu bitki.','Isparta’nın Kuyucak köyü lavanta tarlalarıyla tanınır.'],
@@ -70,13 +72,13 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
   'YUSUFÇUK':['Suların üstünde uçan, dört kanatlı böcek.','Kanatlarını ayrı ayrı oynatır; geri geri bile uçar.']},
  'doga-kamp':{
   'TERMOS':['İçindekini sıcak ya da soğuk tutan kap.','Sırrı, iki duvarı arasındaki boşlukta saklıdır.'],
-  'KIRAĞI':['Soğuk sabahlarda yerde görülen ince buz.','Su buharı doğrudan buza döner, arada su olmaz.']},
+  'ŞİMŞEK':['Bulutlarda çakan elektrik ışığı.','Işık sesten hızlıdır: Önce şimşeği görür, sonra gürültüsünü duyarız.']},
  'doga-gozlem':{
   'CIRCIR':['Yaz geceleri öten küçük böcek.','Sesini ağzıyla değil, kanatlarını birbirine sürterek çıkarır.'],
   'ZODYAK':['Güneş’in gökyüzünde geçtiği kuşak.','On iki burç, adını buradaki takımyıldızlardan alır.']},
  'renkler-bahce':{
   'TURUNÇ':['Acımsı, reçeli yapılan turunçgil.','Turuncu rengin adı ondan gelir.'],
-  'PESTİL':['İnce serilip kurutulan meyve ezmesi.','Gümüşhane, dut pestiliyle ünlüdür.']},
+  'MUŞMULA':['Kışa doğru toplanan kahverengi meyve.','Daldan sert koparılır, bekleyip yumuşayınca yenir.']},
  'renkler-mutfak':{
   'HAVAN':['İçinde baharat dövülen kap.','Tek başına işe yaramaz: Eşine havaneli denir.'],
   'ZERDEÇAL':['Bir kökten elde edilen sarı baharat.','Köriye sarı rengini o verir.'],
@@ -101,7 +103,7 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
  'kesif-zaman':{
   'YELKOVAN':['Saatin dakikaları gösteren uzun kolu.','Aynı adı taşıyan bir deniz kuşu da var; Boğaz’da sürüyle uçar.']},
  'ufuk-ciftlik':{
-  'BALMUMU':['Arıların petek yaptığı madde.','Arılar onu karınlarındaki bezlerden salgılar.'],
+  'KOVAN':['Arıların yaşadığı yuva.','Yazın içinde on binlerce arı yaşar ama yumurtlayan tek bir kraliçedir.'],
   'DİRGEN':['Ot ve saman toplamaya yarayan çatallı araç.','Eskiden uygun biçimli bir daldan yapılırdı.']},
  'ufuk-orman':{
   'PALAMUT':['Meşe ağacının meyvesi.','Sincaplar gömüp unutur; oradan yeni meşeler büyür.'],
@@ -129,13 +131,13 @@ export const WORD_CARDS:Readonly<Record<string,Readonly<Record<string,WordCardTe
  'ufuk-sofra':{
   'ÇILBIR':['Yoğurtlu yumurta yemeği.','Osmanlı saray mutfağında da pişerdi.']},
  'ufuk-ev':{
-  'PANJUR':['Pencereyi örten dilimli kapak.','Işığı keser ama havayı geçirir.'],
+  'JALUZİ':['Dilimleri açılıp kapanan pencere perdesi.','Adı Fransızcada “kıskançlık” demektir: Dışarı görünür, içerisi görünmez.'],
   'ABAJUR':['Işığı yumuşatan başlıklı lamba.','Fransızcada “ışığı aşağı indiren” demektir.']},
  'ufuk-bahcivan':{
   'TORF':['Bataklıkta birikmiş çürük bitki toprağı.','Bir metresinin oluşması yaklaşık bin yıl sürer.']},
  'ufuk-fotograf':{
   'DİYAFRAM':['Merceğe giren ışığı ayarlayan açıklık.','Gözümüzdeki bebek de aynı işi yapar.'],
-  'SİLUET':['Ters ışıkta görünen koyu biçim.','Adını Fransız bakan Étienne de Silhouette’ten alır.']},
+  'SİLÜET':['Ters ışıkta görünen koyu biçim.','Adını Fransız bakan Étienne de Silhouette’ten alır.']},
  'ufuk-sahne':{
   'TİRAD':['Oyuncunun ara vermeden söylediği uzun söz.','Ezberden çok, nefesi ayarlamak ustalık ister.'],
   'LOCA':['Tiyatroda birkaç kişilik özel bölme.','İtalyancadan gelir.']},

@@ -25,7 +25,7 @@ const PAGE=10;
 /** Your own passport bird, everybody else's initial; a reaction sent after the match lands on the same face. */
 function Portrait({p,mine,crowned}:{p:ArenaParticipant;mine:boolean;crowned:boolean}){
  const [bird]=useState<BirdPose>(readBird);
- return <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{...seatStyle(p.seat),background:'var(--seat-pattern,none),var(--seat)',color:'var(--cell-ink,#111216)'} as CSSProperties}>{mine?<Bird pose={bird}/>:initial(p.name)}{crowned&&<Crown/>}{p.react&&<i key={p.react.at} className="react-pop"><ReactionFace kind={p.react.kind}/></i>}</span>;
+ return <span className="arena-avatar" aria-hidden="true" style={p.seat===undefined?undefined:{...seatStyle(p.seat),background:'var(--seat-pattern,none),var(--seat)',color:'var(--cell-ink,var(--k-letter))'} as CSSProperties}>{mine?<Bird pose={bird}/>:initial(p.name)}{crowned&&<Crown/>}{p.react&&<i key={p.react.at} className="react-pop"><ReactionFace kind={p.react.kind}/></i>}</span>;
 }
 
 /**

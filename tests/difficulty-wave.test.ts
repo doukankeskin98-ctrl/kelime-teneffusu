@@ -5,14 +5,10 @@ import {chapterTier,hiddenWords} from '../lib/game/difficulty-wave.ts';
 import {WAVE_HIDDEN} from '../lib/game/difficulty-wave-data.ts';
 import {EXPEDITIONS,expeditionBonusId} from '../lib/game/discovery.ts';
 // The same score the boards were made with.
-import {puan} from '../scripts/journey-content/araclar/zorluk-tablosu.mjs';
+import {bolumPuani} from '../scripts/journey-content/dalga/puan.mts';
+import {ILK} from '../scripts/journey-content/dalga/dalga-tablosu.mjs';
 
-const score=(id:string)=>{
- const level=AUTHORED_JOURNEY[id]!,met=new Map<string,number>();let diag=0,rev=0;
- for(const [text,r,c,y,x] of level.placements){const dr=Math.sign(y-r),dc=Math.sign(x-c);if(dr&&dc)diag++;if(dr<0||dr===0&&dc<0)rev++;for(let i=0;i<[...text].length;i++){const cell=(r+dr*i)+','+(c+dc*i);met.set(cell,(met.get(cell)??0)+1);}}
- const words=level.placements.map(p=>[...p[0]].length);
- return puan({words:words.length,letters:words.reduce((a,b)=>a+b,0),diag,rev,crossings:[...met.values()].filter(n=>n>1).length,R:level.grid.length,C:level.grid[0]!.length,long:words.filter(n=>n>=8).length,hidden:hiddenWords(id).length}) as number;
-};
+const score=(id:string)=>bolumPuani(id,hiddenWords(id).length);
 const worlds=EXPEDITIONS.map(w=>({id:w.id,chapterIds:[...w.chapterIds,expeditionBonusId(w)]})),travel=worlds.filter(w=>w.chapterIds.length===20),mean=(list:number[])=>list.reduce((a,b)=>a+b,0)/list.length;
 
 test('the wave only names words of its own chapter, never of a riddle, and leaves enough of the list readable',()=>{
@@ -39,11 +35,24 @@ test('every twenty-chapter world opens easily, breathes after its hard chapters 
   assert.ok(at(17)<=at(16)-4,`${world.id}: ${at(16)} → ${at(17)}`);
  }
 });
-test('later worlds are harder than earlier ones',()=>{
- const batches=[travel.slice(0,7),travel.slice(7,14),travel.slice(14,21)].map(list=>mean(list.flatMap(w=>w.chapterIds.slice(0,19).filter(id=>!AUTHORED_JOURNEY[id]!.clues).map(score))));
- assert.ok(batches[1]!>batches[0]!&&batches[2]!>batches[1]!+1,batches.map(n=>n.toFixed(1)).join(' '));
- const old=worlds.slice(2,52),finals=[old.slice(12,24),old.slice(24,34),old.slice(42,50)].map(list=>mean(list.map(w=>score(w.chapterIds[4]!))));
- assert.ok(finals[2]!>finals[0]!+4,finals.map(n=>n.toFixed(1)).join(' '));
+const plainMean=(w:{chapterIds:string[]})=>mean(w.chapterIds.filter((id,i)=>!AUTHORED_JOURNEY[id]!.clues&&!(w.chapterIds.length===20&&i===19)).map(score));
+test('the whole journey climbs: every stretch of ten worlds is harder than the one before',()=>{
+ const stretch=(from:number,to:number)=>mean(worlds.slice(from-1,to).map(plainMean));
+ const early=[[1,3],[4,12],[13,22],[23,32],[33,42],[43,52]].map(([a,b])=>stretch(a!,b!)),late=[[53,59],[60,66],[67,73]].map(([a,b])=>stretch(a!,b!));
+ const say=[...early,...late].map(n=>n.toFixed(1)).join(' ');
+ for(const list of [early,late])list.forEach((n,i)=>{if(i)assert.ok(n>list[i-1]!+.5,say);});
+ // The first twenty-chapter worlds ease off by a step, never back to where the boards stopped growing.
+ assert.ok(late[0]!>early[1]!+10&&late[2]!>=early[5]!-1.5,say);
+ const top=(from:number,to:number)=>mean(worlds.slice(from-1,to).map(w=>Math.max(...w.chapterIds.filter(id=>!AUTHORED_JOURNEY[id]!.clues).map(score))));
+ assert.ok(top(67,73)>top(43,52)+4&&top(43,52)>top(4,12)+15,`${top(4,12)} ${top(43,52)} ${top(67,73)}`);
+});
+test('every six-chapter world after the teaching ones opens as its easiest and never eases a published chapter otherwise',()=>{
+ for(const world of worlds.slice(ILK-1,52)){
+  const plain=world.chapterIds.filter(id=>!AUTHORED_JOURNEY[id]!.clues);
+  assert.equal(Math.min(...plain.map(score)),score(plain[0]!),world.id);
+  for(const id of plain.slice(1))assert.ok(hiddenWords(id).length>=AUTHORED_JOURNEY[id]!.hiddenIds.length,id);
+ }
+ for(const world of worlds.slice(0,ILK-1))for(const id of world.chapterIds)assert.equal(WAVE_HIDDEN[id],undefined,id);
 });
 test('a chapter is announced as hard only when it is one, and never a riddle or a breather',()=>{
  for(const world of travel){

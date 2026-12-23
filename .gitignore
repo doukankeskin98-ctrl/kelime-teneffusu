@@ -44,6 +44,7 @@ next-env.d.ts
 !/build/connector-preview-plugin.mjs
 !/build/connector-preview-worker.mjs
 !/build/sites-vite-plugin.LICENSE
+!/build/fault-maps.mjs
 !/build/sites-vite-plugin.ts
 !/build/sites-worker.ts
 
@@ -72,6 +73,8 @@ next-env.d.ts
 # Local visual evidence (uploaded separately by CI).
 /world-review.nosync/
 
+# source maps of shipped builds, kept to read fault places (generated)
+/hata-haritalari/
 # owner metrics page (generated)
 /olcum-raporu.html
 

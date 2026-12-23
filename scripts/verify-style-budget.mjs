@@ -27,7 +27,8 @@ const files=styles(root).map(file=>{
 // 0.14.0 premium look (living home, sticker album, postcards, world map, league): the old home rules in
 // five files were deleted first; what is left buys new screens, not repeats. 250 KB while it is built.
 // 0.14: a real tablet layout (app/wide.css) on top of the phone screens.
-const MAX_BYTES=265000;
+// 0.15.0 colours are named once in palette.css and referred to by name, which spells longer than a hex code.
+const MAX_BYTES=270000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
 console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));

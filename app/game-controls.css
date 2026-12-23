@@ -1,18 +1,18 @@
 /* Shared button roles keep a stable size when selected. */
 #kelime-oyunu {
-  --control-ink: #352854;
-  --control-ui: #5b2ee0;
-  --control-focus: #3b1aa6;
-  --control-line: #e2dbff;
-  --control-soft: #f3f0ff;
-  --control-selected: #e2dbff;
-  --control-play: linear-gradient(#17803f, #126733);
-  --control-danger: #aa2030;
+  --control-ink: var(--k-ink);
+  --control-ui: var(--k-purple);
+  --control-focus: var(--k-violet);
+  --control-line: var(--k-line);
+  --control-soft: var(--k-wash);
+  --control-selected: var(--k-line);
+  --control-play: linear-gradient(var(--k-play), var(--k-pine));
+  --control-danger: var(--k-red);
   & :where(button,a.button,[role=button]) {
   border-color: transparent;
   border-radius: 18px;
   border-width: 0;
-  background: white;
+  background: #fff;
   color: var(--control-ink);
 }
   & :is(.kt-tile,.story-card,.published-chapter-card,
@@ -26,25 +26,25 @@
   background:var(--control-selected);color:var(--control-ui);border:2px solid var(--control-ui);
 }
   /* A chosen row is part of its group: a tint, not a box that the group's corners would cut. */
-  & .kt-group .kt-row[aria-pressed=true] {border:0;background:#e6deff;color:var(--control-ink)}
-  & .kt-segments :is([aria-selected=true],[aria-pressed=true]) {background:white;color:var(--control-ui);border:0 solid transparent;font-weight:800}
+  & .kt-group .kt-row[aria-pressed=true] {border:0;background:var(--k-line);color:var(--control-ink)}
+  & .kt-segments :is([aria-selected=true],[aria-pressed=true]) {background:#fff;color:var(--control-ui);border:0 solid transparent;font-weight:800}
   & :is(.kt-primary,:where(.button.primary,.button.gold)) {
   background: var(--control-ui);
-  color: white;
+  color: #fff;
 }
   & :is(.stage-play,.kt-play,.kt-hero,.result-continue,.journey-map-play) {
   background: var(--control-play);
-  color: white;
+  color: #fff;
 }
-  & :is(.kt-danger,.button.danger) {background:var(--control-danger);color:white}
+  & :is(.kt-danger,.button.danger) {background:var(--control-danger);color:#fff}
   & :is(.kt-close,.icon-button,.berrak-round,.berrak-profile) {
-  background:white;
+  background:#fff;
   color:var(--control-ui);
   border-radius:50%;
 }
   & :is(.hint-button,.turn-board) {
   background:var(--control-ui);
-  color:white;
+  color:#fff;
   border:0 solid transparent;
   border-radius:50%;
 }
@@ -54,28 +54,28 @@
   border-radius:0;
   color:var(--control-ui);
 }
-  & .journey-skip-reward {background:var(--berrak-ui);color:white}
+  & .journey-skip-reward {background:var(--berrak-ui);color:#fff}
   & .berrak-stars {color:var(--control-ink)}
   & .kt-hero :is(b,small,i), & .stage-play :is(b,strong,span) {color:inherit}
   & .berrak-profile {isolation:isolate}
   & .berrak-profile::before {
   content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
-  background:conic-gradient(var(--berrak-gold) 0 var(--album-fill),#c6bba3 var(--album-fill) 100%);
+  background:conic-gradient(var(--berrak-gold) 0 var(--album-fill),var(--k-edge) var(--album-fill) 100%);
 }
   & :where(button,a.button):disabled {
-  background:var(--control-soft);color:#5d5a75;opacity:1;box-shadow:none;text-shadow:none;cursor:default;
+  background:var(--control-soft);color:var(--k-muted);opacity:1;box-shadow:none;text-shadow:none;cursor:default;
 }
-  & :is(input,textarea)::placeholder {color:#5d5a75;opacity:1}
-  & :is(.icon-button,.turn-board,.hint-button):disabled {background:white;color:#5d5a75}
+  & :is(input,textarea)::placeholder {color:var(--k-muted);opacity:1}
+  & :is(.icon-button,.turn-board,.hint-button):disabled {background:#fff;color:var(--k-muted)}
   & .target-focus-button {background:transparent}
-  & .board-color-preview {color:#14233a}
+  & .board-color-preview {color:var(--k-ink)}
   & .kt-group > :not(:first-child) {border-top:0 solid transparent;box-shadow:inset 0 1px var(--control-line)}
   & :is(button,a,input,textarea,select,[tabindex="0"]):focus-visible {
   outline:3px solid var(--control-focus);outline-offset:-3px;
 }
   & :is(h2,h3,time)[tabindex="-1"]:focus {outline:none;box-shadow:none}
   & .kt-window > .kt-head h2 {
-  font:800 var(--f5)/1.1 var(--rounded);letter-spacing:.055em;text-align:center;text-transform:uppercase;color:white;
+  font:800 var(--f5)/1.1 var(--rounded);letter-spacing:.055em;text-align:center;text-transform:uppercase;color:#fff;
 }
   & .kt-window :is(.published-chapters,.release-album-grid,.profile-window,
  .word-trail) {font-size:var(--f3)}

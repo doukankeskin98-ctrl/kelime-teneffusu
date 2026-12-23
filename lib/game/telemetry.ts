@@ -2,6 +2,7 @@
 import {appFetch} from '../platform/runtime.ts';
 import {localJourneyPreview} from './progress-rollout.ts';
 import {istanbulDay} from './engine.ts';
+import {codePlace,errorBucket,harmlessNotice,type ErrorScreen} from './error-place.ts';
 export const METRIC_EVENTS=['story_start','story_step','story_complete','first_word','level_start','level_complete','selection_miss','challenge_start','challenge_complete','invite_share','arena_start','arena_complete','auth_complete','input_feedback','frame_sample','client_error','app_open','cohort_start','retention_day1','retention_day7','chapter_start','chapter_finish'] as const;
 /** Main-journey funnel: the bucket is only the chapter number (no player, device or timing). */
 export const CHAPTER_EVENTS=new Set<MetricEvent>(['chapter_start','chapter_finish']);
@@ -33,7 +34,21 @@ export function track(event:MetricEvent,value?:number){
  const chapter=CHAPTER_EVENTS.has(event);if(chapter&&chapterBucket(value??0)===null)return;
  if(event==='chapter_start'&&!firstChapterStart(value!))return;
  const bucket=chapter?chapterBucket(value!)!:value===undefined?'count':event==='first_word'?(value<15000?'under15s':value<30000?'under30s':value<60000?'under60s':'over60s'):event==='level_complete'||event==='challenge_complete'?(value<60000?'under60s':value<120000?'under120s':'over120s'):(value<17?'under17':value<34?'under34':value<50?'under50':value<100?'under100':value<250?'under250':value<1000?'under1000':'over1000');
+ send(event,bucket);
+}
+function send(event:MetricEvent,bucket:string){
  void appFetch('/api/metrics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,bucket}),keepalive:true}).catch(()=>{});
+}
+let screen:ErrorScreen='acilis';
+/** Named while the screen is being drawn, so a fault in its very first drawing is counted under its own name. */
+export function errorScreen(next:ErrorScreen){screen=next;}
+const seen=new Set<string>();
+/** Each place counts once per opening of the game: a fault repeating every frame is one fault. */
+export function trackError(error:unknown,at?:Parameters<typeof codePlace>[1]){
+ if(!consent||localJourneyPreview()||typeof navigator==='undefined'||!navigator.onLine)return;
+ if(harmlessNotice(error instanceof Error?error.message:error))return;
+ const bucket=errorBucket(screen,codePlace(error,at));if(seen.has(bucket)||seen.size>=20)return;
+ seen.add(bucket);send('client_error',bucket);
 }
 
 export function recordVisit(){

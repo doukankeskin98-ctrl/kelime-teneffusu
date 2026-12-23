@@ -10,6 +10,7 @@ import {Capacitor,CapacitorHttp,registerPlugin} from '@capacitor/core';
 import {App} from '@capacitor/app';
 import {Haptics,ImpactStyle,NotificationType} from '@capacitor/haptics';
 import {GameApp} from '@/components/game/App';
+import {trackError} from '@/lib/game/telemetry';
 import {releaseCatalogue} from '@/lib/studio/releases';
 import {setNativeTransport,setGameActive,gameIsActive} from '@/lib/platform/runtime';
 import {nativeApiTransport} from '@/lib/platform/native-transport';
@@ -49,6 +50,6 @@ if(Capacitor.isNativePlatform()){
  document.documentElement.dataset['nativeApp']='true';
 }
 const catalogue=releaseCatalogue();
-createRoot(document.getElementById('root')!,{onUncaughtError:()=>{(window as Window&{kelimeBootFailed?:()=>void}).kelimeBootFailed?.();}}).render(<GameApp releases={catalogue.chapters} releaseCounts={catalogue.themeCounts}/>);
+createRoot(document.getElementById('root')!,{onUncaughtError:error=>{trackError(error);(window as Window&{kelimeBootFailed?:()=>void}).kelimeBootFailed?.();}}).render(<GameApp releases={catalogue.chapters} releaseCounts={catalogue.themeCounts}/>);
 
 if(Capacitor.isNativePlatform()&&!TRIAL)requestAnimationFrame(()=>{void installNativeGameCenter();});

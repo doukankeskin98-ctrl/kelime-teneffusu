@@ -3,15 +3,16 @@ import {isNativeGame} from '@/lib/platform/runtime';
 import {useEffect,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ArrowDownToLine,RefreshCw,WifiOff} from '@/components/ui/icons';
-import {metricsConsent,recordVisit,track} from '@/lib/game/telemetry';
+import {metricsConsent,recordVisit,track,trackError} from '@/lib/game/telemetry';
 interface InstallPrompt extends Event {prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>}
 export function Platform({consent,playing=false,installTarget=null}:{consent:boolean;playing?:boolean;installTarget?:HTMLElement|null}){
  const [offline,setOffline]=useState(false),[install,setInstall]=useState<InstallPrompt|null>(null),[ios,setIos]=useState(false),[help,setHelp]=useState(false),[update,setUpdate]=useState<ServiceWorker|null>(null),[hidden,setHidden]=useState(true);
  useEffect(()=>{metricsConsent(consent);if(consent)recordVisit();},[consent]);
  useEffect(()=>{if(!consent||!playing)return;let id=0,started=0,previous=0,worst=0;const sample=(time:number)=>{if(document.hidden)return;if(!started)started=time;if(previous)worst=Math.max(worst,time-previous);previous=time;if(time-started<1500)id=requestAnimationFrame(sample);else track('frame_sample',worst);};id=requestAnimationFrame(sample);return ()=>cancelAnimationFrame(id);},[consent,playing]);
  useEffect(()=>{
-  const error=()=>track('client_error');window.addEventListener('error',error);window.addEventListener('unhandledrejection',error);
-  return ()=>{window.removeEventListener('error',error);window.removeEventListener('unhandledrejection',error);};
+  const error=(event:ErrorEvent)=>trackError(event.error??event.message,{file:event.filename,line:event.lineno,column:event.colno}),rejection=(event:PromiseRejectionEvent)=>trackError(event.reason);
+  window.addEventListener('error',error);window.addEventListener('unhandledrejection',rejection);
+  return ()=>{window.removeEventListener('error',error);window.removeEventListener('unhandledrejection',rejection);};
  },[]);
  useEffect(()=>{
   const change=()=>setOffline(!navigator.onLine);change();window.addEventListener('online',change);window.addEventListener('offline',change);

@@ -2,12 +2,12 @@
 /* The swallow shows a letter: the board dims, one light falls on the word's first letter. */
 .hint-moment{position:absolute;inset:0;z-index:12;pointer-events:none;transition:opacity .16s ease-out;
  &>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;/* the whole sheet of paper, also where it is wider than its letters */clip-path:inset(calc(-1*var(--paper-padding,0px)) calc((100% - var(--column-w,(100% + 2*var(--paper-padding,0px))))/2) round 20px)}
- & .hint-dark rect{fill:#2a1a6b;opacity:.6}
- & .hint-light{stroke:#ffc83d}
- & .kt-bird{position:absolute;right:-1.7%;top:100%;margin-top:-19%;width:37%;height:auto;filter:drop-shadow(0 5px 8px #1c0d5573)}
- & p{position:absolute;left:0;right:34%;top:calc(100% + 8px);display:grid;gap:3px;margin:0;padding:11px 15px 12px;border-radius:18px;background:#fffdf6;color:#1f1440;box-shadow:0 4px 0 #d6c58b,0 10px 20px #1c0d5559;text-align:start}
+ & .hint-dark rect{fill:var(--k-deep);opacity:.6}
+ & .hint-light{stroke:var(--k-gold)}
+ & .kt-bird{position:absolute;right:-1.7%;top:100%;margin-top:-19%;width:37%;height:auto;filter:drop-shadow(0 5px 8px #1d163866)}
+ & p{position:absolute;left:0;right:34%;top:calc(100% + 8px);display:grid;gap:3px;margin:0;padding:11px 15px 12px;border-radius:18px;background:var(--k-paper);color:var(--k-ink);box-shadow:0 4px 0 var(--k-edge),0 10px 20px #1d16384d;text-align:start}
  & b{font:800 var(--f4)/1.18 var(--rounded);overflow-wrap:anywhere}
- & span{font:700 var(--f2)/1.3 var(--rounded);color:#6b5312}
+ & span{font:700 var(--f2)/1.3 var(--rounded);color:var(--k-umber)}
  &.is-left{& .kt-bird{right:auto;left:-1.7%;scale:-1 1}& p{left:34%;right:0}}
  animation:hint-dim .2s ease-out both;
  & .kt-bird{animation:hint-bird .42s cubic-bezier(.2,.9,.3,1.25) both}
@@ -17,9 +17,9 @@
 }
 .has-selection .hint-moment{opacity:0}
 [data-hinting] .board-ink .hint-ring{display:none}
-.letter-grid span[data-look~=hint]{--cell-ink:#fff;background:radial-gradient(circle,#5b2ee0 0 66%,transparent 68%)}
+.letter-grid span[data-look~=hint]{--cell-ink:#fff;background:radial-gradient(circle,var(--k-purple) 0 66%,transparent 68%)}
 [data-hinting] :is(.solo-control-dock,.kt-world-progress,.side-guide){opacity:.001}
-[data-hinting] .target-rack .word-tag.is-focus-target{background:#ffc83d;color:#1f1440;border-radius:9px;box-shadow:0 0 0 4px #ffc83d}
+[data-hinting] .target-rack .word-tag.is-focus-target{background:var(--k-gold);color:var(--k-ink);border-radius:9px;box-shadow:0 0 0 4px var(--k-gold)}
 [data-hinting] .target-rack .word-tag.is-focus-target::after{opacity:0}
 @keyframes hint-dim{from{opacity:0}to{opacity:1}}
 @keyframes hint-bird{from{opacity:0;transform:translate(34px,46px) rotate(10deg)}to{opacity:1;transform:none}}
@@ -29,20 +29,20 @@
 @media(max-height:619px){.hint-moment p{top:calc(100% + 2px);gap:1px;padding:6px 12px 7px;& b{font-size:var(--f3)}& .hint-how{display:none}}}
 
 /* A picture of the board's twist stands in the band; a chain chip may cover it for a moment. */
-.special-badge{position:absolute;left:7px;top:50%;z-index:1;width:32px;height:32px;margin-top:-17px;filter:drop-shadow(0 2px 2px #1c0d5580);transition:opacity .15s}
+.special-badge{position:absolute;left:7px;top:50%;z-index:1;width:32px;height:32px;margin-top:-17px;filter:drop-shadow(0 2px 2px #1d163880);transition:opacity .15s}
 .target-topic:has(.word-chain:not([hidden])) .special-badge{opacity:0}
 .mechanic-art{width:92px;height:92px}
 
 /* Fener: night on the board, light where the finger is and on every found word. */
-.play-screen[data-special=fener]{--board-paper:#14102c;--cell-ink:#ffe9b8;
+.play-screen[data-special=fener]{--board-paper:var(--k-ink);--cell-ink:var(--k-honey);
  & .letter-grid{z-index:auto}
  & .letter-grid span{position:relative;z-index:2}
  & .letter-grid span:is([data-look~=lit],.letter-selected){z-index:5}
- & .letter-grid span[data-look~=lit]{--cell-ink:#1c1140}
+ & .letter-grid span[data-look~=lit]{--cell-ink:var(--k-ink)}
  & .letter-grid span[data-look~=hint]{--cell-ink:#fff}
- & .letter-grid span.letter-selected{--cell-ink:#ffc83d;text-shadow:0 0 10px #ffa91f}
+ & .letter-grid span.letter-selected{--cell-ink:var(--k-gold);text-shadow:0 0 10px var(--k-amber)}
  & .board-ink{z-index:1}
- & .board-ink>:is(.hint-ring,.hint-guide){stroke:#ffc83d}
+ & .board-ink>:is(.hint-ring,.hint-guide){stroke:var(--k-gold)}
 }
 .lantern-veil{position:absolute;inset:calc(-1*var(--paper-padding,0px));z-index:3;overflow:hidden;border-radius:20px;pointer-events:none;transition:opacity .5s ease-out;
  &[data-open]{opacity:0}
@@ -59,8 +59,8 @@
 /* Buz: panes of ice with a cold edge; they crack into four and fall. */
 .ice-sheet{position:absolute;inset:0;z-index:3;pointer-events:none;
  &>span{position:absolute;padding:2px;animation:none}
- &>span::before{content:'';position:absolute;inset:2px;border-radius:9px;border:1.5px solid #fff;background:linear-gradient(135deg,#ffffffd9 0 18%,#c9ecffd9 18% 34%,#e9f8ffdb 34% 52%,#9fd6f5db 52% 100%);box-shadow:0 3px 6px #1f6d9a4d,inset 0 -3px 0 #6bb8e08c}
- & i{position:absolute;inset:2px;opacity:0;background:linear-gradient(135deg,#f3fbff,#8fcdf0)}
+ &>span::before{content:'';position:absolute;inset:2px;border-radius:9px;border:1.5px solid #fff;background:linear-gradient(135deg,#ffffffcc 0 18%,#c9ecffcc 18% 34%,#c9ecffe6 34% 52%,#6bb8e0e6 52% 100%);box-shadow:0 3px 6px #1c62ad4d,inset 0 -3px 0 #6bb8e080}
+ & i{position:absolute;inset:2px;opacity:0;background:linear-gradient(135deg,#fff,var(--k-sky))}
  & i:nth-child(1){clip-path:polygon(0 0,58% 0,44% 46%)}& i:nth-child(2){clip-path:polygon(100% 0,100% 62%,50% 44%)}
  & i:nth-child(3){clip-path:polygon(0 100%,0 40%,46% 52%)}& i:nth-child(4){clip-path:polygon(100% 100%,38% 100%,54% 52%)}
  & [data-broken]::before{animation:ice-pane .16s var(--crack,0ms) ease-out both}
@@ -72,12 +72,12 @@
 @keyframes ice-shard{0%{opacity:1;transform:none}70%{opacity:.9}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.7)}}
 
 /* Balon: open sky shows where letters have left. */
-.play-screen[data-special=balon] .letter-grid span:empty{margin:1px;border-radius:12px;background:#dff1ff;animation:hint-dim .4s .25s ease-out both}
+.play-screen[data-special=balon] .letter-grid span:empty{margin:1px;border-radius:12px;background:var(--k-frost);animation:hint-dim .4s .25s ease-out both}
 /* The word floats away on its balloon and the letters above come down. */
 .letter-grid span[data-look~=fall]{animation:letter-fall calc(220ms + 45ms*var(--fall)) cubic-bezier(.5,0,.75,.6) both}
 @keyframes letter-fall{0%{transform:translateY(calc(var(--fall)*-100%))}78%{transform:none}89%{transform:translateY(-7%)}to{transform:none}}
 .balloon-lift{position:absolute;inset:0;z-index:6;pointer-events:none;animation:balloon-rise 1.7s cubic-bezier(.45,.02,.6,1) both;
- & b{position:absolute;display:grid;place-items:center;font:800 max(21px,var(--board-letter-size,24px))/1 var(--sans);color:#5b2ee0;-webkit-text-stroke:.16em #fff;paint-order:stroke fill}
+ & b{position:absolute;display:grid;place-items:center;font:800 max(21px,var(--board-letter-size,24px))/1 var(--sans);color:var(--k-purple);-webkit-text-stroke:.16em #fff;paint-order:stroke fill}
  & span{position:absolute;width:25%;translate:-50% -94%;& .kt-item{display:block;width:100%;height:auto}}
 }
 @keyframes balloon-rise{0%{opacity:1;transform:none}18%{transform:translateY(-2%) rotate(var(--tilt))}80%{opacity:1}to{opacity:0;transform:translateY(-125%) rotate(calc(var(--tilt)*-1.4))}}

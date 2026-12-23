@@ -15,4 +15,8 @@ describe('owner metric report',()=>{
   assert.equal(r.day1Rate,null);assert.equal(r.errors,5);assert.deepEqual(r.errorDays,[{day:'2026-12-20',count:2},{day:'2026-12-21',count:3}]);
   assert.equal(metricReport([]).from,null);
  });
+ it('lists where faults happened, most frequent first, and keeps old plain counts in the total',()=>{
+  const r=metricReport([row('client_error','count',4),row('client_error','bolum|index-abc.js:40:1200',2),row('client_error','bolum|index-abc.js:40:1200',3,'2026-12-22'),row('client_error','arena|?',1),row('client_error','<b>|x.js:1:1',9)]);
+  assert.equal(r.errors,19);assert.deepEqual(r.errorPlaces,[{screen:'Bölüm',place:'index-abc.js:40:1200',count:5,last:'2026-12-22'},{screen:'Arena',place:null,count:1,last:'2026-12-20'}]);
+ });
 });

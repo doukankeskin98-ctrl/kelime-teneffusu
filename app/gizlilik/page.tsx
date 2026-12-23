@@ -10,7 +10,7 @@ export default function Privacy(){return <LegalPage title="Gizlilik" updated={PO
  <H2>Diğer oyuncular</H2>
  <p>Seçtiğin oyuncu adı ve oyun sonuçların Arena’da görülebilir. Arkadaş bağlantıları, engellemeler ve gönderdiğin bildirimler oyun güvenliği için işlenir.</p>
  <H2>İsteğe bağlı ölçüm</H2>
- <p>“İyileştirmeye yardım et” başlangıçta kapalıdır. Açarsan; uygulama açılışı, bölüm başlangıcı ve bitişi, hata sayısı gibi olaylar gün bazında toplu sayılır. Bu sayımlarda oyuncu kimliği, cihaz kimliği, çizdiğin yollar ya da yazdıkların bulunmaz. Ayarlar › Gizlilik’ten istediğin an kapatabilirsin.</p>
+ <p>“İyileştirmeye yardım et” başlangıçta kapalıdır. Açarsan; uygulama açılışı, bölüm başlangıcı ve bitişi gibi olaylar gün bazında toplu sayılır. Bir hata olursa yalnız hangi ekranda ve oyun kodunun hangi satırında olduğu sayılır; hata metni gönderilmez. Bu sayımlarda oyuncu kimliği, cihaz kimliği, çizdiğin yollar ya da yazdıkların bulunmaz. Ayarlar › Gizlilik’ten istediğin an kapatabilirsin.</p>
  <H2>Teknik kayıtlar</H2>
  <p>Oturumun cihazında güvenli bir çerezle tutulur. IP adresin oyun veritabanına düz hâliyle yazılmaz; çok hızlı tekrarlanan istekleri sınırlamak için IP’den türetilen bir özet, sayaçlarda en çok yaklaşık bir gün kalır. Sunucu hataları kimlik içermeyen günlük sayaçlarla izlenir.</p>
  <H2>Nerede saklanır</H2>

@@ -13,12 +13,12 @@
 /* Desenli çizgiler: every ink keeps its color and gains a pattern and one dark edge. */
 .board-ink .stroke-pattern{display:none;opacity:.62;pointer-events:none}
 html[data-patterns=true]{
-  --pat-0:repeating-linear-gradient(45deg,#fff9 0 2px,#0000 2px 6px);
-  --pat-1:radial-gradient(#ffffffb8 1.6px,#0000 1.9px) 0 0/6px 6px;
-  --pat-2:repeating-linear-gradient(45deg,#fff9 0 1.5px,#0000 1.5px 6px),repeating-linear-gradient(-45deg,#fff9 0 1.5px,#0000 1.5px 6px);
-  --pat-3:repeating-linear-gradient(90deg,#fff9 0 2px,#0000 2px 6px);
+  --pat-0:repeating-linear-gradient(45deg,#ffffff99 0 2px,#0000 2px 6px);
+  --pat-1:radial-gradient(#ffffffb3 1.6px,#0000 1.9px) 0 0/6px 6px;
+  --pat-2:repeating-linear-gradient(45deg,#ffffff99 0 1.5px,#0000 1.5px 6px),repeating-linear-gradient(-45deg,#ffffff99 0 1.5px,#0000 1.5px 6px);
+  --pat-3:repeating-linear-gradient(90deg,#ffffff99 0 2px,#0000 2px 6px);
   & .board-ink .stroke-pattern{display:inline}
-  & .board-ink .stroke-outline{stroke:#2a1a55;stroke-width:1px}
+  & .board-ink .stroke-outline{stroke:var(--k-deep);stroke-width:1px}
   & .board-ink .stroke-gloss{display:none}
 }
 

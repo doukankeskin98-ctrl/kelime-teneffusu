@@ -1,10 +1,12 @@
 'use client';
 import {Component,lazy,Suspense,useState,type ComponentType,type ReactNode} from 'react';
 import {LoaderCircle,RefreshCw} from '@/components/ui/icons';
+import {trackError} from '@/lib/game/telemetry';
 
 class ScreenBoundary extends Component<{children:ReactNode;onRetry:()=>void},{failed:boolean}>{
  state={failed:false};
  static getDerivedStateFromError(){return {failed:true};}
+ componentDidCatch(error:unknown){trackError(error);}
  render(){return this.state.failed?<div className="screen-load-state" role="alert"><p>Bu ekran yüklenemedi. Bağlantını kontrol edip yeniden deneyebilirsin.</p><button className="button secondary" onClick={this.props.onRetry}><RefreshCw size={18} aria-hidden="true"/>Yeniden dene</button></div>:this.props.children;}
 }
 /** Keep the first journey in the entry bundle; optional screens load on demand. */

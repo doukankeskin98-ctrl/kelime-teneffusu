@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {AUTHORED_JOURNEY} from '../lib/game/authored-journey.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WORD_CARDS} from '../lib/game/word-cards.ts';
@@ -20,6 +22,14 @@ test('every card belongs to a world of the journey and to a word on one of its b
  }
  assert.equal(EXPEDITIONS.flatMap(w=>worldCards(w.id)).length,WORD_CARD_TOTAL);
  assert.ok(EXPEDITIONS.every(w=>worldCards(w.id).length>0),'no world is left without a card');
+});
+test('a card is given by a chapter that shows its word today',()=>{
+ for(const world of EXPEDITIONS)for(const card of worldCards(world.id))
+  assert.ok(AUTHORED_JOURNEY[card.chapterId]!.placements.some(([word])=>word===card.word),`${world.id} ${card.word} ${card.chapterId}`);
+});
+test('the notebook is ready without laying a single board out',()=>{
+ const source=readFileSync(new URL('../lib/game/word-notebook.ts',import.meta.url),'utf8');
+ assert.doesNotMatch(source,/journeyBoard|makeCustomPuzzle|authoredBoard/);
 });
 test('card texts fit their place, end as sentences and are not repeated',()=>{
  const words=new Set<string>(),facts=new Set<string>();

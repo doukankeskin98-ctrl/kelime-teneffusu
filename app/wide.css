@@ -3,11 +3,11 @@
 .definition-board,.side-guide{display:none}
 /* Windows float in the evening-purple room instead of over an empty page. */
 @media(min-width:700px){
- .native-shell:is(.native-scene,.native-profil){background:radial-gradient(110% 70% at 50% 0,#5a35c4,#2c1a68 52%,#150f2b)}
- .native-shell .native-topbar{max-width:none;padding-inline:max(28px,env(safe-area-inset-left)) max(28px,env(safe-area-inset-right));background:linear-gradient(#0b293b99,transparent)}
+ .native-shell:is(.native-scene,.native-profil){background:radial-gradient(110% 70% at 50% 0,var(--k-purple),var(--k-deep) 52%,var(--k-ink))}
+ .native-shell .native-topbar{max-width:none;padding-inline:max(28px,env(safe-area-inset-left)) max(28px,env(safe-area-inset-right));background:linear-gradient(#1d163899,transparent)}
  dialog.kt-window[data-kt-surface]{width:min(600px,calc(100% - 48px));inset-block-start:calc(env(safe-area-inset-top) + 28px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 56px)}
  #kelime-oyunu .map-window.kt-window[data-kt-surface]{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 56px);width:min(680px,calc(100% - 48px))}
- .kt-window[data-kt-surface]::backdrop{background:radial-gradient(90% 70% at 50% 20%,#2a176399,#120b28d9);backdrop-filter:blur(6px)}
+ .kt-window[data-kt-surface]::backdrop{background:radial-gradient(90% 70% at 50% 20%,#2a176399,#1d1638cc);backdrop-filter:blur(6px)}
 }
 @media(orientation:portrait) and (min-width:700px){
  .game-app{--journey-heading-height:58px}
@@ -46,7 +46,7 @@
   & .play-chapter-number{font-size:30px}
   /* One card: words above, tools and the swallow below. */
   & .targets-panel{grid-area:2/1;position:static;min-height:0;margin:0;padding:0}
-  & .viewport-targets{display:flex;flex-direction:column;width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 0 #14233a44;padding-bottom:calc(var(--tool-size) + 34px + var(--guide))}
+  & .viewport-targets{display:flex;flex-direction:column;width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 0 #1d16384d;padding-bottom:calc(var(--tool-size) + 34px + var(--guide))}
   &:has(.kt-world-progress) .viewport-targets{padding-bottom:calc(var(--tool-size) + 46px + var(--strip) + var(--guide))}
   & .target-topic{flex:none;height:var(--frame-topic);padding:0 14px;display:grid;place-items:center;border-radius:0}
   & .target-topic h1{font-size:19px}
@@ -58,23 +58,23 @@
   &:has(.kt-world-progress) .solo-control-dock{padding-bottom:calc(var(--strip) + 34px + var(--guide))}
   & .play-controls{gap:18px;padding:0;margin:0;justify-content:start}
   & .play-controls :is(.turn-board,.hint-button)>svg{width:32px;height:32px}
-  & .kt-world-progress{grid-area:2/1;position:relative;inset:auto;z-index:2;align-self:end;justify-self:stretch;visibility:visible;transform:none;display:flex;justify-content:start;gap:8px;width:auto;max-width:none;height:var(--strip);margin:0 16px 16px;padding:0 8px 0 18px;border-radius:18px;background:#f3f0ff;color:#352854;
+  & .kt-world-progress{grid-area:2/1;position:relative;inset:auto;z-index:2;align-self:end;justify-self:stretch;visibility:visible;transform:none;display:flex;justify-content:start;gap:8px;width:auto;max-width:none;height:var(--strip);margin:0 16px 16px;padding:0 8px 0 18px;border-radius:18px;background:var(--k-wash);color:var(--k-ink);
    & .scene-art{display:block;order:3;margin-left:auto;width:40px;height:40px;flex:none;border-radius:11px;outline:2px solid var(--gold)}
    & .kt-world-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:800 var(--f3) var(--font)}
-   &>b{color:#5b2ee0;font:800 var(--f3) var(--font)}
+   &>b{color:var(--k-purple);font:800 var(--f3) var(--font)}
   }
   & .side-guide{grid-area:2/1;z-index:2;align-self:end;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;height:var(--guide);margin:0 18px calc(var(--strip) + 22px) 14px;overflow:hidden;
    & .kt-bird{width:116px;height:116px}
-   & p{margin:0;color:#4c4568;font:600 var(--f3)/1.3 var(--sans);text-wrap:balance}
-   & b{color:#2b1a5c;font-weight:800}
+   & p{margin:0;color:var(--k-muted);font:600 var(--f3)/1.3 var(--sans);text-wrap:balance}
+   & b{color:var(--k-deep);font-weight:800}
   }
   & .board-stage{grid-area:2/2;display:grid;align-content:center;justify-items:center;height:auto;width:100%;min-width:0;min-height:0;margin:0;padding:0;background:transparent}
-  & .board-stage::before{content:'';position:absolute;inset:0;margin:auto;width:calc(var(--fitted-board,0px) + 2*var(--paper-padding));height:calc(var(--journey-paper-height,0px) + 2*var(--paper-padding));border-radius:26px;background:var(--board-paper,#fff);pointer-events:none;box-shadow:0 4px 0 rgba(20,62,79,.2),0 14px 34px rgba(20,30,60,.16)}
+  & .board-stage::before{content:'';position:absolute;inset:0;margin:auto;width:calc(var(--fitted-board,0px) + 2*var(--paper-padding));height:calc(var(--journey-paper-height,0px) + 2*var(--paper-padding));border-radius:26px;background:var(--board-paper,#fff);pointer-events:none;box-shadow:0 4px 0 #0c4b4b33,0 14px 34px #1d163826}
   & .board-scroll:not(.zoomed){position:relative;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
   /* The board fills the height: the bird's words stand beside it, over the quiet foot of the panel. */
   & .hint-moment p{inset:auto calc(100% + 40px) calc(-1*var(--paper-padding)) auto;width:min(300px,calc(35vw - 40px))}
   & .board-stage .letter-board{background:transparent!important;border:0;border-radius:0;box-shadow:none}
-  & .letter-grid span{color:var(--cell-ink,#111216)}
+  & .letter-grid span{color:var(--cell-ink,var(--k-letter))}
   /* A bilmece: the clue in play is large, every other clue waits below it. */
   & .definition-strip{--tile-w:clamp(22px,2.5vw,30px);--tile-h:clamp(26px,2.9vw,35px);flex:1;min-height:0;height:auto;display:flex;flex-direction:column;gap:8px;padding:12px 12px 4px;border-radius:0;
    & .definition-question{flex:none;min-height:52px}
@@ -82,11 +82,11 @@
    & .definition-answer{flex:none;grid-template-columns:auto minmax(0,1fr)}
    & .definition-list{display:none}
   }
-  & .definition-board{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe space-evenly;margin:0;padding:6px 0 0;list-style:none;overflow:auto;border-top:1px solid #e9e3ff;
-   & button{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:34px;padding:2px 10px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:#14233a;font:600 var(--f2)/1.25 var(--sans);text-align:start}
-   & button[aria-current=true]{background:#f3f0ff}
-   & button[data-done]{color:#4d5a6b}
-   & button b{margin-inline-start:6px;color:#126733;font-weight:800;letter-spacing:.04em}
+  & .definition-board{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe space-evenly;margin:0;padding:6px 0 0;list-style:none;overflow:auto;border-top:1px solid var(--k-line);
+   & button{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px;width:100%;min-height:34px;padding:2px 10px;border:0;border-radius:12px;background:transparent;box-shadow:none;color:var(--k-ink);font:600 var(--f2)/1.25 var(--sans);text-align:start}
+   & button[aria-current=true]{background:var(--k-wash)}
+   & button[data-done]{color:var(--k-muted)}
+   & button b{margin-inline-start:6px;color:var(--k-pine);font-weight:800;letter-spacing:.04em}
    & .definition-number{width:28px;height:28px;font-size:var(--f1)}
   }
  }
@@ -107,7 +107,7 @@
 @media(orientation:landscape) and (min-width:900px) and (min-height:800px){
  .game-app .scenic-play.quiet-play[data-journey-frame]:has(.react-dock:not(.is-inline)) .viewport-targets{padding-bottom:calc(var(--tool-size) + 112px)}
  .react-dock:not(.is-inline){position:absolute;inset:auto 24px calc(100% + 14px);justify-items:center}
- #kelime-oyunu .react-dock:not(.is-inline) .react-tray button{background:#f3f0ff;box-shadow:0 4px 0 #d5caf7}
+ #kelime-oyunu .react-dock:not(.is-inline) .react-tray button{background:var(--k-wash);box-shadow:0 4px 0 var(--k-lilac)}
 }
 @media(orientation:portrait) and (min-width:700px){.match-versus{left:calc((100vw - min(94.91vw,100svh - 430px))/2 - 8px);right:calc((100vw - min(94.91vw,100svh - 430px))/2 + 46px)}}
 /* The end of a chapter fills the larger screen too. */
