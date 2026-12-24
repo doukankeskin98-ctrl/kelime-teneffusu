@@ -144,7 +144,8 @@ export function ratioAudit(insets={top:0,bottom:0}){
   // Text kept for screen readers only (a 1 px clipped box) is not painted.
   let clipped=false;for(let a=e;a&&!clipped;a=a.parentElement){const q=a.getBoundingClientRect();clipped=(q.width<=2||q.height<=2)&&getComputedStyle(a).overflow!=='visible';}
   if(clipped)continue;
-  const sc=scrollable(e);
+  // A name cut with an ellipsis is painted only inside its own box.
+  const sc=scrollable(e),own=getComputedStyle(e).overflowX==='visible'?null:e.getBoundingClientRect();
   for(const n of e.childNodes){
    if(n.nodeType!==3||!n.textContent.trim())continue;
    const range=document.createRange();range.selectNodeContents(n);
@@ -154,7 +155,7 @@ export function ratioAudit(insets={top:0,bottom:0}){
      // Content scrolled under a window's header or footer is clipped by its scroller there: only the
      // part each one shows inside its own scroller can collide.
      const cut=(a,box)=>box?{left:Math.max(a.left,box.left),right:Math.min(a.right,box.right),top:Math.max(a.top,box.top),bottom:Math.min(a.bottom,box.bottom),height:a.height}:a;
-     const cs=scrollable(c);const t2=cut(t,sc&&!sc.contains(c)?sc.getBoundingClientRect():null),q=cut(c.getBoundingClientRect(),cs&&!cs.contains(e)?cs.getBoundingClientRect():null);
+     const cs=scrollable(c);const t2=cut(cut(t,own),sc&&!sc.contains(c)?sc.getBoundingClientRect():null),q=cut(c.getBoundingClientRect(),cs&&!cs.contains(e)?cs.getBoundingClientRect():null);
      if(t2.right<=t2.left||t2.bottom<=t2.top||q.right<=q.left||q.bottom<=q.top)continue;
      const w=Math.min(t2.right,q.right)-Math.max(t2.left,q.left)+3,h=Math.min(t2.bottom,q.bottom)-Math.max(t2.top,q.top);
      // A transparent hit area laid over its own label (the word rack's target button) covers it whole.

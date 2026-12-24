@@ -102,13 +102,24 @@ async function run(lang){
   await step('13-buz',async()=>{await open(upto(150));await click('.stage-play');});
   await step('14-balon',async()=>{await open(upto(lang==='tr'?316:158));await click('.stage-play');});
   // A real word that is not on the list goes to the jar; the notebook keeps it.
-  const jar=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings','--import','./scripts/i18n/dil-kancasi.mjs','scripts/visual/kavanoz-fixture.ts'],{encoding:'utf8',env:{...process.env,KT_DIL:lang}}))[0];
+  const fixture=name=>JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings','--import','./scripts/i18n/dil-kancasi.mjs',`scripts/visual/${name}-fixture.ts`],{encoding:'utf8',env:{...process.env,KT_DIL:lang}}));
+  const draw=async([a,b])=>{const line=await page.evaluate(`(([a,b])=>{const at=c=>{const r=document.querySelector('[data-cell="'+c.join()+'"]').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];};return [at(a),at(b)];})(${JSON.stringify([a,b])})`);
+   await page.touch(Array.from({length:14},(_,i)=>[0,1].map(k=>line[0][k]+(line[1][k]-line[0][k])*i/13)));};
+  const jar=fixture('kavanoz')[0];
   await step('15-kavanoz',async()=>{await open(upto(jar.number-1));await click('.stage-play');await sleep(900);
-   const line=await page.evaluate(`(([a,b])=>{const at=c=>{const r=document.querySelector('[data-cell="'+c.join()+'"]').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];};return [at(a),at(b)];})(${JSON.stringify([jar.a,jar.b])})`);
-   await page.touch(Array.from({length:14},(_,i)=>[0,1].map(k=>line[0][k]+(line[1][k]-line[0][k])*i/13)));await sleep(60);
+   await draw([jar.a,jar.b]);await sleep(60);
    if(!await page.evaluate(`document.querySelector('.board-action-notice')?.textContent.includes(${JSON.stringify(jar.word)})`))throw new Error('kavanoz kelimesi tanınmadı: '+jar.word);});
   await step('16-kavanoz-defter',async()=>{const kept=await page.evaluate(`localStorage.getItem('kt-kavanoz-v1')`);if(!kept?.includes(jar.word))throw new Error('kavanozda yok: '+kept);
    await open(upto(57),{'kt-kavanoz-v1':kept});await click('.berrak-profile');await sleep(500);if(!await page.evaluate(`(()=>{const b=document.querySelector('img[src*="/defter-"]')?.closest('button');b?.click();return !!b;})()`))throw new Error('defter satırı yok');await sleep(300);await page.evaluate(`document.querySelector('.notebook-jar').scrollIntoView({block:'end'})`);});
+  // Wind: the first word turns the page over; the second one is drawn where it lies now.
+  await step('18-ruzgar',async()=>{const w=fixture('ruzgar');await open(upto(w.number-1));await click('.stage-play');await sleep(900);
+   await page.evaluate(`document.querySelector('.mechanic-guide footer button,.mechanic-guide .button.primary')?.click()`);await sleep(500);
+   const letters=()=>page.evaluate(`[...document.querySelectorAll('[data-cell]')].map(c=>c.textContent).join('')`),before=await letters();
+   await draw(w.first);await sleep(2200);if(await letters()===before)throw new Error('rüzgâr sayfayı çevirmedi');
+   await draw(w.second);await sleep(1400);const found=await page.evaluate(`document.querySelectorAll('.board-ink [data-stroke]').length`);if(found!==2)throw new Error('çevrilen sayfada ikinci kelime bulunamadı');});
+  // Nobody finds a word for 25 seconds: the hint button lights up on its own.
+  await step('19-isik',async()=>{await open(upto(13+1));await click('.stage-play');await sleep(900);for(let i=0;i<270&&!await page.evaluate(`!!document.querySelector('.hint-button[data-nudge]')`);i++)await sleep(100);await sleep(250);
+   if(!await page.evaluate(`!!document.querySelector('.hint-button[data-nudge]')`))throw new Error('ipucu ışığı yanmadı');});
   // Back after a break: the swallow greets the player and names the chapter that waits.
   await step('17-donus',()=>open({...upto(57),calendar:{days:['2026-11-30'],opened:[],spent:[]}}));
   if(api){

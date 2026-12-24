@@ -16,7 +16,7 @@ try{
  // Exemptions must not hide these: each [kind, text] must be reported on delik.html.
  await page.goto(pathToFileURL(path.join(here,'delik.html')).href,400);
  const holes=await page.evaluate(`(${ratioAudit})({top:47,bottom:34})`);
- for(const [k,t] of [['örtülü düğme','ÖrtülüSimge'],['yazı düğmeye değiyor','KaydırılanUzunYazı'],['yazı düğmeye değiyor','GömülüEtiket'],['asimetrik kenar','AsimetrikRozetli']])
+ for(const [k,t] of [['örtülü düğme','ÖrtülüSimge'],['yazı düğmeye değiyor','KaydırılanUzunYazı'],['yazı düğmeye değiyor','GömülüEtiket'],['yazı düğmeye değiyor','KesikAmaDeğen'],['asimetrik kenar','AsimetrikRozetli']])
   if(!holes.some(x=>x.kind===k&&x.text.includes(t))){bad++;console.log('✗ istisna gizledi:',k,t);}else console.log('✓ istisna gizlemedi:',k,t);
  // Paint audit: only the named countdown may cover the page.
  await page.goto(pathToFileURL(path.join(here,'boya.html')).href,400);
