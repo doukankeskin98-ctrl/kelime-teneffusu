@@ -4,6 +4,7 @@ import { env } from 'cloudflare:workers';
 import {accountStore,boundedJson,currentPrincipal,gameMember} from '@/lib/auth/server';
 import {rateLimit} from '@/lib/game/security';
 import {IdentityError} from '@/lib/auth/verify';
+import {arenaLanguage} from '@/lib/game/arena-languages';
 import { GameService, GameError } from '@/lib/game/server';
 import {LeagueService} from '@/lib/game/league';
 import {recordOperationalFault} from '@/lib/studio/health';
@@ -23,7 +24,7 @@ export async function GET(request:Request){try{
  if(principal&&!principal.verified)return json({authenticated:false,needsVerification:true});
  if(principal&&!await accountStore().find(principal))return json({authenticated:false,needsUsername:true});
  const member=await gameMember(request);if(!member)return json({authenticated:false});
- if(action==='league'){await rateLimit(env.DB!,'game:'+member.userId,180);const [league,waiting]=await Promise.all([new LeagueService(env.DB!).view(member.userId),game.waitingPlayers()]);return json({...league,waiting});}
+ if(action==='league'){await rateLimit(env.DB!,'game:'+member.userId,180);const [league,waiting]=await Promise.all([new LeagueService(env.DB!).view(member.userId),game.waitingPlayers(arenaLanguage(url.searchParams.get('language')))]);return json({...league,waiting});}
  if(action==='room'){
   const id=url.searchParams.get('id'),after=url.searchParams.get('after');
   if(id&&after!==null&&/^(0|[1-9]\d{0,14})$/.test(after))return json(await game.poll(member.userId,id,Number(after)));
@@ -41,7 +42,7 @@ export async function POST(request:Request){try{
  await rateLimit(env.DB!,'game:'+user.userId,180);
  switch(data['action']){
   case 'rename':return json(await game.rename(user.userId,data['name']));
-  case 'enter':if(data['roundPolicy']!==undefined&&!['words','mixed'].includes(String(data['roundPolicy'])))throw new GameError('Tur tercihi geçersiz.');if(data['boardMode']!==undefined&&!['shared','separate'].includes(String(data['boardMode'])))throw new GameError('Tahta tercihi geçersiz.');return json(await game.enter(user.userId,data['kind']==='friend'?'friend':'quick',typeof data['code']==='string'?data['code']:undefined,data['mode']==='group',data['roundPolicy']==='mixed'?'mixed':'words',data['boardMode']==='separate'?'separate':'shared'));
+  case 'enter':if(data['roundPolicy']!==undefined&&!['words','mixed'].includes(String(data['roundPolicy'])))throw new GameError('Tur tercihi geçersiz.');if(data['boardMode']!==undefined&&!['shared','separate'].includes(String(data['boardMode'])))throw new GameError('Tahta tercihi geçersiz.');return json(await game.enter(user.userId,data['kind']==='friend'?'friend':'quick',typeof data['code']==='string'?data['code']:undefined,data['mode']==='group',data['roundPolicy']==='mixed'?'mixed':'words',data['boardMode']==='separate'?'separate':'shared',arenaLanguage(data['language'])));
   case 'ready':return json(await game.ready(user.userId,id,data['round'],data['board']==='shared'));
   case 'start':return json(await game.start(user.userId,id,data['round']));
   case 'next':return json(await game.nextGame(user.userId,id,data['round']));

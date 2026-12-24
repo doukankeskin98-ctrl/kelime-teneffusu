@@ -13,7 +13,7 @@ const LITERAL_EXCEPTIONS = new Set(['BİSİKLET', 'BİSİKLETÇİ', 'KLASİK', '
  * new catalogue challenges may use the wider presentation layouts without
  * changing an already-issued challenge. Daily changes need a date boundary.
  */
-export interface QualityRules {version:string; blocked:readonly string[]; exceptions:ReadonlySet<string>}
+export interface QualityRules {version:string; blocked:readonly string[]; exceptions:ReadonlySet<string>; /** Filler letters of another language, as often as they are drawn; Turkish without it. */letters?:readonly string[]}
 export const SHARED_RULES:QualityRules = {version:BOARD_QUALITY_VERSION, blocked:BLOCKED_SEQUENCES, exceptions:LITERAL_EXCEPTIONS};
 /** Wider list for prepared presentation layouts, also copied into new catalogue challenges. Not a moderation guarantee. */
 export const PRESENTATION_BLOCKED = [...BLOCKED_SEQUENCES,
@@ -95,7 +95,7 @@ export function qualityPuzzle(source:Puzzle, seed:number, policy:BoardPolicy={},
   const ordered=[...targets].sort((a,b)=>b.text.length-a.text.length);
   const diagonalIds=policy.bothDiagonals?[...targets].sort((a,b)=>a.text.length-b.text.length).slice(0,2).map(t=>t.id):[];
   for(let size=minimum;size<=maximum;size++) for(let attempt=0;attempt<400;attempt++) {
-    const rand=random(seed+hash(rules.version)+attempt*104729);
+    const rand=random(seed+hash(rules.version)+attempt*104729),filler=rules.letters??FILLER;
     const board:Puzzle={version:2,size,grid:Array.from({length:size},()=>Array<string>(size).fill('')),targets,placements:[]};
     for(const target of ordered) {
       const repeated=targets.filter(t=>t.text===target.text).length>1;
@@ -123,8 +123,8 @@ export function qualityPuzzle(source:Puzzle, seed:number, policy:BoardPolicy={},
     if(board.placements.length!==targets.length||boardIssues(board,rules).length) continue;
     let failed=false;
     for(let r=0;r<size&&!failed;r++) for(let c=0;c<size;c++) if(!board.grid[r]![c]) {
-      const first=FILLER[Math.floor(rand()*FILLER.length)]!;
-      const alternatives=[first,...[...new Set(FILLER)].sort((a,b)=>hash(seed+':'+attempt+':'+r+':'+c+':'+a)-hash(seed+':'+attempt+':'+r+':'+c+':'+b))];
+      const first=filler[Math.floor(rand()*filler.length)]!;
+      const alternatives=[first,...[...new Set(filler)].sort((a,b)=>hash(seed+':'+attempt+':'+r+':'+c+':'+a)-hash(seed+':'+attempt+':'+r+':'+c+':'+b))];
       let placed=false;
       for(const letter of alternatives) {board.grid[r]![c]=letter;if(validFiller(board,r,c,rules)){placed=true;break;}}
       if(!placed){failed=true;break;}
