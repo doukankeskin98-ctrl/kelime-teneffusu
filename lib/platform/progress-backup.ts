@@ -1,6 +1,10 @@
 import {DurableProgress,type DurableStore} from '../game/progress-durable.ts';
 import {setProgressBackupWriter} from '../game/progress-storage.ts';
+import {clearErasedProgress} from '../auth/erasure-client.ts';
+import {LANGUAGE,LANGUAGES,LANGUAGE_CHOICE} from '../i18n/language.ts';
+import {languageStore,storageOf} from './language-storage.ts';
 let native:DurableStore|undefined,instance:DurableProgress|undefined;
+/** The phone's own store, before it is divided between languages. */
 export const setNativeProgressStore=(store:DurableStore)=>{native=store;};
 export function browserProgressStore():DurableStore {
  let connection:Promise<IDBDatabase>|undefined;
@@ -28,9 +32,18 @@ export function browserProgressStore():DurableStore {
 }
 export function progressBackup(){
  if(!instance){
-  instance=new DurableProgress(localStorage,native??browserProgressStore(),()=>window.dispatchEvent(new Event('kt-progress-storage-error')));
+  instance=new DurableProgress(localStorage,languageStore(native??=browserProgressStore()),()=>window.dispatchEvent(new Event('kt-progress-storage-error')));
   const backup=instance;
   setProgressBackupWriter((owner,progress)=>{void backup.save(owner,progress).catch(()=>{});});
  }
  return instance;
+}
+/** A player who leaves this phone leaves no journey behind, in any language. */
+export async function forgetEverywhere(owner:string){
+ await progressBackup().forget(owner,true);
+ if(LANGUAGE_CHOICE)for(const {id} of LANGUAGES)if(id!==LANGUAGE){
+  const local=storageOf('localStorage',id);
+  await new DurableProgress(local,languageStore(native??=browserProgressStore(),id)).forget(owner,true);
+  clearErasedProgress(owner,local,storageOf('sessionStorage',id));
+ }
 }

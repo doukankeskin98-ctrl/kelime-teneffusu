@@ -35,7 +35,7 @@
 html[data-reduce-motion=true] :is(.match-who strong,.match-who small,.match-clock.is-urgent){animation:none!important}
 html[data-reduce-motion=true] .match-side>em{display:none}
 html[data-reduce-motion=true] .match-tug>i{transition:none}
-/* The tray lives where the opponent's strip was. A shorter screen has no such row, so one button opens it. */
+/* The tray lives where the opponent's strip was; on a shorter screen one button opens it. */
 @media(max-height:799px){
  .react-dock:not(.is-inline){position:absolute;left:auto;right:10px;bottom:auto;top:50%;translate:0 -50%;display:flex;align-items:center;gap:8px;flex-direction:row-reverse}
  #kelime-oyunu .react-dock:not(.is-inline) .react-toggle{display:block}

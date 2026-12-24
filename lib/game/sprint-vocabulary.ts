@@ -1,6 +1,8 @@
+import {PILOT} from '../i18n/pilot.ts';
+import {PRESENTATION_RULES,type QualityRules} from './board-quality.ts';
 import {RETIRED_SPRINT_WORDS} from './original-content.ts';
 // Short answers from the existing reviewed Turkish library. Independent of saved boards.
-export const SPRINT_WORDS = [
+const TURKISH_WORDS = [
  "AÇI",
  "AÇMA",
  "ADA",
@@ -718,4 +720,9 @@ export const SPRINT_WORDS = [
  "DİSKET",
 ] as const;
 
+/** Another language plays with the short words of its own journey. A word that hides a sequence nobody should read
+ * (SPOON) is fine on a finished board that was looked at, but not on one laid out on the spot. */
+const readable=(word:string)=>{const back=[...word].reverse().join('');return !PILOT!.blocked.some(text=>word.includes(text)||back.includes(text));};
+export const SPRINT_WORDS:readonly string[]=PILOT?[...new Set(Object.values(PILOT.levels).flatMap(level=>level.placements.map(p=>p[0])).filter(w=>w.length>=3&&w.length<=6&&readable(w)))].sort():TURKISH_WORDS;
+export const SPRINT_RULES:QualityRules=PILOT?{version:'sprint-language-1',blocked:PILOT.blocked,exceptions:new Set(),letters:[...PILOT.alphabet]}:PRESENTATION_RULES;
 export const ACTIVE_SPRINT_WORDS=SPRINT_WORDS.filter(w=>!RETIRED_SPRINT_WORDS.has(w));

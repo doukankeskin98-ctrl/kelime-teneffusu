@@ -1,7 +1,7 @@
 /** Weekly Arena league: the rules both the server and the screens read. A league gives a badge, never a hint. */
 export const LEAGUE_TIERS=[
- {id:'bronz',name:'Bronz lig',to:'Bronz lige'},{id:'gumus',name:'Gümüş lig',to:'Gümüş lige'},{id:'altin',name:'Altın lig',to:'Altın lige'},
- {id:'zumrut',name:'Zümrüt lig',to:'Zümrüt lige'},{id:'yakut',name:'Yakut lig',to:'Yakut lige'},{id:'elmas',name:'Elmas lig',to:'Elmas lige'},
+ {id:'bronz',name:'Bronz lig',short:'Bronz',to:'Bronz lige'},{id:'gumus',name:'Gümüş lig',short:'Gümüş',to:'Gümüş lige'},{id:'altin',name:'Altın lig',short:'Altın',to:'Altın lige'},
+ {id:'zumrut',name:'Zümrüt lig',short:'Zümrüt',to:'Zümrüt lige'},{id:'yakut',name:'Yakut lig',short:'Yakut',to:'Yakut lige'},{id:'elmas',name:'Elmas lig',short:'Elmas',to:'Elmas lige'},
 ] as const;
 export const TOP_TIER=LEAGUE_TIERS.length-1;
 /** Players who race against each other in one week. */

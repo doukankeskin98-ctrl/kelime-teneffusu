@@ -1,0 +1,82 @@
+# amsterdam-bahar
+GOUDA | Un queso con nombre de ciudad. | En el mercado de Alkmaar llevan los quesos en camillas de madera.
+NARANJA | Un color entre el rojo y el amarillo. | El 27 de abril, Día del Rey, toda la ciudad se viste así.
+TULIPAN | Una flor de primavera que nace de un bulbo. | Llegó a los Países Bajos desde el Imperio otomano en el siglo XVI.
+PEDAL | Se empuja con el pie para avanzar. | Ámsterdam tiene más bicicletas que habitantes.
+ASPAS | Los brazos que hacen girar el molino. | Las de Zaanse Schans siguen moviéndose hoy.
+ESCALERA | Sirve para subir a otro piso. | En las casas del canal es tan estrecha que los muebles suben por fuera.
+# izlanda-ates-buz
+BASALTO | Roca oscura hecha de lava enfriada. | En la playa de Reynisfjara forma columnas de seis lados.
+JERSEY | Prenda de punto que abriga. | El de Islandia lleva un dibujo en anillo y se llama lopapeysa.
+ALCATRAZ | Un ave marina grande, de pico afilado. | Se lanza al mar desde alturas de hasta 30 metros.
+KRILL | Animales marinos diminutos, como gambas. | Los animales más grandes del mundo viven de los más pequeños.
+LEYENDA | Una historia antigua que se sigue contando. | Los grandes relatos medievales de Islandia se llaman sagas.
+BACALAO | Un pez blanco de mares fríos. | Aparece en la moneda islandesa de una corona.
+AURORA | Luz de colores en el cielo polar. | Surge cuando las partículas del Sol chocan con el aire.
+ICEBERG | Una montaña de hielo que flota en el mar. | Unas nueve décimas partes quedan bajo el agua.
+# kyoto-sonbahar
+ORIGAMI | El arte de doblar papel. | Su nombre une las palabras japonesas “doblar” y “papel”.
+GINKGO | Un árbol con hojas en forma de abanico. | Su familia ya crecía en tiempos de los dinosaurios.
+TATAMI | Una estera de paja para el suelo. | En Japón, las habitaciones aún se miden a menudo en estas esteras.
+GRAVA | Muchas piedras pequeñas. | El jardín de Ryoan-ji tiene 15 rocas: nunca se ven todas a la vez.
+VASIJA | Un recipiente de barro o cerámica. | El kintsugi es el arte de reparar las rotas con oro.
+ZORRO | Un animal astuto de cola espesa. | Sus estatuas guardan las miles de puertas rojas de Fushimi Inari.
+# toskana-hasat
+JOCKEY | Quien monta en una carrera de caballos. | En el Palio de Siena se corre sin silla.
+CHICHARRA | Un insecto que canta con el calor del verano. | Solo cantan los machos.
+FRESCOS | Pinturas hechas sobre yeso húmedo. | El color se seca con la pared y por eso dura siglos.
+MEDIEVAL | De la Edad Media. | En San Gimignano siguen en pie catorce torres antiguas.
+HELADO | Un postre frío y cremoso. | El italiano se sirve menos frío, por eso es tan suave.
+ESPRESSO | Un café corto e intenso. | En Italia casi siempre se toma de pie, en la barra.
+OLIVA | El pequeño fruto que nos da el aceite. | Para un buen aceite se prensa poco después de la cosecha.
+INCLINADA | Que no está recta. | La torre de Pisa se desvía unos cuatro grados y sigue en pie.
+# serengeti-goc
+FLAMENCO | Un ave de agua, alta y rosada. | Su color viene de los pequeños crustáceos y algas que come.
+HIENA | Una cazadora de mandíbula muy fuerte. | Entre las hienas manchadas mandan las hembras.
+ACACIA | Un árbol espinoso con forma de sombrilla. | Las jirafas comen sus hojas sin temer las espinas.
+COCODRILO | Un reptil acorazado que espera en el agua. | Cada año, las manadas cruzan el río Mara justo delante de él.
+BAOBAB | Un árbol de tronco enorme y grueso. | Dentro guarda agua para los meses secos.
+TROMPA | La larga nariz del elefante. | No tiene ni un solo hueso.
+RUGIDO | La voz potente del león. | Se oye hasta a ocho kilómetros.
+LLANURA | Un terreno grande y plano. | Más de un millón de ñus cruzan la del Serengueti cada año.
+# paris-aksamustu
+BAGUETTE | Un pan francés largo y delgado. | En 2022, su elaboración entró en la lista de la UNESCO.
+CRUASAN | Un bollo de mantequilla con muchas capas. | Su nombre francés significa “luna creciente”.
+REMACHE | Una pieza de metal que une dos planchas. | Dos millones y medio de ellos sujetan la Torre Eiffel.
+GARGOLA | Una criatura de piedra en una iglesia. | Es un desagüe: escupe la lluvia lejos del muro.
+PIRAMIDE | Un cuerpo cuyos lados se unen arriba. | La de cristal del Louvre se inauguró en 1989.
+CABALLETE | El soporte que sostiene un cuadro. | En la plaza de Montmartre se sigue pintando con ellos.
+ANDENES | Donde se espera el tren. | El metro de París se inauguró en 1900.
+# mercan-denizi
+POLIPO | Un animal diminuto que construye coral. | Juntos crearon un arrecife de más de 2300 kilómetros.
+PULPO | Un animal muy listo de ocho brazos. | Tiene tres corazones y la sangre azul.
+HIPOCAMPO | Un pececito con cabeza de caballo. | El padre lleva los huevos en su bolsa.
+TORTUGA | Lenta en tierra, ligera en el mar. | Las hembras vuelven a poner huevos cerca de la playa donde nacieron.
+CLIMA | El tiempo que hace a lo largo de los años. | Si el mar se calienta demasiado, el coral se vuelve blanco.
+TIBURON | Un gran pez con filas de dientes. | Ya nadaba en los mares antes de que hubiera árboles.
+# newyork-yilbasi
+SEGUNDOS | Sesenta de ellos hacen un minuto. | La bola brillante de Times Square baja en Nochevieja desde 1907.
+TITULAR | El título grande de una noticia. | Times Square se llama así por un periódico.
+FERRY | Un barco que lleva gente a la otra orilla. | El de Staten Island es gratis.
+ANTORCHA | Una llama que se lleva en la mano. | La Estatua de la Libertad fue un regalo de Francia.
+QUEENS | Uno de los cinco distritos de Nueva York. | Allí se hablan más de cien lenguas.
+MUSICAL | Una obra de teatro con canciones y baile. | En Broadway hay más de cuarenta teatros.
+COPOS | Trocitos de nieve que caen despacio. | Sus cristales tienen casi siempre seis lados o seis brazos.
+# nil-gun-batimi
+PAPIRO | Una planta de agua para escribir. | La palabra “papel” viene de ella.
+FARAON | Un rey del antiguo Egipto. | La palabra quería decir “casa grande”: al principio era el palacio.
+ESFINGE | Cuerpo de león y cabeza humana. | La de Guiza se talló en la misma roca en la que está.
+OBELISCO | Un pilar de piedra alto y con punta. | Cada uno salió de un solo bloque, muchos de Asuán.
+ANUBIS | Un dios egipcio con cabeza de chacal. | Cuidaba de las momias.
+ESCARABEO | Un escarabajo que daba suerte. | Para los egipcios representaba el sol naciente.
+ROSETA | La ciudad que dio nombre a una piedra. | Un texto en tres escrituras ayudó a leer de nuevo los jeroglíficos.
+FALUCA | Un pequeño velero del Nilo. | El río va al norte y el viento sopla al sur: así navega en ambos sentidos.
+# yorunge-safak
+ORBITA | El camino alrededor de un planeta. | La estación espacial da unas 16 vueltas a la Tierra cada día.
+CUPULA | Un techo redondeado. | La de la estación espacial tiene siete ventanas hacia la Tierra.
+TORTILLA | Una masa fina y redonda. | En el espacio se prefiere al pan: no suelta migas que floten.
+VISERA | La parte transparente del casco. | En los paseos espaciales, una fina capa de oro protege los ojos.
+EJERCICIO | Moverse para estar fuerte. | En el espacio se entrena unas dos horas al día para cuidar los músculos.
+ZINNIA | Una flor de jardín de colores vivos. | En 2016 floreció una en la estación espacial.
+SATURNO | El planeta de los anillos brillantes. | Es tan ligero para su tamaño que flotaría en el agua.
+SPUTNIK | El primer satélite hecho por el ser humano. | Salió al espacio en 1957.

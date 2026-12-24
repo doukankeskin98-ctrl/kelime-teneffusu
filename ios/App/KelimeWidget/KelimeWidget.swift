@@ -21,8 +21,11 @@ struct TodayEntry: TimelineEntry {
 
 /// Now, then every midnight in Istanbul: the stamp row turns to the new day without opening the game.
 struct TodayProvider: TimelineProvider {
-    static let sample = TodayCard(v: 1, world: "Amsterdam'da Bahar", scene: "amsterdam", focus: 14, number: 321, piece: "Peynir tekeri", left: 1, done: 9, total: 20,
-        line: "Peynir tekeri için 1 bölüm kaldı", days: [], opened: [], chests: [5, 10, 15, 20])
+    static var sample: TodayCard {
+        let say = Say.now
+        return TodayCard(v: 1, world: say(.sampleWorld), scene: "amsterdam", focus: 14, number: 321, piece: say(.samplePiece), left: 1, done: 9, total: 20,
+            line: say(.sampleLine), days: [], opened: [], chests: [5, 10, 15, 20])
+    }
     private func entry(_ date: Date, sample: Bool = false) -> TodayEntry {
         let card = PhoneCards.load(), picture = PhoneCards.pictureURL.flatMap { UIImage(contentsOfFile: $0.path) }
         return TodayEntry(date: date, card: card ?? (sample ? Self.sample : nil), picture: card == nil ? nil : picture)
@@ -58,12 +61,12 @@ struct WorldBackground: View {
 }
 struct WeekRow: View {
     let page: StampPage
-    private let letters = ["P", "S", "Ç", "P", "C", "C", "P"]
+    private let say = Say.now
     var body: some View {
         HStack(spacing: 5) {
             ForEach(Array(page.week.enumerated()), id: \.offset) { index, day in
                 VStack(spacing: 3) {
-                    Text(letters[index]).font(.game(10, .bold)).foregroundStyle(day.today ? Ink.gold : Ink.soft)
+                    Text(say.weekdays[index]).font(.game(10, .bold)).foregroundStyle(day.today ? Ink.gold : Ink.soft)
                     ZStack {
                         Circle().fill(day.stamped ? Ink.gold : Color.white.opacity(day.future ? 0.1 : 0.2))
                         if day.today && !day.stamped { Circle().strokeBorder(Ink.gold, lineWidth: 2) }
@@ -71,7 +74,7 @@ struct WeekRow: View {
                     }.frame(width: 23, height: 23)
                 }
             }
-        }.accessibilityElement(children: .ignore).accessibilityLabel("Bu hafta \(page.week.filter { $0.stamped }.count) gün damga")
+        }.accessibilityElement(children: .ignore).accessibilityLabel(say(.week, page.week.filter { $0.stamped }.count))
     }
 }
 struct WorldView: View {
@@ -84,7 +87,7 @@ struct WorldView: View {
         }
     }
     private var title: String { entry.card?.world ?? "Kelime Teneffüsü" }
-    private var line: String { (entry.card?.line ?? "İlk bölümünü bitir, dünyan burada görünsün").replacingOccurrences(of: " bölüm kaldı", with: "\u{00A0}bölüm\u{00A0}kaldı") }
+    private var line: String { (entry.card?.line ?? Say.now(.empty)).replacingOccurrences(of: " bölüm kaldı", with: "\u{00A0}bölüm\u{00A0}kaldı") }
     private var wide: some View {
         GeometryReader { box in
             // On the narrowest phones the bird steps back so the week row stays whole.
@@ -113,8 +116,8 @@ struct WorldView: View {
 struct WorldWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "kelime.world", provider: TodayProvider()) { WorldView(entry: $0) }
-            .configurationDisplayName("Bugünkü dünyan")
-            .description("Neredesin, sıradaki çıkartmaya kaç bölüm kaldı ve bu haftaki damgaların.")
+            .configurationDisplayName(Say.now(.worldName))
+            .description(Say.now(.worldNote))
             .supportedFamilies([.systemMedium, .accessoryRectangular])
     }
 }
@@ -127,9 +130,9 @@ struct ChestView: View {
     private var page: StampPage { entry.page }
     private var lead: String {
         switch page.chest {
-        case .ready: return "Sandığın hazır"
-        case .days(let n): return "Sandığa \(n) gün"
-        case .finished: return "Bu ay tamam"
+        case .ready: return Say.now(.chestReady)
+        case .days(let n): return Say.now(.chestDays, n)
+        case .finished: return Say.now(.chestDone)
         }
     }
     var body: some View {
@@ -137,7 +140,7 @@ struct ChestView: View {
         case .accessoryCircular:
             Gauge(value: page.progress) { Image(systemName: "suitcase.fill") } currentValueLabel: {
                 if case .days(let n) = page.chest { Text("\(n)").font(.game(20, .black)) } else { Image(systemName: "star.fill") }
-            }.gaugeStyle(.accessoryCircular).widgetAccentable().accessibilityLabel("Yol sandığı. " + lead)
+            }.gaugeStyle(.accessoryCircular).widgetAccentable().accessibilityLabel(Say.now(.chest) + ". " + lead)
                 .widgetURL(URL(string: "kelimeteneffusu://sandik")).containerBackground(for: .widget) { Color.clear }
         default:
             VStack(alignment: .leading, spacing: 0) {
@@ -149,7 +152,7 @@ struct ChestView: View {
                         Capsule().fill(Ink.gold).frame(width: max(10, box.size.width * page.progress))
                     }
                 }.frame(height: 9).accessibilityHidden(true)
-                Text("Bu ay \(page.stamps) damga").font(.game(12, .bold)).foregroundStyle(Ink.soft).padding(.top, 5).lineLimit(1)
+                Text(Say.now(.stamps, page.stamps)).font(.game(12, .bold)).foregroundStyle(Ink.soft).padding(.top, 5).lineLimit(1)
             }.widgetURL(URL(string: "kelimeteneffusu://sandik"))
                 .containerBackground(for: .widget) { LinearGradient(colors: [Color(red: 0.494, green: 0.314, blue: 0.965), Color(red: 0.204, green: 0.114, blue: 0.537)], startPoint: .top, endPoint: .bottom) }
         }
@@ -158,8 +161,8 @@ struct ChestView: View {
 struct ChestWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "kelime.chest", provider: TodayProvider()) { ChestView(entry: $0) }
-            .configurationDisplayName("Yol sandığı")
-            .description("Bir sonraki sandığa kaç damga kaldı.")
+            .configurationDisplayName(Say.now(.chestName))
+            .description(Say.now(.chestNote))
             .supportedFamilies([.systemSmall, .accessoryCircular])
     }
 }

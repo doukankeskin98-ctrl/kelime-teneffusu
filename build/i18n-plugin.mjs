@@ -8,9 +8,9 @@ export function translations(){
  return {
   name:'kt-translations',enforce:'pre',buildStart:read,
   async resolveId(source,importer){
-   if(!/(^|\/)pilot(\.ts)?$/.test(source)||!importer)return null;
+   const swap=importer&&/(?:^|\/)(pilot|server-text)(?:\.ts)?$/.exec(source)?.[1];if(!swap)return null;
    const found=await this.resolve(source,importer,{skipSelf:true});
-   return found?.id===root+'lib/i18n/pilot.ts'?root+'lib/i18n/pilot-worlds.ts':null;
+   return found?.id===root+`lib/i18n/${swap}.ts`?root+`lib/i18n/${{pilot:'pilot-worlds','server-text':'server-text-phone'}[swap]}.ts`:null;
   },
   transform(code,id){
    const file=id.split('?')[0];

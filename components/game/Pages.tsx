@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {Button,Chip,Group,Row,RowGroup,Window,Segmented} from '../ui/GameUI';
 import {chatGptSignIn} from '@/lib/platform/runtime';
 import {gameCenterBoundUser} from '@/lib/platform/game-center';
@@ -66,19 +67,19 @@ export function Explore({onSeason,onRewards,onDetails,onAlbums,journeyView,onJou
  <div className="game-doors">
   <GameDoor wide scene="stadium" art={<ItemArt item="trophy"/>} title="Arena" note="Canlı rakiple aynı tahta" onClick={()=>setNav('arena')}/>
   <GameDoor scene="paris" art={<Bird pose="fly"/>} title="Meydan oku" note="Arkadaşına bölüm yolla" onClick={onChallenge}/>
-  <GameDoor scene="london" art={<ItemArt item="album"/>} title="Hikâyeler" note={halfStory?`Yarım kaldı: ${halfStory.title}`:storiesDone?`${storiesDone}/${LIVING_STORIES.length} hikâye bitti`:'Beş kısa hikâye'} onClick={()=>setPanel('stories')}/>
+  {!TRIAL_LANGUAGE&&<GameDoor scene="london" art={<ItemArt item="album"/>} title="Hikâyeler" note={halfStory?`Yarım kaldı: ${halfStory.title}`:storiesDone?`${storiesDone}/${LIVING_STORIES.length} hikâye bitti`:'Beş kısa hikâye'} onClick={()=>setPanel('stories')}/>}
   <GameDoor scene="rio" art={<MedalArt art={3} struck/>} title="Hızlı tur" note="60 saniye, en çok kelime" onClick={onSprint}/>
   {MYSTERY_ENABLED?<GameDoor scene="jaipur" art={<ItemArt item="suitcase-open"/>} title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
    :<GameDoor scene="jaipur" art={<ItemArt item="lantern"/>} title="Bonus turları" note={halfBonus?`Yarım kaldı: ${halfBonus.expedition.title}`:bonusLeft?`${bonusLeft} tur seni bekliyor`:'Bir kelime, 60 saniye'} onClick={()=>setPanel('bonus')}/>}
-  <GameDoor scene="valley" art={<ItemArt item="blocks"/>} title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>
+  {!TRIAL_LANGUAGE&&<GameDoor scene="valley" art={<ItemArt item="blocks"/>} title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>}
   {DAILY_PUZZLE_ENABLED?<GameDoor scene="harbor" art={<ItemArt item="suitcase"/>} title="Günlük bulmaca" note={progress.days.includes(istanbulDay())?'Bugün tamamlandı':'Herkese aynı tahta'} onClick={()=>setNav('gunluk')}/>
    :<GameDoor scene="harbor" art={<ItemArt item={reward.ready?'suitcase-open':'suitcase'}/>} badge={reward.ready?'SANDIK':undefined} title="Yol sandığı" note={reward.stamps?`Bu ay ${reward.stamps} gün damga`:'Her gün bir damga'} onClick={onRewards}/>}
  </div>
- <div className="game-more">
+ {!TRIAL_LANGUAGE&&<div className="game-more">
   <Button kind="secondary" onClick={()=>setPanel('riddles')}>İpucu avı</Button>
   <Button kind="secondary" onClick={()=>setPanel('chapters')}>Ek bölümler</Button>
   <Button kind="secondary" onClick={()=>openSolo({themeId:'uzay',level:0,tutorial:true})}>Alıştırma</Button>
- </div>
+ </div>}
  {MYSTERY_ENABLED&&<RowGroup><Row icon={<Flame/>} title="Bonus turları" onClick={()=>setPanel('bonus')}/></RowGroup>}
 
  {panel==='bonus'&&<Modal title="Bonus turları" className="game-library-sheet" onClose={()=>setPanel(null)}><BonusLibrary progress={progress} onPlay={openSolo}/></Modal>}
@@ -110,8 +111,8 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
  const badge=progress.trailBadge&&wordTrail(progress).earned.some(t=>t.id===progress.trailBadge)?progress.trailBadge:undefined;
  const medals=tab==='profile'?medalStates(progress,readClaims()):[],shown=[...medals].sort((a,b)=>b.waiting-a.waiting||b.tier-a.tier).slice(0,3),waiting=medals.filter(m=>m.waiting>0).length;
  const firsts=[{name:'İlk bölüm',note:'İlk bölümünü tamamla.',earned:stats.completed>0,Icon:Star},{name:'Gezgin Ruh',note:'Üç farklı konuda bölüm tamamla.',earned:stats.worlds>=3,Icon:Compass},{name:'Bağlantı Ustası',note:'İki Gizli tema tamamla.',earned:MYSTERIES.filter(m=>progress.saves['mystery:'+m.id]?.complete).length>=2,Icon:Lightbulb},{name:'İlk Düello',note:'Bir Arena galibiyeti kazan.',earned:(account.stats?.wins??0)>0,Icon:Swords}].filter(b=>b.earned||MYSTERY_ENABLED||b.name!=='Bağlantı Ustası');
- return <Window className="travel-window profile-window" title="Pasaportun" onClose={()=>onHome?.()} footer={TRIAL_LANGUAGE?undefined:<ProgressCloudStatus status={syncStatus} onRetry={()=>window.dispatchEvent(new Event('kt-sync-now'))}/>}>
- <Segmented label="Pasaport bölümleri" items={TRIAL_LANGUAGE?PASSPORT_TABS.slice(0,2):PASSPORT_TABS} value={tab} onChange={setTab}/>
+ return <Window className="travel-window profile-window" title="Pasaportun" onClose={()=>onHome?.()} footer={<ProgressCloudStatus status={syncStatus} onRetry={()=>window.dispatchEvent(new Event('kt-sync-now'))}/>}>
+ <Segmented label="Pasaport bölümleri" items={PASSPORT_TABS} value={tab} onChange={setTab}/>
  {tab==='profile'&&<section role="tabpanel" id="collection-panel-profile" aria-labelledby="collection-tab-profile">
   <PassportCard name={nickname} username={account.username} badge={badge} completed={stats.completed} worlds={done} stars={stats.stars}/>
   <section className="travel-paper stamp-paper" aria-labelledby="stamps-title"><header><h3 id="stamps-title">Damgalarım</h3><span>{done} dünya</span></header>
@@ -120,15 +121,15 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
   </section>
   <div className="medal-strip">{shown.map(({family,tier,waiting:ready})=><button key={family.id} type="button" aria-label={`${family.title} madalyası${ready?', toplanmayı bekliyor':''}`} onClick={()=>setTab('achievements')}><MedalArt art={family.art} struck={tier>0}/><b>{family.title}</b>{ready>0&&<em>Topla</em>}</button>)}</div>
   {waiting>3&&<p className="travel-line">{waiting} madalya toplanmayı bekliyor.</p>}
-  <Group><Row icon={<Compass/>} title="Yolculuğum" note={`${stats.completed} bölüm bitirdin`} onClick={()=>onMap()}/>{!TRIAL_LANGUAGE&&<Row icon={<ItemArt item="defter"/>} title="Kelime defteri" note={`${words.toLocaleString('tr-TR')} kelime buldun`} end={newCards>0?<Chip>{newCards} yeni</Chip>:undefined} onClick={()=>setNotebook(true)}/>}</Group>
+  <Group><Row icon={<Compass/>} title="Yolculuğum" note={`${stats.completed} bölüm bitirdin`} onClick={()=>onMap()}/><Row icon={<ItemArt item="defter"/>} title="Kelime defteri" note={`${words.toLocaleString(LOCALE)} kelime buldun`} end={newCards>0?<Chip>{newCards} yeni</Chip>:undefined} onClick={()=>setNotebook(true)}/></Group>
   {notebook&&<WordNotebook saves={progress.saves} onClose={()=>setNotebook(false)}/>}
  </section>}
  {tab==='achievements'&&<section role="tabpanel" id="collection-panel-achievements" aria-labelledby="collection-tab-achievements">
-  <Medals progress={progress}/><WeeklyKeepsakes progress={progress}/>{!TRIAL_LANGUAGE&&<><WordTrail progress={progress} onSelect={id=>onProgress({...progress,trailBadge:id})}/>
-  <section className="travel-paper firsts"><header><h3>İlkler</h3></header><div>{firsts.map(b=><div key={b.name} className={b.earned?'earned':''}><b.Icon aria-hidden="true"/><span><b>{b.name}</b><small>{b.note}</small></span>{b.earned&&<Check size={16} aria-label="Kazanıldı"/>}</div>)}</div></section></>}
+  <Medals progress={progress}/><WeeklyKeepsakes progress={progress}/><WordTrail progress={progress} onSelect={id=>onProgress({...progress,trailBadge:id})}/>
+  <section className="travel-paper firsts"><header><h3>İlkler</h3></header><div>{firsts.map(b=><div key={b.name} className={b.earned?'earned':''}><b.Icon aria-hidden="true"/><span><b>{b.name}</b><small>{b.note}</small></span>{b.earned&&<Check size={16} aria-label="Kazanıldı"/>}</div>)}</div></section>
  </section>}
  {tab==='account'&&<section role="tabpanel" id="collection-panel-account" aria-labelledby="collection-tab-account">
- {serviceError?<NetworkState onRetry={onServiceRetry??(()=>{})}/>:<RowGroup title="Arena"><Row icon={<Trophy/>} title={account.rating?arenaTitle(account.rating.value)+' · '+account.rating.value+' puan':'Arena'} note={account.stats?account.stats.wins+' galibiyet · '+account.stats.played+' maç':'Kelime yarışına katıl'} onClick={onArena}/></RowGroup>}
+ {serviceError?<NetworkState onRetry={onServiceRetry??(()=>{})}/>:<RowGroup title="Arena"><Row icon={<Trophy/>} title={account.rating?`${arenaTitle(account.rating.value)} · ${account.rating.value} puan`:'Arena'} note={account.stats?`${account.stats.wins} galibiyet · ${account.stats.played} maç`:'Kelime yarışına katıl'} onClick={onArena}/></RowGroup>}
  <section className="settings-card account-settings"><h2><User size={22}/>Oyuncu profilin</h2>{account.profile?<Nickname current={account.profile.nickname} onChange={nickname=>setAccount({...account,profile:{...account.profile!,nickname}})}/>:<><p>Bir ad seçip arkadaşlarınla yarışabilirsin.</p><button className="button primary" onClick={onLogin}>Profil oluştur</button></>}{account.authenticated&&<div className="auth-account">{account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id?<><small>GAME CENTER İLE BAĞLI</small><p>Oyunu bu iPhone’da ya da yeni telefonunda açtığında ilerlemen kendiliğinden gelir. Bu cihazda başka biri oynayacaksa iPhone Ayarlar › Game Center’dan çıkış yapılmalı.</p></>:account.kind==='guest'?<><small>MİSAFİR PROFİLİ</small><p>Bu profil bu cihazda hatırlanır. Çıkış yaptığında tekrar açamazsın.</p>{chatGptSignIn()&&<button className="button secondary" onClick={onLogin}>Kalıcı hesabımla devam et</button>}</>:<><small>{account.kind==='email'?'E-POSTA ADRESİN':'CHATGPT İLE BAĞLI'}</small><p>{account.email}</p></>}{!(account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id)&&<button className="text-button" onClick={async()=>{try{await onLogout();}catch{setLogoutError('Çıkış yapılamadı. Tekrar dene.');}}}>Bu profilden çıkış yap</button>}{logoutError&&<p role="alert">{logoutError}</p>}</div>}</section>
  </section>}
  <Group><Row icon={<Settings size={21}/>} title="Ayarlar" end={<ArrowRight size={19}/>} onClick={onSettings}/></Group>

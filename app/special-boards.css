@@ -28,7 +28,7 @@
 /* Short screens: there is one thumb of room under the board, so the bubble says less. */
 @media(max-height:619px){.hint-moment p{top:calc(100% + 2px);gap:1px;padding:6px 12px 7px;& b{font-size:var(--f3)}& .hint-how{display:none}}}
 
-/* A picture of the board's twist stands in the band; a chain chip may cover it for a moment. */
+/* A picture of the board's twist stands in the band; a chain chip may cover it. */
 .special-badge{position:absolute;left:7px;top:50%;z-index:1;width:32px;height:32px;margin-top:-17px;filter:drop-shadow(0 2px 2px #1d163880);transition:opacity .15s}
 .target-topic:has(.word-chain:not([hidden])) .special-badge{opacity:0}
 .mechanic-art{width:92px;height:92px}
@@ -81,7 +81,7 @@
  & span{position:absolute;width:25%;translate:-50% -94%;& .kt-item{display:block;width:100%;height:auto}}
 }
 @keyframes balloon-rise{0%{opacity:1;transform:none}18%{transform:translateY(-2%) rotate(var(--tilt))}80%{opacity:1}to{opacity:0;transform:translateY(-125%) rotate(calc(var(--tilt)*-1.4))}}
-/* Rüzgâr: the page folds away on one axis and opens again; letters are never drawn mirrored. */
+/* Rüzgâr: the page folds on one axis and opens again, never mirrored. */
 [data-gust] .letter-board{pointer-events:none;animation:fold-x .19s cubic-bezier(.5,0,.9,.5) both}
 [data-gust=out-y] .letter-board{animation-name:fold-y}
 [data-gust=in-x] .letter-board{animation:open-x .3s cubic-bezier(.2,.8,.3,1) both}
@@ -94,7 +94,7 @@
  &[data-axis=y]{rotate:90deg}
  & svg{position:absolute;inset:0;width:100%;height:100%}
  & path{fill:none;stroke:#fff;stroke-width:4px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:.34 2;stroke-dashoffset:.34;filter:drop-shadow(0 1px 2px #1d163880);animation:wind-line .5s cubic-bezier(.4,0,.5,1) both}
- /* A full-width track for each leaf: percentages move it across the board on every phone size. */
+ /* A full-width track: percentages cross the board on every phone size. */
  & i{position:absolute;left:-14%;top:var(--y);width:100%;height:16px;animation:wind-leaf .62s var(--late) cubic-bezier(.35,0,.6,1) both}
  & i::before{content:'';position:absolute;left:0;width:16px;height:16px;border-radius:0 80% 0 80%;background:var(--k-gold);animation:wind-spin .62s var(--late) linear both}
  & i:nth-of-type(even)::before{background:var(--k-leaf)}
@@ -102,6 +102,6 @@
 @keyframes wind-line{to{stroke-dashoffset:-1.1}}
 @keyframes wind-leaf{0%{opacity:0}15%,85%{opacity:1}to{opacity:0;transform:translate(122%,var(--rise))}}
 @keyframes wind-spin{to{transform:rotate(var(--spin))}}
-@media(prefers-reduced-motion:reduce){.hint-moment,.hint-moment *,.lantern-veil *,.lantern-words *,.ice-sheet *,.letter-grid span[data-look~=fall],[data-gust] .letter-board{animation:none!important;transition:none}.ice-sheet [data-broken],.balloon-lift,.wind-gust{display:none}}
-html[data-reduce-motion=true] :is(.hint-moment,.hint-moment *,.lantern-veil *,.lantern-words *,.ice-sheet *,.letter-grid span[data-look~=fall],[data-gust] .letter-board){animation:none!important;transition:none}
+@media(prefers-reduced-motion:reduce){.hint-moment,:is(.hint-moment,.lantern-veil,.lantern-words,.ice-sheet) *,span[data-look~=fall],[data-gust] .letter-board{animation:none!important;transition:none}.ice-sheet [data-broken],.balloon-lift,.wind-gust{display:none}}
+html[data-reduce-motion=true] :is(.hint-moment,:is(.hint-moment,.lantern-veil,.lantern-words,.ice-sheet) *,span[data-look~=fall],[data-gust] .letter-board){animation:none!important;transition:none}
 html[data-reduce-motion=true] :is(.ice-sheet [data-broken],.balloon-lift,.wind-gust){display:none}

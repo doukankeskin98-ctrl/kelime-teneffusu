@@ -1,0 +1,80 @@
+# amsterdam-bahar
+GOUDA | Un fromage qui porte le nom d’une ville. | Au marché d’Alkmaar, on le transporte sur des brancards en bois.
+ORANGE | Une couleur entre le rouge et le jaune. | Le 27 avril, fête du Roi, toute la ville la porte.
+PEDALE | On la pousse du pied pour avancer. | Amsterdam compte plus de vélos que d’habitants.
+TULIPE | Une fleur de printemps née d’un bulbe. | Elle est venue de l’Empire ottoman aux Pays-Bas au XVIe siècle.
+MEUNIER | Il transforme le grain en farine. | Les moulins de Zaanse Schans tournent encore aujourd’hui.
+# izlanda-ates-buz
+BASALTE | Une roche sombre née de la lave refroidie. | Sur la plage de Reynisfjara, il forme des colonnes à six côtés.
+TRICOT | Un vêtement fait de mailles de laine. | Celui d’Islande a un motif en anneau et s’appelle lopapeysa.
+MACAREUX | Un oiseau marin au bec coloré. | Plus de la moitié des macareux moines nichent en Islande.
+KRILL | De minuscules animaux marins. | Les plus grands animaux du monde vivent des plus petits.
+LEGENDE | Une vieille histoire qu’on raconte encore. | Les grands récits médiévaux d’Islande s’appellent des sagas.
+MORUE | Un poisson blanc des mers froides. | On la voit sur la pièce islandaise d’une couronne.
+AURORE | Une lumière colorée dans le ciel polaire. | Elle naît quand des particules du Soleil heurtent l’air.
+ICEBERG | Une montagne de glace qui flotte. | Environ neuf dixièmes se cachent sous l’eau.
+# kyoto-sonbahar
+ORIGAMI | L’art de plier le papier. | Son nom réunit les mots japonais « plier » et « papier ».
+GINKGO | Un arbre aux feuilles en éventail. | Sa famille poussait déjà au temps des dinosaures.
+TATAMI | Une natte de paille posée au sol. | Au Japon, on mesure encore souvent les pièces avec ces nattes.
+GRAVIER | Beaucoup de petites pierres. | Le jardin du Ryoan-ji a 15 rochers : on ne les voit jamais tous.
+FELURE | Une fine ligne là où l’objet s’est cassé. | Le kintsugi est l’art de réparer un bol brisé avec de l’or.
+RENARD | Un animal rusé à la queue touffue. | Ses statues gardent les milliers de portes rouges de Fushimi Inari.
+# toskana-hasat
+JOCKEY | Il monte un cheval de course. | Au Palio de Sienne, on court sans selle.
+CIGALE | Un insecte qui chante sous la chaleur. | Seuls les mâles chantent.
+COUPOLE | Un toit rond et bombé. | Celle de Florence compte plus de quatre millions de briques.
+MEDIEVAL | Qui date du Moyen Âge. | À San Gimignano, quatorze tours anciennes sont encore debout.
+EXPRESSO | Un petit café bien fort. | En Italie, on le boit le plus souvent debout, au comptoir.
+OLIVE | Le petit fruit qui donne de l’huile. | Pour une bonne huile, on la presse peu après la récolte.
+PENCHEE | Qui n’est pas droite. | La tour de Pise s’incline d’environ quatre degrés et tient toujours.
+# serengeti-goc
+FLAMANT | Un grand oiseau d’eau tout rose. | Sa couleur vient des petits crustacés et des algues qu’il mange.
+HYENE | Une chasseuse à la mâchoire très forte. | Chez les hyènes tachetées, ce sont les femelles qui dirigent.
+ACACIA | Un arbre épineux en forme de parasol. | Les girafes mangent ses feuilles malgré les épines.
+CROCODILE | Un reptile cuirassé qui attend dans l’eau. | Chaque année, les troupeaux traversent la rivière Mara devant lui.
+BAOBAB | Un arbre au tronc énorme. | Il y garde de l’eau pour les mois secs.
+TROMPE | Le long nez de l’éléphant. | Elle ne contient pas un seul os.
+PLAINE | Un grand terrain plat. | Plus d’un million de gnous traversent celle du Serengeti.
+GUEPARD | Un félin tacheté, fin et léger. | C’est l’animal terrestre le plus rapide du monde.
+# paris-aksamustu
+BAGUETTE | Un pain long et fin. | Depuis 2022, sa fabrication est au patrimoine de l’UNESCO.
+RIVET | Une tige de métal qui unit deux plaques. | Deux millions et demi de rivets tiennent la tour Eiffel.
+GOUTTIERE | Elle recueille l’eau du toit. | Les gargouilles de Notre-Dame crachent la pluie loin des murs.
+JOCONDE | La dame au sourire de Léonard de Vinci. | Volée au Louvre en 1911, elle a été retrouvée deux ans plus tard.
+ROSACE | Une grande fenêtre ronde d’église. | Celle du nord de Notre-Dame mesure près de 13 mètres.
+RAMES | Des wagons de métro attachés ensemble. | Le métro de Paris a ouvert en 1900.
+GUIGNOL | Une marionnette rieuse, amie des enfants. | Il est né à Lyon au début du XIXe siècle.
+# mercan-denizi
+POLYPE | Un minuscule animal qui bâtit le corail. | Ensemble, ils ont formé un récif de plus de 2 300 kilomètres.
+PIEUVRE | Un animal malin à huit bras. | Elle a trois cœurs et le sang bleu.
+TORTUE | Lente à terre, légère dans la mer. | Les femelles reviennent pondre près de la plage où elles sont nées.
+CLIMAT | Le temps qu’il fait au fil des années. | Quand la mer devient trop chaude, le corail blanchit.
+REQUIN | Un grand poisson aux rangées de dents. | Il nageait déjà dans les mers avant l’apparition des arbres.
+PERLE | Une bille brillante née dans l’huître. | Elle grandit couche après couche autour d’un rien.
+# newyork-yilbasi
+BAGEL | Un petit pain rond avec un trou. | On le plonge dans l’eau bouillante avant de le cuire au four.
+SECONDES | Il en faut soixante pour une minute. | La boule de Times Square descend au Nouvel An depuis 1907.
+TITRE | Les grands mots en haut d’un article. | Times Square porte le nom d’un journal.
+FERRY | Un bateau qui fait traverser les gens. | Celui de Staten Island est gratuit.
+FLAMBEAU | Une flamme qu’on porte à la main. | La statue de la Liberté est un cadeau de la France.
+QUEENS | L’un des cinq arrondissements de New York. | On y parle plus de cent langues.
+FLOCON | Un petit cristal de neige. | Il a presque toujours six côtés ou six branches.
+# nil-gun-batimi
+PAPYRUS | Une plante d’eau sur laquelle on écrivait. | Le mot « papier » vient d’elle.
+PHARAON | Un roi de l’Égypte ancienne. | Le mot voulait dire « grande maison » : c’était d’abord le palais.
+SPHINX | Un corps de lion et une tête humaine. | Celui de Gizeh a été taillé dans la roche où il se trouve.
+OBELISQUE | Un haut pilier de pierre à la pointe fine. | Chacun vient d’un seul bloc, souvent taillé à Assouan.
+ANUBIS | Un dieu égyptien à tête de chacal. | Il veillait sur les momies.
+SCARABEE | Un insecte qui portait bonheur. | Pour les Égyptiens, il représentait le soleil levant.
+ROSETTE | La ville qui a donné son nom à une pierre. | Un texte en trois écritures a permis de relire les hiéroglyphes.
+FELOUQUE | Un petit voilier du Nil. | Le fleuve va au nord, le vent souffle au sud : elle va dans les deux sens.
+# yorunge-safak
+ORBITE | Le chemin autour d’une planète. | La station spatiale fait environ 16 tours de la Terre par jour.
+MIETTE | Un tout petit morceau de pain. | Dans l’espace, on préfère les galettes : rien ne s’envole.
+VISIERE | L’avant transparent du casque. | Lors d’une sortie, une fine couche d’or protège les yeux.
+SPORT | Bouger pour rester en forme. | Dans l’espace, on s’entraîne deux heures par jour pour ses muscles.
+ZINNIA | Une fleur de jardin aux couleurs vives. | En 2016, l’une d’elles a fleuri dans la station spatiale.
+SATURNE | La planète aux anneaux brillants. | Elle est si légère pour sa taille qu’elle flotterait sur l’eau.
+SPOUTNIK | Le premier satellite fait par l’humain. | Il est parti dans l’espace en 1957.
+STEPPE | Une vaste plaine d’herbe sans arbres. | Les capsules Soyouz se posent dans celle du Kazakhstan.

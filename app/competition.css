@@ -1,5 +1,5 @@
 .bonus-dashboard,.competition-hud,.scenic-play .game-status {
- display:grid;align-items:center;overflow:hidden;border-radius:16px;font-variant-numeric:tabular-nums;
+ display:grid;align-items:center;overflow:hidden;border-radius:16px;font-variant-numeric:tabular-nums
 }
 .bonus-dashboard {grid-template: auto 52px / minmax(0,1fr) 36px 50px;gap:0 10px;background:#fff;color:var(--ink)}
 .bonus-target {grid-area:1/1/2/-1;padding:5px 12px;text-align:center;color:#fff;background:var(--berrak-ui)}

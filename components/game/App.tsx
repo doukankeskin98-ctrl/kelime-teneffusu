@@ -20,7 +20,8 @@ import {RULES_COPY} from '@/lib/game/rules-copy';
 import {encodeProgress} from '@/lib/game/progress-codec';
 import {readStoredProgress,writeStoredProgress} from '@/lib/game/progress-storage';
 import {readErasure} from '@/lib/auth/erasure-client';
-import {progressBackup} from '@/lib/platform/progress-backup';
+import {rememberAdopted,wasAdopted} from '@/lib/platform/adopted-profiles';
+import {forgetEverywhere,progressBackup} from '@/lib/platform/progress-backup';
 
 import {deferredGameScreen} from './DeferredScreen';
 import {SettingsWindow,type SettingsServices} from './SettingsHome';
@@ -77,7 +78,7 @@ import {Explore,DailyPage,ProfilePage,JourneyAlbums,type Account} from './Pages'
 type Nav='kesfet'|'arsiv'|'arena'|'gunluk'|'profil';
 const HOME_SCREENS:Record<Nav,ErrorScreen>={kesfet:'ana',arsiv:'oyunlar',arena:'arena',gunluk:'gunluk',profil:'profil'};
 /** Günlük is hidden in 0.9.1 (code kept): old links and buttons land on the journey home. */
-const allowedNav=(nav:Nav):Nav=>TRIAL_LANGUAGE?nav==='arena'||nav==='profil'?'profil':'kesfet':!DAILY_PUZZLE_ENABLED&&nav==='gunluk'?'kesfet':nav;
+const allowedNav=(nav:Nav):Nav=>!DAILY_PUZZLE_ENABLED&&nav==='gunluk'?'kesfet':nav;
 type ArenaTab='live'|'challenge'|'friends';
 
 const Sprint=deferredGameScreen('Sprint',async()=>({default:(await import('./Sprint')).Sprint}));
@@ -142,7 +143,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   window.addEventListener('kt-progress-storage-error',warning);window.addEventListener('kt-progress-flush',flush);
   const markErased=()=>{tearingDown.current=true;profileEpoch.current++;progressBackup().retire();setDeleting(true);};
   void (async()=>{
-   try{const backup=progressBackup(),erasure=readErasure(localStorage);if(erasure?.erased){markErased();await backup.forget(erasure.owner,true);setSettings(true);setPrivacy(true);}
+   try{const backup=progressBackup(),erasure=readErasure(localStorage);if(erasure?.erased){markErased();await forgetEverywhere(erasure.owner);setSettings(true);setPrivacy(true);}
     selectOwner(await backup.bootOwner());const loaded=await backup.open(bootOwner.current);if(!cancelled){
      // Known before the first drawing of the save, so a save that breaks that drawing is still counted.
      metricsConsent(loaded.analytics);setProgress(loaded);}}
@@ -157,13 +158,14 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
  useEffect(()=>{if(!ready||!document.getElementById?.('native-boot'))return;let second=0;const first=requestAnimationFrame(()=>{second=requestAnimationFrame(()=>window.dispatchEvent(new Event('kt-game-ready')));});return()=>{cancelAnimationFrame(first);cancelAnimationFrame(second);};},[ready]);
  useEffect(()=>{if(!ready||authenticated||deleting)return;try{writeStoredProgress(localStorage,bootOwner.current,progress);}catch{setStorageError(true);}},[progress,ready,authenticated,deleting]);
  useEffect(()=>{
-  if(TRIAL_LANGUAGE||!ready||deleting||tearingDown.current||!membership.ready||!online||!navigator.onLine)return;
+  if(!ready||deleting||tearingDown.current||!membership.ready||!online||!navigator.onLine)return;
   const epoch=profileEpoch.current,c=new AbortController();getApi<Account>('',c.signal).then(async next=>{
    if(c.signal.aborted||tearingDown.current||epoch!==profileEpoch.current)return;
    if(next.profile?.id&&bootOwner.current!==next.profile.id){
     // A fresh device, or Game Center says this device's unlinked guest is the same person: keep its progress.
     const adopt=takeGameCenterAdopt(next.profile.id);// always consumed, so a stale note can never apply later
-    const keep=!bootOwner.current||!!adopt;
+    // Another language may have met Game Center first: then this journey moves along now.
+    const from=bootOwner.current,keep=!from||!!adopt||wasAdopted(from,next.profile.id);if(adopt)rememberAdopted(from,next.profile.id);
     cancelDailyLaunch();setSolo(null);setSeasonPlay(null);setMystery(null);setDaily(null);setSprint(false);setExtra(null);setPlaying(false);
     let restored:Progress;try{restored=await progressBackup().open(next.profile.id,()=>!c.signal.aborted&&!tearingDown.current&&epoch===profileEpoch.current);}catch(error){if(!(error instanceof Error)||error.name!=='AbortError')setStorageError(true);return;}
     if(tearingDown.current||epoch!==profileEpoch.current)return;
@@ -263,7 +265,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   progress,onChange:patch=>setProgress(current=>({...current,...patch})),
   comfort,onComfort:changeComfort,support:<SupportReport/>,privacy:<>
   <PrivacyInfo analytics={progress.analytics} onAnalytics={analytics=>setProgress(current=>({...current,analytics}))}/>{authenticated&&<Button kind="secondary" onClick={()=>setBlockedList(v=>!v)} aria-expanded={blockedList}>Engellenen oyuncular</Button>}{blockedList&&<BlockedPlayers/>}
-   {!TRIAL_LANGUAGE&&<DeleteAccount owner={account.profile?.id} kind={account.kind} counts={{chapters:collectionStats(progress).completed,stars,albums:completedWorldCount(progress)}} onBusy={beginTeardown} onErased={()=>{goHome();selectOwner('');setProgress(emptyProgress());}}/>}
+   <DeleteAccount owner={account.profile?.id} kind={account.kind} counts={{chapters:collectionStats(progress).completed,stars,albums:completedWorldCount(progress)}} onBusy={beginTeardown} onErased={()=>{goHome();selectOwner('');setProgress(emptyProgress());}}/>
  </>};
  let screen:ReactNode;
  const wrap=' '+(progress.contrast?'contrast-mode':'');
@@ -287,7 +289,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
    {(nav==='kesfet'||nav==='arsiv')&&<Explore onSeason={event=>setSeason({event})} onRewards={()=>setRewardsOpen(true)} onAlbums={()=>setAlbumsOpen(true)} onDetails={()=>setMapWorld('')} libraryPanel={theme?null:libraryPanel} onLibraryPanel={setLibraryPanel} lastStoryId={lastStoryId} journeyView={journeyView} onJourneyView={rememberJourneyView} library={nav==='arsiv'} userId={account.profile?.id} releases={releases} releaseCounts={releaseCounts} onSprint={()=>{setBrowseReturn(undefined);setSprint(true);}} progress={progress} setTheme={setTheme} openSolo={openSolo} setNav={selectNav} classic={classic} onMystery={openMystery} onChallenge={openChallenge} onExtra={openExtra} browseReturn={browseReturn}/>}
    {nav==='arena'&&<>{!playing&&(!online||!!onlineEntryError)?<Window title={arenaTab==='challenge'?'Meydan okuma':arenaTab==='friends'?'Arkadaşlarım':'Arena'} surface="arena" className="travel-window" onClose={()=>arenaTab==='live'?selectNav('kesfet'):selectArena('live')}><BirdState pose={online?'sad':'sleep'} title={online?'Arena’ya ulaşamadım':'İnternet gitmiş'} action={<Button kind="play" onClick={()=>selectNav('kesfet')}>Yolculuğa devam et</Button>}>{online?'Sunucu şu an yanıt vermiyor. Birazdan yeniden deneriz.':'Arena için bağlantı gerekiyor. Yolculuğun internetsiz de sürer.'}</BirdState><Button kind="secondary" onClick={()=>{setOnlineEntryError('');setProfileError('');setProfileRetry(n=>n+1);}}><RefreshCw size={19} aria-hidden="true"/>Tekrar dene</Button></Window>:<>{arenaTab==='live'&&<Arena key={(account.profile?.id??'guest')+':'+arenaEntry} ownerId={account.profile?.id} authenticated={authenticated&&!!account.profile?.nickname} onLogin={()=>void openOnlineProfile()} progress={progress} onProgress={setProgress} onHome={()=>selectNav('kesfet')} practice={()=>openSolo({themeId:'uzay',level:0,journey:'uzay-1',practice:true})} onPlaying={setPlaying} onChallenge={()=>selectArena('challenge')} onFriends={()=>selectArena('friends')}/>} {arenaTab==='challenge'&&<Challenges onHome={goHome} onClose={()=>selectArena('live')} key={(account.profile?.id??'guest')+':'+arenaEntry} authenticated={authenticated&&!!account.profile?.nickname} onLogin={()=>void openOnlineProfile()} progress={progress} onProgress={setProgress} inviteCode={invites.challenge} onPlaying={setPlaying}/>} {arenaTab==='friends'&&<Friends key={(account.profile?.id??'device')+':'+arenaEntry} authenticated={authenticated&&!!account.profile?.nickname} onLogin={()=>void openOnlineProfile()} invitation={invites.friend} onDuel={()=>selectArena('live')} onChallenge={()=>selectArena('challenge')} onClose={()=>selectArena('live')}/>}</>}</>}
    {DAILY_PUZZLE_ENABLED&&nav==='gunluk'&&<DailyPage authenticated={authenticated} onLogin={()=>openAuth()} progress={progress} onProgress={setProgress} busy={busy} error={error} start={()=>void startDaily()}/>}
-   {nav==='profil'&&<ProfilePage onHome={()=>selectNav('kesfet')} onArena={()=>selectNav('arena')} serviceError={profileError} onServiceRetry={()=>{setProfileError('');setProfileRetry(n=>n+1);}} key={profileVisit} openProfile={profileOpen} onPlay={openSolo} account={account} releases={releases} onExtra={openExtra} setAccount={setAccount} onLogin={()=>openAuth('register')} onLogout={async()=>{const owner=account.profile?.id??bootOwner.current;beginTeardown(true);try{await signOutMember();await progressBackup().forget(owner,true);const anonymous=await progressBackup().open('');selectOwner('');if(account.kind==='native'||account.nativeSession){location.assign('/signout-with-chatgpt?return_to=%2F');return;}setAccount({authenticated:false});setProgress(anonymous);selectNav('kesfet');beginTeardown(false);}catch{setStorageError(true);beginTeardown(false);setProfileRetry(n=>n+1);}}} progress={progress} onProgress={setProgress} syncStatus={syncStatus} onMap={returnToMap} onSettings={()=>setSettings(true)} browseReturn={browseReturn}/>}
+   {nav==='profil'&&<ProfilePage onHome={()=>selectNav('kesfet')} onArena={()=>selectNav('arena')} serviceError={profileError} onServiceRetry={()=>{setProfileError('');setProfileRetry(n=>n+1);}} key={profileVisit} openProfile={profileOpen} onPlay={openSolo} account={account} releases={releases} onExtra={openExtra} setAccount={setAccount} onLogin={()=>openAuth('register')} onLogout={async()=>{const owner=account.profile?.id??bootOwner.current;beginTeardown(true);try{await signOutMember();await forgetEverywhere(owner);const anonymous=await progressBackup().open('');selectOwner('');if(account.kind==='native'||account.nativeSession){location.assign('/signout-with-chatgpt?return_to=%2F');return;}setAccount({authenticated:false});setProgress(anonymous);selectNav('kesfet');beginTeardown(false);}catch{setStorageError(true);beginTeardown(false);setProfileRetry(n=>n+1);}}} progress={progress} onProgress={setProgress} syncStatus={syncStatus} onMap={returnToMap} onSettings={()=>setSettings(true)} browseReturn={browseReturn}/>}
   </main></div>
 
   {mapWorld!==null&&<ChapterPicker progress={progress} worldId={mapWorld||undefined} onAlbums={()=>{setMapWorld(null);setAlbumsOpen(true);}} onPlay={openSolo} onClose={()=>setMapWorld(null)}/>}

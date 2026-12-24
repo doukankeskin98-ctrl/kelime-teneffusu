@@ -1,0 +1,78 @@
+# amsterdam-bahar
+GOUDA | A cheese named after a Dutch town. | At the Alkmaar market, cheeses are carried on wooden barrows.
+ORANGE | A color between red and yellow. | On 27 April, King’s Day, the whole city wears it.
+TULIP | A spring flower that grows from a bulb. | It came to the Netherlands from the Ottoman Empire in the 1500s.
+GABLE | The top part of a wall, under the roof. | Hooks there still lift furniture into canal houses: the stairs are narrow.
+MILLER | Someone who turns grain into flour. | The windmills of Zaanse Schans still turn today.
+# izlanda-ates-buz
+BASALT | Dark rock made of cooled lava. | On Reynisfjara beach it stands in six-sided columns.
+SWEATER | A knitted top that keeps you warm. | Iceland’s own has a ring pattern around the neck and is called lopapeysa.
+PUFFIN | A seabird with a bright, striped beak. | More than half of all Atlantic puffins nest in Iceland.
+KRILL | Tiny shrimp-like animals of the sea. | The largest animals on Earth live on some of the smallest.
+LEGEND | An old story people keep telling. | Iceland’s great medieval stories are called sagas.
+AURORA | Colored light in the polar night sky. | It appears when particles from the Sun hit the air.
+ICEBERG | A mountain of ice floating in the sea. | About nine tenths of it hide under the water.
+# kyoto-sonbahar
+ORIGAMI | The art of folding paper. | The name joins the Japanese words for “fold” and “paper”.
+GINKGO | A tree with fan-shaped leaves. | Its family already grew in the age of the dinosaurs.
+TATAMI | A straw mat that covers the floor. | In Japan, room size is still often counted in these mats.
+GRAVEL | Many small stones. | In the garden of Ryoan-ji there are 15 rocks; you never see them all at once.
+CRACK | A thin line where something has broken. | Kintsugi is the art of mending a broken bowl with gold.
+SHRINE | A sacred place. | Fox statues guard the thousands of red gates at Fushimi Inari.
+# toskana-hasat
+JOCKEY | The rider in a horse race. | At the Palio in Siena, jockeys ride without a saddle.
+CICADA | An insect that sings in the summer heat. | Only the males sing.
+FRESCO | A painting made on wet plaster. | The color dries together with the wall, so it lasts for centuries.
+MEDIEVAL | From the Middle Ages. | Fourteen of San Gimignano’s old towers are still standing.
+GELATO | Italian ice cream. | Its name simply means “frozen”.
+ESPRESSO | Small, strong coffee. | In Italy most people drink it standing at the bar.
+OLIVE | The small fruit that gives us oil. | For good oil, it is pressed soon after picking.
+GRAVITY | The force that pulls everything down. | The Tower of Pisa leans by about four degrees and still stands.
+# serengeti-goc
+FLAMINGOS | Tall, pink water birds. | Their color comes from the tiny shrimp and algae they eat.
+HYENA | A hunter with very strong jaws. | Among spotted hyenas, the females lead the group.
+ACACIA | A thorny tree shaped like an umbrella. | Giraffes eat its leaves and do not mind the thorns.
+CROCODILE | An armored reptile that waits in the water. | Every year the great herds cross the Mara River right in front of it.
+BAOBAB | A tree with a huge, thick trunk. | It stores water inside for the dry months.
+TRUNK | An elephant’s long nose. | There is not a single bone in it.
+# paris-aksamustu
+BAGUETTE | A long, thin French bread. | In 2022, the way it is made joined the UNESCO heritage list.
+CROISSANT | A buttery pastry with many layers. | It is the French word for a crescent moon.
+RIVET | A metal pin that joins two plates. | The Eiffel Tower is held together by two and a half million of them.
+BOOKSTALL | A small stand that sells books. | Along the Seine, old books are sold from green boxes.
+GARGOYLE | A stone creature on an old church. | It is a waterspout: it spits the rain away from the wall.
+PYRAMID | A shape whose sides meet at the top. | The glass one at the Louvre opened in 1989.
+EASEL | The stand that holds a painting. | Painters still set theirs up on the square in Montmartre.
+SUBWAY | A railway under the city. | The Paris Métro opened in 1900.
+# mercan-denizi
+POLYP | A tiny animal that builds coral. | Together they made a reef more than 2,300 kilometers long.
+OCTOPUS | A clever animal with eight arms. | It has three hearts and blue blood.
+SEAHORSE | A little fish with a horse’s head. | The father carries the eggs in his pouch.
+TURTLES | Slow on land, graceful in the sea. | Females come back to lay eggs near the beach where they hatched.
+BLEACHING | Losing color. | When the sea gets too warm, coral turns white.
+REMORA | A fish that travels with sharks. | It holds on with a sucker on top of its head.
+# newyork-yilbasi
+BAGEL | A ring of chewy bread. | It is boiled in water before it goes into the oven.
+COUNTDOWN | Counting backwards to zero. | The bright ball in Times Square has come down since 1907.
+HEADLINE | The big title of a news story. | Times Square is named after a newspaper.
+FERRY | A ship that carries people across the water. | The one to Staten Island is free.
+TORCH | A flame carried in the hand. | The Statue of Liberty was a present from France.
+QUEENS | One of New York’s five boroughs. | More than a hundred languages are spoken there.
+SNOWFLAKE | A single crystal of snow. | It almost always has six sides or six arms.
+# nil-gun-batimi
+PAPYRUS | A water plant the Egyptians wrote on. | The word “paper” comes from it.
+PHARAOH | A king of ancient Egypt. | The word meant “great house”: at first it was the palace.
+SPHINX | A lion’s body with a human head. | The great one at Giza was carved out of the rock it stands on.
+OBELISK | A tall stone pillar with a pointed top. | Each was cut from a single block, many of them near Aswan.
+ANUBIS | An Egyptian god with a jackal’s head. | He watched over the mummies.
+SCARAB | A beetle used as a lucky charm. | For the Egyptians it stood for the rising Sun.
+ROSETTA | The town that gave a famous stone its name. | One text in three scripts helped people read hieroglyphs again.
+FELUCCA | A small sailing boat on the Nile. | The river flows north and the wind blows south, so it can go both ways.
+# yorunge-safak
+ORBIT | A path around a planet or a star. | The space station circles Earth about 16 times a day.
+CUPOLA | A small dome. | On the space station it has seven windows, all facing Earth.
+TORTILLA | A thin, flat bread. | Astronauts choose it over bread: no crumbs float away.
+VISOR | The clear front of a helmet. | On a spacewalk, a thin layer of gold protects the eyes.
+EXERCISE | Moving to stay strong. | Astronauts train about two hours a day so their muscles stay strong.
+ZINNIA | A bright garden flower. | One bloomed on the space station in 2016.
+SATURN | The planet with the bright rings. | It is so light for its size that it would float on water.

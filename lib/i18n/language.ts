@@ -13,5 +13,5 @@ export const LANGUAGE:Language=(()=>{
  try{return parseLanguage(localStorage.getItem(LANGUAGE_KEY));}catch{return 'tr';}
 })();
 export const LOCALE=LANGUAGES.find(l=>l.id===LANGUAGE)!.locale;
-/** The other languages are a trial: the journey, its albums and the calendar, without an account or other players. */
+/** The other languages are a trial: two hundred chapters each, with their own words, Arena and saves. */
 export const TRIAL=LANGUAGE!=='tr';

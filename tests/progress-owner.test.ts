@@ -12,6 +12,9 @@ import * as progressCodec from '../lib/game/progress-codec.ts';
 import * as progressModule from '../lib/game/progress.ts';
 import {CloudProgress,ProgressUpgradeRequired} from '../lib/game/cloud.ts';
 import * as sync from '../lib/game/progress-sync.ts';
+import * as languageSync from '../lib/game/language-sync.ts';
+import * as language from '../lib/i18n/language.ts';
+import * as pilot from '../lib/i18n/pilot.ts';
 import {emptyProgress,PROGRESS_KEY,progressBoard,cleanSave,type Progress} from '../lib/game/progress.ts';
 import {GameError} from '../lib/game/server.ts';
 import {IdentityError} from '../lib/auth/verify.ts';
@@ -63,7 +66,7 @@ function hook(mode:'owner-load'|'owner-save'|'conflict'|'load-failure'|'body-del
  const hooks={useState(initial:any){const slot=slots[cursor++]??={value:typeof initial==='function'?initial():initial};return [slot.value,(next:any)=>{const v=typeof next==='function'?next(slot.value):next;if(!Object.is(v,slot.value)){slot.value=v;dirty=true;}}];},useRef(initial:any){return (slots[cursor++]??={}).ref??={current:initial};},useEffect(fn:()=>void|(()=>void),deps:unknown[]){const slot=slots[cursor++]??={};if(!slot.deps||deps.some((d,i)=>!Object.is(d,slot.deps![i]))){slot.deps=deps;effects.push(()=>{slot.cleanup?.();const clean=fn();slot.cleanup=typeof clean==='function'?clean:undefined;});}}};
  const response=(code?:string)=>code?{ok:false,status:409,json:async()=>({code})}:{ok:true,status:200,json:async()=>({progress:emptyProgress(),...(capabilities?{capabilities}:{})})};
  const request=async(url:string,init:RequestInit)=>{requests.push({url,init});if(delay&&requests.length===1)return gate.promise;if(mode==='load-failure'&&requests.length===1)throw new Error('Controlled GET failure');if(mode==='body-delay'&&requests.length===1)return {ok:true,status:200,json:()=>gate.promise};if((mode==='owner-load'&&!init.method)||(mode==='owner-save'&&init.method==='PUT'))return response('PROGRESS_OWNER_CHANGED');if(mode==='conflict'&&init.method==='PUT')return response('CONCURRENT_UPDATE');if(init.method==='PUT')return {ok:true,status:200,json:async()=>({progress:JSON.parse(String(init.body)).progress})};return response();};
- const modules={'@/lib/game/progress-rollout':progressRollout,'@/lib/game/progress':progressModule,'@/lib/game/progress-codec':progressCodec,'@/lib/game/progress-catalogue':progressCatalogue,'react':hooks,'@/lib/auth/firebase-client':{memberFetch:request},'@/lib/game/progress-sync':sync};
+ const modules={'@/lib/game/language-sync':languageSync,'@/lib/i18n/language':language,'@/lib/i18n/pilot':pilot,'@/lib/game/progress-rollout':progressRollout,'@/lib/game/progress':progressModule,'@/lib/game/progress-codec':progressCodec,'@/lib/game/progress-catalogue':progressCatalogue,'react':hooks,'@/lib/auth/firebase-client':{memberFetch:request},'@/lib/game/progress-sync':sync};
  vm.runInNewContext(compile('components/game/useCloudProgress.ts'),{exports,require:(n:string)=>modules[n as keyof typeof modules],window:events,document:doc,navigator:{onLine:true},localStorage:{getItem:(k:string)=>cache.get(k)??null,setItem:(k:string,v:string)=>cache.set(k,v)},setInterval:(fn:()=>void)=>{timers.set(++id,fn);return id;},clearInterval:(n:number)=>timers.delete(n)});
  const paint=(commit=true)=>{for(let i=0;dirty&&i<30;i++){dirty=false;cursor=0;status=exports['useCloudProgress'](owner,value,update,true);if(commit)while(effects.length)effects.shift()!();}return status;};
  paint();

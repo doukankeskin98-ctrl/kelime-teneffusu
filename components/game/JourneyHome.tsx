@@ -39,13 +39,8 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
    ?{label:'Günlük',name:'Günlük bulmaca',item:'suitcase',action:onDaily,badge:progress.days.includes(today)?(run?`${run} gün`:undefined):'Yeni',ready:!progress.days.includes(today)}
    :{label:'Sandık',name:'Yol sandığı'+(reward.ready?' · açılmayı bekleyen sandık var':reward.stamps?` · bu ay ${reward.stamps} gün damga`:''),item:reward.ready?'suitcase-open':'suitcase',action:onRewards,badge:reward.ready?'Aç':chest&&reward.stamps?`${reward.stamps}/${chest.at}`:undefined,ready:reward.ready>0},
   {label:'Albüm',name:'Albümlerim'+(goal?` · ${goal.state.expedition.title}: ${goal.state.pieces} / 6 çıkartma`:''),item:'album',action:onAlbums,badge:goal?.state.pieces?`${goal.state.pieces}/6`:undefined},
-  ...(TRIAL_LANGUAGE?[
-   {label:'Pasaport',name:'Pasaportun',item:'defter' as const,action:onArena},
-   {label:'Harita',name:'Yolculuğum: bölümler ve albümler',item:'durbun' as const,action:onDetails},
-  ]:[
-   {label:'Arena',name:'Arena',item:'trophy' as const,action:onArena},
-   {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks' as const,action:onExplore},
-  ]),
+  {label:'Arena',name:'Arena',item:'trophy',action:onArena},
+  {label:GAME_TERMS.games,name:'Oyunlar',item:'blocks',action:onExplore},
  ];
  // A first-time player meets the journey first; the calendar joins once the opening chapters are done.
  const season=onSeason&&!TRIAL_LANGUAGE&&!story&&chapters.filter(c=>c.complete).length>=3?homeSeason(progress.seasons,today):undefined;

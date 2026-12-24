@@ -1,7 +1,8 @@
 'use client';
 import {setDailyReminder} from '@/lib/platform/engagement';
 import {clearPhone} from '@/lib/platform/phone';
-import {progressBackup} from '@/lib/platform/progress-backup';
+import {forgetEverywhere} from '@/lib/platform/progress-backup';
+import {serverText} from '@/lib/i18n/server-text';
 import {useRef,useState} from 'react';
 import {Trash2} from '@/components/ui/icons';
 import {Button,ConfirmDialog} from '../ui/GameUI';
@@ -17,9 +18,9 @@ export function DeleteAccount({owner,kind,counts,onBusy,onErased}:{counts?:{chap
    job??={owner:target,receipt:[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join(''),erased:false};
    localStorage.setItem(ERASURE_KEY,JSON.stringify(job));if(localStorage.getItem(ERASURE_KEY)!==JSON.stringify(job))throw new Error('Silme işleminin devam bilgisi saklanamadı. Hiçbir istek gönderilmedi.');setPending(job);
    const headers=await bearerHeaders().catch(()=>({}));const r=await appFetch('/api/account/delete',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({receipt:job.receipt,expectedOwner:job.owner,confirm:'DELETE'})}),v=await r.json() as {erased?:boolean;complete?:boolean;requiresEmail?:boolean;error?:string};
-   if(v.requiresEmail)setNeedsEmail(true);if(!r.ok)throw new Error(v.error??'Hesap silinemedi. Kayıtların korunuyor.');
-   if(v.erased){job={...job,erased:true};localStorage.setItem(ERASURE_KEY,JSON.stringify(job));setPending(job);await progressBackup().forget(job.owner,true);clearErasedProgress(job.owner,localStorage,sessionStorage);await clearPhone();try{const reminder=await setDailyReminder(false);if(reminder.enabled)throw new Error();}catch{throw new Error('Hesabın silindi, ancak bu cihazdaki hatırlatma kapatılamadı. Silme işlemini kontrol ederek yeniden dene.');}onErased();}
-   if(!v.complete)throw new Error(v.error??'Hesap kapanışı bekliyor. Tekrar dene.');
+   if(v.requiresEmail)setNeedsEmail(true);if(!r.ok)throw new Error(v.error?serverText(v.error):'Hesap silinemedi. Kayıtların korunuyor.');
+   if(v.erased){job={...job,erased:true};localStorage.setItem(ERASURE_KEY,JSON.stringify(job));setPending(job);await forgetEverywhere(job.owner);clearErasedProgress(job.owner,localStorage,sessionStorage);await clearPhone();try{const reminder=await setDailyReminder(false);if(reminder.enabled)throw new Error();}catch{throw new Error('Hesabın silindi, ancak bu cihazdaki hatırlatma kapatılamadı. Silme işlemini kontrol ederek yeniden dene.');}onErased();}
+   if(!v.complete)throw new Error(v.error?serverText(v.error):'Hesap kapanışı bekliyor. Tekrar dene.');
    await signOutProvider();localStorage.removeItem(ERASURE_KEY);
    if(kind==='native')location.assign('/signout-with-chatgpt?return_to=%2F');else location.assign('/');
   }catch(e){setError((e as Error).message);if(!job?.erased)onBusy(false);}finally{lock.current=false;setBusy(false);}

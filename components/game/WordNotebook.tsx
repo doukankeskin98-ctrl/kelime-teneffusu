@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {ChevronLeft,ChevronRight} from '@/components/ui/icons';
 import {useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {foundWordCount,type Progress} from '@/lib/game/progress';
@@ -41,7 +42,7 @@ export function WordNotebook({saves,card,onClose}:{saves:Progress['saves'];/** T
  const choose=(word:string)=>{setChosen(word);top.current?.scrollIntoView({block:'nearest'});};
  return <Window title="Kelime defteri" className="travel-window notebook-window" onClose={onClose}>
   {!page?<div className="notebook-empty"><Bird pose="spyglass"/><b>Defterin seni bekliyor</b><p>Az bilinen bir kelimenin geçtiği bölümü bitirince anlamı buraya yazılır.</p><Button onClick={onClose}>Anladım</Button></div>:<>
-   <p className="notebook-count"><ItemArt item="defter"/><span><b>{count} / {WORD_CARD_TOTAL} kart</b>{total.toLocaleString('tr-TR')} kelime buldun</span></p>
+   <p className="notebook-count"><ItemArt item="defter"/><span><b>{count} / {WORD_CARD_TOTAL} kart</b>{total.toLocaleString(LOCALE)} kelime buldun</span></p>
    <nav className="notebook-pager" aria-label="Defter sayfaları">
     <button type="button" aria-label="Önceki dünya" disabled={at===0} onClick={()=>turn(at-1)}><ChevronLeft aria-hidden="true"/></button>
     <h3 aria-live="polite">{page.title}<small>{page.found} / {page.cards.length} kart</small></h3>
@@ -54,7 +55,7 @@ export function WordNotebook({saves,card,onClose}:{saves:Progress['saves'];/** T
    <div className="notebook-slots">{page.cards.map(c=>c.found?<button type="button" key={c.word} className="notebook-slot" aria-pressed={c.word===shown?.word} onClick={()=>choose(c.word)}>{c.word}</button>
     :<span key={c.word} className="notebook-slot">{c.chapter}. bölüm</span>)}</div>
    {words.length>0&&<section className="travel-paper notebook-words"><header><h3>Bu dünyada bulduklarım</h3><span>{words.length} kelime</span></header>
-    <p>{(allWords?words:words.slice(-24)).map(w=>w.toLocaleLowerCase('tr-TR')).join(', ')}</p>
+    <p>{(allWords?words:words.slice(-24)).map(w=>w.toLocaleLowerCase(LOCALE)).join(', ')}</p>
     {words.length>24&&<Button kind="text" onClick={()=>setAllWords(!allWords)}>{allWords?'Son bulduklarım':'Bütün kelimeler'}</Button>}</section>}
   </>}
  </Window>;

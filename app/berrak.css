@@ -6,22 +6,22 @@
  --berrak-cta:linear-gradient(var(--k-play),var(--k-pine));
  --berrak-cta-shadow:0 5px 0 var(--k-forest),0 10px 20px #1d163833;
  --berrak-press:0 4px 0 var(--berrak-ui-dark); --berrak-radius:18px;
- --berrak-font:var(--sans);
+ --berrak-font:var(--sans)
 }
 :where(.game-app,.native-shell).contrast-mode{
  --berrak-ui:var(--k-violet);--berrak-ui-dark:var(--k-deep);--berrak-muted:var(--k-ink);
- --berrak-ink:var(--k-letter);--berrak-ink-done:var(--k-muted);--berrak-line:var(--k-muted);--berrak-hud:#fff;
+ --berrak-ink:var(--k-letter);--berrak-ink-done:var(--k-muted);--berrak-line:var(--k-muted);--berrak-hud:#fff
 }
 .native-shell .native-topbar {
  z-index:10;justify-content:flex-start;gap:10px;max-width:600px;
  padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
- color:var(--berrak-ink);
+ color:var(--berrak-ink)
 }
 .native-shell .native-topbar .settings-trigger{margin-left:auto}
 .berrak-round,.berrak-profile,.berrak-stars {
  display:inline-flex;align-items:center;justify-content:center;flex:none;
  border:0;border-radius:999px;color:var(--berrak-ink);background:var(--berrak-hud);
- box-shadow:0 3px 0 #1d163833;font:800 var(--f3)/1 var(--berrak-font);
+ box-shadow:0 3px 0 #1d163833;font:800 var(--f3)/1 var(--berrak-font)
 }
 .berrak-round{width:44px;height:44px;padding:0}
 .berrak-profile{position:relative;width:48px;height:48px;padding:4px;box-shadow:0 0 0 1px #3b250880,0 3px 0 #1d163833}
@@ -45,7 +45,7 @@
 .native-shell .subpage-heading>p{color:var(--k-wash)}
 :is(.native-shell,.game-app,.auth-action-page){
  --ink:var(--berrak-ink);--muted:var(--berrak-muted);--green:var(--berrak-ui);--green-dark:var(--berrak-ui-dark);
- --paper:var(--k-blush);--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold);
+ --paper:var(--k-blush);--surface:var(--berrak-surface);--line:var(--berrak-line);--gold:var(--berrak-gold)
 }
 .app-shell :is(.daily-studio-card,.daily-week,.settings-card,.rankings,.auth-account),
 .auth-action-page .auth-action-card{

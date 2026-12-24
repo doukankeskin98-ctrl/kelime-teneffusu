@@ -7,7 +7,6 @@ import {version} from '../../package.json';
 import type {Progress} from '@/lib/game/progress';
 import type {Comfort} from '@/lib/game/comfort';
 import {hapticsAvailable} from '@/lib/game/haptics';
-import {TRIAL_LANGUAGE} from '@/lib/game/features';
 import {Window,Button,Group,Section,Notice,Toggle,Row} from '../ui/GameUI';
 import {AppearanceSettings,type PreferencePatch} from './GameSettings';
 import {SoundSettings} from './SoundSettings';
@@ -67,7 +66,7 @@ export function SettingsWindow({mode,onClose,onHome,onHelp,progress,onChange,com
     <Row buttonRef={privacyRow} icon={<ShieldCheck/>} title="Gizlilik ve veriler" note="Kullanım verileri dahil" onClick={()=>openDetail('privacy',privacyRow)}/>
    </Group></Section>
    {LANGUAGE_CHOICE&&!inGame&&<Section title="Dil"><Group><Row buttonRef={languageRow} icon={<Globe/>} title="Oyun dili" note={LANGUAGES.find(l=>l.id===LANGUAGE)!.name} onClick={()=>openDetail('language',languageRow)}/></Group></Section>}
-   {!TRIAL_LANGUAGE&&<GameCenterAccess/>}{installRef&&<div ref={installRef}/>}
+   <GameCenterAccess/>{installRef&&<div ref={installRef}/>}
   </>}
  </Window>;
 }

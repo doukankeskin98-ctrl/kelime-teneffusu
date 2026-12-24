@@ -1,6 +1,6 @@
-import {safeSnapshot,PRESENTATION_RULES,SHARED_RULES} from './board-quality.ts';
+import {safeSnapshot,SHARED_RULES} from './board-quality.ts';
 import {hash,makeCustomPuzzle,type Puzzle} from './engine.ts';
-import {SPRINT_WORDS,ACTIVE_SPRINT_WORDS} from './sprint-vocabulary.ts';
+import {SPRINT_WORDS,SPRINT_RULES,ACTIVE_SPRINT_WORDS} from './sprint-vocabulary.ts';
 
 export interface SprintHistory {v:1;sequence:number;words:Record<string,{uses:number;last:number}>;sets:string[]}
 export const emptySprintHistory=():SprintHistory=>({v:1,sequence:0,words:{},sets:[]});
@@ -46,7 +46,7 @@ export function variedSprintBoard(seed:number,round:number,history:SprintHistory
    // Four full-width words may not fit two forced opposite diagonals. Keep all
    // eight directions available in Sprint; authored/legacy boards retain their policy.
    const layoutSeed=hash(`sprint-v2:${seed}:${round}:${attempt}:${candidates.join('|')}`);
-   const board=safeSnapshot(makeCustomPuzzle(candidates,layoutSeed,6,'any'),layoutSeed,{size:6},safety==='wide-v1'?PRESENTATION_RULES:SHARED_RULES);
+   const board=safeSnapshot(makeCustomPuzzle(candidates,layoutSeed,6,'any'),layoutSeed,{size:6},safety==='wide-v1'?SPRINT_RULES:SHARED_RULES);
    if(board.size===6&&board.targets.length===4)return board;
   }catch{/* A different valid set is preferable to silently dropping a word. */}
  }

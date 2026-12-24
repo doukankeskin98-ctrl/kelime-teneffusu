@@ -4,5 +4,5 @@
 :root{
  --k-white:#ffffff;--k-wash:#f3f0ff;--k-line:#e2dbff;--k-lilac:#cfc4f5;--k-muted:#554f72;--k-ink:#1d1638;--k-deep:#2a1763;--k-violet:#4324ae;--k-purple:#5b2ee0;--k-bright:#7a4cff;--k-paper:#fffbed;--k-cream:#fff3d1;--k-sand:#ecdcb4;--k-edge:#d6c58b;--k-honey:#ffe08b;--k-gold:#ffc83d;--k-amber:#ffa91f;--k-bronze:#c98a0b;--k-umber:#6b4505;--k-brown:#3b2508;--k-mint:#e3f6ea;--k-leaf:#2fc469;--k-play:#17803f;--k-pine:#126733;--k-forest:#095529;--k-blush:#ffe4e1;--k-red:#b8243a;--k-teal:#1b8f8c;--k-sea:#0c4b4b;--k-frost:#c9ecff;--k-sky:#6bb8e0;--k-blue:#1c62ad;
  /* Word inks and board covers the player chooses: content, not interface. */
- --k-letter:#111216;--k-rose:#ff729e;--k-azure:#5cacf4;--k-emerald:#43cf8e;--k-orchid:#ff85dc;--k-aqua:#38cbd0;--k-coral:#ff8f73;--k-lime:#b7d953;--k-sage:#92c1b4;--k-mist:#a6bbd2;--k-petal:#d5b4cb;--k-heather:#bba5d2;--k-clay:#c77951;--k-walnut:#c9ad7a;--k-herb:#dce6d2;--k-rim:#244c3e;
+ --k-letter:#111216;--k-rose:#ff729e;--k-azure:#5cacf4;--k-emerald:#43cf8e;--k-orchid:#ff85dc;--k-aqua:#38cbd0;--k-coral:#ff8f73;--k-lime:#b7d953;--k-sage:#92c1b4;--k-mist:#a6bbd2;--k-petal:#d5b4cb;--k-heather:#bba5d2;--k-clay:#c77951;--k-walnut:#c9ad7a;--k-herb:#dce6d2;--k-rim:#244c3e
 }

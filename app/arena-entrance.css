@@ -1,4 +1,4 @@
-/* The Arena gate: a full stadium, your place this week and one big way in. Everything else waits below. */
+/* The Arena gate: a full stadium, your place this week and one big way in. */
 #kelime-oyunu .arena-entrance.kt-window[data-kt-surface]{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;color:#fff;box-shadow:none;
  background:linear-gradient(#1d163899,#0000 30%,#1d163833 50%,#1d1638f2 86%,var(--k-ink)),var(--panel-art) top center/cover var(--k-ink);
  &>.kt-head{height:calc(88px + env(safe-area-inset-top));flex-basis:calc(88px + env(safe-area-inset-top));padding-top:calc(env(safe-area-inset-top) + 16px);background:none;box-shadow:none;

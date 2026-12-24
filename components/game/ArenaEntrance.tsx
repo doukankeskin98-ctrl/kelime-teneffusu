@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useState,type ReactNode} from 'react';
 import {ChevronRight,Clock,Flag,RefreshCw,ShieldCheck,Trophy} from '@/components/ui/icons';
 import {Button,Group,Row,Section,Tile,Window} from '@/components/ui/GameUI';
@@ -39,7 +40,7 @@ export function ArenaEntrance({authenticated,ownerId,online,busy,notice,preferen
     {onChallenge&&<Tile title="Meydan okuma" note="Arkadaşın sonra oynasın" icon={<Flag/>} tone="blue" onClick={onChallenge}/>}
    </div>
    <Section title="Maç tercihleri">{preferences}</Section>
-   <Group><Row icon={<Trophy/>} title="Sıralama" onClick={onRankings}/><Row icon={<Clock/>} title="Kurallar" onClick={onRules}/>{lastMatch&&<Row icon={<Trophy/>} title={'Son maç · Maç '+lastMatch.round} note={lastMatch.score.toLocaleString('tr-TR')+' puan'}/>}</Group>
+   <Group><Row icon={<Trophy/>} title="Sıralama" onClick={onRankings}/><Row icon={<Clock/>} title="Kurallar" onClick={onRules}/>{lastMatch&&<Row icon={<Trophy/>} title={`Son maç · Maç ${lastMatch.round}`} note={`${lastMatch.score.toLocaleString(LOCALE)} puan`}/>}</Group>
   </section>
   {children}
  </Window>

@@ -1,4 +1,5 @@
-import {WORD_CARDS} from './word-cards.ts';
+import {WORD_CARDS as TURKISH_CARDS} from './word-cards.ts';
+import {PILOT} from '../i18n/pilot.ts';
 import {EXPEDITIONS,expeditionForChapter} from './discovery.ts';
 import {MAIN_JOURNEY} from './main-journey.ts';
 import {AUTHORED_JOURNEY} from './authored-journey.ts';
@@ -8,6 +9,7 @@ import {progressBoard,type Progress} from './progress.ts';
 
 /** The word notebook. Nothing here is saved: which cards are in it follows from the finished chapters. */
 export interface WordCard{word:string;meaning:string;fact:string;worldId:string;/** Number of the chapter that brings it. */chapter:number;chapterId:string}
+const WORD_CARDS=PILOT?PILOT.cards??{}:TURKISH_CARDS;
 export const WORD_CARD_TOTAL=Object.values(WORD_CARDS).reduce((sum,cards)=>sum+Object.keys(cards).length,0);
 
 let index:Map<string,WordCard[]>|undefined;

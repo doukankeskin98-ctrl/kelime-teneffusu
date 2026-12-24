@@ -1,4 +1,5 @@
 'use client';
+import {serverText} from '@/lib/i18n/server-text';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import {ArrowLeft,ArrowRight,Check,Eye,EyeOff,LoaderCircle,Mail,ShieldCheck,UserRound} from '@/components/ui/icons';
 import {authMessage,normalizeUsername,safeReturnTo,USERNAME_HELP,validPassword} from '@/lib/auth/shared';
@@ -7,7 +8,7 @@ import type {MemberSnapshot} from './useMembership';
 export type AuthMode='signin'|'register'|'forgot'|'verify'|'username';
 const attachGuest=()=>{try{return !!sessionStorage.getItem('kt-upgrade-owner');}catch{return false;}};
 interface Me {authenticated:boolean;needsUsername?:boolean;needsVerification?:boolean}
-async function me():Promise<Me>{const res=await memberFetch('/api/game');const data=await res.json() as Me&{error?:string};if(!res.ok)throw new Error(data.error??'Hesabın alınamadı.');return data;}
+async function me():Promise<Me>{const res=await memberFetch('/api/game');const data=await res.json() as Me&{error?:string};if(!res.ok)throw new Error(data.error?serverText(data.error):'Hesabın alınamadı.');return data;}
 export function AuthPanel({initial='signin',returnTo='/',user,onDone}:{initial?:AuthMode;returnTo?:string;user:MemberSnapshot|null;onDone:()=>void}){
  const [mode,setMode]=useState<AuthMode>(initial),[email,setEmail]=useState(''),[username,setUsername]=useState(user?.displayName??''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[remember,setRemember]=useState(true),[visible,setVisible]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[sentUntil,setSentUntil]=useState(0),[now,setNow]=useState(Date.now());
  const errorRef=useRef<HTMLDivElement>(null),nameRef=useRef<HTMLInputElement>(null);
@@ -19,7 +20,7 @@ export function AuthPanel({initial='signin',returnTo='/',user,onDone}:{initial?:
    if(candidate){
     const response=await memberFetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:candidate,attachGuest:attachGuest()})});
     if(response.ok){onDone();return;}
-    const data=await response.json() as {error?:string};setError(data.error??'Başka bir kullanıcı adı seç.');
+    const data=await response.json() as {error?:string};setError(data.error?serverText(data.error):'Başka bir kullanıcı adı seç.');
    }
    setUsername(s=>s||candidate);setMode('username');
   }else if(account.needsVerification)setMode('verify');else if(account.authenticated)onDone();else throw new Error('Oturum doğrulanamadı. Yeniden giriş yap.');
@@ -41,7 +42,7 @@ export function AuthPanel({initial='signin',returnTo='/',user,onDone}:{initial?:
    if(mode==='username'){
     const name=normalizeUsername(username);if(!name)throw new Error(USERNAME_HELP+' İlk karakter harf olmalı.');
     const response=await memberFetch('/api/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:name,attachGuest:attachGuest()})});
-    const data=await response.json() as {error?:string};if(!response.ok)throw new Error(data.error??'Kullanıcı adın kaydedilemedi.');
+    const data=await response.json() as {error?:string};if(!response.ok)throw new Error(data.error?serverText(data.error):'Kullanıcı adın kaydedilemedi.');
     onDone();
    }
   }catch(e){setError(authMessage(e));}finally{setBusy(false);}
@@ -58,7 +59,7 @@ export function AuthPanel({initial='signin',returnTo='/',user,onDone}:{initial?:
   {mode==='verify'?<div className="auth-verify">
    <span className="auth-mail-icon"><Mail size={35}/></span><b>{user?.email||email}</b>
    <button className="button primary full" disabled={busy} onClick={()=>void check()}>{busy?<LoaderCircle size={18} className="spin"/>:<ShieldCheck size={18}/>}Doğruladım, devam et</button>
-   <button className="text-button full" disabled={busy||remaining>0} onClick={()=>void resend()}>{remaining?'Yeniden gönder ('+remaining+' sn)':'Doğrulama e-postasını yeniden gönder'}</button>
+   <button className="text-button full" disabled={busy||remaining>0} onClick={()=>void resend()}>{remaining?`Yeniden gönder (${remaining} sn)`:'Doğrulama e-postasını yeniden gönder'}</button>
    <button className="text-button full" disabled={busy} onClick={async()=>{await signOutProvider();choose('signin');}}>Farklı bir e-posta kullan</button>
   </div>:<form onSubmit={e=>void submit(e)} aria-busy={busy}>
    {(mode==='register'||mode==='username')&&<div className="auth-field"><label htmlFor="member-name"><UserRound size={15}/>Kullanıcı adı</label><input ref={nameRef} id="member-name" name="username" autoComplete="username" minLength={3} maxLength={20} pattern="[a-zA-Z][a-zA-Z0-9_]{2,19}" value={username} onChange={e=>setUsername(e.target.value)} placeholder="kelime_avcisi" aria-describedby="username-help" required/><small id="username-help">{USERNAME_HELP}</small></div>}

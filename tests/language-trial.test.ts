@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {describe,it} from 'node:test';
+import {FLAGS,inside,run} from './inside-language.ts';
 import {sentences,translateModule} from '../build/i18n-transform.mjs';
 import {LANGUAGE,LANGUAGES,LANGUAGE_CHOICE,TRIAL,type TrialLanguage} from '../lib/i18n/language.ts';
 import {PILOT,type Pilot} from '../lib/i18n/pilot.ts';
@@ -15,13 +15,6 @@ import {worldChapter} from '../lib/game/world-presentation.ts';
 import {languageAsked,languageStorage,languageStore,rememberLanguageAsked,type PlainStorage} from '../lib/platform/language-storage.ts';
 
 const TRIALS=LANGUAGES.slice(1).map(l=>l.id as TrialLanguage),PILOT_WORLDS=Object.fromEntries(TRIALS.map(l=>[l,pilotWorlds(l)])) as Record<TrialLanguage,Pilot>;
-const FLAGS=['--no-warnings','--experimental-strip-types','--experimental-transform-types'];
-const run=(args:string[],env:Record<string,string>={})=>{const r=spawnSync(process.execPath,args,{encoding:'utf8',env:{...process.env,NODE_TEST_CONTEXT:'',...env},maxBuffer:5e7});return {code:r.status,text:r.stdout+r.stderr};};
-/** Opens the game's own modules in a trial language, the way the phone build does. */
-const inside=(language:string,code:string)=>{
- const r=run([...FLAGS,'--import','./scripts/i18n/dil-kancasi.mjs','--input-type=module-typescript','-e',code],{KT_DIL:language});
- assert.equal(r.code,0,r.text);return JSON.parse(r.text.trim().split('\n').at(-1)!);
-};
 const folder=mkdtempSync(path.join(tmpdir(),'kt-dil-'));
 const memory=(rows:Record<string,string>={}):PlainStorage&{rows:Map<string,string>}=>{const m=new Map(Object.entries(rows));return {rows:m,getItem:k=>m.get(k)??null,setItem:(k,v)=>{m.set(k,String(v));},removeItem:k=>{m.delete(k);},key:i=>[...m.keys()][i]??null,clear:()=>m.clear(),get length(){return m.size;}};};
 

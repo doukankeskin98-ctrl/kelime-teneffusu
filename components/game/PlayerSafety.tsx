@@ -2,18 +2,19 @@
 import {useEffect,useRef,useState} from 'react';
 import {Flag,ShieldBan} from '@/components/ui/icons';
 import {memberFetch} from '@/lib/auth/firebase-client';
+import {serverText} from '@/lib/i18n/server-text';
 import {Modal} from './common';
-async function safety(action:string,target:string,reason?:string){const r=await memberFetch('/api/safety',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,target,reason})}),data=await r.json() as {error?:string};if(!r.ok)throw new Error(data.error??'İşlem tamamlanamadı.');}
+async function safety(action:string,target:string,reason?:string){const r=await memberFetch('/api/safety',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,target,reason})}),data=await r.json() as {error?:string};if(!r.ok)throw new Error(data.error?serverText(data.error):'İşlem tamamlanamadı.');}
 export function PlayerSafety({id,name,onChanged}:{id:string;name:string;onChanged?:()=>void}){
  const [open,setOpen]=useState(false),[reason,setReason]=useState('name'),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),lock=useRef(false);
  const act=async(action:'report'|'block')=>{if(lock.current)return;lock.current=true;setBusy(true);setNotice('');try{await safety(action,id,reason);if(action==='block'){window.dispatchEvent(new Event('kt-player-blocked'));onChanged?.();setOpen(false);}else setNotice('Bildirimin inceleme listesine alındı.');}catch(e){setNotice((e as Error).message);}finally{lock.current=false;setBusy(false);}};
  if(id.startsWith('deleted:'))return null;
- return <><button className="icon-button subtle text-button" aria-label={name+' için bildir veya engelle'} onClick={()=>setOpen(true)}><Flag size={17}/></button>{open&&<Modal title="Oyuncu seçenekleri" onClose={()=>{if(!busy)setOpen(false);}}><p><b>{name}</b></p><label htmlFor={'report-reason-'+id}>Bildirim nedeni</label><select id={'report-reason-'+id} value={reason} onChange={e=>setReason(e.target.value)}><option value="name">Uygunsuz oyuncu adı</option><option value="behavior">Rahatsız edici davranış</option><option value="cheating">Hile şüphesi</option></select><button className="button secondary full" disabled={busy||notice==='Bildirimin inceleme listesine alındı.'} onClick={()=>void act('report')}>Bildir</button><p>Engellersen arkadaş bağlantınız kaldırılır ve aynı odaya katılamazsınız. Birlikte oynadığınız maçtan ayrılırsın; tamamlanmış sonuçlar korunur.</p><button className="button secondary full" disabled={busy} onClick={()=>void act('block')}><ShieldBan size={18}/>Oyuncuyu engelle</button>{notice&&<p role="status">{notice}</p>}</Modal>}</>;
+ return <><button className="icon-button subtle text-button" aria-label={`${name} için bildir veya engelle`} onClick={()=>setOpen(true)}><Flag size={17}/></button>{open&&<Modal title="Oyuncu seçenekleri" onClose={()=>{if(!busy)setOpen(false);}}><p><b>{name}</b></p><label htmlFor={'report-reason-'+id}>Bildirim nedeni</label><select id={'report-reason-'+id} value={reason} onChange={e=>setReason(e.target.value)}><option value="name">Uygunsuz oyuncu adı</option><option value="behavior">Rahatsız edici davranış</option><option value="cheating">Hile şüphesi</option></select><button className="button secondary full" disabled={busy||notice==='Bildirimin inceleme listesine alındı.'} onClick={()=>void act('report')}>Bildir</button><p>Engellersen arkadaş bağlantınız kaldırılır ve aynı odaya katılamazsınız. Birlikte oynadığınız maçtan ayrılırsın; tamamlanmış sonuçlar korunur.</p><button className="button secondary full" disabled={busy} onClick={()=>void act('block')}><ShieldBan size={18}/>Oyuncuyu engelle</button>{notice&&<p role="status">{notice}</p>}</Modal>}</>;
 }
 async function loadBlocked(){
  const response=await memberFetch('/api/safety');
  const data=await response.json() as {players?:{id:string;nickname:string}[];error?:string};
- if(!response.ok)throw new Error(data.error??'Liste alınamadı.');
+ if(!response.ok)throw new Error(data.error?serverText(data.error):'Liste alınamadı.');
  return data.players??[];
 }
 export function BlockedPlayers(){

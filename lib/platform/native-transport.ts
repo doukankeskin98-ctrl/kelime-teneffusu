@@ -13,7 +13,7 @@ export function nativeApiTransport(request:(options:NativeRequest)=>Promise<Nati
   const headers:Record<string,string>={Accept:'application/json',Origin:GAME_ORIGIN};
   new Headers(init.headers).forEach((value,key)=>{if(['authorization','content-type'].includes(key.toLowerCase()))headers[key]=value;});
   let data:unknown;
-  try{if(init.body!=null){if(typeof init.body!=='string'||new TextEncoder().encode(init.body).length>(path==='/api/progress'?PROGRESS_REQUEST_MAX_BYTES:160000))throw new Error();data=JSON.parse(init.body);}}catch{reject(new Error('İstek okunamadı.'));return;}
+  try{if(init.body!=null){if(typeof init.body!=='string'||new TextEncoder().encode(init.body).length>(path.startsWith('/api/progress')?PROGRESS_REQUEST_MAX_BYTES:160000))throw new Error();data=JSON.parse(init.body);}}catch{reject(new Error('İstek okunamadı.'));return;}
   const method=(init.method??'GET').toUpperCase();
   if(!['GET','POST','PUT','DELETE'].includes(method)){reject(new Error('Desteklenmeyen işlem.'));return;}
   let settled=false;

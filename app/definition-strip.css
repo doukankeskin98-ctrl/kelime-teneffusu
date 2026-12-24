@@ -57,19 +57,19 @@ dialog.kt-window.definition-dialog{inset:max(58px,env(safe-area-inset-top)) 10px
 @media (orientation:portrait) and (max-width:1199px){
  .scenic-play[data-journey-frame] {
   & .definition-strip{
-  --tile-h:24px;padding:2px 5px 4px;gap:2px;
+  --tile-h:24px;padding:2px 5px 4px;gap:2px
  }
   & .definition-list{height:26px}
   & .definition-copy{font-size:var(--f3);line-height:1.12}
   &:not([data-authored-board]) .definition-copy{
-  width:100%;min-width:0;padding:0;font-family:var(--sans);
+  width:100%;min-width:0;padding:0;font-family:var(--sans)
  }
   &:not([data-authored-board]) .definition-question{
-  position:static;display:flex;justify-content:center;
+  position:static;display:flex;justify-content:center
  }
   &:not([data-authored-board]) .has-definition-rack .target-topic{padding-inline:32px}
   &:not([data-authored-board]) .definition-question button{
-  position:absolute;top:0;z-index:2;width:32px;height:var(--frame-topic);
+  position:absolute;top:0;z-index:2;width:32px;height:var(--frame-topic)
  }
   &:not([data-authored-board]) .definition-question button:first-child{left:0}
   &:not([data-authored-board]) .definition-question button:last-child{right:0}
@@ -81,10 +81,10 @@ dialog.kt-window.definition-dialog{inset:max(58px,env(safe-area-inset-top)) 10px
   & .definition-list{height:22px}
   &:not([data-authored-board]) .definition-copy{
   display:grid;justify-items:center;row-gap:1px;font-size:var(--f3);font-weight:580;
-  line-height:1.12;letter-spacing:-.25px;
+  line-height:1.12;letter-spacing:-.25px
  }
   &:not([data-authored-board]) .definition-copy>span:first-child{
-  width:16px;height:16px;margin:0;letter-spacing:normal;
+  width:16px;height:16px;margin:0;letter-spacing:normal
  }
 }
 }
@@ -97,7 +97,7 @@ dialog.kt-window.definition-dialog{inset:max(58px,env(safe-area-inset-top)) 10px
 .definition-list{position:relative;z-index:3}.definition-list::after{content:'';position:absolute}
 @media (orientation:portrait) and (max-width:1199px){
  .scenic-play[data-journey-frame] .definition-strip .definition-list{
-  height:38px;margin:1px 0 -13px;align-self:start;place-items:start center;padding-top:2px;
+  height:38px;margin:1px 0 -13px;align-self:start;place-items:start center;padding-top:2px
  }
  .scenic-play[data-journey-frame] .definition-strip .definition-list::after{inset:-3px}
 }

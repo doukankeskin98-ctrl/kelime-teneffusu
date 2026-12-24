@@ -1,12 +1,12 @@
 .journey-albums .section-title {
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px
 }
 .chapter-world-cover>.scene-art,.story-card-art>.scene-art,.collection-scene>.scene-art {
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%
 }
 .chapter-world-cover>div {
   isolation:isolate;position:relative;display:grid;align-content:end;min-height:inherit;width:100%;padding:16px;color:#fff;
-  background:linear-gradient(transparent,#1d1638b3 65%,#1d1638f2);
+  background:linear-gradient(transparent,#1d1638b3 65%,#1d1638f2)
 }
 .chapter-world-cover span {color:#fff}
 .chapter-picker-grid button>span,.collection-ribbon {display:flex;align-items:center;gap:5px}

@@ -59,7 +59,7 @@
 }
 .kt-day-count{position:absolute;top:-9px;right:-11px;min-width:24px;padding:3px 7px;border:2px solid #fff;border-radius:14px;background:var(--k-purple);box-shadow:0 2px 0 #1d163833;color:#fff;font:800 var(--f1)/1.15 var(--rounded);font-style:normal;white-space:nowrap;
  &[data-ready=true]{background:var(--k-umber)}}
-.kt-sticker{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #3b25084d);}
+.kt-sticker{display:block;object-fit:contain;filter:drop-shadow(0 2px 2px #3b25084d)}
 #kelime-oyunu .berrak-profile>span:has(.kt-bird){background:linear-gradient(var(--k-line),#fff);& .kt-bird{width:112%;height:112%;object-fit:contain;transform:translateY(6%)}}
 /* The world's own air: each piece loops on its own clock; transform and opacity only. */
 .world-air{position:absolute;inset:0;overflow:hidden;

@@ -3,6 +3,7 @@ import {RETIRED_THEMES} from './original-content.ts';
 import {blockedPair} from './player-safety.ts';
 import {ACTIVE_THEMES as THEMES} from './catalog.ts';
 import {hash,makePuzzle,match,type Cell,type Puzzle,type Stroke} from './engine.ts';
+import type {ArenaLanguage} from './arena-languages.ts';
 import {GameError,GameService,publicBoard,type Database} from './server.ts';
 import {randomCode} from './security.ts';
 
@@ -10,6 +11,7 @@ interface ChallengeRow {content?:string|null;id:string;code:string;creator_id:st
 interface Run {starts:number;strokes:Stroke[];timeline:number[];finished:number|null;duration:number}
 interface RunRow {id:string;data:string;revision:number}
 export interface ChallengeView {
+ /** The language of the words; left out for Turkish. */language?:ArenaLanguage;
  title?:string;chapterId?:string;clues?:Record<string,string>;id:string;code:string;themeId:string;creator:boolean;serverNow:number;starts:number;finished:number|null;duration:number;
  strokes:Stroke[];board:Omit<Puzzle,'placements'>;expires:number;
  ghost:{nickname:string;timeline:number[];duration:number}|null;
@@ -28,10 +30,10 @@ export class SocialService {
  constructor(private db:Database,private clock:()=>number=Date.now){}
  private q(sql:string,...args:unknown[]){return this.db.prepare(sql).bind(...args);}
  private async challenge(code:string){if(!/^[A-HJ-NP-Z2-9]{10}$/.test(code))throw new GameError('Meydan okuma kodu geçerli değil.');const row=await this.q('SELECT * FROM challenges WHERE code=?',code).first<ChallengeRow>();if(!row)throw new GameError('Bu meydan okuma bulunamadı.',404);return row;}
- async preview(code:string){const c=await this.challenge(code);if(c.expires<this.clock())throw new GameError('Bu davetin süresi doldu.',410);const creator=await this.q('SELECT nickname FROM players WHERE id=?',c.creator_id).first<{nickname:string}>();const finished=await this.q('SELECT finished FROM challenge_runs WHERE challenge_id=? AND user_id=?',c.id,c.creator_id).first<{finished:number}>();return {code:c.code,themeId:c.theme_id,title:snapshot(c)?.title,nickname:creator?.nickname??'Bir kelime avcısı',ready:finished?.finished===1};}
- async create(userId:string,themeId:unknown){
-  const seed=hash(crypto.randomUUID()),legacy=typeof themeId==='string'?THEMES.find(t=>t.id===themeId):undefined;
-  const content:ChallengeContent=legacy?{version:1,chapterId:'legacy:'+legacy.id,title:legacy.title,themeId:legacy.id,board:makePuzzle(legacy.id,2,seed)}:await challengeContent(this.db,themeId,this.clock());
+ async preview(code:string){const c=await this.challenge(code);if(c.expires<this.clock())throw new GameError('Bu davetin süresi doldu.',410);const creator=await this.q('SELECT nickname FROM players WHERE id=?',c.creator_id).first<{nickname:string}>();const finished=await this.q('SELECT finished FROM challenge_runs WHERE challenge_id=? AND user_id=?',c.id,c.creator_id).first<{finished:number}>();return {code:c.code,themeId:c.theme_id,title:snapshot(c)?.title,language:snapshot(c)?.language,nickname:creator?.nickname??'Bir kelime avcısı',ready:finished?.finished===1};}
+ async create(userId:string,themeId:unknown,language?:ArenaLanguage){
+  const seed=hash(crypto.randomUUID()),legacy=!language&&typeof themeId==='string'?THEMES.find(t=>t.id===themeId):undefined;
+  const content:ChallengeContent=legacy?{version:1,chapterId:'legacy:'+legacy.id,title:legacy.title,themeId:legacy.id,board:makePuzzle(legacy.id,2,seed)}:await challengeContent(this.db,themeId,this.clock(),language);
   await new GameService(this.db,this.clock).profile(userId);
   const recent=await this.q('SELECT COUNT(*) AS n FROM challenges WHERE creator_id=? AND created>?',userId,this.clock()-86400000).first<{n:number}>();
   if((recent?.n??0)>=20)throw new GameError('Bugün için yeterince meydan okuma hazırladın. Yarın yine bekleriz.',429);
@@ -55,7 +57,7 @@ export class SocialService {
   const ghost=ghostRow?JSON.parse(ghostRow.data) as Run:null;
   const results=(await this.q('SELECT p.nickname,r.duration FROM challenge_runs r JOIN players p ON p.id=r.user_id WHERE r.challenge_id=? AND r.finished=1 ORDER BY r.duration,r.created LIMIT 10',c.id).all<{nickname:string;duration:number}>()).results;
   const content=snapshot(c);
-  return {title:content?.title,chapterId:content?.chapterId,clues:content?.clues,id:row.id,code:c.code,themeId:c.theme_id,creator:c.creator_id===userId,serverNow:this.clock(),starts:run.starts,finished:run.finished,duration:run.duration,strokes:run.strokes,board:publicBoard(challengeBoard(c)),expires:c.expires,ghost:ghost&&ghostRow?{nickname:ghostRow.nickname,timeline:ghost.timeline,duration:ghost.duration}:null,results};
+  return {title:content?.title,language:content?.language,chapterId:content?.chapterId,clues:content?.clues,id:row.id,code:c.code,themeId:c.theme_id,creator:c.creator_id===userId,serverNow:this.clock(),starts:run.starts,finished:run.finished,duration:run.duration,strokes:run.strokes,board:publicBoard(challengeBoard(c)),expires:c.expires,ghost:ghost&&ghostRow?{nickname:ghostRow.nickname,timeline:ghost.timeline,duration:ghost.duration}:null,results};
  }
  async claim(userId:string,code:string,a:unknown,b:unknown){
   const c=await this.challenge(code);if(await blockedPair(this.db,userId,c.creator_id))throw new GameError('Bu oyuncuyla meydan okumaya katılamazsın.',409);if(c.expires<this.clock())throw new GameError('Bu meydan okumanın süresi doldu.',410);

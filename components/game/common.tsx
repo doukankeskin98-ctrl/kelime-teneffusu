@@ -34,12 +34,20 @@ import {boardView,viewCell,viewStrokes} from '@/lib/game/board-view';
 import {Window} from '../ui/GameUI';
 import {attachPlayFit} from '@/lib/game/viewport';
 import {memberFetch} from '@/lib/auth/firebase-client';
+import {serverText} from '@/lib/i18n/server-text';
 import {snapLine,type Cell,type Puzzle,type Stroke} from '@/lib/game/engine';
-const errorText=(v:unknown)=>v&&typeof v==='object'&&'error' in v&&typeof v.error==='string'?v.error:'Bağlantı kurulamadı.';
-export async function api<T>(action:string,data:Record<string,unknown>={},signal?:AbortSignal):Promise<T>{const res=await memberFetch('/api/game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data}),signal});const value=await res.json();if(!res.ok)throw new Error(errorText(value));return value as T;}
-export async function getApi<T>(query='',signal?:AbortSignal):Promise<T>{const res=await memberFetch('/api/game'+query,{cache:'no-store',signal});const data=await res.json();if(!res.ok)throw new Error(errorText(data));return data as T;}
-export async function socialApi<T>(action:string,data:Record<string,unknown>={},signal?:AbortSignal):Promise<T>{const res=await memberFetch('/api/social',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data}),signal});const value=await res.json();if(!res.ok)throw new Error(errorText(value));return value as T;}
-export async function getSocial<T>(query='',signal?:AbortSignal):Promise<T>{const res=await memberFetch('/api/social'+query,{signal});const data=await res.json();if(!res.ok)throw new Error(errorText(data));return data as T;}
+/** An answer that says no: the server's own sentence, and its code when the game acts on it. */
+export class ApiError extends Error {constructor(message:string,readonly code?:string){super(message);}}
+async function answer<T>(response:Response):Promise<T>{
+ const value=await response.json() as unknown;if(response.ok)return value as T;
+ const refusal=(value&&typeof value==='object'?value:{}) as {error?:unknown;code?:unknown};
+ throw new ApiError(typeof refusal.error==='string'?serverText(refusal.error):'Bağlantı kurulamadı.',typeof refusal.code==='string'?refusal.code:undefined);
+}
+const post=(path:string,action:string,data:Record<string,unknown>,signal?:AbortSignal)=>memberFetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data}),signal});
+export async function api<T>(action:string,data:Record<string,unknown>={},signal?:AbortSignal):Promise<T>{return answer<T>(await post('/api/game',action,data,signal));}
+export async function getApi<T>(query='',signal?:AbortSignal):Promise<T>{return answer<T>(await memberFetch('/api/game'+query,{cache:'no-store',signal}));}
+export async function socialApi<T>(action:string,data:Record<string,unknown>={},signal?:AbortSignal):Promise<T>{return answer<T>(await post('/api/social',action,data,signal));}
+export async function getSocial<T>(query='',signal?:AbortSignal):Promise<T>{return answer<T>(await memberFetch('/api/social'+query,{signal}));}
 export {useChime} from './useGameSound';
 export function Modal({title,onClose,children,className='',footer,scene,resultStars,resultStarGain=0,glow}:{
  /** Drawn behind a result window. */glow?:ReactNode;

@@ -15,8 +15,10 @@ const usedAnswers=(ids:readonly string[])=>new Set(ids.map(id=>id.slice(id.lastI
 export const hasFreshRiddles=(used:readonly string[],language?:ArenaLanguage)=>{const excluded=usedAnswers(used);return arenaBank(language).clues.filter(e=>!excluded.has(e.word)).length>=7;};
 
 /** The first `count` words that can share a board: CORO beside ORO, or a duel board full of eight-letter
- * words, has no layout, and the server would only find out after thousands of tries. */
-function together(ranked:readonly ArenaEntry[],count:number,group:boolean):ArenaEntry[]{
+ * words, has no layout, and the server would only find out after thousands of tries. Turkish rounds keep
+ * the choice they always made: their boards are frozen (tests/shared-boards-frozen.test.ts). */
+function together(ranked:readonly ArenaEntry[],count:number,group:boolean,language?:ArenaLanguage):ArenaEntry[]{
+ if(!language)return ranked.slice(0,count);
  const chosen:ArenaEntry[]=[],clash=(a:string,b:string)=>a.includes(b)||a.includes([...b].reverse().join(''));let long=0;
  for(const entry of ranked){
   if(chosen.length===count)break;
@@ -39,14 +41,14 @@ export function freshEntries(ordinal:number,{group,clue=false,history=[],usedRid
   const x=seen.get(a.word),y=seen.get(b.word);
   return (x?.uses??0)-(y?.uses??0)||(x?.lastSeen??0)-(y?.lastSeen??0)||hash(key+':'+a.word)-hash(key+':'+b.word)||a.word.localeCompare(b.word,'tr');
  });
- if(!variation)return together(ranked,count,group);
+ if(!variation)return together(ranked,count,group,language);
  // Exact-set collisions (or unplaceable sets) must change the words as well as
  // the seed. Explore a small low-frequency frontier while keeping unseen words
  // ahead of every seen word. The ordinal also changes after a bounded retry.
  const unseen=ranked.filter(e=>!seen.get(e.word)?.uses),fixed=unseen.length<count?unseen:[];
  const frontier=(unseen.length>=count?unseen:ranked.filter(e=>!!seen.get(e.word)?.uses)).slice(0,count-fixed.length+32);
  frontier.sort((a,b)=>hash(key+':retry:'+variation+':'+a.word)-hash(key+':retry:'+variation+':'+b.word)||a.word.localeCompare(b.word,'tr'));
- return together([...fixed,...frontier],count,group);
+ return language?together([...fixed,...frontier],count,group,language):[...fixed,...frontier.slice(0,count-fixed.length)];
 }
 export function freshArenaPuzzle(ordinal:number,options:FreshOptions){
  if(!Number.isSafeInteger(ordinal)||ordinal<0||ordinal>=FRESH_POOL_LIMIT)return null;

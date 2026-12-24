@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useEffect,useState,type ReactNode} from 'react';
 import {ArrowRight,RefreshCw} from '@/components/ui/icons';
 import {Button,Notice,Window} from '@/components/ui/GameUI';
@@ -31,7 +32,7 @@ export function RankingsWindow({onDuel,onClose}:{onDuel:()=>void;onClose:()=>voi
   {failed?<BirdState pose="sad" title="Sıralama gelmedi" action={<Button onClick={retry}><RefreshCw size={19} aria-hidden="true"/>Yeniden dene</Button>}>Bağlantını kontrol edip bir daha bakalım.</BirdState>
   :!data?<Notice running>Sıralama yükleniyor…</Notice>
   :data.arena.length===0?<BirdState pose="spyglass" title="Liste seni bekliyor">İlk dereceli düelloyu sen oyna, ilk sıraya sen yazıl.</BirdState>
-  :<div className="league-sheet"><ol className="league-list" aria-label="Derece sıralaması">{data.arena.map((p,i)=><li key={i} className="league-row"><em>{i+1}</em><PlayerFace name={p.nickname} seat={(i+1)%4} mine={false}/><b>{p.nickname}<small>{p.played} düello</small></b><strong>{p.rating.toLocaleString('tr-TR')}<span className="sr-only"> puan</span></strong></li>)}</ol></div>}
+  :<div className="league-sheet"><ol className="league-list" aria-label="Derece sıralaması">{data.arena.map((p,i)=><li key={i} className="league-row"><em>{i+1}</em><PlayerFace name={p.nickname} seat={(i+1)%4} mine={false}/><b>{p.nickname}<small>{p.played} düello</small></b><strong>{p.rating.toLocaleString(LOCALE)}<span className="sr-only"> puan</span></strong></li>)}</ol></div>}
  </Window>;
 }
 

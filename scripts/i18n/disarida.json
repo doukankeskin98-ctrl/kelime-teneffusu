@@ -1,30 +1,7 @@
 {
  "dosyalar": {
   "components/game/LanguageOffer.tsx": "Yalnız Türkçe oyunda, Türkçe bilmeyene kendi dilinde sorar",
-  "components/game/Arena.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ArenaLobby.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ArenaEntrance.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ArenaRooms.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ArenaOutcome.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ArenaScreens.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/Friends.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/Challenges.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ChallengePicker.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/LeagueWindow.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/MatchVersus.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/PlayerSafety.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/NetworkState.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/DeleteAccount.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/GameCenterAccess.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ProgressAccountNotice.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/ProgressCloudStatus.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/CompetitionHud.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/auth/AuthPanel.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/auth/EntryPanel.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "lib/auth/shared.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "lib/auth/firebase-client.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "lib/platform/native-transport.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/Sprint.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/StoryExperience.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/SeasonCalendar.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/SeasonPlay.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
@@ -36,9 +13,6 @@
   "components/game/DailyRankingJoin.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/Mystery.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/RiddleShelf.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
-  "components/game/WordNotebook.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
-  "components/game/WordTrail.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
-  "components/game/BonusLibrary.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "lib/game/authored-worlds-data.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/authored-journey-data.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/safe-layouts.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
@@ -63,11 +37,7 @@
   "lib/game/journey-revisions.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/legacy.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/arena-topics.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
-  "lib/game/challenge-worlds.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
-  "lib/game/league-rules.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
-  "lib/game/sprint.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/daily-action.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
-  "lib/game/match-feel.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/studio/content.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "components/ui/icons.tsx": "Yalnız kodun içinde görünen teknik metin: ekrana çıkmaz",
   "lib/game/board-quality.ts": "Yalnız kodun içinde görünen teknik metin: ekrana çıkmaz",
@@ -83,48 +53,19 @@
   "lib/studio/release-identity.ts": "Yalnız kodun içinde görünen teknik metin: ekrana çıkmaz",
   "mobile/game-center.ts": "Yalnız kodun içinde görünen teknik metin: ekrana çıkmaz",
   "mobile/phone.ts": "Yalnız kodun içinde görünen teknik metin: ekrana çıkmaz",
-  "components/game/useCloudProgress.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "components/game/daily-transport.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "lib/game/daily-pending.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "lib/game/game-center-records.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "mobile/sharing.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "lib/platform/sharing.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "components/game/AchievementLoop.tsx": "Ek bölümlerin sonuç kartı: deneme dillerinde açılmaz"
  },
  "cumleler": {
-  "components/auth/useMembership.ts": [
-   "Bağlantını kontrol edip tekrar dene."
-  ],
   "components/game/App.tsx": [
-   "Oyuncu profiline ulaşılamadı.",
-   "İnternet bağlantın yok.",
-   "Oyun sunucusuna şu an ulaşılamıyor.",
    "Günlük bulmaca zamanında hazırlanamadı. Yeniden deneyebilirsin.",
-   "Hesap bilgilerini oyuncu profilinden tamamla.",
-   "Oyun sunucusuna şu an ulaşılamıyor. Yeniden dene.",
-   "Misafir oturumu açılamadı. Yeniden dene.",
    "Günlük kaydı doğrulanamadı. Yeniden deneyebilirsin.",
    "Bekleyen günlük işlemi bu kayıtla eşleşmedi. Yeni oyun başlatılmadı.",
    "Günlük bulmaca hazırlanamadı.",
-   "Engellenen oyuncular",
-   "Kalıcı hesabın için e-posta adresini doğrula.",
-   "Doğrulamaya devam et",
-   "Meydan okuma",
-   "Arkadaşlarım",
-   "Arena",
-   "Arena’ya ulaşamadım",
-   "İnternet gitmiş",
-   "Sunucu şu an yanıt vermiyor. Birazdan yeniden deneriz.",
-   "Arena için bağlantı gerekiyor. Yolculuğun internetsiz de sürer.",
    "Serbest oyun · Zorluğunu seç",
-   "{0}Günlük bulmaca hazırlanıyor…",
-   "{0} kelime · {1}"
-  ],
-  "components/game/Board.tsx": [
-   "Sunucu onayı bekleniyor."
-  ],
-  "components/game/BonusRound.tsx": [
-   "Diğer cihazındaki bonus kaydı yüklendi."
+   "{0}Günlük bulmaca hazırlanıyor…"
   ],
   "components/game/DailyReminder.tsx": [
    "Yeni bulmacayı hatırlat"
@@ -135,8 +76,6 @@
   "components/game/JourneyHome.tsx": [
    "Günlük",
    "Günlük bulmaca",
-   "Arena",
-   "Oyunlar",
    "Hikâyeler"
   ],
   "components/game/LanguageSettings.tsx": [
@@ -157,22 +96,12 @@
    "Başladığında yarış süren çalışır; uygulamadan ayrılsan da durmaz. Sekiz kelimeyi bul, süreni diğer oyuncularla karşılaştır."
   ],
   "components/game/Pages.tsx": [
-   "Oyunlar",
-   "Arena",
-   "Canlı rakiple aynı tahta",
-   "Meydan oku",
-   "Arkadaşına bölüm yolla",
    "Hikâyeler",
    "Yarım kaldı: {0}",
    "{0}/{1} hikâye bitti",
    "Beş kısa hikâye",
-   "Hızlı tur",
-   "60 saniye, en çok kelime",
    "Gizli tema",
    "Ortak konuyu bul",
-   "Bonus turları",
-   "{0} tur seni bekliyor",
-   "Bir kelime, 60 saniye",
    "Serbest oyun",
    "Konu ve zorluk seç",
    "Günlük bulmaca",
@@ -193,68 +122,19 @@
    "Başlattığında süre çalışır. Ekranı kapatsan da devam eder.",
    "{0} günlük seri",
    "Oynadığın günler burada işaretlenir.",
-   "Hesap",
-   "İlk bölüm",
-   "İlk bölümünü tamamla.",
-   "Gezgin Ruh",
-   "Üç farklı konuda bölüm tamamla.",
-   "Bağlantı Ustası",
    "İki Gizli tema tamamla.",
-   "İlk Düello",
-   "Bir Arena galibiyeti kazan.",
-   "İlkler",
-   "maç",
-   "Kelime yarışına katıl",
-   "{0}Oyuncu profilin",
-   "Bir ad seçip arkadaşlarınla yarışabilirsin.",
-   "Profil oluştur",
-   "GAME CENTER İLE BAĞLI",
-   "Oyunu bu iPhone’da ya da yeni telefonunda açtığında ilerlemen kendiliğinden gelir. Bu cihazda başka biri oynayacaksa iPhone Ayarlar › Game Center’dan çıkış yapılmalı.",
-   "MİSAFİR PROFİLİ",
-   "Bu profil bu cihazda hatırlanır. Çıkış yaptığında tekrar açamazsın.",
-   "Kalıcı hesabımla devam et",
-   "E-POSTA ADRESİN",
    "CHATGPT İLE BAĞLI",
-   "Bu profilden çıkış yap",
-   "Çıkış yapılamadı. Tekrar dene.",
-   "Yeni adın kaydedildi.",
-   "Oyunda görünen adın",
-   "Kaydediliyor…",
-   "Kaydet",
-   "Diğer oyuncular yalnızca oyuncu adını görür.",
    "Ek bölüm damgaların",
-   "puan",
-   "galibiyet ·"
-  ],
-  "components/game/Platform.tsx": [
-   "Yeni bir teneffüs hazır.",
-   "{0}Yenile",
-   "{0}Ana ekrana ekle",
-   "Safari’de Paylaş menüsünü açıp “Ana Ekrana Ekle”yi seç."
-  ],
-  "components/game/PrivacyInfo.tsx": [
-   "Diğer oyuncular",
-   "Arena’da adın ve skorun görünür.",
-   "Game Center",
-   "iPhone’da Game Center’a girişliysen oyun senin için adsız bir profil açar; Apple’ın imzaladığı, yalnız bu geliştiriciye özel oyuncu numaran sunucuda doğrulanır ve ilerlemeni yeni cihazda geri getirmek için bu profile bağlanır. Adın, e-postan ve arkadaş listen alınmaz. Hesabını silersen bu bağlantı da silinir.",
-   "Oyuncu adın ve oyun sonuçların Arena’da görülebilir. Arkadaş bağlantıları, engellemeler ve gönderdiğin bildirimler oyun güvenliği için işlenir. E-posta adresin diğer oyunculara gösterilmez.",
-   "Hesabını silme",
-   "Ayarlar → Gizlilik ve veriler bölümünden hesabını ve oyun verilerini silebilirsin. Ortak maçlarda diğer oyuncuların sonuçları korunur, senin adın kaldırılır. Gecikmiş isteklerin silinen profili yeniden oluşturmasını önlemek için sınırlı bir teknik silme kaydı tutulur. Bağlı e-posta hesabının kapanışı ayrıca doğrulanır."
-  ],
-  "components/game/SettingsHome.tsx": [
-   "Yarışa dön",
-   "Yarış süresi devam ediyor."
+   "Bağlantı Ustası"
   ],
   "components/game/Solo.tsx": [
    "İpucun hazırlanıyor. Süre devam ediyor.",
-   "Kelimen doğrulanıyor. Süre devam ediyor.",
    "Günlük kaydın kontrol ediliyor.",
    "Önce bu sekmedeki işlem kaydını yeniden dene.",
    "Günlük sayfasına dönerek güncel bulmacayı aç.",
    "Güncel profilinle günlük sayfasından yeniden aç.",
    "Önce bekleyen işlemi kontrol ederek devam et.",
    "Günlük oyun hazırlanıyor.",
-   "İlk bölüm",
    "Günlük bulmaca",
    "Hesabındaki kelimeler bu tahtaya eklendi.",
    "Bu kelime birazdan. Şimdiki ipucunu çöz.",
@@ -298,13 +178,10 @@
    "Yola çıkmadan önce"
   ],
   "components/game/common.tsx": [
-   "Bağlantı kurulamadı.",
    "Hikâye adımları",
    "adım",
-   "· çift puan",
    "Etkin ipucunu aç",
-   "Şimdiki ipucu",
-   "Sunucu onayı bekleniyor."
+   "Şimdiki ipucu"
   ],
   "components/ui/GameUI.tsx": [
    "modal game-dialog scenic-outcome",
@@ -360,13 +237,6 @@
    "Geçersiz kelime bankası",
    "Tahta hazırlanamadı. Yeniden deneyin."
   ],
-  "lib/game/glossary.ts": [
-   "Oyunlar",
-   "Hızlı tur",
-   "Meraklı yarışmacı",
-   "Keskin bakış",
-   "Arena ustası"
-  ],
   "lib/game/journey-bonus.ts": [
    "KÖPRÜ",
    "BİLYE",
@@ -381,15 +251,7 @@
    "Bonus tahtası hazırlanamadı"
   ],
   "lib/game/journey-flow.ts": [
-   "Keşif",
-   "İlk filiz",
-   "Yeşil yaprak",
-   "İlk çiçek",
-   "Güneşli gün",
-   "Yeni ufuk",
-   "Ay ışığı",
-   "Yıldız izi",
-   "Kelime ustası"
+   "Keşif"
   ],
   "lib/game/journey-presentation.ts": [
    "Tahta hedefleri eşleşmiyor."
@@ -447,6 +309,44 @@
    "GameProgress",
    "GameEngagement",
    "GameHaptics"
+  ],
+  "components/auth/AuthPanel.tsx": [
+   "Kt{0}",
+   "KELİME TENEFFÜSÜ"
+  ],
+  "components/game/Challenges.tsx": [
+   "Invalid catalogue"
+  ],
+  "components/game/ArenaOutcome.tsx": [
+   "VS"
+  ],
+  "components/game/useCloudProgress.ts": [
+   "Progress server update required",
+   "Progress request failed"
+  ],
+  "components/game/useLeague.ts": [
+   "Not a league"
+  ],
+  "components/game/useLiveRoom.ts": [
+   "stream too large"
+  ],
+  "lib/platform/native-transport.ts": [
+   "AbortError"
+  ],
+  "mobile/sharing.ts": [
+   "GameSharing"
+  ],
+  "lib/game/sprint.ts": [
+   "GÜNEŞ",
+   "ÇİÇEK",
+   "KUŞ",
+   "DENİZ",
+   "RİTİM",
+   "GİTAR",
+   "KİTAP"
+  ],
+  "lib/game/language-sync.ts": [
+   "Progress request failed"
   ]
  },
  "karsilastirma": {},
@@ -455,5 +355,68 @@
   "Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {0} açık.": "Deneme dilinde Arena ve Oyunlar yok, cümle onları anmıyor",
   "Bölüm {0}’{1} geç": "{1} Türkçe hâl eki",
   "{0} için {1} {2} daha": "{2} sayılan şeyin Türkçe adı"
+ },
+ "sunucu": {
+  "dosyalar": [
+   "lib/auth",
+   "lib/game/server.ts",
+   "lib/game/social.ts",
+   "lib/game/league.ts",
+   "lib/game/player-safety.ts",
+   "lib/game/safety-service.ts",
+   "lib/game/security.ts",
+   "lib/game/cloud.ts",
+   "lib/game/language-saves.ts",
+   "lib/game/challenge-content.ts",
+   "app/api"
+  ],
+  "atla": [
+   "app/api/admin",
+   "lib/auth/firebase-client.ts",
+   "app/api/metrics"
+  ],
+  "haric": [
+   "Silme anahtarı geçerli değil.",
+   "Sağlayıcı konsolundaki hesap silmesini doğrulamalısın.",
+   "Bu Game Center kanıtı zaten kullanıldı.",
+   "Game Center anahtar adresi geçersiz.",
+   "Game Center anahtarı Apple adresinden gelmiyor.",
+   "Game Center kanıtı eksik.",
+   "Game Center kanıtı okunamadı.",
+   "Apple anahtarı alınamadı.",
+   "Apple anahtarı okunamadı.",
+   "Bu uygulama için Game Center kanıtı değil.",
+   "Game Center kanıtının süresi geçmiş.",
+   "Apple anahtarının süresi geçerli değil.",
+   "Apple anahtar türü desteklenmiyor.",
+   "Game Center imzası doğrulanamadı.",
+   "İstek kaynağı doğrulanamadı.",
+   "Güncel Yeni oyun oyna eylemini kullan.",
+   "Günlük oyun bulunamadı.",
+   "Günlük hazırlanamadı.",
+   "İpucu işlemi doğrulanamadı.",
+   "Bu günlük oyunun süresi doldu. Yeni güne geçebilirsin.",
+   "Üç ipucunu da kullandın.",
+   "İpucu hedefi bulunamadı.",
+   "Bu kelime zaten bulundu. Yeni bir hedef seç.",
+   "Günlük oyun güncelleniyor.",
+   "Oyuncu seç.",
+   "İşlem geçerli değil.",
+   "Oyuncu adı kaldırıldı; yeni ad inceleme sonrasında açılabilir.",
+   "Oyuncu bildirimi incelendi; işlem gerekmedi.",
+   "Tarihli bölümler",
+   "Bölümlere şu an ulaşılamıyor.",
+   "Bu dünya bulunamadı.",
+   "İlerlemeni eşitlemek için giriş yap.",
+   "İlerlemeni görmek için giriş yap.",
+   "Hesap değişti. Kayıt bu cihazda korunuyor.",
+   "Bu bölüme şu an ulaşılamıyor. Yeniden dene.",
+   "Günlük oyunun hesabı değişti.",
+   "Tur tercihi geçersiz.",
+   "Tahta tercihi geçersiz.",
+   "Bilinmeyen işlem.",
+   "İşlem bulunamadı.",
+   "Bu işlem bulunamadı."
+  ]
  }
 }

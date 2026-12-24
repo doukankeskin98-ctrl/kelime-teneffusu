@@ -47,8 +47,10 @@ public class GamePhonePlugin: CAPPlugin, CAPBridgedPlugin {
               let card = try? JSONDecoder().decode(TodayCard.self, from: data), card.v == 1 else { call.reject("Invalid card"); return }
         io.async {
             guard let defaults = PhoneCards.defaults else { call.resolve(["shown": false]); return }
+            let spoken = defaults.string(forKey: Say.key)
+            Say.remember(call.getString("language"))
             let old = PhoneCards.load()
-            if old == card, let url = PhoneCards.pictureURL, FileManager.default.fileExists(atPath: url.path) { call.resolve(["shown": true]); return }
+            if old == card, spoken == defaults.string(forKey: Say.key), let url = PhoneCards.pictureURL, FileManager.default.fileExists(atPath: url.path) { call.resolve(["shown": true]); return }
             if old?.scene != card.scene || PhoneCards.pictureURL.map({ !FileManager.default.fileExists(atPath: $0.path) }) ?? true { self.paint(card) }
             defaults.set(data, forKey: PhoneCards.key)
             WidgetCenter.shared.reloadAllTimelines()
@@ -106,16 +108,17 @@ public class GamePhonePlugin: CAPPlugin, CAPBridgedPlugin {
         if let id = call.getString("id"), id.range(of: "^[A-Za-z0-9-]{8,64}$", options: .regularExpression) != nil, ["waiting", "ready"].contains(phase) {
             DispatchQueue.main.async { self.openRoom = (id, code, since) }
         } else { DispatchQueue.main.async { self.openRoom = nil } }
+        let language = Say(call.getString("language")).language
         // A room nobody refreshed for a while says so instead of showing an old list as if it were live.
         let content = ActivityContent(state: state, staleDate: Self.fresh(state.ends))
         inOrder {
             let running = Activity<RoomAttributes>.activities
-            for other in running where other.attributes.code != code { await other.end(nil, dismissalPolicy: .immediate) }
-            if let current = running.first(where: { $0.attributes.code == code && $0.activityState != .dismissed && $0.activityState != .ended }) {
+            for other in running where other.attributes.code != code || other.attributes.language != language { await other.end(nil, dismissalPolicy: .immediate) }
+            if let current = running.first(where: { $0.attributes.code == code && $0.attributes.language == language && $0.activityState != .dismissed && $0.activityState != .ended }) {
                 if current.content.state != state || phase == "waiting" { await current.update(content) }
                 call.resolve(["shown": true]); return
             }
-            do { _ = try Activity.request(attributes: RoomAttributes(code: code), content: content, pushType: nil); call.resolve(["shown": true]) }
+            do { _ = try Activity.request(attributes: RoomAttributes(code: code, language: language), content: content, pushType: nil); call.resolve(["shown": true]) }
             catch { call.resolve(["shown": false]) }
         }
     }

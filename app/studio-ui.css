@@ -28,7 +28,7 @@
   --e-card:0 1px 0 #2a17630d,0 6px 16px #2a17631a;
   --press-ui:0 4px 0 var(--ui-ink);
   --press-white:0 3px 0 var(--line);
-  --btn-h:52px;
+  --btn-h:52px
 }
 dialog.kt-window{box-sizing:border-box;font-family:var(--font);color:var(--ink);border:0;padding:0;overflow:hidden}
 dialog.kt-window{position:fixed;margin:0 auto;max-width:none}
@@ -168,7 +168,7 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 }
 @media(orientation:portrait) and (max-width:1199px){
  .native-shell:has(.berrak-landing) .native-topbar .settings-trigger{
-  position:fixed;top:max(env(safe-area-inset-top),calc(12.68svh - 48px));right:max(3.56vw,env(safe-area-inset-right));width:44px;height:44px;margin:0;z-index:2;
+  position:fixed;top:max(env(safe-area-inset-top),calc(12.68svh - 48px));right:max(3.56vw,env(safe-area-inset-right));width:44px;height:44px;margin:0;z-index:2
  }
  .game-app .scenic-play[data-design-layout] {
   & .play-controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5.6vw,24px)}

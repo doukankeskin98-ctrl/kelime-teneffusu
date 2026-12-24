@@ -1,9 +1,7 @@
 import '@/lib/game/browser-compat';
 import './language';
 import {setEngagementAdapter,type EngagementAdapter} from '@/lib/platform/engagement';
-import {browserProgressStore,setNativeProgressStore} from '@/lib/platform/progress-backup';
-import {languageStore} from '@/lib/platform/language-storage';
-import {TRIAL} from '@/lib/i18n/language';
+import {setNativeProgressStore} from '@/lib/platform/progress-backup';
 import {attachIncomingLinks} from '@/lib/platform/incoming-links';
 import {createRoot} from 'react-dom/client';
 import {Capacitor,CapacitorHttp,registerPlugin} from '@capacitor/core';
@@ -26,11 +24,10 @@ const openRoute=(route:string)=>{
  if(!/[?&](?:oda|meydan|arkadas)=/.test(route)&&document.documentElement.dataset['playing'])return;
  history.replaceState(null,'',route);window.dispatchEvent(new PopStateEvent('popstate'));
 };
-if(TRIAL)setNativeProgressStore(languageStore(browserProgressStore()));
 if(Capacitor.isNativePlatform()){
  if(Capacitor.isPluginAvailable('GameProgress')){
   const store=registerPlugin<{read(options:{keys:string[]}):Promise<{values:Record<string,string|null>}>;change(options:{expected:Record<string,string|null>;values:Record<string,string|null>}):Promise<{changed:boolean}>}>('GameProgress');
-  setNativeProgressStore(languageStore({read:keys=>store.read({keys}).then(r=>r.values),change:(expected,values)=>store.change({expected,values}).then(r=>r.changed)}));
+  setNativeProgressStore({read:keys=>store.read({keys}).then(r=>r.values),change:(expected,values)=>store.change({expected,values}).then(r=>r.changed)});
  }
  setNativeTransport(nativeApiTransport(options=>CapacitorHttp.request(options)));
  installNativeSharing();installPhone();
@@ -52,4 +49,4 @@ if(Capacitor.isNativePlatform()){
 const catalogue=releaseCatalogue();
 createRoot(document.getElementById('root')!,{onUncaughtError:error=>{trackError(error);(window as Window&{kelimeBootFailed?:()=>void}).kelimeBootFailed?.();}}).render(<GameApp releases={catalogue.chapters} releaseCounts={catalogue.themeCounts}/>);
 
-if(Capacitor.isNativePlatform()&&!TRIAL)requestAnimationFrame(()=>{void installNativeGameCenter();});
+if(Capacitor.isNativePlatform())requestAnimationFrame(()=>{void installNativeGameCenter();});

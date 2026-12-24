@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {ChevronUp} from '@/components/ui/icons';
 import {Button,Window} from '@/components/ui/GameUI';
 import {LEAGUE_OPENS_AT,LEAGUE_TIERS,TOP_TIER,leagueArt,timeLeft,toNextPlace,type LeaguePlayer,type LeagueView} from '@/lib/game/league-rules';
@@ -13,20 +14,20 @@ export const promotionLine=({open,promotes,tier,opensAt=LEAGUE_OPENS_AT}:LeagueV
 
 /** One row of the race, the same on the entrance card and in the full list. */
 export const LeagueRow=({player,tag:Tag='li'}:{player:LeaguePlayer;tag?:'li'|'span'})=><Tag className={'league-row'+(player.you?' is-you':'')}>
- <em>{player.rank}</em><PlayerFace name={player.name} seat={player.rank%4} mine={player.you}/><b>{player.you?'Sen':player.name}</b><strong>{player.points.toLocaleString('tr-TR')}<span className="sr-only"> puan</span></strong>
+ <em>{player.rank}</em><PlayerFace name={player.name} seat={player.rank%4} mine={player.you}/><b>{player.you?'Sen':player.name}</b><strong>{player.points.toLocaleString(LOCALE)}<span className="sr-only"> puan</span></strong>
 </Tag>;
 
 export function LeagueWindow({league,onPlay,onClose}:{league:LeagueView;onPlay:()=>void;onClose:()=>void}){
  const {players,open,tier}=league,up=open?players.filter(p=>p.rank<=league.promotes):[],rest=players.slice(up.length),next=toNextPlace(players);
  return <Window title={leagueTitle(league)} surface="arena" className="travel-window league-window" onClose={onClose} footer={<Button kind="play" onClick={onPlay}>Hızlı eşleş</Button>}>
   <p className="travel-line">Hafta bitimine {timeLeft(league.ends-league.serverNow)}</p>
-  <ol className="league-badges" data-closed={!open||undefined} aria-label="Ligler">{LEAGUE_TIERS.map((t,i)=><li key={t.id} aria-current={open&&i===tier?'step':undefined}><LeagueBadge tier={i}/><span>{t.name.replace(' lig','')}</span></li>)}</ol>
+  <ol className="league-badges" data-closed={!open||undefined} aria-label="Ligler">{LEAGUE_TIERS.map((t,i)=><li key={t.id} aria-current={open&&i===tier?'step':undefined}><LeagueBadge tier={i}/><span>{t.short}</span></li>)}</ol>
   {!open&&players.length>0&&<div className="travel-note"><Bird pose="spyglass"/><p><b>Ligler henüz kapalı</b><small>{promotionLine(league)}. Bu hafta {league.active??players.length} oyuncu yarıştı.</small></p></div>}
   {players.length===0?<div className="league-empty"><Bird pose="spyglass"/><b>Haftanın ilk puanı seni bekliyor</b><small>Bir maç oyna, listenin başına adını yazdır.{!open&&' '+promotionLine(league)+'.'}</small></div>
   :<div className="league-sheet">
    {up.length>0&&<><ol className="league-list is-up" aria-label="Lig atlayan sıralar">{up.map((p,i)=><LeagueRow key={i} player={p}/>)}</ol><p className="league-line"><ChevronUp aria-hidden="true"/>{promotionLine(league)}</p></>}
    {rest.length>0&&<ol className="league-list" aria-label="Haftalık sıralama" start={up.length+1}>{rest.map((p,i)=><LeagueRow key={i} player={p}/>)}</ol>}
-   <p className="league-gap">{next?`${next.rank}. sıraya ${next.points.toLocaleString('tr-TR')} puan kaldı`:league.me?'Bu hafta en önde sen varsın!':'İlk maçınla bu listeye girersin'}</p>
+   <p className="league-gap">{next?`${next.rank}. sıraya ${next.points.toLocaleString(LOCALE)} puan kaldı`:league.me?'Bu hafta en önde sen varsın!':'İlk maçınla bu listeye girersin'}</p>
   </div>}
   <p className="travel-line">Dereceli düelloda puanının tamamı, hızlı maçta yarısı yazılır. Özel oda bu yarışa yazılmaz.</p>
  </Window>;

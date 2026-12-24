@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useState,type CSSProperties,type ReactNode} from 'react';
 import {readBird} from '@/lib/game/medal-claims';
 import {Bird,type BirdPose} from './GameArt';
@@ -20,7 +21,7 @@ export function arenaOutcomeTitle(winner:string|null,you:string,rank:number|unde
  return duel?'İyi mücadele':'Maç bitti';
 }
 
-const initial=(name:string)=>name.trim().slice(0,1).toLocaleUpperCase('tr')||'?';
+const initial=(name:string)=>name.trim().slice(0,1).toLocaleUpperCase(LOCALE)||'?';
 const PAGE=10;
 /** Your own passport bird, everybody else's initial; a reaction sent after the match lands on the same face. */
 function Portrait({p,mine,crowned}:{p:ArenaParticipant;mine:boolean;crowned:boolean}){

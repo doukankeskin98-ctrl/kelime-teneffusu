@@ -1,4 +1,5 @@
 'use client';
+import {LOCALE} from '@/lib/i18n/language';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {timeLabel,type Cell} from '@/lib/game/engine';
 import {seatColor,seatStyle} from '@/lib/game/stroke-color';
@@ -9,7 +10,7 @@ import {Bird,type BirdPose} from './GameArt';
 
 /* Small, already sized WebP art that ships inside the app: next/image has nothing to add. */
 /* eslint-disable @next/next/no-img-element */
-const initial=(name:string)=>name.trim().slice(0,1).toLocaleUpperCase('tr')||'?';
+const initial=(name:string)=>name.trim().slice(0,1).toLocaleUpperCase(LOCALE)||'?';
 export const ReactionFace=({kind,className=''}:{kind:number;className?:string})=><img className={'react-face '+className} src={reactionImage(kind)} alt="" aria-hidden="true" width="144" height="144" decoding="async" draggable="false"/>;
 
 /** One player's portrait: your own passport bird, everybody else their initial in their seat color. */
@@ -25,7 +26,7 @@ export function MatchVersus({me,rival,players,seconds,urgent,gains}:{me:ArenaPar
  const group=players>2,share=tugShare(me.score,rival?.score??0);
  const side=(p:ArenaParticipant,mine:boolean)=>{const gain=gains.find(g=>g.id===p.id);return <div className={'match-side'+(mine?' is-you':'')}>
   <PlayerFace name={p.name} seat={p.seat} mine={mine} react={p.react}/>
-  <span className="match-who"><small key={gain?.key} data-away={!!gain||undefined}>{mine?group?`Sen · ${p.rank}/${players}`:'Sen':p.left?'Ayrıldı':p.name}</small><strong key={p.score}>{p.score.toLocaleString('tr-TR')}<span className="sr-only"> puan</span></strong></span>
+  <span className="match-who"><small key={gain?.key} data-away={!!gain||undefined}>{mine?group?`Sen · ${p.rank}/${players}`:'Sen':p.left?'Ayrıldı':p.name}</small><strong key={p.score}>{p.score.toLocaleString(LOCALE)}<span className="sr-only"> puan</span></strong></span>
   {gain&&<em key={gain.key} aria-hidden="true">+{gain.points}</em>}
  </div>;};
  return <div className="match-versus" data-lead={me.score===(rival?.score??0)?undefined:me.score>(rival?.score??0)?'me':'rival'}>

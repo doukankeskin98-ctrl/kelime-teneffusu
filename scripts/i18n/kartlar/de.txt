@@ -1,0 +1,82 @@
+# amsterdam-bahar
+GOUDA | Ein Käse mit dem Namen einer Stadt. | Auf dem Markt von Alkmaar trägt man Käse auf hölzernen Bahren.
+ORANGE | Eine Farbe zwischen Rot und Gelb. | Am 27. April, dem Königstag, trägt sie die ganze Stadt.
+TULPE | Eine Frühlingsblume aus einer Zwiebel. | Sie kam im 16. Jahrhundert aus dem Osmanischen Reich in die Niederlande.
+GIEBEL | Der obere Teil der Wand unter dem Dach. | Haken dort oben ziehen bis heute Möbel hoch: Die Treppen sind eng.
+MÜLLER | Er macht aus Korn Mehl. | Die Windmühlen von Zaanse Schans drehen sich noch heute.
+# izlanda-ates-buz
+BASALT | Dunkler Stein aus erkalteter Lava. | Am Strand Reynisfjara steht er in sechseckigen Säulen.
+PULLOVER | Ein gestricktes Oberteil, das wärmt. | Der isländische hat ein Ringmuster am Hals und heißt Lopapeysa.
+TÖLPEL | Ein großer Seevogel mit spitzem Schnabel. | Er stürzt sich aus bis zu 30 Metern Höhe ins Meer.
+KRILL | Winzige, garnelenartige Meerestiere. | Die größten Tiere der Erde leben von einigen der kleinsten.
+LEGENDE | Eine alte Geschichte, die man weitererzählt. | Islands große Erzählungen des Mittelalters heißen Sagas.
+DORSCH | Ein Speisefisch kalter Meere. | Er ist auf der isländischen Münze zu einer Krone zu sehen.
+EISBERG | Ein Berg aus Eis, der im Meer treibt. | Etwa neun Zehntel davon liegen unter Wasser.
+KRATER | Die Öffnung oben auf einem Vulkan. | In Island gibt es rund dreißig aktive Vulkansysteme.
+# kyoto-sonbahar
+ORIGAMI | Die Kunst, Papier zu falten. | Der Name verbindet die japanischen Wörter für „falten“ und „Papier“.
+GINKGO | Ein Baum mit fächerförmigen Blättern. | Seine Familie wuchs schon zur Zeit der Dinosaurier.
+HARKE | Ein Gerät mit Zinken für den Garten. | Mönche ziehen damit Wellen in den Kies der Steingärten.
+SCHALE | Ein rundes, offenes Gefäß. | Zerbrochene repariert man in Japan mit Gold. Das heißt Kintsugi.
+FUCHS | Ein schlaues Waldtier mit buschigem Schwanz. | Fuchsfiguren bewachen die Tausenden roten Tore von Fushimi Inari.
+# toskana-hasat
+JOCKEY | Der Reiter beim Pferderennen. | Beim Palio in Siena reitet er ohne Sattel.
+ZIKADE | Ein Insekt, das in der Sommerhitze singt. | Nur die Männchen singen.
+FRESKEN | Bilder auf feuchtem Putz. | Die Farbe trocknet mit der Wand und hält deshalb Jahrhunderte.
+ZINNE | Der gezackte Rand einer Burgmauer. | In San Gimignano stehen noch 14 Türme aus dem Mittelalter.
+GELATO | Italienisches Eis. | Der Name bedeutet einfach „gefroren“.
+ESPRESSO | Kleiner, starker Kaffee. | In Italien trinkt man ihn meist im Stehen an der Bar.
+OLIVE | Die kleine Frucht, aus der Öl wird. | Für gutes Öl presst man sie bald nach der Ernte.
+NEIGUNG | Wenn etwas schief steht. | Der Turm von Pisa ist etwa vier Grad schief und steht trotzdem.
+# serengeti-goc
+FLAMINGO | Ein großer, rosa Wasservogel. | Seine Farbe kommt von den kleinen Krebsen und Algen, die er frisst.
+TERMITE | Ein Insekt, das Türme aus Erde baut. | Ihre Hügel können mehrere Meter hoch werden.
+HYÄNE | Eine Jägerin mit sehr starkem Kiefer. | Bei den Tüpfelhyänen führen die Weibchen die Gruppe.
+AKAZIE | Ein dorniger Baum, geformt wie ein Schirm. | Giraffen fressen ihre Blätter trotz der Dornen.
+KROKODIL | Ein gepanzertes Reptil, das im Wasser wartet. | Jedes Jahr ziehen die Herden direkt vor ihm durch den Fluss Mara.
+BAOBAB | Ein Baum mit riesigem, dickem Stamm. | Er speichert darin Wasser für die trockenen Monate.
+RÜSSEL | Die lange Nase des Elefanten. | Darin gibt es keinen einzigen Knochen.
+HERDEN | Große Gruppen von Tieren. | Mehr als eine Million Gnus nehmen an der großen Wanderung teil.
+GEBRÜLL | Der laute Ruf des Löwen. | Man hört es bis zu acht Kilometer weit.
+# paris-aksamustu
+BAGUETTE | Ein langes, dünnes Brot aus Frankreich. | Seit 2022 gehört das Backen dieses Brots zum UNESCO-Erbe.
+CROISSANT | Ein Hörnchen aus vielen Butterschichten. | Es ist das französische Wort für die Mondsichel.
+NIETE | Ein Metallstift, der Platten verbindet. | Zweieinhalb Millionen davon halten den Eiffelturm zusammen.
+PYRAMIDE | Ein Körper, dessen Seiten sich oben treffen. | Die gläserne am Louvre wurde 1989 eröffnet.
+STAFFELEI | Das Gestell, auf dem ein Bild steht. | Auf dem Platz am Montmartre wird bis heute an ihnen gemalt.
+BAHNSTEIG | Hier wartet man auf den Zug. | Die Pariser Metro fuhr zum ersten Mal im Jahr 1900.
+ROSETTE | Ein großes, rundes Kirchenfenster. | Die nördliche von Notre-Dame misst fast 13 Meter.
+DÄCHER | Sie schützen Häuser vor Regen. | In Paris sind viele aus Zink. Daher kommt das Graublau der Stadt.
+# mercan-denizi
+POLYP | Ein winziges Tier, das Korallen baut. | Gemeinsam schufen sie ein Riff von mehr als 2300 Kilometern Länge.
+OKTOPUS | Ein kluges Tier mit acht Armen. | Er hat drei Herzen und blaues Blut.
+SEEPFERD | Ein kleiner Fisch mit Pferdekopf. | Der Vater trägt die Eier in seiner Tasche.
+PANZER | Die harte Hülle einer Schildkröte. | Er ist mit ihr verwachsen: Sie kann ihn nie ablegen.
+KLIMA | Das Wetter über viele Jahre. | Wird das Meer zu warm, werden die Korallen weiß.
+PERLE | Eine glänzende Kugel aus der Muschel. | Sie wächst Schicht um Schicht um etwas winzig Kleines.
+# newyork-yilbasi
+BAGEL | Ein fester Teigring mit Loch. | Er wird erst in Wasser gekocht und dann gebacken.
+COUNTDOWN | Rückwärts zählen bis null. | Die leuchtende Kugel am Times Square sinkt seit 1907 herab.
+ZEITUNG | Nachrichten auf Papier. | Der Times Square heißt nach einer.
+FÄHRE | Ein Schiff, das Menschen übersetzt. | Die nach Staten Island kostet nichts.
+FACKEL | Eine Flamme zum Tragen. | Die Freiheitsstatue war ein Geschenk aus Frankreich.
+QUEENS | Einer der fünf Stadtteile von New York. | Dort werden mehr als hundert Sprachen gesprochen.
+FLOCKE | Ein einzelner Kristall aus Schnee. | Sie hat fast immer sechs Ecken oder sechs Arme.
+MUSICAL | Ein Theaterstück mit Gesang und Tanz. | Am Broadway gibt es mehr als vierzig Theater.
+# nil-gun-batimi
+ROLLE | So bewahrte man im alten Ägypten Texte auf. | Unser Wort „Papier“ kommt von der Papyruspflanze.
+PHARAO | Ein König im alten Ägypten. | Das Wort hieß „großes Haus“: Zuerst meinte es den Palast.
+SPHINX | Ein Löwenkörper mit Menschenkopf. | Die große in Gizeh wurde aus dem Fels gehauen, auf dem sie steht.
+OBELISK | Eine hohe Steinsäule mit Spitze. | Jeder besteht aus einem einzigen Block, viele kommen aus Assuan.
+ANUBIS | Ein ägyptischer Gott mit Schakalkopf. | Er wachte über die Mumien.
+AMULETT | Ein kleiner Glücksbringer. | In Ägypten war der Käfer beliebt, das Zeichen der aufgehenden Sonne.
+ROSETTA | Die Stadt, nach der ein Stein heißt. | Ein Text in drei Schriften half, die Hieroglyphen wieder zu lesen.
+FELUKE | Ein kleines Segelboot auf dem Nil. | Der Fluss strömt nach Norden, der Wind weht nach Süden: So geht beides.
+# yorunge-safak
+ORBIT | Die Bahn um einen Planeten. | Die Raumstation umkreist die Erde etwa 16-mal am Tag.
+KUPPEL | Ein rundes, gewölbtes Dach. | Die der Raumstation hat sieben Fenster mit Blick auf die Erde.
+TORTILLA | Ein dünner, flacher Fladen. | Im All ist er beliebter als Brot: Es fliegen keine Krümel herum.
+VISIER | Die klare Vorderseite des Helms. | Beim Ausstieg ins All schützt eine dünne Goldschicht die Augen.
+TRAINING | Bewegung, die stark macht. | Im All trainiert man etwa zwei Stunden am Tag, damit die Muskeln bleiben.
+ZINNIE | Eine leuchtend bunte Gartenblume. | 2016 blühte eine auf der Raumstation.
+SATURN | Der Planet mit den hellen Ringen. | Er ist so leicht für seine Größe, dass er auf Wasser schwimmen würde.

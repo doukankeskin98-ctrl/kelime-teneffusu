@@ -1,4 +1,4 @@
-/* The rooms behind the Arena gate: a challenge to send, friends to call, and the swallow when something is missing. */
+/* Behind the Arena gate: challenges, friends, and the swallow when something is missing. */
 .bird-state{display:grid;justify-items:center;gap:6px;padding:14px 20px 22px;border-radius:26px;color:var(--k-brown);background:linear-gradient(105deg,var(--k-paper),var(--k-cream));box-shadow:0 5px 0 var(--k-edge);text-align:center;
  & .kt-bird{width:min(200px,24dvh);height:min(200px,24dvh);object-fit:contain}
  & h3{margin:0;font:900 var(--f6)/1.15 var(--rounded);letter-spacing:0;text-transform:none;color:var(--k-brown);text-wrap:balance}
@@ -26,7 +26,7 @@
 .travel-line{text-wrap:balance}.arena-rules-window p{text-wrap:pretty}
 #kelime-oyunu .challenge-numbers>button{min-width:0;min-height:44px;padding:0;border:0;border-radius:18px;background:#fff;color:var(--k-brown);box-shadow:0 3px 0 var(--k-sand);font:800 var(--f3)/1 var(--rounded);font-variant-numeric:tabular-nums;&[aria-pressed=true]{background:var(--k-purple);color:#fff;box-shadow:0 3px 0 var(--k-violet)}}
 .challenge-courier{display:flex;align-items:center;gap:10px;margin-top:2px;& .kt-bird{width:46px;height:46px;object-fit:contain}& b{font:800 var(--f3)/1.25 var(--rounded);color:var(--k-umber)}}
-.challenge-letter{justify-items:center;gap:6px;padding:14px 20px 24px;text-align:center;& .kt-bird{width:min(210px,26dvh);height:min(210px,26dvh);object-fit:contain}& h3{margin:0;font:900 var(--f6)/1.15 var(--rounded);text-wrap:balance}& p{margin:0;font:600 var(--f3)/1.4 var(--sans);color:var(--k-umber);text-wrap:balance}}
+.challenge-letter{justify-items:center;gap:6px;padding:14px 20px 24px;text-align:center;& .kt-bird{width:min(210px,26dvh);height:min(210px,26dvh);object-fit:contain}& h3{margin:0;font:900 var(--f6)/1.15 var(--rounded);text-wrap:balance}& p{margin:0;font:600 var(--f3)/1.4 var(--sans);color:var(--k-umber);text-wrap:balance}& svg{vertical-align:-2px}}
 @media(max-height:640px){.challenge-worlds{grid-template-rows:auto}}
 @media(max-width:340px){.challenge-worlds{margin:0 -12px;padding-inline:12px;scroll-padding:12px}.challenge-numbers{gap:7px}}
 

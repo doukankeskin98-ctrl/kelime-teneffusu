@@ -1,22 +1,22 @@
 .auth-action-page {
-  min-height:100dvh; display:grid; place-items:center; padding:20px;
+  min-height:100dvh; display:grid; place-items:center; padding:20px
 }
 .auth-action-card { width:min(100%,460px); padding:clamp(20px,5vw,32px) }
 .auth-panel,.auth-action-card,.auth-verify,.auth-panel form,.auth-action-card form {
-  display:grid; gap:12px; overflow-wrap:anywhere;
+  display:grid; gap:12px; overflow-wrap:anywhere
 }
 .auth-welcome,.auth-action-card .brand,.auth-field label,.auth-options label,.auth-notice,.auth-privacy {
-  display:flex; align-items:center; gap:8px;
+  display:flex; align-items:center; gap:8px
 }
 .auth-tabs,.auth-options,.studio-preview-controls,.content-studio .section-title {
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px
 }
 .auth-tabs button { flex:1; min-height:44px; border-radius:12px; background:var(--paper) }
 .auth-tabs .selected { background:var(--accent); color:#fff; font-weight:750 }
 .auth-field label,.studio-form label { font-weight:700 }
 .auth-field input,.studio-form :is(input,select,textarea) {
   width:100%; min-width:0; min-height:46px; margin-top:4px; padding:9px 12px;
-  border:1px solid var(--k-lilac); border-radius:10px; background:#fff; color:var(--k-ink); font-size:var(--f3);
+  border:1px solid var(--k-lilac); border-radius:10px; background:#fff; color:var(--k-ink); font-size:var(--f3)
 }
 .auth-password { position:relative }
 .auth-field .auth-password input { padding-right:48px }
@@ -27,7 +27,7 @@
 .auth-notice,.studio-form .share-notice { background:var(--k-mint); color:var(--k-forest); padding:10px }
 .auth-privacy,.auth-description,.or-line { color:var(--muted) }
 .content-studio {
-  min-height:100dvh; padding:clamp(15px,4vw,40px) max(15px,calc((100% - 1060px)/2)); background:var(--paper);
+  min-height:100dvh; padding:clamp(15px,4vw,40px) max(15px,calc((100% - 1060px)/2)); background:var(--paper)
 }
 .content-studio .section-intro { margin:14px 0 24px; max-width:68ch }
 .studio-columns,.studio-form { display:grid; gap:12px }

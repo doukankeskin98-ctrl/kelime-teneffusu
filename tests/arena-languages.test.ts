@@ -21,7 +21,7 @@ describe('Arena in five languages',()=>{
    assert.equal(round.board.size,group?9:8);assert.equal(round.board.targets.length,group?7:6);assert(own(round.words,language));
    assert.deepEqual(boardIssues(round.board,bank.rules),[]);
    for(const row of round.board.grid)for(const letter of row)assert(letters.has(letter),letter);
-   for(const p of round.board.placements){assert.equal(match(round.board,p.a,p.b)?.id,p.id);assert.equal(exactLine(p.a,p.b,round.board.size)!.map(([r,c])=>round.board.grid[r]![c]).join(''),p.text);}
+   for(const p of round.board.placements){assert.equal(match(round.board,p.a,p.b)?.id,p.id);assert.equal(exactLine(p.a,p.b,round.board.size)!.map(([r,c]):string=>round.board.grid[r]![c]!).join(''),p.text);}
    if(clue)assert(round.words.every(w=>round.clues?.[w]));
    for(const w of round.words)met.set(w,(met.get(w)??0)+1);
   }

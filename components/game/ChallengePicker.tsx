@@ -30,7 +30,7 @@ export function ChallengePicker({catalogue,value,onChange}:{catalogue:readonly C
   <section className="travel-paper challenge-chapter" aria-label={world.title}>
    <header><h3>{chapter.number===undefined?chapter.title:'Bölüm '+chapter.number}</h3>{tier==='zor'?<span data-tone="hard">ZOR</span>:tier==='final'&&<span>FİNAL</span>}</header>
    <p>{chapter.number===undefined?world.title:chapter.title} · {chapter.words} kelime</p>
-   <div className="challenge-numbers" data-few={world.chapters.length<=6||undefined}>{world.chapters.map((c,i)=><button key={c.id} type="button" aria-pressed={c.id===chapter.id} aria-label={`${c.number===undefined?i+1+'. bölüm':'Bölüm '+c.number}: ${c.title}`} onClick={()=>onChange(c.id)}>{c.number??i+1}</button>)}</div>
+   <div className="challenge-numbers" data-few={world.chapters.length<=6||undefined}>{world.chapters.map((c,i)=><button key={c.id} type="button" aria-pressed={c.id===chapter.id} aria-label={`${c.number===undefined?`${i+1}. bölüm`:'Bölüm '+c.number}: ${c.title}`} onClick={()=>onChange(c.id)}>{c.number??i+1}</button>)}</div>
    <div className="challenge-courier"><Bird pose="fly"/><b>Mektubu ben götürürüm!</b></div>
   </section>
  </div>;
