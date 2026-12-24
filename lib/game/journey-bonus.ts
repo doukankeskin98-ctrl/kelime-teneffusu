@@ -1,6 +1,7 @@
 import {HORIZON_BONUS_WORDS} from './horizons-content.ts';
 import {TRAVEL_BONUS_WORDS} from './travel-content.ts';
 import {PILOT} from '../i18n/pilot.ts';
+import {READING_BLOCKED} from './board-quality.ts';
 import {DIRECTIONS,exactLine,hash,random,type Cell,type Puzzle,type Placement} from './engine.ts';
 
 export const BONUS_DURATION=60_000;
@@ -16,6 +17,29 @@ export function scanBonus(grid:string[][],word:string):Placement[]{
   const id=endpointKey(a,b);found.set(id,{id,label:word,text:word,group:0,a,b});
  }
  return [...found.values()].sort((a,b)=>a.id.localeCompare(b.id));
+}
+/** The letters are drawn, so now and then they spell something nobody should read. One letter of it is
+ * exchanged: a loose one if there is one, else the one that costs the fewest hidden words. Words are only
+ * ever taken away, never moved, so what a player already found stays found and a finished round finished. */
+function quietBoard(grid:string[][],word:string,first:Placement[],alphabet:readonly string[]):Placement[]|null{
+ const size=grid.length,lines:Cell[][]=[];let placements=first;
+ for(const [dr,dc] of DIRECTIONS)for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!grid[r-dr]?.[c-dc]){const line:Cell[]=[];for(let y=r,x=c;grid[y]?.[x];y+=dr,x+=dc)line.push([y,x]);lines.push(line);}
+ const rude=()=>{const hits:Cell[][]=[];for(const line of lines){const text=line.map(([y,x])=>grid[y]![x]).join('');for(const term of READING_BLOCKED)if(!word.includes(term))for(let i=text.indexOf(term);i>=0;i=text.indexOf(term,i+1))hits.push(line.slice(i,i+term.length));}return hits;};
+ for(let hits=rude();hits.length;hits=rude()){
+  const known=new Set(placements.map(p=>p.id));let best:{r:number;c:number;letter:string;left:Placement[]}|undefined;
+  for(const [r,c] of hits[0]!){
+   const before=grid[r]![c]!,from=alphabet.indexOf(before);
+   for(let step=1;step<alphabet.length;step++){
+    const letter=alphabet[(from+step)%alphabet.length]!;if(letter===before)continue;
+    grid[r]![c]=letter;const left=scanBonus(grid,word);
+    if(left.length>(best?.left.length??7)&&left.every(p=>known.has(p.id))&&rude().length<hits.length)best={r,c,letter,left};
+   }
+   grid[r]![c]=before;
+  }
+  if(!best)return null;// Nothing clean is left of this draw: the next one is tried.
+  grid[best.r]![best.c]=best.letter;placements=best.left;
+ }
+ return placements;
 }
 export function bonusBoard(worldId:string):Puzzle{
  const cached=cache.get(worldId);if(cached)return cached;
@@ -35,8 +59,10 @@ export function bonusBoard(worldId:string):Puzzle{
    [...word].forEach((ch,i)=>grid[p.a[0]+p.dr*i]![p.a[1]+p.dc*i]=ch);
   }
   for(const row of grid)for(let c=0;c<size;c++)if(!row[c])row[c]=alphabet[Math.floor(rand()*alphabet.length)]!;
-  const placements=scanBonus(grid,word);
-  if(placements.length<8||placements.length>24)continue;
+  const drawn=scanBonus(grid,word);
+  if(drawn.length<8||drawn.length>24)continue;
+  // Turkish players see the frozen safe layout of this board instead, so its draw stays exactly as published.
+  const placements=PILOT?quietBoard(grid,word,drawn,alphabet):drawn;if(!placements)continue;
   const board:Puzzle={version:2,size,grid,targets:placements.map(({a,b,...target})=>target),placements};cache.set(worldId,board);return board;
  }
  throw new Error('Bonus tahtası hazırlanamadı');

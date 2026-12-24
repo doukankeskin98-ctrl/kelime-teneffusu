@@ -3,6 +3,8 @@ import '@/lib/game/browser-compat';
 import {setCollectionOwner} from '@/lib/game/collection-owner';
 import {usePhoneToday} from './usePhoneToday';
 import {LetterOffer} from './LetterOffer';
+import {LanguageOffer} from './LanguageOffer';
+import {LANGUAGE_CHOICE} from '@/lib/i18n/language';
 import {useGameCenterRecords} from './useGameCenterRecords';
 import {appFetch} from '@/lib/platform/runtime';
 import {BrandMark} from '@/components/ui/BrandMark';
@@ -289,6 +291,7 @@ export function GameApp({releases=[],releaseCounts={}}:{releases?:ReleaseSummary
   </main></div>
 
   {mapWorld!==null&&<ChapterPicker progress={progress} worldId={mapWorld||undefined} onAlbums={()=>{setMapWorld(null);setAlbumsOpen(true);}} onPlay={openSolo} onClose={()=>setMapWorld(null)}/>}
+  {ready&&LANGUAGE_CHOICE&&!TRIAL_LANGUAGE&&<LanguageOffer fresh={nav==='kesfet'&&!onBoard&&!settings&&!rewardsOpen&&!albumsOpen&&!rewardsInfo&&!profileOpen&&!help&&!theme&&!authMode&&mapWorld===null&&!progress.guideDone&&!progress.days.length&&!Object.keys(progress.saves).length}/>}
   {ready&&<LetterOffer progress={progress} completed={finishedChapters} home={nav==='kesfet'&&!onBoard&&!settings&&!rewardsOpen&&!albumsOpen&&!rewardsInfo&&!profileOpen&&!help&&!theme&&!authMode&&mapWorld===null}/>}
   {/* Windows mounted together open in this order: the one the player asked for is on top of the albums. */}
   {albumsOpen&&<Modal title="Albümlerim" className="game-library-sheet" onClose={()=>setAlbumsOpen(false)}><JourneyAlbums onSeason={event=>setSeason({event})} progress={progress} account={account} releases={releases} onExtra={openExtra} onPlay={openSolo} browseReturn={browseReturn} onMap={id=>{setAlbumsOpen(false);returnToMap(id);}}/></Modal>}

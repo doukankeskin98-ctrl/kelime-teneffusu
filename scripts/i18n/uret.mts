@@ -18,12 +18,14 @@ function dogrular(grid:string[][]):string{const R=grid.length,C=grid[0]!.length,
 function gecisler(grid:string[][],text:string){const out:[number,number,Cell][]=[],h=[...text];
  for(let r=0;r<grid.length;r++)for(let c=0;c<grid[0]!.length;c++)if(grid[r]![c]===h[0])for(const d of YON)if(h.every((x,i)=>grid[r+d[0]*i]?.[c+d[1]*i]===x))out.push([r,c,d]);return out;}
 type Dil=keyof typeof DILLER;
+/** Harfleri uçan (balon) bölümlerde iki ayrı kelimenin harfleri yan yana gelip uygunsuz bir dizi kurabiliyor; o bölüm başka bir çekilişle kurulur. */
+const CEKILIS:Record<string,string>={'fr:91':'b','fr:159':'b'};
 function kur(dil:Dil,anahtar:string,secilen:string[],yasak:string[],H:ReturnType<typeof hedef>):{grid:string[][];yerler:Yer[];puan:number}|null{
  const yasaklar=[...UYGUNSUZ[dil],...yasak],dolgu=[...DILLER[dil].dolgu],sira=[...secilen].sort((a,b)=>b.length-a.length);let best:{grid:string[][];yerler:Yer[];puan:number}|null=null,sayi=0;
  const harfler=sira.map(w=>[...w].map(h=>h.codePointAt(0)!)),enCok=Math.max(2,Math.ceil(sira.length/4));
  // İlk 260 denemede tek tahta çıkmayan kelime takımı zaten sığmıyordur: vakit kaybetmeden yedeğe geçilir.
  for(let deneme=0;deneme<1500&&sayi<24&&(sayi>0||deneme<260);deneme++){
-  const rand=random(hash(`${dil}:${anahtar}:${deneme}`)),grid=Array.from({length:H.R},()=>Array<string>(H.C).fill('')),yerler:Yer[]=[],say=[0,0,0,0,0,0,0,0];let cap=0,rev=0,adim=0;
+  const rand=random(hash(`${dil}:${anahtar}${CEKILIS[dil+':'+anahtar]??''}:${deneme}`)),grid=Array.from({length:H.R},()=>Array<string>(H.C).fill('')),yerler:Yer[]=[],say=[0,0,0,0,0,0,0,0];let cap=0,rev=0,adim=0;
   // Tahta aramada düz bir dizidir (0 = boş); böylece binlerce aday hızla denenir.
   const {R,C}=H,duz=new Int32Array(R*C),carpan=H.yon.kes[1]!<9?.6:2,yasakKes=H.yon.kes[1]===0;
   const koy=(i:number):boolean=>{
@@ -97,7 +99,7 @@ else for(const dil of Object.keys(DILLER) as Dil[]){
     hiddenIds:gizli.map(w=>`${secilen.indexOf(w)}.0`),tier:H.tier,...(b.bilmece?{clues:Object.fromEntries(secilen.map(w=>[w,b.tanim[w]!]))}:{})};
    ozet.push(`${dil} ${String(n).padStart(2)} ${H.tier.padEnd(7)} ${H.C}×${H.R} ${secilen.length}k ${gizli.length}g  ${b.baslik}: ${secilen.map(w=>gizli.includes(w)?w[0]+'✱':w).join(' ')}`);
   }}
- sonuc[dil]={worlds:dunyalar.map(d=>({number:d.no,id:d.id,title:d.baslik})),details,alphabet:[...new Set(DILLER[dil].dolgu)].join(''),levels};
+ sonuc[dil]={worlds:dunyalar.map(d=>({number:d.no,id:d.id,title:d.baslik})),details,alphabet:[...new Set(DILLER[dil].dolgu)].join(''),blocked:UYGUNSUZ[dil],levels};
 }
 if(kanal){const dil=secili![0]!;await new Promise(t=>process.send!({dil,sonuc:sonuc[dil],ozet,hata},t));process.exit(0);}
 if(process.argv.includes('--ozet'))console.log(ozet.join('\n'));else console.log(ozet.filter(s=>/KURULAMADI|yetmedi/.test(s)).join('\n')||`${Object.values(sonuc).reduce((n:number,p)=>n+Object.keys((p as {levels:object}).levels).length,0)} tahta kuruldu`);

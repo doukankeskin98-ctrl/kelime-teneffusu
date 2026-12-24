@@ -6,6 +6,7 @@ export interface PilotDetail {/** Six album pieces, in the order of the painted 
 export interface Pilot {
  worlds:readonly {number:number;id:string;title:string}[];levels:Readonly<Record<string,AuthoredLevel>>;
  details:Readonly<Record<string,PilotDetail>>;/** Loose letters for the bonus round. */alphabet:string;
+ /** What may never be read on a board of this language, in any direction. */blocked:readonly string[];
 }
 /** The web game is Turkish only. The phone build puts `pilot-worlds.ts` in this place. */
 export const PILOT:Pilot|null=null as Pilot|null;

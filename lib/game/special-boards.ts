@@ -1,5 +1,7 @@
 import {exactLine,type Cell,type Puzzle,type Stroke} from './engine.ts';
-import {PRESENTATION_RULES} from './board-quality.ts';
+import {READING_BLOCKED} from './board-quality.ts';
+import {PILOT} from '../i18n/pilot.ts';
+import {isAuthoredRevision} from './authored-journey.ts';
 
 /** Three boards that play differently. Only what the player sees changes: the answers, their
  * coordinates, the save and the stars are those of an ordinary chapter, so a chapter finished before
@@ -10,11 +12,56 @@ import {PRESENTATION_RULES} from './board-quality.ts';
 export type SpecialBoard='fener'|'buz'|'balon';
 /** What a play screen needs to know: the kind, where the answers lie, and the words it may not freeze. */
 export interface SpecialPlay {kind:SpecialBoard;placements:Puzzle['placements'];keepOpen:ReadonlySet<string>}
+/** One about every thirty chapters, each where its own story calls for it: the light goes out
+ * in a haunted house, the ice comes with the winter storm, the balloons with a fair.
+ * The first one waits in the third world, so a new player meets the surprise in the first days. */
 const SPECIAL_CHAPTERS:Readonly<Record<string,SpecialBoard>>={
- 'izlanda-ates-buz-19':'buz','sahra-bin-yildiz-19':'fener','kapadokya-balon-19':'balon',
+ 'ozgun-okul-5':'balon',          // 17 school fair
+ 'ozgun-sokak-oyunlari-6':'fener', // 60 hide and seek
+ 'ozgun-film-atolyesi-6':'balon', // 78 opening night
+ 'kiyi-fener-4':'fener',          // 118 night by the lighthouse
+ 'doga-kamp-5':'buz',             // 137 the weather turns
+ 'kesif-yolculuk-4':'balon',      // 184 things that fly
+ 'ufuk-kamp-5':'fener',           // 221 by the camp fire
+ 'ufuk-fotograf-6':'fener',       // 270 the dark room
+ 'ufuk-gok-5':'balon',            // 299 lift-off
+ 'ufuk-kis-5':'buz',              // 311 shapes of ice
+ 'serengeti-goc-17':'balon',      // 349 balloon over the savannah
+ 'izlanda-ates-buz-19':'buz',     // 391
+ 'sahra-bin-yildiz-19':'fener',   // 411
+ 'bali-sabah-sisi-17':'balon',    // 449 kites
+ 'londra-bes-cayi-17':'fener',    // 469 the haunted house
+ 'rio-karnaval-19':'balon',       // 491 carnival night
+ 'alpler-ilk-kar-19':'buz',       // 511 the last metres to the top
+ 'nil-gun-batimi-18':'fener',     // 570 the light show
+ 'newyork-yilbasi-19':'balon',    // 591 the countdown
+ 'kapadokya-balon-19':'balon',    // 631
+ 'mercan-denizi-8':'fener',       // 640 the night dive
+ 'jaipur-renk-bayrami-12':'balon', // 664 kites on the roofs
+ 'yorunge-safak-16':'fener',      // 728 the emergency drill
+ 'norvec-uzun-gece-12':'buz',     // 764 from the steam into the ice
+ 'madagaskar-lemur-13':'fener',   // 805 eyes in the dark
+ 'meksika-kelebek-19':'balon',    // 851 thousands of butterflies take off
+ 'antarktika-beyaz-yaz-12':'buz', // 864 three thousand metres of ice
 };
-export const specialBoard=(chapterId?:string):SpecialBoard|undefined=>chapterId?SPECIAL_CHAPTERS[chapterId]:undefined;
-export const specialChapterIds=Object.keys(SPECIAL_CHAPTERS);
+/** The trial languages keep the ids of the Turkish worlds, but every chapter tells its own story there. */
+const TRIAL_CHAPTERS:Readonly<Record<string,SpecialBoard>>={
+ 'amsterdam-bahar-15':'balon',  // 15 King's Day
+ 'izlanda-ates-buz-10':'buz',   // 30 on the glacier
+ 'kyoto-sonbahar-18':'fener',   // 58 lanterns at dusk
+ 'serengeti-goc-11':'balon',    // 91 balloon at sunrise
+ 'mercan-denizi-18':'fener',    // 138 night dive
+ 'newyork-yilbasi-11':'buz',    // 151 ice skating
+ 'newyork-yilbasi-19':'balon',  // 159 Times Square at midnight
+ 'nil-gun-batimi-18':'fener',   // 178 under desert stars
+};
+const CHAPTERS=PILOT?TRIAL_CHAPTERS:SPECIAL_CHAPTERS;
+export const specialBoard=(chapterId?:string):SpecialBoard|undefined=>chapterId?CHAPTERS[chapterId]:undefined;
+/** Only the board of today's journey: a half played older board keeps the plain look it started with. */
+export const chapterSpecial=(chapter?:{id:string;revision?:number|undefined}|null):SpecialBoard|undefined=>chapter&&isAuthoredRevision(chapter.id,chapter.revision)?specialBoard(chapter.id):undefined;
+/** Said before the chapter is opened, so the player can look forward to it. */
+export const SPECIAL_NAMES:Readonly<Record<SpecialBoard,string>>={fener:'Fener',buz:'Buz',balon:'Balon'};
+export const specialChapterIds=Object.keys(CHAPTERS);
 
 type Placed=Pick<Puzzle,'grid'|'size'|'placements'>;
 const key=(r:number,c:number)=>r+','+c;
@@ -110,7 +157,7 @@ export function risingBoard(board:Placed,found:readonly string[],turned=false):R
    const line:Cell[]=[];for(let y=r,x=c;inside(y,x);y+=dr,x+=dc)line.push([y,x]);
    for(const part of [line,[...line].reverse()]){
     const text=part.map(([y,x])=>{const cell=at[y]![x];return cell?board.grid[cell[0]]![cell[1]]!:' ';}).join('');
-    for(const term of PRESENTATION_RULES.blocked)for(let i=text.indexOf(term);i>=0;i=text.indexOf(term,i+1)){
+    for(const term of READING_BLOCKED)for(let i=text.indexOf(term);i>=0;i=text.indexOf(term,i+1)){
      const loose=part.slice(i,i+term.length).find(([y,x])=>{const cell=at[y]![x];return cell&&!kept.has(key(...cell));});
      if(loose){at[loose[0]]![loose[1]]=null;fell.delete(key(...loose));return true;}
     }

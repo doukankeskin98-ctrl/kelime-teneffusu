@@ -47,7 +47,7 @@ import {JourneyResult,StickerGlow} from './JourneyResult';
 import {SharePostcard} from './Postcard';
 import {Bird} from './GameArt';
 import {journeyGoal} from '@/lib/game/achievement-view';
-import {specialBoard} from '@/lib/game/special-boards';
+import {chapterSpecial} from '@/lib/game/special-boards';
 import type {HintLine} from './HintMoment';
 import {hintMoment,nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress,type WordVeil} from '@/lib/game/word-card';
 import {WorldBar} from './WorldBar';
@@ -104,7 +104,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const [guideSkipped,setGuideSkipped]=useState(false);
  const [arrival,setArrival]=useState(config.arrivalWorld??'');
  useEffect(()=>{if(!arrival)return;const timer=setTimeout(()=>setArrival(''),1800);return()=>clearTimeout(timer);},[arrival]);
- const special=useMemo(()=>{const kind=main?specialBoard(journey?.id):undefined;return kind?{kind,placements:(board as Puzzle).placements,keepOpen:new Set(board.targets.filter(t=>(veils[t.group]??'open')!=='open').map(t=>t.id))}:undefined;},[main,journey?.id,board,veils]);
+ const special=useMemo(()=>{const kind=main?chapterSpecial(journey):undefined;return kind?{kind,placements:(board as Puzzle).placements,keepOpen:new Set(board.targets.filter(t=>(veils[t.group]??'open')!=='open').map(t=>t.id))}:undefined;},[main,journey,board,veils]);
  const [mechanic,setMechanic]=useState<MechanicGuideId|null>(()=>{if(config.tutorial||daily||external&&!staged||story||save.complete||save.strokes.length>0||save.elapsed>0||save.hints>0)return null;const kind=special&&!progress.mechanicGuides?.includes(special.kind)?special.kind:clues?'riddle':veilNote?'concealed':null;return kind&&!progress.mechanicGuides?.includes(kind)?kind:null;});
  const closeMechanic=()=>{const kind=mechanic;setMechanic(null);if(kind)onProgress(p=>({...p,mechanicGuides:[...new Set([...(p.mechanicGuides??[]),kind])]}));};
  const guideStep=guideAtStart&&!guideSkipped&&!save.complete&&(config.tutorial||(!progress.guideDone&&!progress.tutorialDone))?firstPlayStep(board as Puzzle,save.strokes):null;

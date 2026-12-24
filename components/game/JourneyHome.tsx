@@ -17,6 +17,7 @@ import {SceneArt} from './SceneArt';
 import {homeSeason,type SeasonEvent} from '@/lib/game/season';
 import {SeasonEntry} from './SeasonCalendar';
 import {useGameDay} from './useGameDay';
+import {SPECIAL_NAMES,chapterSpecial} from '@/lib/game/special-boards';
 import {Bird,ItemArt,StickerArt,WorldAir,type ItemKind} from './GameArt';
 
 export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewards,onSeason,onArena,onAlbums,initialView='journey',onViewChange,lastStoryId}:{progress:Progress;onPlay:(config:SoloConfig)=>void;onExplore:()=>void;onDetails:()=>void;onDaily?:()=>void;onRewards?:()=>void;onSeason?:(event:SeasonEvent)=>void;onArena:()=>void;onAlbums:()=>void;initialView?:'stories'|'journey';onViewChange?:(view:'stories'|'journey')=>void;lastStoryId?:string}){
@@ -31,7 +32,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  const play=(item:typeof chapters[number])=>{if(!item.unlocked)return;onPlay({themeId:item.chapter.themeId,level:0,journey:item.chapter.id,campaign:true,...(item.complete?{practice:true}:{})});};
  const finished=goal?.state.finished??Array.from({length:world.chapterIds.length+1},()=>!current),completed=finished.filter(Boolean).length;
  const today=useGameDay(),run=streak(progress.days,today),reward=rewardStatus(progress,today);
- const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?chapterTier(current.chapter.id):undefined,hard=tier==='zor'||tier==='final';
+ const tier=current&&isAuthoredRevision(current.chapter.id,current.chapter.revision)?chapterTier(current.chapter.id):undefined,hard=tier==='zor'||tier==='final',special=chapterSpecial(current?.chapter);
  const theme=expeditionTheme(world),scene=story?.scene??sceneForRoute(world.id,theme),chest=CALENDAR_CHESTS.find(c=>c.at>reward.stamps);
  const shortcuts:{label:string;name:string;item:ItemKind;action?:()=>void;badge?:string;ready?:boolean}[]=[
   DAILY_PUZZLE_ENABLED
@@ -70,8 +71,8 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
   {season&&<SeasonEntry state={season} onOpen={()=>onSeason?.(season.event)}/>}
   <div className="berrak-enter">
    {story?<><button className="stage-play" onClick={playStory}>{storySave?'Devam et':'Oyna'}</button><button className="berrak-story-return" onClick={()=>onViewChange?.('journey')}>Bölüm yolculuğuna dön</button></>
-    :current&&goal?<button className="stage-play" aria-label={`Bölüm ${current.number}${hard?' · Zor':''}${current.chapter.clues?' · Bilmece':''} · ${worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title} · ${state.continuing?'Devam et':'Oyna'}`} onClick={()=>play(chapters.find(c=>c.chapter.id===current.chapter.id)!)}>
-      {(hard||current.chapter.clues)&&<span className="berrak-tags" aria-hidden="true">{hard&&<small className="berrak-tag" data-tone="hard">Zor</small>}{current.chapter.clues&&<small className="berrak-tag">Bilmece</small>}</span>}Bölüm {current.number}
+    :current&&goal?<button className="stage-play" aria-label={`Bölüm ${current.number}${hard?' · Zor':''}${current.chapter.clues?' · Bilmece':''}${special?` · ${SPECIAL_NAMES[special]}`:''} · ${worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title} · ${state.continuing?'Devam et':'Oyna'}`} onClick={()=>play(chapters.find(c=>c.chapter.id===current.chapter.id)!)}>
+      {(hard||special||current.chapter.clues)&&<span className="berrak-tags" aria-hidden="true">{hard&&<small className="berrak-tag" data-tone="hard">Zor</small>}{current.chapter.clues&&<small className="berrak-tag">Bilmece</small>}{special&&<small className="berrak-tag">{SPECIAL_NAMES[special]}</small>}</span>}Bölüm {current.number}
      </button>
     :<><p>{state.total} bölüm tamamlandı</p><button className="stage-play" onClick={onDetails}>Bölümleri aç</button></>}
    {!story&&near&&<button type="button" className="home-next" onClick={onAlbums} aria-label={`${near.text} · Albümü aç`}><StickerArt worldId={world.id} index={goal!.pieceIndex}/><span><b>{near.text}</b><i><u style={{width:Math.round(Math.max(.04,Math.min(1,near.fill))*100)+'%'}}/></i></span></button>}

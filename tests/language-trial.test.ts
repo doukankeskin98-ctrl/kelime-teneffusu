@@ -8,6 +8,7 @@ import {sentences,translateModule} from '../build/i18n-transform.mjs';
 import {LANGUAGE,LANGUAGES,LANGUAGE_CHOICE,TRIAL,type TrialLanguage} from '../lib/i18n/language.ts';
 import {PILOT,type Pilot} from '../lib/i18n/pilot.ts';
 import {pilotWorlds} from '../lib/i18n/pilot-data.ts';
+import {offeredLanguage} from '../lib/i18n/offer.ts';
 import {languageStorage,languageStore,type PlainStorage} from '../lib/platform/language-storage.ts';
 
 const TRIALS=LANGUAGES.slice(1).map(l=>l.id as TrialLanguage),PILOT_WORLDS=Object.fromEntries(TRIALS.map(l=>[l,pilotWorlds(l)])) as Record<TrialLanguage,Pilot>;
@@ -84,15 +85,23 @@ describe('The trial journey',()=>{
   const r=inside(language,`const {EXPEDITIONS}=await import('./lib/game/discovery.ts');const {MAIN_JOURNEY}=await import('./lib/game/main-journey.ts');const {bonusBoard,BONUS_WORDS,scanBonus}=await import('./lib/game/journey-bonus.ts');const {presentationBoard}=await import('./lib/game/journey-presentation.ts');
    const {normalize}=await import('./lib/game/catalog.ts');const {PILOT}=await import('./lib/i18n/pilot-worlds.ts');
    const lost=Object.values(PILOT.levels).flatMap(l=>l.placements.map(p=>p[0])).filter(w=>normalize(w)!==w);
-   console.log(JSON.stringify({lost,worlds:EXPEDITIONS.map(e=>[e.id,e.title,e.chapterIds.length]),chapters:MAIN_JOURNEY.length,bonus:EXPEDITIONS.map(e=>{const b=presentationBoard(bonusBoard(e.id),'bonus:'+e.id),word=BONUS_WORDS[e.id];return {word,grid:b.grid.map(x=>x.join('')),same:scanBonus(b.grid,word).length===b.targets.length};})}));`);
+   console.log(JSON.stringify({blocked:PILOT.blocked,lost,worlds:EXPEDITIONS.map(e=>[e.id,e.title,e.chapterIds.length]),chapters:MAIN_JOURNEY.length,bonus:EXPEDITIONS.map(e=>{const b=presentationBoard(bonusBoard(e.id),'bonus:'+e.id),word=BONUS_WORDS[e.id];return {word,grid:b.grid.map(x=>x.join('')),same:scanBonus(b.grid,word).length===b.targets.length};})}));`);
   assert.deepEqual(r.worlds.map((w:unknown[])=>w[0]),PILOT_WORLDS[language].worlds.map(w=>w.id));
   assert.deepEqual(r.worlds.map((w:unknown[])=>w[1]),PILOT_WORLDS[language].worlds.map(w=>w.title));
   assert.equal(r.chapters,200);assert.equal(r.worlds.length,10);for(const w of r.worlds)assert.equal(w[2],19);// The twentieth is the celebration.
   // Ñ is a letter of its own: a word must reach its target line whole.
   assert.deepEqual(r.lost,[]);
+  // Its loose letters are drawn: in no direction may they spell what nobody should read.
+  const lines=(grid:string[])=>[[0,1],[1,0],[1,1],[1,-1]].flatMap(([dr,dc])=>grid.flatMap((row,y)=>[...row].flatMap((_,x)=>{if(grid[y-dr!]?.[x-dc!]!==undefined)return [];let line='';for(let i=y,j=x;grid[i]?.[j]!==undefined;i+=dr!,j+=dc!)line+=grid[i]![j]!;return [line,[...line].reverse().join('')];})));
+  const rude=(grid:string[],word:string)=>lines(grid).flatMap(line=>(r.blocked as string[]).filter(term=>line.includes(term)&&!word.includes(term)));
+  assert.deepEqual(rude(['XXXK','XXCX','XUXX','FXXX'],'TULIP'),['FUCK']);
+  for(const b of r.bonus)assert.deepEqual(rude(b.grid,b.word),[],'bonus '+b.word);
   // The bonus board once kept the frozen Turkish letters under an English word.
   const letters={en:/^[A-Z]+$/,de:/^[A-ZÄÖÜ]+$/,es:/^[A-ZÑ]+$/,fr:/^[A-Z]+$/}[language];
   for(const [i,b] of r.bonus.entries()){assert.equal(b.word,PILOT_WORLDS[language].details[PILOT_WORLDS[language].worlds[i]!.id]!.bonus);assert.ok(b.same,b.word);for(const row of b.grid)assert.match(row,letters);}
+ });
+ for(const language of TRIALS)it(`keeps every special board of ${language} readable, reachable and clean`,()=>{
+  const r=run([...FLAGS,'--import','./scripts/i18n/dil-kancasi.mjs','tests/special-boards.test.ts'],{KT_DIL:language});assert.equal(r.code,0,r.text.slice(-3000));assert.match(r.text,/ice never hides/);
  });
  it('counts one and many in the player’s language',()=>{
   const code=`const {t}=await import('./lib/i18n/index.ts');console.log(JSON.stringify([t('{0} bulundu · {1} kelime kaldı','CAT',1),t('{0} bulundu · {1} kelime kaldı','CAT',2),t(' harf'),t('Bu cümle yok')]));`;
@@ -139,5 +148,17 @@ describe('The language gates',()=>{
   assert.equal(gate(t=>{t['Kelimeler']![3]=' ';}),1);
   assert.equal(gate(t=>{t['Nasıl oynanır?']![3]='Comment jouer ?';}),1);
   assert.equal(gate(t=>{t['Kodda olmayan cümle']=['a','b','c','d'];}),1);
+ });
+});
+
+describe('A new player is asked once in the language of the phone',()=>{
+ it('offers a language the game knows, English to the rest and nothing to Turkish readers',()=>{
+  for(const [phone,offer] of [[['tr-TR'],null],[['tr'],null],[['tr-TR','en-US'],null],[['en-TR','tr-TR'],null],[['en-US'],'en'],[['en-GB','de-DE'],'en'],[['de-AT'],'de'],[['es-419'],'es'],[['fr-CA','en-CA'],'fr'],[['it-IT','fr-FR'],'fr'],[['it-IT','tr-TR'],null],[['ja-JP'],'en'],[['zh-Hans-CN'],'en'],[[],null],[[''],null]] as const)
+   assert.equal(offeredLanguage(phone),offer,phone.join());
+ });
+ it('never switches by itself: only the button writes the choice',()=>{
+  const code=readFileSync('components/game/LanguageOffer.tsx','utf8');
+  assert.equal(code.match(/chooseLanguage\(/g)!.length,1);assert.match(code,/const go=\(\)=>\{[^}]*asked\(\);if\(chooseLanguage\(offer\)\)location\.reload\(\)/);
+  assert.match(readFileSync('components/game/App.tsx','utf8'),/LANGUAGE_CHOICE&&!TRIAL_LANGUAGE&&<LanguageOffer fresh=/);
  });
 });

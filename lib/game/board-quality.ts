@@ -1,4 +1,5 @@
 import {DIRECTIONS, exactLine, hash, match, random, type Cell, type Placement, type Puzzle, type Stroke} from './engine.ts';
+import {PILOT} from '../i18n/pilot.ts';
 
 /** A versioned presentation generator. The historical save/competition generator is immutable. */
 export const BOARD_QUALITY_VERSION = 'quality-1';
@@ -23,6 +24,8 @@ export const PRESENTATION_BLOCKED = [...BLOCKED_SEQUENCES,
 // Reviewed targets that legitimately contain a wider-list sequence: seksek (the game) and geçiş.
 export const PRESENTATION_RULES:QualityRules = {version:'quality-2', blocked:PRESENTATION_BLOCKED,
   exceptions:new Set([...LITERAL_EXCEPTIONS, 'SEKSEK', 'GEÇİŞ', 'KAKAO', 'MAKAK', 'KISAYOL', 'BOKS'])};
+/** What may never be read on a board in the language that is being played. */
+export const READING_BLOCKED:readonly string[]=PILOT?.blocked??PRESENTATION_BLOCKED;
 // Hand-tuned Turkish-friendly filler, not a claim of measured corpus frequencies.
 const FILLER = [...'AAAAAAEEEEEEİİİİIIIIIINNNNRRRRLLLLKKKKDDTTSSMMUUYYBBÇÇOOÖÖÜÜŞŞGGCCPHVZFĞJ'];
 export interface BoardPolicy {size?:number; directions?:'straight'|'forward'|'all'; reverseLimit?:number; bothDiagonals?:boolean; diagonalRequired?:boolean}

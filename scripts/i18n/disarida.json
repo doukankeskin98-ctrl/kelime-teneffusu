@@ -1,5 +1,6 @@
 {
  "dosyalar": {
+  "components/game/LanguageOffer.tsx": "Yalnız Türkçe oyunda, Türkçe bilmeyene kendi dilinde sorar",
   "components/game/Arena.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "components/game/ArenaLobby.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "components/game/ArenaEntrance.tsx": "Çevrim içi bölüm: deneme dillerinde açılmaz",
@@ -422,6 +423,14 @@
    "GÜNEŞ",
    "Lama|And dokuması|Saz kayık|Kamış flüt|Can yeleği|Gelin duvağı",
    "İstasyon modülü|Uyku tulumu|Astronot eldiveni|Robot kol|Kapsül düğmesi|Paraşütlü kapsül",
+   "FİYORT",
+   "Çay makası|Taş kemer köprü|Tulum|Hamsi kasası|Serender|Yayla çanı",
+   "Kar desenli kazak|Kar kızağı|Orka|Işık avcısı kamerası|Balık askısı|Güneş çöreği",
+   "Begonvil saksısı|Lav taşı|Antik sahne maskesi|Dalgıç başlığı|Antik vazo|Buzuki",
+   "Vanilya çiçeği|Tırmanış halatı|Timsah|Fare lemuru|Baobap fidanı|Rafya şapka",
+   "Süslü eyer|Çift hörgüçlü deve|Altın kartal|Dinozor yumurtası|At başlı saz|Sivri burunlu çizme",
+   "Boyalı kapı|Serenat gitarı|Yıldız pinyata|Duvar resmi fırçası|Dumanlı yanardağ|Kral kelebeği",
+   "Buz dağı|Gururlu penguen|Kambur balina|Kayak takımı|Kutup çadırı|Yedi kıta pusulası",
    "Dünya ayrıntısı eksik:",
    "Bölüm eksik:"
   ],

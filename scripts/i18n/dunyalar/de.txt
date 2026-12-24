@@ -146,7 +146,7 @@
 @dunya 7 mercan-denizi | Tauchen im Korallenmeer
 @parca Taucherbrille | Clownfisch | Rostiger Anker | Surfleine | Gelbes U-Boot | Rosa Koralle
 @not Das Große Barriereriff ist etwa 2.300 Kilometer lang. | Clownfische leben sicher zwischen den nesselnden Armen der Seeanemone. | Gesunkene Schiffe werden mit der Zeit zum Zuhause für Korallen und Fische. | Eine Muschelschale wächst zusammen mit dem Tier darin. | Ein Periskop zeigt mit Spiegeln, was über dem Wasser geschieht. | Korallen sind keine Pflanzen; winzige Tiere bauen sie.
-@bonus KORALLE
+@bonus KRAKE
 01 | Fertig zum Tauchen | FLOSSE MASKE ANZUG FLASCHE BLASEN PARTNER BOOT LEITER GÜRTEL ATEMZUG GEWICHT LUFT DRUCK
 02 | Garten der Korallen | POLYP RIFF ANEMONE SCHWAMM SEESTERN SEEIGEL ALGEN ROSA ZWEIGE KALK KOLONIE BUNT KRISTALL LEBENDIG TÜRKIS KORALLEN
 03 | Zu Hause beim Clownfisch | STREIFEN TENTAKEL NESSELN SCHUTZ ORANGE EIER WOHNUNG VERSTECK WINZIG FAMILIE FREUND KIEMEN WÄCHTER FLOSSEN
