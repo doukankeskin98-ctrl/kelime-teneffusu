@@ -6,6 +6,9 @@
  & :is([role=tabpanel],.medal-wall){display:grid;gap:14px;min-width:0}
  & .kt-section{margin:0}
  & .kt-section>h3{color:var(--k-line)}
+ /* A sheet opened from here is paper again. */
+ & .kt-window .kt-section>h3{color:var(--ink-2)}
+ & .riddle-shelf .kt-section{margin-top:20px}
 }
 .travel-paper{display:grid;gap:12px;min-width:0;padding:16px;border-radius:22px;color:var(--k-brown);background:linear-gradient(105deg,var(--k-paper),var(--k-cream));box-shadow:0 4px 0 var(--k-edge);
  &>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;& h3{margin:0;font:800 var(--f4)/1.2 var(--rounded);letter-spacing:0;color:var(--k-brown)}& span{font:700 var(--f2)/1.3 var(--sans);color:var(--k-umber);text-align:right}}}
@@ -104,7 +107,7 @@
  &>em{position:absolute;z-index:2;left:12px;top:11px;padding:4px 10px;border-radius:99px;background:var(--k-gold);color:var(--k-umber);font:800 var(--f1)/1.2 var(--rounded);font-style:normal}
  &:active{transform:translateY(2px);box-shadow:0 2px 0 var(--k-ink)}
  &:focus-visible{outline:3px solid #fff;outline-offset:2px}}
-.game-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.game-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(33.3% - 6px),1fr));gap:8px}
 #kelime-oyunu .game-more .kt-btn{min-height:48px;padding:4px 6px;border:1.5px solid #ffffff33;border-radius:16px;background:#ffffff1a;box-shadow:none;color:#fff;font:700 var(--f2)/1.15 var(--rounded)}
 @media(max-width:340px){
  .passport-card{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:13px;& dl{justify-content:space-between;gap:4px}& dt{letter-spacing:-.02em}}

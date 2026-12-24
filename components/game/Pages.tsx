@@ -23,7 +23,7 @@ import {wordTrail} from '@/lib/game/journey-flow';
 import {MechanicGuide} from './MechanicGuide';
 import {useEffect,useMemo,useState,type ReactNode} from 'react';
 import {Gift,Hand,ArrowRight,BookOpen,CalendarDays,Check,Clock,Compass,Flame,Lightbulb,LoaderCircle,Search,Settings,Sparkles,Star,Swords,Trophy,User} from '@/components/ui/icons';
-import {ACTIVE_THEMES as THEMES,findTheme,LEVEL_NAMES,type Theme} from '@/lib/game/catalog';
+import {ACTIVE_THEMES as THEMES,findTheme,type Theme} from '@/lib/game/catalog';
 import {JOURNEYS,MYSTERIES} from '@/lib/game/content';
 import {dailySpec,istanbulDay} from '@/lib/game/engine';
 import {collectionStats,foundWordCount,streak,type Progress} from '@/lib/game/progress';
@@ -54,7 +54,7 @@ export function Explore({onSeason,onRewards,onDetails,onAlbums,journeyView,onJou
  const [chapterCollection,setChapterCollection]=useState<'studio'|'releases'>(browseReturn?.collection??'releases');
  const [localPanel,setLocalPanel]=useState<LibraryPanel>(null),panel=onLibraryPanel?libraryPanel:localPanel,setPanel=onLibraryPanel??setLocalPanel;
  const [search,setSearch]=useState('');
- const visible=useMemo(()=>THEMES.filter(t=>(t.title+' '+t.subtitle).toLocaleLowerCase('tr-TR').includes(search.toLocaleLowerCase('tr-TR'))),[search]);
+ const visible=useMemo(()=>THEMES.filter(t=>(t.title+' '+t.subtitle).toLocaleLowerCase(LOCALE).includes(search.trim().toLocaleLowerCase(LOCALE))),[search]);
  const reward=rewardStatus(progress);
  const nextMystery=MYSTERIES.find(m=>!progress.saves['mystery:'+m.id]?.complete)??MYSTERIES[0]!;
  if(!library)return <JourneyHome onArena={()=>setNav('arena')} onAlbums={onAlbums} onDetails={onDetails} lastStoryId={lastStoryId} initialView={journeyView} onViewChange={onJourneyView} progress={progress} onPlay={openSolo} onExplore={()=>setNav('arsiv')} onDaily={()=>setNav('gunluk')} onRewards={onRewards} onSeason={onSeason}/>;
@@ -67,19 +67,19 @@ export function Explore({onSeason,onRewards,onDetails,onAlbums,journeyView,onJou
  <div className="game-doors">
   <GameDoor wide scene="stadium" art={<ItemArt item="trophy"/>} title="Arena" note="Canlı rakiple aynı tahta" onClick={()=>setNav('arena')}/>
   <GameDoor scene="paris" art={<Bird pose="fly"/>} title="Meydan oku" note="Arkadaşına bölüm yolla" onClick={onChallenge}/>
-  {!TRIAL_LANGUAGE&&<GameDoor scene="london" art={<ItemArt item="album"/>} title="Hikâyeler" note={halfStory?`Yarım kaldı: ${halfStory.title}`:storiesDone?`${storiesDone}/${LIVING_STORIES.length} hikâye bitti`:'Beş kısa hikâye'} onClick={()=>setPanel('stories')}/>}
+  <GameDoor scene="london" art={<ItemArt item="album"/>} title="Hikâyeler" note={halfStory?`Yarım kaldı: ${halfStory.title}`:storiesDone?`${storiesDone}/${LIVING_STORIES.length} hikâye bitti`:'Beş kısa hikâye'} onClick={()=>setPanel('stories')}/>
   <GameDoor scene="rio" art={<MedalArt art={3} struck/>} title="Hızlı tur" note="60 saniye, en çok kelime" onClick={onSprint}/>
   {MYSTERY_ENABLED?<GameDoor scene="jaipur" art={<ItemArt item="suitcase-open"/>} title="Gizli tema" note="Ortak konuyu bul" onClick={()=>onMystery(nextMystery.id)}/>
    :<GameDoor scene="jaipur" art={<ItemArt item="lantern"/>} title="Bonus turları" note={halfBonus?`Yarım kaldı: ${halfBonus.expedition.title}`:bonusLeft?`${bonusLeft} tur seni bekliyor`:'Bir kelime, 60 saniye'} onClick={()=>setPanel('bonus')}/>}
-  {!TRIAL_LANGUAGE&&<GameDoor scene="valley" art={<ItemArt item="blocks"/>} title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>}
+  <GameDoor scene="valley" art={<ItemArt item="blocks"/>} title="Serbest oyun" note="Konu ve zorluk seç" onClick={()=>setPanel('themes')}/>
   {DAILY_PUZZLE_ENABLED?<GameDoor scene="harbor" art={<ItemArt item="suitcase"/>} title="Günlük bulmaca" note={progress.days.includes(istanbulDay())?'Bugün tamamlandı':'Herkese aynı tahta'} onClick={()=>setNav('gunluk')}/>
    :<GameDoor scene="harbor" art={<ItemArt item={reward.ready?'suitcase-open':'suitcase'}/>} badge={reward.ready?'SANDIK':undefined} title="Yol sandığı" note={reward.stamps?`Bu ay ${reward.stamps} gün damga`:'Her gün bir damga'} onClick={onRewards}/>}
  </div>
- {!TRIAL_LANGUAGE&&<div className="game-more">
+ <div className="game-more">
   <Button kind="secondary" onClick={()=>setPanel('riddles')}>İpucu avı</Button>
-  <Button kind="secondary" onClick={()=>setPanel('chapters')}>Ek bölümler</Button>
+  {/* Dated chapters are published in Turkish only. */!TRIAL_LANGUAGE&&<Button kind="secondary" onClick={()=>setPanel('chapters')}>Ek bölümler</Button>}
   <Button kind="secondary" onClick={()=>openSolo({themeId:'uzay',level:0,tutorial:true})}>Alıştırma</Button>
- </div>}
+ </div>
  {MYSTERY_ENABLED&&<RowGroup><Row icon={<Flame/>} title="Bonus turları" onClick={()=>setPanel('bonus')}/></RowGroup>}
 
  {panel==='bonus'&&<Modal title="Bonus turları" className="game-library-sheet" onClose={()=>setPanel(null)}><BonusLibrary progress={progress} onPlay={openSolo}/></Modal>}
@@ -142,4 +142,4 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
 }
 function Nickname({current,onChange}:{current:string;onChange:(name:string)=>void}){const [name,setName]=useState(current),[busy,setBusy]=useState(false),[message,setMessage]=useState('');return <form className="grid min-w-0 gap-3" onSubmit={async e=>{e.preventDefault();setBusy(true);try{const p=await api<{nickname:string}>('rename',{name});onChange(p.nickname);setMessage('Yeni adın kaydedildi.');}catch(e){setMessage((e as Error).message);}finally{setBusy(false);}}}><label htmlFor="nickname">Oyunda görünen adın</label><div className="flex min-w-0 items-center gap-2 [&>input]:min-w-0 [&>input]:flex-1"><input id="nickname" maxLength={20} minLength={2} value={name} onChange={e=>setName(e.target.value)} autoComplete="nickname" required/><button className="button primary" type="submit" disabled={busy||name.trim().length<2}>{busy?'Kaydediliyor…':'Kaydet'}</button></div><p className="muted" role="status">{message||'Diğer oyuncular yalnızca oyuncu adını görür.'}</p></form>;}
 
-export function JourneyAlbums({onSeason,progress,onMap,onPlay,account,releases,onExtra,browseReturn}:{onSeason?:(event:SeasonEvent)=>void}&Pick<Parameters<typeof ProfilePage>[0],'progress'|'onMap'|'onPlay'|'account'|'releases'|'onExtra'|'browseReturn'>){return <div className="journey-albums"><AlbumShelf progress={progress} onMap={onMap} onPlay={onPlay} onSeason={TRIAL_LANGUAGE?undefined:onSeason}/>{!TRIAL_LANGUAGE&&<>{onPlay&&<StoryCollection progress={progress} onPlay={onPlay} album/>}<section id="kesif-damgalari" className="mt-4 space-y-3" aria-label="Ek bölüm damgaların"><PublishedChapters userId={account.profile?.id} collection="releases" presentation="album" initial={releases} onPlay={onExtra} browseReturn={browseReturn}/></section></>}</div>;}
+export function JourneyAlbums({onSeason,progress,onMap,onPlay,account,releases,onExtra,browseReturn}:{onSeason?:(event:SeasonEvent)=>void}&Pick<Parameters<typeof ProfilePage>[0],'progress'|'onMap'|'onPlay'|'account'|'releases'|'onExtra'|'browseReturn'>){return <div className="journey-albums"><AlbumShelf progress={progress} onMap={onMap} onPlay={onPlay} onSeason={TRIAL_LANGUAGE?undefined:onSeason}/>{onPlay&&<StoryCollection progress={progress} onPlay={onPlay} album/>}{!TRIAL_LANGUAGE&&<section id="kesif-damgalari" className="mt-4 space-y-3" aria-label="Ek bölüm damgaların"><PublishedChapters userId={account.profile?.id} collection="releases" presentation="album" initial={releases} onPlay={onExtra} browseReturn={browseReturn}/></section>}</div>;}

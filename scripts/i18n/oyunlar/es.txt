@@ -1,0 +1,68 @@
+# Oyunlar bölümü, İspanyolca. Kelimeler çeviri değil, bu dilde seçildi. Tahtada aksan yazılmaz, Ñ yazılır.
+@alistirma LETRA JUEGO PISTA
+
+@konu hayvanlar | Animales | Pelo, plumas y aletas
+LEON TIGRE CEBRA PANDA KOALA NUTRIA CONEJO JIRAFA CAMELLO LOBO ZORRO CIERVO ARDILLA ERIZO BUHO AGUILA PINGUINO GAVIOTA DELFIN BALLENA PULPO TORTUGA RANA MARIPOSA HORMIGA CARACOL ABEJA ELEFANTE
+@konu lezzetler | Cosas ricas | Este juego abre el apetito
+PAN QUESO MIEL TORTILLA PAELLA GAZPACHO ARROZ SOPA ENSALADA ACEITUNA TOMATE ZANAHORIA PIMIENTO CEBOLLA LIMON CEREZA MANGO NUEZ ALMENDRA CANELA VAINILLA GALLETA CHURRO EMPANADA CROQUETA FLAN TURRON JAMON
+@konu uzay | El espacio | Mira arriba y asómbrate
+SOL LUNA TIERRA MARTE VENUS SATURNO JUPITER URANO NEPTUNO MERCURIO COMETA METEORO ORBITA GALAXIA ESTRELLA COHETE DESPEGUE SONDA CRATER NEBULOSA ECLIPSE GRAVEDAD PLANETA COSMOS SATELITE CAPSULA ANTENA AURORA
+@konu muzik | Música | Cada letra lleva su ritmo
+PIANO GUITARRA VIOLIN FLAUTA TROMPETA TAMBOR ARPA BANJO ORGANO CLARINETE TUBA MELODIA RITMO ACORDE TEMPO CANCION CORO CANTANTE CONCIERTO DISCO ALBUM JAZZ OPERA BALADA BIS COMPAS NOTA MARACAS
+@konu bilim | Ciencia | Pregunta, prueba, descubre
+ATOMO ENERGIA FUERZA IMPULSO LUZ SONIDO ONDA IMAN LENTE PRISMA MOLECULA CRISTAL TEORIA RESULTADO MUESTRA FOSIL VOLCAN CLIMA CELULA TEJIDO OXIGENO CARBONO HELIO HIERRO COBRE FORMULA MEDIDA PROBETA
+@konu teknoloji | Tecnología | Palabras con botón de encendido
+PANTALLA TECLADO RATON IMPRESORA ALTAVOZ CAMARA BATERIA CARGADOR CABLE ROUTER SEÑAL SERVIDOR NUBE CODIGO PIXEL SENSOR ROBOT DRON TABLETA PORTATIL NAVEGADOR CARPETA RED CHIP CIRCUITO ENCHUFE ESCANER TELEFONO
+@konu mitoloji | Mitos y leyendas | Viejas historias, grandes héroes
+ZEUS HERA APOLO ATENEA ARTEMISA HERMES POSEIDON ARES HERCULES PERSEO PEGASO FENIX DRAGON UNICORNIO TITAN CICLOPE ESFINGE GRIFO CENTAURO SIRENA ORACULO LABERINTO TROYA OLIMPO ODIN THOR VALQUIRIA ATLANTIDA
+@konu futbol | Fútbol | Noventa minutos de palabras
+GOL BALON CESPED PORTERO DELANTERO EXTREMO DEFENSA CAPITAN ARBITRO SILBATO PENALTI CORNER TACO REGATE PASE CENTRO VOLEA FINAL LIGA ESTADIO AFICION BUFANDA CAMISETA BOTAS TROFEO LARGUERO PRORROGA FALTA
+@konu basketbol | Baloncesto | Manos rápidas, ojos atentos
+ARO RED PISTA CANASTA MATE REBOTE TAPON ROBO FALTA BASE PIVOT ALERO TIEMPO CUARTO BOCINA PUNTO EQUIPO CAMISETA TRIPLE BANDEJA DEFENSA ATAQUE BANQUILLO JUGADOR SALTO TABLERO PARQUE DUELO
+@konu dunya | La vuelta al mundo | Un mapa, muchas palabras
+PARIS ROMA LONDRES TOKIO BERLIN PRAGA VIENA LISBOA ATENAS CAIRO SEUL SIDNEY MADRID DUBLIN OSLO HABANA NAIROBI DELHI BANGKOK TORONTO SAHARA AMAZONAS ALPES ANDES DANUBIO NILO PACIFICO ARTICO
+@konu okul | Días de colegio | Ya ha sonado el timbre
+LAPIZ GOMA REGLA CUADERNO MOCHILA MESA SILLA PIZARRA TIZA LECCION MAESTRA ALUMNO CLASE LIBRO HISTORIA CIENCIAS DIBUJO RECREO COMEDOR DEBERES RESPUESTA PREGUNTA TIMBRE GLOBO PINTURA TIJERAS ESTUCHE EXAMEN
+@konu tiyatro | En el teatro | Se levanta el telón
+ESCENARIO TELON ACTRIZ VESTUARIO MASCARA GUION ESCENA UTILERIA LUCES ENSAYO DIRECTOR PUBLICO ENTRADA PALCO APLAUSO COMEDIA DRAMA PAPEL ESPEJO PELUCA CAPA CORONA ORQUESTA TITERE FOCO DECORADO BUTACA ESTRENO
+
+@hikaye dunya-story-fener-v1 | La luz del faro | Una luz pequeña y un largo camino a casa. | La lámpara está encendida. La barquita siguió su brillo hasta llegar a casa. Ahora hay una huella tuya en esta costa. | La costa iluminada
+COSTA = Primer paso: busca la palabra COSTA. = Aparece la orilla de las olas.
+FARO = Su luz guía a los barcos por la noche. = La luz se extiende sobre el mar.
+VELA = La gran tela del barco que se llena de viento. = Una vela se llena de viento.
+PUERTO = Lugar seguro donde descansan los barcos. = El viaje termina en un puerto acogedor.
+@hikaye hayvanlar-story-bahce-v1 | El bosque despierta | Un mundo entero escondido en una semilla. | La lluvia despertó la tierra y se abrieron las flores. Una semilla diminuta se convirtió en un jardín que visitan las mariposas. | La primera flor
+SEMILLA = Primer paso: busca la palabra SEMILLA. = Una semilla pequeña se acomoda en la tierra.
+LLUVIA = Cae de las nubes gota a gota. = La lluvia da vida a la tierra.
+BROTE = El primer tallo pequeño que asoma. = Un brote sale de la tierra.
+FLOR = La parte de color que atrae a las abejas. = Se abre la primera flor del jardín.
+MARIPOSA = Antes fue oruga; ahora vuela con alas de colores. = Una invitada con alas llega al jardín.
+@hikaye lezzetler-story-firin-v1 | Primera mañana en la panadería | Un olor cálido que despierta a toda la calle. | El primer pan ya está en la mesa. Cuando la calle despertó, tú formabas parte de su mañana. | La mesa del desayuno
+HARINA = Primer paso: busca la palabra HARINA. = La harina cae suave sobre la mesa.
+MASA = Mezcla blanda que se trabaja con las manos. = Una bola suave de masa espera su turno.
+HORNO = El lugar caliente donde todo se dora. = El horno brilla por dentro.
+PAN = Tiene corteza y miga, y se corta en rebanadas. = El primer pan sale del horno.
+MESA = Todos se sientan a su alrededor para comer. = El desayuno está listo. ¡Que aproveche!
+@hikaye uzay-story-gozlem-v1 | Una ventana al cielo | Acércate un poco más a lo que parece lejano. | Desde la ventana del observatorio se abrió un cielo nuevo. A veces un gran descubrimiento empieza con una lente pequeña. | Una noche de estrellas
+LENTE = Primer paso: busca la palabra LENTE. = El primer cristal encaja en su sitio.
+CUPULA = El techo redondo del observatorio. = La cúpula se abre hacia la noche.
+LUNA = Gira alrededor de la Tierra y cambia de forma. = La luna sale por detrás de la colina.
+PLANETA = Gira alrededor de una estrella; la Tierra es uno. = Aparece un planeta con anillos.
+ESTRELLA = Una luz del cielo que brilla por sí misma. = La noche se llena de luces.
+@hikaye muzik-story-avlu-v1 | Una tarde en el patio | Una melodía que reúne a la gente. | El patio se llenó de música. Una tarde que empezó con una nota se convirtió en la canción de todos. | El concierto del patio
+NOTA = Primer paso: busca la palabra NOTA. = La primera nota se cuela en la tarde tranquila.
+GUITARRA = Suele tener seis cuerdas y se toca con las manos. = Una guitarra ocupa su lugar en el escenario.
+RITMO = El orden de los golpes en la música. = Los golpes encuentran la melodía.
+CORO = Un grupo de personas que cantan juntas. = Las voces se unen en la misma canción.
+APLAUSO = El sonido de las manos de un público contento. = El pequeño concierto termina con aplausos.
+
+@bilmece hayvanlar | Secretos de la naturaleza
+ELEFANTE=El animal más grande de la tierra firme; HAMSTER=Guarda comida en las mejillas; LORO=Ave de colores que repite palabras; CANGURO=Lleva a su cría en una bolsa; ARAÑA=Ocho patas y una casa de hilo; CAMALEON=Muda de color y mueve cada ojo por su lado; CASTOR=Construye presas con sus dientes; PAVO=Abre la cola como un abanico; COCODRILO=Reptil largo que espera en el río; CABALLO=Se monta con silla y riendas; CABRA=Trepa por las rocas y tiene barba; CISNE=Ave blanca de cuello largo y curvo; TOPO=Cava túneles y casi no ve; CANGREJO=Camina de lado por la playa; CIGUEÑA=Hace su nido en lo alto del campanario; PATO=Nada en el estanque y dice cuac
+@bilmece lezzetler | Secretos de la cocina
+PIZZA=Redonda, de Nápoles y con queso por encima; YOGUR=Espeso, ácido y hecho con leche; PALOMITAS=Maíz que salta en la olla; AZUCAR=Cristales blancos y dulces; PIÑA=Fruta tropical con corona de hojas; BOCADILLO=Pan con algo rico dentro; CHOCOLATE=Se hace con granos de cacao; SAL=Queda cuando el agua del mar se seca; CALABAZA=Naranja, redonda y con cara en octubre; PLATANO=Amarillo, curvo y fácil de pelar; SALSA=Se echa por encima de la pasta; SETA=Crece en el bosque y lleva sombrero; HELADO=Bolas frías en un cucurucho; PEPINO=Verde, largo y fresco en la ensalada; CAFE=Se muele, huele bien y te despierta; MERMELADA=Fruta cocida para la tostada
+@bilmece uzay | Secretos del cielo
+TRAJE=Blanco, grueso y con casco para salir al espacio; AMANECER=El momento en que empieza el día; NUBE=Flota en el cielo y trae lluvia; ARCOIRIS=Siete colores después de la lluvia; SOMBRA=Te sigue cuando hace sol; NORTE=Lo marca la aguja de la brújula; MAREA=El agua sube y baja por culpa de la Luna; COMETA=Cruza el cielo con una cola larga; ANILLO=Saturno los tiene, y tu dedo también; TRUENO=El ruido que sigue al relámpago; HORIZONTE=Donde el cielo parece tocar el suelo; ALBA=La primera luz de la mañana; ESTACION=Hay cuatro en un año; OCASO=El momento en que el sol se esconde; MODULO=Cada una de las piezas de una nave; VERANO=La época de los días más largos
+@bilmece basketbol | Secretos del deporte
+TENIS=Dos jugadores, una red y una pelota amarilla; MARATON=Una carrera de más de cuarenta kilómetros; MEDALLA=De oro, plata o bronce, colgada al cuello; ESQUI=Dos tablas largas para la nieve; GAFAS=Protegen tus ojos en la piscina; RAQUETA=Con sus cuerdas golpeas la pelota; SURF=Montar una ola sobre una tabla; AJEDREZ=Juego tranquilo con rey y dama; JUDO=Deporte japonés de caídas y cinturones; SILLIN=El ciclista se sienta en él; CASCO=Protege tu cabeza en la bici; YOGA=Estirarse despacio y respirar en calma; RELEVO=Cuatro corredores se pasan un testigo; GOLF=Pelota pequeña y dieciocho hoyos; KARATE=Arte marcial de patadas rápidas; PODIO=A él suben los tres primeros
+@bilmece dunya | Secretos del camino
+PASAPORTE=Lo enseñas en la frontera; MALETA=La preparas antes de viajar; BRUJULA=Su aguja siempre busca el norte; PUENTE=Te lleva al otro lado del río; ISLA=Tierra con agua por todos lados; DESIERTO=Calor de día, frío de noche y mucha arena; TUNEL=Un camino que atraviesa la montaña; ANCLA=Mantiene el barco en su sitio; CASTILLO=Muros gruesos, torres y un foso; MERCADO=Puestos, gente y fruta fresca; FERRI=Barco que lleva coches y personas; HOTEL=Duermes allí y devuelves la llave; POSTAL=Una foto que envías en vacaciones; BILLETE=Lo necesitas para subir al tren; MUSEO=Cosas antiguas detrás de un cristal; CASCADA=Un río que salta desde lo alto

@@ -6,9 +6,9 @@ import {cleanCalendar,mergeCalendar,type RewardCalendar} from './reward-calendar
 import {CHAPTER_REPLACEMENTS,originalThemeId} from './original-content.ts';
 import {cleanSeasons,mergeSeasons,type SeasonProgress} from './season.ts';
 import {boardColor,type BoardColor} from './board-color.ts';
-import {hash,makePuzzle,match,type Puzzle,type Stroke} from './engine.ts';
+import {match,type Puzzle,type Stroke} from './engine.ts';
 import {ALL_THEMES as THEMES} from './catalog.ts';
-import {PLAYABLE_JOURNEYS,MYSTERIES,journeyBoard,mysteryBoard} from './content.ts';
+import {PLAYABLE_JOURNEYS,MYSTERIES,journeyBoard,mysteryBoard,themeBoard} from './content.ts';
 import {BONUS_WORDS,cleanBonusSave,mergeBonusSave,type BonusSave} from './journey-bonus.ts';
 import {MECHANIC_GUIDES,WORD_TRAIL,type MechanicGuideId} from './journey-flow.ts';
 export interface SavedLevel {revision?:2|3;strokes:Stroke[];elapsed:number;hints:number;complete:boolean;stars:number}
@@ -35,7 +35,7 @@ function resolveProgressBoard(key:string,revision:number):Puzzle|null {
  if(revision!==1)return null;
  if(key.startsWith('mystery:')){const m=MYSTERIES.find(m=>'mystery:'+m.id===key);return m?mysteryBoard(m):null;}
  const [themeId,raw]=key.split('.'),level=Number(raw);
- return themeId&&THEMES.some(t=>t.id===themeId)&&Number.isInteger(level)&&level>=0&&level<6?makePuzzle(themeId,level,hash(`campaign-v2:${themeId}:${level}`)):null;
+ return themeId&&THEMES.some(t=>t.id===themeId)&&Number.isInteger(level)&&level>=0&&level<6?themeBoard(themeId,level):null;
 }
 // Optional envelope metadata. The six-field v3 level tuple stays readable by older clients.
 function validDefinitionNotes(notes:unknown,saves:Progress['saves'],history:Progress['revisionSaves']){

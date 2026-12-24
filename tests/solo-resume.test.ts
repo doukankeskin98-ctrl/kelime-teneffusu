@@ -80,7 +80,7 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
  const modules:Record<string,unknown>={
   '@/lib/game/board-quality':boardQuality,'@/lib/game/journey-presentation':safePresentation,
   react:{...hooks,useLayoutEffect(effect:()=>void|(()=>void),deps:unknown[]){const at=cursor;hooks.useEffect(effect,deps);slots[at]!.layout=true;}},'react/jsx-runtime':{jsx:(type:unknown,props:Record<string,unknown>)=>({type,props}),jsxs:(type:unknown,props:Record<string,unknown>)=>({type,props}),Fragment:'Fragment'},
-  '@/lib/game/story-content':stories,'./OptionalGameScreens':{StoryHud:'StoryHud',StoryResult:'StoryResult'},'@/lib/game/riddle-content':riddleContent,'@/lib/game/catalog':catalog,'@/lib/game/engine':engine,'@/lib/game/content':content,
+  '@/lib/game/story-content':stories,'./OptionalGameScreens':{StoryStrip:'StoryStrip',StoryResult:'StoryResult'},'@/lib/game/riddle-content':riddleContent,'@/lib/game/catalog':catalog,'@/lib/game/engine':engine,'@/lib/game/content':content,
   '@/lib/game/progress':progress,'@/lib/game/achievement-view':achievementView,'@/lib/game/word-feedback':wordFeedback,'@/lib/game/word-card':goalWordCard,'@/lib/game/discovery':discovery,
   '@/lib/studio/chapter-progress':chapterProgress,'@/lib/game/telemetry':{track(){},pilotMetric},
   '@/lib/game/main-journey':mainJourney,'@/lib/platform/activity':activity,'@/lib/platform/runtime':{gameIsActive:()=>true},
@@ -111,6 +111,7 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
   hide(){documentTarget.hidden=true;documentTarget.dispatchEvent(new Event('visibilitychange'));},
   show(){documentTarget.hidden=false;documentTarget.dispatchEvent(new Event('visibilitychange'));},
   get player(){return player;},hint(){(find('PlayControls').props['onHint'] as ()=>void)();},
+  choose(word:string){const button=nodes(tree).find(n=>n.type==='button'&&textOf(n).trim()===word);assert.ok(button,word+' should be offered');(button.props['onClick'] as ()=>void)();},
   writes,hasModal:()=>nodes(tree).some(n=>n.type==='Modal'),advance(ms:number){now+=ms;for(const [id,t] of [...timers])if(!t.repeat&&t.at<=now){timers.delete(id);t.fn();}},
   layout:()=>find('PlayLayout'),controls:()=>find('PlayControls'),result:()=>find('VictorySummary'),
   closeResult(){(find('Modal').props['onClose'] as ()=>void)();},
@@ -288,7 +289,7 @@ it('resumes a legacy alternate stroke on the safe board, hints there, and persis
   assert.deepEqual(JSON.parse(JSON.stringify(page.save.strokes)),old.strokes);
   page.tick(10);await page.settle();assert.equal(page.save.elapsed,24);
   const next=goalWordCard.hintTarget(display,page.save.strokes,null)!;
-  page.hint();await page.settle();assert.deepEqual(page.layout().props['hint'],display.placements.find(p=>p.id===next.id)!.a);
+  page.hint();await page.settle();page.choose(next.text);await page.settle();assert.deepEqual(page.layout().props['hint'],display.placements.find(p=>p.id===next.id)!.a);
   for(let i=0;i<display.placements.length;i++){page.commit(i);await page.settle();}
   assert.equal(page.save.complete,true);assert.equal(page.save.stars,2);
   assert.deepEqual(JSON.parse(JSON.stringify(page.save.strokes[0])),old.strokes[0]);

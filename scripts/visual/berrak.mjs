@@ -115,7 +115,7 @@ async function verifyReadableDialogs(width){
  }
  for(const [name,button,title] of [['riddle','İpucu avı','Tanımı çöz, kelimeyi bul'],['mystery','Gizli tema','Ortak bağlantıyı bul']]){
   await home();await click('[aria-label="Oyunlar"]');await textButton(button);
-  if(name==='riddle')await click('.riddle-shelf .button');
+  if(name==='riddle')await click('.riddle-shelf .kt-hero');
   failures.push(...await inspect(name,title));
  }
  await home(fixture.concealedProgress);await click('.stage-play');

@@ -56,3 +56,5 @@
 .arena-control-dock{position:relative}
 .rival-pill{display:none;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:22px;background:var(--plate);color:#fff;font:700 var(--f3) var(--sans)}
 @media(max-height:799px){.rival-pill{display:flex}}
+/* The name of the round never climbs over the stars, whatever its length in another language. */
+.bonus-session .scenic-play.quiet-play .play-heading {grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:14px;& .play-chapter-number {font-size:clamp(16px,5.4vw,22px);white-space:nowrap}}

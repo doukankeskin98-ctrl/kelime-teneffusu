@@ -2,7 +2,6 @@
  "dosyalar": {
   "components/game/LanguageOffer.tsx": "Yalnız Türkçe oyunda, Türkçe bilmeyene kendi dilinde sorar",
   "lib/auth/firebase-client.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/StoryExperience.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/SeasonCalendar.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/SeasonPlay.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/PublishedChapters.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
@@ -12,7 +11,6 @@
   "components/game/DailyActionNotice.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/DailyRankingJoin.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "components/game/Mystery.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
-  "components/game/RiddleShelf.tsx": "Oyunlar bölümü: deneme dillerinde açılmaz",
   "lib/game/authored-worlds-data.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/authored-journey-data.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
   "lib/game/safe-layouts.ts": "Türkçe içerik: deneme dilleri kendi dünyalarını getirir",
@@ -65,7 +63,6 @@
    "Günlük kaydı doğrulanamadı. Yeniden deneyebilirsin.",
    "Bekleyen günlük işlemi bu kayıtla eşleşmedi. Yeni oyun başlatılmadı.",
    "Günlük bulmaca hazırlanamadı.",
-   "Serbest oyun · Zorluğunu seç",
    "{0}Günlük bulmaca hazırlanıyor…"
   ],
   "components/game/DailyReminder.tsx": [
@@ -76,8 +73,7 @@
   ],
   "components/game/JourneyHome.tsx": [
    "Günlük",
-   "Günlük bulmaca",
-   "Hikâyeler"
+   "Günlük bulmaca"
   ],
   "components/game/LanguageSettings.tsx": [
    "Türkçe devam et",
@@ -97,21 +93,11 @@
    "Başladığında yarış süren çalışır; uygulamadan ayrılsan da durmaz. Sekiz kelimeyi bul, süreni diğer oyuncularla karşılaştır."
   ],
   "components/game/Pages.tsx": [
-   "Hikâyeler",
-   "Yarım kaldı: {0}",
-   "{0}/{1} hikâye bitti",
-   "Beş kısa hikâye",
    "Gizli tema",
    "Ortak konuyu bul",
-   "Serbest oyun",
-   "Konu ve zorluk seç",
    "Günlük bulmaca",
    "Bugün tamamlandı",
    "Herkese aynı tahta",
-   "İpucu avı",
-   "Tema ara",
-   "Konu ara",
-   "Bu isimde bir konu bulunamadı.",
    "Bölüm arşivi",
    "Tarihli bölümler",
    "Herkes için aynı tahta. Her gün yeni kelimeler.",
@@ -137,28 +123,15 @@
    "Günlük oyun hazırlanıyor.",
    "Günlük bulmaca",
    "Hesabındaki kelimeler bu tahtaya eklendi.",
-   "Bu kelime birazdan. Şimdiki ipucunu çöz.",
    "Günlük tamamlandı",
-   "Hikâye tamamlandı",
    "Günlük sayfasına dön",
-   "Hikâyelere dön",
-   "İpucu Avı rafına dön",
-   "HİKÂYELER · {0} / 05",
    "Yeni bölümler",
    "Günlük bulmaca ·",
    "Hababam • Fotoğraftaki 20 isim",
    "Yolculuk",
-   "KELİME’nin ilk harfini işaretledik. Son harfine kaydır veya iki ucuna dokun. Sonra MERAK ve KEŞİF’i bul.",
    "Süre ara verdiğinde de devam eder. İpuçları sürene 15 saniye ekler.",
-   "Kelimelerle bir hikâye",
-   "Her adımda tek bir kelime arıyorsun. İpucunu çöz, cevabın ilk harfinden son harfine kaydır veya iki ucuna dokun. Yatay, dikey, çapraz ve ters yönleri dene.",
-   "Bulduğun kelime sahneyi değiştirir ve sıradaki ipucunu açar. Yanlış seçim ceza getirmez. İpucu ilk harfi gösterir; en fazla üç kez kullanabilirsin. İlerlemen kaydedilir, dilediğinde ara verebilirsin.",
-   "İpuçsuz 3, bir ipucuyla 2, iki veya üç ipucuyla 1 yıldız kazanırsın. Süre yıldızları etkilemez.",
-   "Hikâyeye dön",
-   "İpucu avı",
    "Oyundan çıkılsın mı?",
    "Günlük yarış süren ara verdiğinde de devam eder. Bu sekmede bekleyen bir işlemin varsa yeniden açılışta önce kontrol edilir.",
-   "Ana sayfaya dön",
    "Sonucun günlük sıralamaya kaydedildi.",
    "Günlük sonucun kaydedildi.",
    "Günlük, Arena ve arşiv",
@@ -177,12 +150,6 @@
    "{0}Dünya turu Amsterdam&apos;da başlıyor. Önce bu {1} küçük dünya.",
    "Dünya turu haritası",
    "Yola çıkmadan önce"
-  ],
-  "components/game/common.tsx": [
-   "Hikâye adımları",
-   "adım",
-   "Etkin ipucunu aç",
-   "Şimdiki ipucu"
   ],
   "components/ui/GameUI.tsx": [
    "modal game-dialog scenic-outcome",

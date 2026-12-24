@@ -39,6 +39,11 @@ function role(node){
  return 'text';
 }
 
+/** The attribute that keeps a text out of the translation, if that is what does it. */
+function skippedBy(node){
+ for(let n=node.parent;n;n=n.parent){if(ts.isJsxAttribute(n))return n.name.getText();if(ts.isStatement(n)||ts.isFunctionLike(n))return undefined;}
+}
+
 /** Every sentence of a module, outermost first. */
 function parse(code,id){return ts.createSourceFile(id,code,ts.ScriptTarget.Latest,true,/x$/.test(id.replace(/\?.*$/,''))?ts.ScriptKind.TSX:ts.ScriptKind.TS);}
 function sentence(node){
@@ -64,7 +69,7 @@ function sentence(node){
 }
 export function sentences(code,id){
  const found=[],file=parse(code,id);
- const visit=node=>{const s=sentence(node);if(s)found.push({kind:s.kind,role:s.role,message:s.message.trim(),raw:s.message,jsx:!!s.children,line:file.getLineAndCharacterOfPosition(node.getStart()).line+1});ts.forEachChild(node,visit);};
+ const visit=node=>{const s=sentence(node);if(s)found.push({kind:s.kind,role:s.role,message:s.message.trim(),raw:s.message,jsx:!!s.children,attribute:s.role==='skip'?skippedBy(node):undefined,line:file.getLineAndCharacterOfPosition(node.getStart()).line+1});ts.forEachChild(node,visit);};
  visit(file);return found;
 }
 

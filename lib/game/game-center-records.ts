@@ -1,4 +1,4 @@
-import {MEDALS,medalValues} from './medals.ts';
+import {medalValues,OFFICIAL_MEDALS} from './medals.ts';
 import {collectionStats,foundWordCount,type Progress} from './progress.ts';
 
 /** Our medals and three tables, in Apple's words. Ids are permanent once they exist in App Store Connect. */
@@ -15,7 +15,7 @@ export interface CenterRecords {medals:{id:string;percent:number}[];scores:{id:s
 export function gameCenterRecords(progress:Progress,sprintBest:number):CenterRecords{
  const values=medalValues(progress);
  return {
-  medals:MEDALS.flatMap(({id,at})=>at.map((need,i)=>({id:medalRecordId(id,(i+1) as 1|2|3),percent:Math.min(100,Math.floor((values[id]??0)/need*100))}))).filter(m=>m.percent>0),
+  medals:OFFICIAL_MEDALS.flatMap(({id,at})=>at.map((need,i)=>({id:medalRecordId(id,(i+1) as 1|2|3),percent:Math.min(100,Math.floor((values[id]??0)/need*100))}))).filter(m=>m.percent>0),
   scores:[{id:SCOREBOARDS[0].id,value:sprintBest},{id:SCOREBOARDS[1].id,value:collectionStats(progress).stars},{id:SCOREBOARDS[2].id,value:foundWordCount(progress)}].filter(s=>s.value>0),
  };
 }

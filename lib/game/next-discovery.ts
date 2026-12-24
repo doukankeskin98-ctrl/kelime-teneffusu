@@ -1,4 +1,5 @@
-import {findTheme,LEVEL_NAMES,THEMES} from './catalog.ts';
+import {findTheme,THEMES} from './catalog.ts';
+import {LEVEL_NAMES} from './mode-text.ts';
 import {journeyById} from './content.ts';
 import {recommendedExpedition} from './discovery.ts';
 import type {Progress} from './progress.ts';

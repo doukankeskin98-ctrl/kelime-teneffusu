@@ -16,7 +16,7 @@
   color: var(--control-ink)
 }
   & :is(.kt-tile,.story-card,.published-chapter-card,
- .free-level-list button,.free-theme-list button,
+ .free-theme-list button,
  .chapter-source-switch button,.kt-segments button,.support-kinds button,
  .palette-options button,.board-color-options button) {
   background: var(--control-soft);

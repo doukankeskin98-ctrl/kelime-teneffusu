@@ -56,7 +56,7 @@ import {fittedBoardSize,fitGameFrame,boardIsHeld,setBoardDrawing} from '../lib/g
 import {playModules} from './play-modules.ts';
 type Node={type:any;props:Record<string,any>;key?:unknown};
 type Slot={value?:any;ref?:{current:any};deps?:unknown[];cleanup?:()=>void};
-const walk=(v:any):Node[]=>Array.isArray(v)?v.flatMap(walk):v&&typeof v==='object'?[v,...['children','aside','footer','headerAction'].flatMap(k=>walk(v.props?.[k]))]:[];
+const walk=(v:any):Node[]=>Array.isArray(v)?v.flatMap(walk):v&&typeof v==='object'?[v,...['children','aside','footer','headerAction','headerVersus','worldStrip'].flatMap(k=>walk(v.props?.[k]))]:[];
 const text=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(text).join(''):v&&typeof v==='object'?text(v.props?.['children']):'';
 const visible=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(visible).join(''):v&&typeof v==='object'&&v.props?.['aria-hidden']!==true&&v.props?.['style']?.visibility!=='hidden'?visible(v.props?.['children']):'';
 const jsx=(type:any,props:Record<string,unknown>,key?:unknown):any=>{if(props?.['className']==='play-praise')(props['ref'] as {current:unknown}).current??={hidden:true,firstElementChild:{textContent:''},dataset:{},style:{setProperty(){}},parentElement:null,querySelector:()=>null};return typeof type==='function'&&['GameToolsSheet','Tile','Row','RowGroup','Button','ArenaLobby'].includes(type.name)?type(props):({type,props,key});},icons=new Proxy({},{get:(_t,k)=>String(k)});
@@ -235,17 +235,17 @@ describe('caller wiring keeps timers, hidden targets and pending claims separate
  });
  it('slows the Sprint ring to four steps a second under a drawing finger, never the end of the round',()=>{
   const h=view('components/game/Sprint.tsx',{...modules,'./common':commonStubs}),finger={} as HTMLElement,host={Event,dispatchEvent:()=>true} as unknown as Window&typeof globalThis;
-  const ring=()=>(walk(h.tree).filter(n=>n.type==='circle')[1]!.props['style'] as {strokeDashoffset:number}).strokeDashoffset;
+  const ring=()=>(walk(h.tree).find(n=>n.props['className']==='match-tug is-chain')!.props['style'] as Record<string,number>)['--share'];
   try{
-   h.start('__SprintRun',{seed:914,progress:familiarProgress(),onProgress(){},onBack(){},onReplay(){}});walk(h.tree).find(n=>n.type==='button'&&text(n).includes('Hızlı turu başlat'))!.props['onClick']();h.paint();h.time(14000);
-   const free=ring();h.time(14080);assert.notEqual(ring(),free);
+   h.start('__SprintRun',{seed:914,progress:familiarProgress(),onProgress(){},onBack(){},onReplay(){}});walk(h.tree).find(n=>n.type==='button'&&text(n).includes('Hızlı turu başlat'))!.props['onClick']();h.paint();h.time(14000);const first=h.find('PlayLayout').props['board'].placements[0];h.find('PlayLayout').props['onCommit'](first.a,first.b);h.paint();h.time(14020);
+   const free=ring();assert(free!>0);h.time(14080);assert.notEqual(ring(),free);
    setBoardDrawing(finger,true,host);const held=ring();h.time(14160);h.time(14240);assert.equal(ring(),held);h.time(14340);assert.notEqual(ring(),held);
    h.time(90000);assert.equal(h.find('Modal').props['title'],'Güzel bir turdu!');
   }finally{setBoardDrawing(finger,false,host);h.close();}
  });
  it('keeps Sprint time running and removes access at round transition and timed completion',()=>{
   const h=view('components/game/Sprint.tsx',{...modules,'./common':commonStubs});try{
-   h.start('__SprintRun',{seed:914,progress:familiarProgress(),onProgress(){},onBack(){},onReplay(){}});const start=walk(h.tree).find(n=>n.type==='button'&&text(n).includes('Hızlı turu başlat'))!;start.props['onClick']();h.paint();h.time(14000);let layout=h.find('PlayLayout');assert.equal(layout.props['wordListUnavailable'],false);assert.equal(layout.props['wordList'].board,layout.props['board']);const sheet=openWords(layout.props['wordList']),before=text(h.tree);h.time(16000);assert.notEqual(text(h.tree),before);sheet.find('Modal').props['onClose']();sheet.paint();sheet.close();
+   h.start('__SprintRun',{seed:914,progress:familiarProgress(),onProgress(){},onBack(){},onReplay(){}});const start=walk(h.tree).find(n=>n.type==='button'&&text(n).includes('Hızlı turu başlat'))!;start.props['onClick']();h.paint();h.time(14000);let layout=h.find('PlayLayout');assert.equal(layout.props['wordListUnavailable'],false);assert.equal(layout.props['wordList'].board,layout.props['board']);const sheet=openWords(layout.props['wordList']),clock=()=>text(walk(h.tree).find(n=>n.props['role']==='timer')),before=clock();h.time(16000);assert.notEqual(clock(),before);sheet.find('Modal').props['onClose']();sheet.paint();sheet.close();
    const board=layout.props['board'];for(let i=0;i<board.placements.length;i++){const p=board.placements[i];h.time(16100+i*100);h.find('PlayLayout').props['onCommit'](p.a,p.b);h.paint();}assert.equal(h.find('PlayLayout').props['wordListUnavailable'],true);h.time(20000);layout=h.find('PlayLayout');assert.equal(layout.props['wordListUnavailable'],false);assert.notEqual(layout.props['board'],board);h.time(90000);assert.equal(h.find('PlayLayout').props['wordListUnavailable'],true);assert.equal(h.find('Modal').props['title'],'Güzel bir turdu!');
   }finally{h.close();}
  });
@@ -395,9 +395,9 @@ describe('imperative selection label owns its mode transitions',()=>{
 describe('optional riddle shelf and actual Solo continuation',()=>{
  it('opens a new clue chapter, preserves replay intent and keeps the shelf secondary',()=>{
   const p=familiarProgress(),first=riddles.RIDDLE_CHAPTERS[0]!,calls:any[]=[],h=view('components/game/RiddleShelf.tsx');
-  try{h.start('RiddleShelf',{progress:p,onPlay:(c:any)=>calls.push(c)});h.find('button').props['onClick']();assert.equal(calls[0].journey,first.id);assert.equal(calls[0].campaign,undefined);assert.equal(calls[0].practice,false);
+  try{h.start('RiddleShelf',{progress:p,onPlay:(c:any)=>calls.push(c)});h.find('Hero').props['onClick']();assert.equal(calls[0].journey,first.id);assert.equal(calls[0].campaign,undefined);assert.equal(calls[0].practice,false);
    const b=content.journeyBoard(first);p.saves['route:'+first.id]=progress.cleanSave({strokes:b.placements,elapsed:30,hints:0,complete:false,stars:0},b);h.update('RiddleShelf',{progress:p,onPlay:(c:any)=>calls.push(c)});
-   assert(text(h.tree).includes('1/32'));const list=walk(h.tree).find(n=>n.props['className']==='riddle-chapter-list')!;const buttons=walk(list).filter(n=>n.type==='button');assert.equal(buttons.length,32);buttons[0]!.props['onClick']();assert.equal(calls[1].journey,first.id);assert.equal(calls[1].practice,true);
+   assert(text(h.tree).includes('1/32'));const groups=walk(h.tree).filter(n=>n.type==='RowGroup'),buttons=walk(h.tree).filter(n=>n.type==='Row');assert.equal(groups.length,8);assert.equal(buttons.length,32);assert.equal(buttons[0]!.props['end'].type,'RowStars');buttons[0]!.props['onClick']();assert.equal(calls[1].journey,first.id);assert.equal(calls[1].practice,true);
   }finally{h.close();}
  });
  it('saves a real four-answer clue completion and advances to a different optional chapter without an album award',async()=>{
@@ -462,12 +462,12 @@ function storyPage(index=0,initial=familiarProgress(),practice=false){
 describe('living story sequential interaction, hints, replay and navigation',()=>{
  it('keeps the full input board, exposes one clue and rejects a later answer without progress or penalty',()=>{
   const h=storyPage();try{const l=h.find('PlayLayout');assert.equal(l.props['board'].targets.length,4);assert.equal(l.props['wordList'].board.targets.length,4);assert.equal(l.props['earlyTargets'].length,1);assert.equal(l.props['earlyTargets'][0].text,'KIYI');assert.equal(l.props['wordList'].activeOnly,l.props['earlyTargets'][0].group);assert.equal(l.props['wordList'].onFocusGroup,undefined);
-   h.commit(2);h.paint();assert.equal(h.find('PlayLayout').props['strokes'].length,0);assert.equal(h.find('PlayControls').props['hints'],3);assert.match(h.find('StoryHud').props['notice'],/Bu kelime birazdan/);assert.equal(h.events.includes('story_step'),false);
-   h.commit(0);h.paint();assert.equal(h.find('PlayLayout').props['earlyTargets'][0].text,'FENER');assert.equal(h.find('PlayLayout').props['board'].targets.length,4);assert.equal(h.find('StoryHud').props['stage'],1);assert.equal(h.saved.saves['route:'+h.story.id]!.complete,false);
+   h.commit(2);h.paint();assert.equal(h.find('PlayLayout').props['strokes'].length,0);assert.equal(h.find('PlayControls').props['hints'],3);assert.match(String(h.find('PlayLayout').props['boardNotice']),/Bu kelime birazdan/);assert.equal(h.events.includes('story_step'),false);
+   h.commit(0);h.paint();assert.equal(h.find('PlayLayout').props['earlyTargets'][0].text,'FENER');assert.equal(h.find('PlayLayout').props['board'].targets.length,4);assert.equal(h.find('StoryStrip').props['stage'],1);assert.equal(h.saved.saves['route:'+h.story.id]!.complete,false);
   }finally{h.close();}
  });
  it('does not charge for the already visible first letter, then hints only the current step and caps rapid requests',()=>{
-  const h=storyPage();try{const firstHint=h.find('PlayLayout').props['hint'];assert(firstHint);h.find('PlayControls').props['onHint']();h.paint();assert.equal(h.find('PlayControls').props['hints'],3);assert.match(h.find('StoryHud').props['notice'],/Başlangıç ipucun ücretsiz/);
+  const h=storyPage();try{const firstHint=h.find('PlayLayout').props['hint'];assert(firstHint);h.find('PlayControls').props['onHint']();h.paint();assert.equal(h.find('PlayControls').props['hints'],3);assert.match(String(h.find('PlayLayout').props['boardNotice']),/Başlangıç ipucun ücretsiz/);
    h.commit(0);h.paint();const hint=h.find('PlayControls').props['onHint'];for(let i=0;i<6;i++)hint();h.paint();assert.equal(h.saved.saves['route:'+h.story.id]!.hints,3);assert.equal(h.find('PlayControls').props['hints'],0);assert.equal(JSON.stringify(h.find('PlayLayout').props['hint']),JSON.stringify(h.board.placements.find(p=>p.text==='FENER')!.a));
   }finally{h.close();}
  });
@@ -478,7 +478,7 @@ describe('living story sequential interaction, hints, replay and navigation',()=
  });
  it('resumes the actual clue, retains campaign continuation and never treats a completed review as a new story completion',()=>{
   const initial=familiarProgress(),story=stories.LIVING_STORIES[1]!,b=content.journeyBoard(story);initial.last={themeId:'uzay',level:0,journey:'uzay-2'};initial.saves['route:'+story.id]=progress.cleanSave({strokes:b.placements.filter(p=>story.steps.slice(0,2).some(s=>s.word===p.text)),elapsed:41,hints:1,complete:false,stars:0},b);
-  const h=storyPage(1,initial);try{assert.equal(h.find('StoryHud').props['stage'],2);assert.equal(h.find('PlayLayout').props['earlyTargets'][0].text,'FİLİZ');assert.equal(h.saved.last?.journey,'uzay-2');for(let i=2;i<5;i++){h.commit(i);h.paint();}h.expire();assert.equal(h.saved.last?.journey,'uzay-2');
+  const h=storyPage(1,initial);try{assert.equal(h.find('StoryStrip').props['stage'],2);assert.equal(h.find('PlayLayout').props['earlyTargets'][0].text,'FİLİZ');assert.equal(h.saved.last?.journey,'uzay-2');for(let i=2;i<5;i++){h.commit(i);h.paint();}h.expire();assert.equal(h.saved.last?.journey,'uzay-2');
    const review=storyPage(1,progress.loadProgress(JSON.stringify(h.saved)));try{assert.equal(review.find('PlayLayout').props['readOnly'],true);assert.equal(review.events.includes('story_complete'),false);assert.equal(review.events.includes('story_start'),false);}finally{review.close();}
   }finally{h.close();}
  });

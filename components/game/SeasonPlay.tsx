@@ -23,7 +23,7 @@ export function SeasonPlay({event,window:n,again,progress,onProgress,onBack,onHo
    return seasons===p.seasons&&calendar===p.calendar?p:{...p,...(seasons?{seasons}:{}),...(calendar?{calendar}:{})};
   }),
   stage:{number:n,label:'Pencere',kicker:event.title,scene:event.scene,veils,...(chapter.clues?{clues:chapter.clues}:{}),finale:chapter.hard?'board':'words',pieces:before.found,
-   strip:<div className="kt-world-progress" aria-label={`${event.title} · ${count}/${SEASON_WINDOWS}`}><SceneArt scene={event.scene}/><span className="kt-world-name">{event.title}</span><b>{count}/{SEASON_WINDOWS}</b><WorldBar value={count} total={SEASON_WINDOWS} width={36}/></div>,
+   strip:<div className="kt-world-progress" aria-label={`${event.title} · ${count}/${SEASON_WINDOWS}`}><SceneArt pin scene={event.scene}/><span className="kt-world-name">{event.title}</span><b>{count}/{SEASON_WINDOWS}</b><WorldBar value={count} total={SEASON_WINDOWS} width={36}/></div>,
    resultTitle:again?'Yine başardın!':'Yeni çıkartma!',continueLabel:'Takvime dön',
    result:(save,fresh)=><SeasonResult event={event} window={n} save={save} again={again} fresh={fresh} found={before.found.map((w,i)=>w||i===n-1)}/>}};
  return <Solo config={{themeId:'turkiye',level:0,practice:again}} external={external} progress={progress} onProgress={onProgress} onBack={onBack} onHome={onHome} onMap={onBack} onNext={onAgain} ownerId={ownerId}/>;

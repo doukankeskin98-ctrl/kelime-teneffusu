@@ -1,0 +1,68 @@
+# Oyunlar bölümü, Almanca. Kelimeler çeviri değil, bu dilde seçildi.
+@alistirma WORT SPIEL SUCHE
+
+@konu hayvanlar | Tiere | Fell, Federn und Flossen
+LÖWE TIGER ZEBRA PANDA KOALA OTTER HASE GIRAFFE KAMEL WOLF FUCHS REH IGEL EULE ADLER PINGUIN MÖWE DELFIN WAL KRAKE FROSCH AMEISE SCHNECKE BIENE DACHS LUCHS ELEFANT PAPAGEI
+@konu lezzetler | Leckeres | Dieses Rätsel macht Appetit
+BROT KÄSE BUTTER HONIG WAFFEL NUDELN REIS SUPPE SALAT OLIVE TOMATE KAROTTE PAPRIKA ZWIEBEL ZITRONE KIRSCHE PFIRSICH MANGO WALNUSS MANDEL ZIMT VANILLE KEKS BREZEL OMELETT KUCHEN QUARK KNÖDEL
+@konu uzay | Weltall | Schau nach oben und staune
+SONNE MOND ERDE MARS VENUS SATURN JUPITER URANUS NEPTUN MERKUR KOMET METEOR UMLAUF GALAXIE STERN RAKETE START SONDE KRATER NEBEL TELESKOP PLANET KOSMOS SATELLIT ASTRONAUT ANTENNE KAPSEL ORBIT
+@konu muzik | Musik | Jeder Buchstabe hat seinen Takt
+KLAVIER GITARRE GEIGE CELLO FLÖTE TROMPETE TROMMEL HARFE BANJO ORGEL TUBA MELODIE RHYTHMUS AKKORD TEMPO LIED CHOR SÄNGER KONZERT BÜHNE ALBUM JAZZ OPER BALLADE ZUGABE TAKT NOTE PAUKE
+@konu bilim | Wissenschaft | Fragen, testen, entdecken
+ATOM ENERGIE KRAFT BEWEGUNG LICHT SCHALL WELLE MAGNET LINSE PRISMA MOLEKÜL KRISTALL THEORIE ERGEBNIS PROBE FOSSIL VULKAN KLIMA ZELLE GEWEBE KUPFER EISEN HELIUM FORMEL MESSUNG VERSUCH LABOR WÄRME
+@konu teknoloji | Technik | Wörter mit Einschaltknopf
+MONITOR TASTATUR MAUS DRUCKER KAMERA AKKU LADEGERÄT KABEL ROUTER SIGNAL SERVER WOLKE CODE PIXEL SENSOR ROBOTER DROHNE TABLET LAPTOP BROWSER PASSWORT ORDNER UPDATE NETZWERK CHIP STECKER SCANNER TELEFON
+@konu mitoloji | Mythen und Sagen | Alte Geschichten, große Helden
+ZEUS HERA APOLLO ATHENE ARTEMIS HERMES POSEIDON ARES HERAKLES PERSEUS PEGASUS PHÖNIX DRACHE EINHORN TITAN ZYKLOP SPHINX GREIF ZENTAUR NIXE ORAKEL LABYRINTH TROJA OLYMP ODIN THOR SIEGFRIED LORELEI
+@konu futbol | Fußball | Neunzig Minuten Wörter
+TOR BALL RASEN TORWART STÜRMER FLANKE ABWEHR KAPITÄN PFIFF ELFMETER ECKE ABSEITS KOPFBALL DRIBBLING PASS FREISTOSS FINALE LIGA STADION FANS SCHAL TRIKOT STOLLEN POKAL TRAINER LATTE DERBY HALBZEIT
+@konu basketbol | Basketball | Schnelle Hände, scharfe Augen
+KORB NETZ BRETT DUNKING REBOUND ASSIST BLOCK FOUL CENTER TRAINER AUSZEIT VIERTEL SIRENE PUNKTE TEAM TRIKOT TURNSCHUH ANGRIFF ABWEHR BANK ARENA SPIELER FREIWURF DREIER PARKETT HALLE SPRUNG WURF
+@konu dunya | Rund um die Welt | Eine Karte, viele Wörter
+PARIS ROM LONDON TOKIO BERLIN PRAG WIEN LISSABON ATHEN KAIRO SEOUL SYDNEY MADRID DUBLIN OSLO HAVANNA NAIROBI DELHI BANGKOK TORONTO SAHARA AMAZONAS ALPEN ANDEN DONAU NIL PAZIFIK ARKTIS
+@konu okul | Schulzeit | Es hat geklingelt
+BLEISTIFT LINEAL HEFT RANZEN TISCH STUHL TAFEL KREIDE STUNDE LEHRERIN SCHÜLER KLASSE BÜCHEREI MATHE KUNST PAUSE TURNEN AUFGABE ANTWORT FRAGE GLOCKE GLOBUS PINSEL SCHERE KLEBER FÜLLER ZEUGNIS SPORT
+@konu tiyatro | Im Theater | Der Vorhang geht auf
+BÜHNE VORHANG KOSTÜM MASKE TEXTBUCH SZENE REQUISITE LICHT SCHMINKE PROBE REGIE PUBLIKUM KARTE BALKON APPLAUS KOMÖDIE DRAMA ROLLE SPIEGEL PERÜCKE UMHANG KRONE ORCHESTER PUPPE KULISSE LOGE DIALOG PREMIERE
+
+@hikaye dunya-story-fener-v1 | Das Licht im Leuchtturm | Ein kleines Licht und ein weiter Heimweg. | Die Lampe brennt. Das kleine Boot ist ihrem Schein bis nach Hause gefolgt. An dieser Küste gibt es jetzt auch eine Spur von dir. | Die helle Küste
+KÜSTE = Erster Schritt: Finde das Wort KÜSTE. = Der Rand der Wellen taucht auf.
+LAMPE = Sie leuchtet oben im Turm, wenn es dunkel wird. = Das Licht reicht weit über das Meer.
+SEGEL = Das große Tuch am Boot, das der Wind füllt. = Ein Segel füllt sich mit Wind.
+HAFEN = Dort liegen Schiffe sicher an der Mauer. = Die Reise endet in einem warmen Hafen.
+@hikaye hayvanlar-story-bahce-v1 | Der Wald wacht auf | Eine ganze Welt, versteckt in einem Samen. | Der Regen hat die Erde geweckt und die Blumen sind aufgegangen. Aus einem winzigen Samen wurde ein Garten, den Schmetterlinge besuchen. | Die erste Blume
+SAMEN = Erster Schritt: Finde das Wort SAMEN. = Ein kleiner Samen findet Platz in der Erde.
+REGEN = Er fällt in Tropfen aus den Wolken. = Der Regen macht die Erde lebendig.
+KEIM = Der erste kleine Trieb, der aus der Erde kommt. = Ein Keim schiebt sich ans Licht.
+BLUME = Der bunte Teil im Beet, den Bienen lieben. = Die erste Blume im Garten geht auf.
+FALTER = Erst Raupe, dann fliegt er auf bunten Flügeln. = Ein geflügelter Gast besucht den Garten.
+@hikaye lezzetler-story-firin-v1 | Der erste Morgen in der Backstube | Ein warmer Duft, der die ganze Straße weckt. | Das erste Brot liegt auf dem Tisch. Als die Straße aufwachte, warst du ein Teil ihres Morgens. | Der Frühstückstisch
+MEHL = Erster Schritt: Finde das Wort MEHL. = Das Mehl rieselt leise auf den Tisch.
+TEIG = Daraus wird Brot, wenn man ihn knetet und backt. = Eine weiche Kugel Teig liegt bereit.
+OFEN = Der heiße Ort, an dem gebacken wird. = Der Ofen leuchtet warm.
+BROT = Es hat eine Kruste und wird in Scheiben geschnitten. = Das erste Brot kommt aus dem Ofen.
+TISCH = Hier sitzen beim Essen alle zusammen. = Das Frühstück ist fertig. Willkommen.
+@hikaye uzay-story-gozlem-v1 | Ein Fenster zum Himmel | Komm fernen Dingen ein Stück näher. | Aus dem Fenster der Sternwarte öffnete sich ein ganz neuer Himmel. Manchmal beginnt eine große Entdeckung mit einer kleinen Linse. | Eine Sternennacht
+LINSE = Erster Schritt: Finde das Wort LINSE. = Das erste Glas sitzt an seinem Platz.
+FERNROHR = Es holt weit entfernte Sterne nah ans Auge. = Das Fernrohr dreht sich zur Nacht.
+MOND = Er kreist um die Erde und sieht jede Nacht anders aus. = Der Mond geht über dem Hügel auf.
+PLANET = Er zieht um einen Stern; die Erde ist auch einer. = Ein Planet mit Ringen erscheint.
+STERN = Ein Licht am Nachthimmel, das selbst leuchtet. = Die Nacht ist voller Lichter.
+@hikaye muzik-story-avlu-v1 | Abend im Hof | Eine Melodie bringt Menschen zusammen. | Der Hof ist voller Musik. Ein Abend, der mit einer Note begann, wurde zu einem Lied für alle. | Das Hofkonzert
+NOTE = Erster Schritt: Finde das Wort NOTE. = Die erste Note schwebt in den stillen Abend.
+GITARRE = Sie hat meistens sechs Saiten und wird gezupft. = Eine Gitarre bekommt ihren Platz auf der Bühne.
+TAKT = Er gibt vor, wann man klatscht. = Die Schläge finden zur Melodie.
+CHOR = Eine Gruppe, die zusammen singt. = Die Stimmen treffen sich im selben Lied.
+APPLAUS = So klingen die Hände eines frohen Publikums. = Das kleine Konzert endet mit Applaus.
+
+@bilmece hayvanlar | Geheimnisse der Natur
+NASHORN=Schwer, grau und vorn im Gesicht spitz; HAMSTER=Sammelt Futter in den Backen; SPECHT=Klopft mit dem Schnabel an Baumstämme; KÄNGURU=Trägt sein Junges im Beutel; SPINNE=Acht Beine und ein Haus aus Fäden; CHAMÄLEON=Wechselt die Farbe und schielt; BIBER=Baut Dämme mit starken Zähnen; PFAU=Öffnet seine Federn wie einen Fächer; KROKODIL=Liegt still im Fluss und zeigt die Zähne; PFERD=Man reitet es mit Sattel; ZIEGE=Klettert steil und trägt einen Bart; SCHWAN=Weißer Vogel mit langem, krummem Hals; MAULWURF=Gräbt Gänge und sieht fast nichts; KREBS=Geht am Strand seitwärts; STORCH=Rote Beine, klappert auf dem Dach; ENTE=Schnattert und paddelt auf dem Teich
+@bilmece lezzetler | Geheimnisse der Küche
+PIZZA=Rund, aus Neapel, mit Käse überbacken; JOGHURT=Dick, sauer und aus Milch; POPCORN=Mais, der im heißen Topf springt; ZUCKER=Süße weiße Kristalle; ANANAS=Tropische Frucht mit stacheliger Krone; TOAST=Springt knusprig aus dem Gerät; KAKAO=Warm, süß und braun an kalten Tagen; SALZ=Bleibt übrig, wenn Meerwasser trocknet; KÜRBIS=Orange, rund und im Oktober geschnitzt; BANANE=Gelb, krumm und leicht zu schälen; SENF=Gelb und scharf, passt zur Bratwurst; PILZ=Steht im Wald und trägt einen Hut; EISBECHER=Kalte Kugeln mit Sahne im Glas; GURKE=Grün, lang und auch sauer im Glas; TEE=Blätter, die im heißen Wasser warten; MARMELADE=Gekochte Früchte fürs Brötchen
+@bilmece uzay | Geheimnisse des Himmels
+RAUMANZUG=Darin arbeitet man draußen im All; MORGENROT=Färbt den Himmel, bevor es hell wird; WOLKE=Schwebt oben und bringt Regen; NEBEL=Grauer Schleier am Morgen, kaum Sicht; SCHATTEN=Folgt dir an sonnigen Tagen; VOLLMOND=Rund und hell, alle vier Wochen zu sehen; EBBE=Das Meer zieht sich zurück, der Mond ist schuld; ASTEROID=Ein Felsbrocken, der um die Sonne fliegt; GALAXIE=Milliarden Sterne, die sich gemeinsam drehen; DONNER=Er folgt auf den Blitz; HORIZONT=Dort scheint der Himmel den Boden zu berühren; SOMMER=Die Jahreszeit mit den längsten Tagen; KUPPEL=Das runde Dach einer Sternwarte; DÄMMERUNG=Halb hell, halb dunkel; FRÜHLING=Die Jahreszeit nach dem Winter; WELTRAUM=Dort oben gibt es keine Luft
+@bilmece basketbol | Geheimnisse des Sports
+TENNIS=Zwei Spieler, ein Netz, ein gelber Ball; MARATHON=Ein Lauf über mehr als vierzig Kilometer; MEDAILLE=Gold, Silber oder Bronze am Band; SKI=Zwei lange Bretter für den Schnee; FLOSSEN=Trägt man beim Tauchen an den Füßen; SCHLÄGER=Damit trifft man den Tennisball; SURFEN=Auf einem Brett die Welle reiten; SCHACH=Stilles Spiel mit König und Dame; JUDO=Japanischer Sport mit Würfen und Gürteln; SATTEL=Darauf sitzt man beim Radfahren; HELM=Schützt den Kopf auf dem Fahrrad; YOGA=Langsam dehnen, ruhig atmen; STAFFEL=Vier laufen nacheinander für ein Team; GOLF=Kleiner Ball, achtzehn Löcher; KARATE=Kampfkunst mit schnellen Tritten; PODEST=Darauf stehen die ersten drei
+@bilmece dunya | Geheimnisse der Straße
+REISEPASS=Man zeigt ihn an der Grenze; KOFFER=Man packt ihn vor dem Urlaub; KOMPASS=Seine Nadel findet immer Norden; BRÜCKE=Sie führt über den Fluss; INSEL=Land mit Wasser auf allen Seiten; WÜSTE=Tags heiß, nachts kalt, überall Sand; TUNNEL=Eine Straße mitten durch den Berg; ANKER=Er hält das Schiff an einer Stelle; BURG=Dicke Mauern, Türme und eine Zugbrücke; MARKT=Stände, Gedränge und frisches Obst; FÄHRE=Ein Schiff für Autos und Menschen; HOTEL=Man schläft dort und gibt den Schlüssel ab; POSTKARTE=Ein Bild mit Grüßen aus dem Urlaub; FAHRKARTE=Ohne sie darf man nicht in den Zug; MUSEUM=Alte Dinge hinter Glas; GIPFEL=Der höchste Punkt auf dem Berg

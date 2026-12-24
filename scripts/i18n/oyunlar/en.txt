@@ -1,0 +1,68 @@
+# Oyunlar bölümü, İngilizce. Biçim: @alistirma, @konu kimlik | ad | alt yazı, @hikaye, @bilmece. Kelimeler çeviri değil, bu dilde seçildi.
+@alistirma WORD LETTER PLAY
+
+@konu hayvanlar | Animals | Fur, feathers and fins
+LION TIGER ZEBRA PANDA KOALA OTTER RABBIT GIRAFFE CAMEL WOLF FOX DEER SQUIRREL HEDGEHOG OWL EAGLE PENGUIN SEAGULL DOLPHIN WHALE OCTOPUS SEAHORSE TURTLE FROG BUTTERFLY LADYBUG ANT SNAIL
+@konu lezzetler | Good Food | This one makes you hungry
+BREAD CHEESE BUTTER HONEY PANCAKE WAFFLE NOODLES RICE SOUP SALAD OLIVE TOMATO CARROT PEPPER ONION GARLIC LEMON CHERRY PEACH MANGO WALNUT ALMOND CINNAMON VANILLA COOKIE MUFFIN PRETZEL OMELETTE
+@konu uzay | Space | Look up and wonder
+SUN MOON EARTH MARS VENUS SATURN JUPITER URANUS NEPTUNE MERCURY COMET METEOR ORBIT GALAXY STAR ROCKET SHUTTLE LAUNCH PROBE ROVER CRATER NEBULA ECLIPSE TELESCOPE GRAVITY PLANET COSMOS AURORA
+@konu muzik | Music | Every letter has a beat
+PIANO GUITAR VIOLIN CELLO FLUTE TRUMPET DRUM HARP BANJO ORGAN CLARINET TUBA MELODY RHYTHM CHORD TEMPO TUNE SONG CHOIR SINGER CONCERT STAGE RECORD ALBUM JAZZ OPERA BALLAD ENCORE
+@konu bilim | Science | Ask, test, find out
+ATOM ENERGY FORCE MOTION LIGHT SOUND WAVE MAGNET LENS PRISM MOLECULE CRYSTAL THEORY RESULT SAMPLE BEAKER FOSSIL VOLCANO CLIMATE CELL TISSUE OXYGEN CARBON HELIUM IRON COPPER FORMULA MEASURE
+@konu teknoloji | Technology | Words with a power button
+SCREEN KEYBOARD MOUSE PRINTER SPEAKER CAMERA BATTERY CHARGER CABLE ROUTER SIGNAL SERVER CLOUD CODE PIXEL SENSOR ROBOT DRONE TABLET LAPTOP BROWSER PASSWORD FOLDER UPDATE NETWORK CHIP CIRCUIT SATELLITE
+@konu mitoloji | Myths and Legends | Old stories, big heroes
+ZEUS HERA APOLLO ATHENA ARTEMIS HERMES POSEIDON ARES HERCULES PERSEUS PEGASUS PHOENIX DRAGON UNICORN TITAN CYCLOPS SPHINX GRIFFIN CENTAUR MERMAID ORACLE LABYRINTH TROY OLYMPUS ODIN THOR VALKYRIE ATLANTIS
+@konu futbol | Soccer | Ninety minutes of words
+GOAL BALL FIELD KEEPER STRIKER WINGER DEFENDER CAPTAIN REFEREE WHISTLE PENALTY CORNER OFFSIDE HEADER TACKLE DRIBBLE PASS CROSS VOLLEY FINAL LEAGUE STADIUM FANS SCARF JERSEY CLEATS TROPHY COACH
+@konu basketbol | Basketball | Fast hands, sharp eyes
+HOOP NET COURT BASKET DUNK REBOUND ASSIST BLOCK STEAL FOUL GUARD CENTER FORWARD COACH TIMEOUT QUARTER BUZZER SCORE TEAM JERSEY SNEAKERS DRIBBLE LAYUP DEFENSE OFFENSE BENCH ARENA PLAYER
+@konu dunya | Around the World | One map, many words
+PARIS ROME LONDON TOKYO BERLIN PRAGUE VIENNA LISBON ATHENS CAIRO SEOUL SYDNEY MADRID DUBLIN OSLO HAVANA NAIROBI DELHI BANGKOK TORONTO SAHARA AMAZON ALPS ANDES DANUBE NILE PACIFIC ARCTIC
+@konu okul | School Days | The bell has rung
+PENCIL ERASER RULER NOTEBOOK BACKPACK DESK CHAIR BOARD CHALK LESSON TEACHER PUPIL CLASS LIBRARY MATH HISTORY SCIENCE ART BREAK LUNCH HOMEWORK ANSWER QUESTION BELL GLOBE PAINT SCISSORS GLUE
+@konu tiyatro | At the Theater | The curtain goes up
+STAGE CURTAIN ACTOR COSTUME MASK SCRIPT SCENE PROP LIGHTS MAKEUP REHEARSAL DIRECTOR AUDIENCE TICKET BALCONY APPLAUSE COMEDY DRAMA ROLE CUE MIRROR WIG CAPE CROWN USHER ORCHESTRA PUPPET SPOTLIGHT
+
+@hikaye dunya-story-fener-v1 | The Lighthouse Glow | A small light and a long way home. | The lamp is lit. The little boat followed its glow all the way home. There is a trace of you on this coast now. | The bright shore
+SHORE = First step: find the word SHORE. = The edge of the waves appears.
+BEACON = Its light shows ships the way at night. = The light reaches out over the sea.
+SAIL = The big cloth on a boat that fills with wind. = A sail fills with wind.
+HARBOR = A safe place on the coast where ships rest. = The journey ends in a warm harbor.
+@hikaye hayvanlar-story-bahce-v1 | The Forest Wakes Up | A whole world, hidden in one seed. | Rain woke the soil and the flowers opened. One tiny seed became a garden that butterflies visit. | The first flower
+SEED = First step: find the word SEED. = A small seed settles into the soil.
+RAIN = It falls from the clouds in drops. = The rain brings the soil to life.
+SPROUT = The first little shoot that grows from a seed. = A sprout pushes up through the soil.
+FLOWER = The colorful part of a plant that bees love. = The garden's first flower opens.
+BUTTERFLY = Once a caterpillar, now it flies on bright wings. = A winged guest arrives in the garden.
+@hikaye lezzetler-story-firin-v1 | First Morning at the Bakery | A warm smell that wakes the whole street. | The first loaf is on the table. As the street woke up, you were part of its morning. | The morning table
+FLOUR = First step: find the word FLOUR. = Flour drifts softly onto the counter.
+DOUGH = What flour and water become when you knead them. = A soft ball of dough rests on the counter.
+OVEN = The hot place where dough turns into bread. = The oven glows warm inside.
+BREAD = Baked dough that we slice and butter. = The first bread comes out of the oven.
+TABLE = Where everybody sits down to eat. = The morning table is ready. Welcome.
+@hikaye uzay-story-gozlem-v1 | A Window to the Sky | Come a little closer to faraway things. | From the observatory window a whole new sky opened up. Sometimes a big discovery starts with a small lens. | A night of stars
+LENS = First step: find the word LENS. = The first piece of glass slides into place.
+TELESCOPE = It brings faraway stars close to your eye. = The telescope turns towards the night.
+MOON = It circles the Earth and changes shape every night. = The moon rises over the hill.
+PLANET = It travels around a star; the Earth is one too. = A planet with rings appears.
+STAR = A light in the night sky that shines by itself. = The night is full of stars.
+@hikaye muzik-story-avlu-v1 | Evening in the Courtyard | People brought together by one melody. | The courtyard filled with music. An evening that began with one note became a song for everyone. | The courtyard concert
+NOTE = First step: find the word NOTE. = The first note slips into the quiet evening.
+GUITAR = It usually has six strings and you play it by hand. = A guitar takes its place on the stage.
+RHYTHM = The pattern of beats in music. = The beats find their way into the melody.
+CHOIR = A group of people who sing together. = The voices meet in the same song.
+APPLAUSE = The sound of a happy audience's hands. = The little concert ends with applause.
+
+@bilmece hayvanlar | Secrets of Nature
+ELEPHANT=The largest animal on land; HAMSTER=Stores food in its cheeks; PARROT=A colorful bird that can copy words; KANGAROO=Carries its baby in a pouch; SPIDER=Eight legs and a home made of thread; CHAMELEON=Turns green on a leaf, moves each eye alone; BEAVER=Builds dams with its strong teeth; PEACOCK=Opens its tail like a painted fan; CROCODILE=A long reptile that waits in the river; HORSE=You ride it with a saddle; GOAT=Climbs steep rocks and has a little beard; SWAN=A white bird with a long, curved neck; MOLE=Digs tunnels and hardly sees; CRAB=Walks sideways along the beach; BAT=It sleeps hanging upside down; DUCK=Quacks and paddles on the pond
+@bilmece lezzetler | Secrets of the Kitchen
+PIZZA=Round, from Naples, baked with cheese on top; YOGURT=Thick, sour and made from milk; POPCORN=Corn that jumps in a hot pot; SUGAR=Sweet white crystals; PINEAPPLE=A tropical fruit with a spiky crown; SANDWICH=Two slices with something tasty between; CHOCOLATE=Made from cocoa beans; SALT=Sea water leaves it behind; PUMPKIN=Orange, round and carved in October; BANANA=Yellow, curved and easy to peel; SAUCE=You pour it over pasta; MUSHROOM=Grows in the wood and wears a cap; CUPCAKE=Small, sweet and frosted, one for each guest; PICKLE=A cucumber that slept in vinegar; TEA=Leaves that wait in hot water; JAM=Cooked fruit you spread on toast
+@bilmece uzay | Secrets of the Sky
+ASTRONAUT=Works in space in a white suit; SUNRISE=The moment the day begins; CLOUD=Floats in the sky and carries rain; RAINBOW=Seven colors after a shower; SHADOW=Follows you when it is sunny; POLARIS=The star that points north; TIDE=The sea rises and falls because of the Moon; CAPSULE=The small cabin that brings a crew home; GALAXY=Billions of stars turning together; THUNDER=The sound that follows a flash; HORIZON=Where the sky seems to touch the ground; DAWN=The first light of the morning; STATION=A house that circles the Earth; DUSK=The half dark just after sunset; SEASON=There are four of them in a year; ALIEN=A visitor from another world in films
+@bilmece basketbol | Secrets of Sport
+TENNIS=Two players, a net and a yellow ball; MARATHON=A run of more than twenty-six miles; MEDAL=Gold, silver or bronze around your neck; SKIS=Two long boards for the snow; GOGGLES=They keep the water out of your eyes; RACKET=You hit the ball with its strings; SURFING=Riding a wave on a board; CHESS=A quiet game with kings and queens; JUDO=A Japanese sport of throws and belts; SADDLE=A cyclist sits on it; HELMET=It protects your head on a bike; YOGA=Slow stretching, calm breathing; RELAY=A race where four runners share a baton; GOLF=Small ball, long walk, eighteen holes; KARATE=A martial art with fast kicks and strikes; PODIUM=The three winners stand on it
+@bilmece dunya | Secrets of the Road
+PASSPORT=You show it at the border; SUITCASE=You pack it before a trip; COMPASS=Its needle always finds north; BRIDGE=It takes you across a river; ISLAND=Land with water on every side; DESERT=Hot by day, cold by night, sand everywhere; TUNNEL=A road that goes through a mountain; ANCHOR=It keeps a ship in one place; CASTLE=Thick walls, towers and a drawbridge; MARKET=Stalls, crowds and fresh fruit; FERRY=A boat that carries cars and people; HOTEL=You sleep there and leave the key; POSTCARD=A picture you send from your holiday; TICKET=You need it to get on the train; MUSEUM=Old things behind glass; WATERFALL=A river that jumps off a cliff

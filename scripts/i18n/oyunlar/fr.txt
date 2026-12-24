@@ -1,0 +1,68 @@
+# Oyunlar bölümü, Fransızca. Kelimeler çeviri değil, bu dilde seçildi. Tahtada aksan yazılmaz.
+@alistirma LETTRE MOT PARTIE
+
+@konu hayvanlar | Animaux | Des poils, des plumes, des nageoires
+LION TIGRE ZEBRE PANDA KOALA LOUTRE LAPIN GIRAFE CHAMEAU LOUP RENARD CERF ECUREUIL HERISSON HIBOU AIGLE MANCHOT MOUETTE DAUPHIN BALEINE POULPE TORTUE PAPILLON FOURMI ESCARGOT ABEILLE ELEPHANT GRENOUILLE
+@konu lezzetler | Gourmandises | Cette grille ouvre l’appétit
+PAIN FROMAGE BEURRE MIEL CREPE GAUFRE NOUILLES SOUPE SALADE OLIVE TOMATE CAROTTE POIVRON OIGNON CITRON CERISE PECHE MANGUE NOIX AMANDE CANNELLE VANILLE BISCUIT MACARON BRIOCHE OMELETTE QUICHE ECLAIR
+@konu uzay | L’espace | Lève les yeux et rêve
+SOLEIL LUNE TERRE MARS VENUS SATURNE JUPITER URANUS NEPTUNE MERCURE COMETE METEORE ORBITE GALAXIE ETOILE FUSEE NAVETTE SONDE CRATERE NEBULEUSE ECLIPSE PLANETE COSMOS SATELLITE CAPSULE ANTENNE AURORE MODULE
+@konu muzik | Musique | Chaque lettre a son rythme
+PIANO GUITARE VIOLON FLUTE TROMPETTE TAMBOUR HARPE BANJO ORGUE TUBA MELODIE RYTHME ACCORD TEMPO CHANSON CHORALE CHANTEUR CONCERT SCENE DISQUE ALBUM JAZZ OPERA BALLADE RAPPEL MESURE NOTE CYMBALE
+@konu bilim | Sciences | Demande, teste, découvre
+ATOME ENERGIE FORCE LUMIERE SON ONDE AIMANT LOUPE PRISME MOLECULE CRISTAL THEORIE RESULTAT MESURE FOSSILE VOLCAN CLIMAT CELLULE TISSU OXYGENE CARBONE HELIUM FER CUIVRE FORMULE FLACON CHALEUR ESSAI
+@konu teknoloji | Technologie | Des mots avec un bouton marche
+ECRAN CLAVIER SOURIS CAMERA BATTERIE CHARGEUR CABLE ROUTEUR SIGNAL SERVEUR NUAGE CODE PIXEL CAPTEUR ROBOT DRONE TABLETTE DOSSIER RESEAU PUCE CIRCUIT PRISE SCANNER TELEPHONE CASQUE CLIC FICHIER MANETTE
+@konu mitoloji | Mythes et légendes | De vieilles histoires, de grands héros
+ZEUS HERA APOLLON ATHENA ARTEMIS HERMES POSEIDON ARES HERCULE PERSEE PEGASE PHENIX DRAGON LICORNE TITAN CYCLOPE SPHINX GRIFFON CENTAURE SIRENE ORACLE TROIE OLYMPE ODIN THOR VALKYRIE ATLANTIDE MERLIN
+@konu futbol | Football | Quatre-vingt-dix minutes de mots
+BUT BALLON PELOUSE GARDIEN ATTAQUANT AILIER DEFENSEUR CAPITAINE ARBITRE SIFFLET PENALTY CORNER TETE TACLE DRIBBLE PASSE CENTRE VOLEE FINALE LIGUE STADE TRIBUNE ECHARPE MAILLOT CRAMPONS TROPHEE POTEAU EQUIPE
+@konu basketbol | Basket | Des mains rapides, l’œil vif
+PANIER FILET ARCEAU DUNK REBOND PASSE CONTRE FAUTE MENEUR PIVOT AILIER BANDEAU QUART BUZZER SCORE EQUIPE MAILLOT BASKETS DRIBBLE DEFENSE ATTAQUE BANC SALLE JOUEUR LANCER PARQUET SAUT TERRAIN
+@konu dunya | Le tour du monde | Une carte, plein de mots
+PARIS ROME LONDRES TOKYO BERLIN PRAGUE VIENNE LISBONNE ATHENES CAIRE SEOUL SYDNEY MADRID DUBLIN OSLO HAVANE NAIROBI DELHI BANGKOK TORONTO SAHARA AMAZONIE ALPES ANDES DANUBE NIL PACIFIQUE ARCTIQUE
+@konu okul | Jours d’école | La cloche a sonné
+CRAYON GOMME REGLE CAHIER CARTABLE BUREAU CHAISE TABLEAU CRAIE LECON MAITRESSE ELEVE CLASSE LIVRE MATHS HISTOIRE DESSIN CANTINE DEVOIRS REPONSE QUESTION CLOCHE GLOBE PEINTURE CISEAUX TROUSSE COLLE STYLO
+@konu tiyatro | Au théâtre | Le rideau se lève
+SCENE RIDEAU ACTEUR COSTUME MASQUE TEXTE DECOR LUMIERE REPLIQUE ROLE PUBLIC BILLET BALCON COMEDIE DRAME MIROIR PERRUQUE CAPE COURONNE ORCHESTRE PANTIN LOGE COULISSES FAUTEUIL ENTRACTE PREMIERE SOUFFLEUR TIRADE
+
+@hikaye dunya-story-fener-v1 | La lumière du phare | Une petite lumière et un long chemin vers la maison. | La lampe est allumée. Le petit bateau a suivi sa lueur jusqu’à la maison. Il y a maintenant une trace de toi sur cette côte. | Le rivage éclairé
+RIVAGE = Première étape : trouve le mot RIVAGE. = Le bord des vagues apparaît.
+PHARE = Sa lumière guide les bateaux la nuit. = La lumière s’étend sur la mer.
+VOILE = Le grand tissu du bateau que le vent gonfle. = Une voile se gonfle de vent.
+PORT = L’endroit sûr où les bateaux se reposent. = Le voyage se termine dans un port accueillant.
+@hikaye hayvanlar-story-bahce-v1 | Le réveil de la forêt | Tout un monde caché dans une graine. | La pluie a réveillé la terre et les fleurs se sont ouvertes. Une graine minuscule est devenue un jardin où passent les papillons. | La première fleur
+GRAINE = Première étape : trouve le mot GRAINE. = Une petite graine s’installe dans la terre.
+PLUIE = Elle tombe des nuages goutte à goutte. = L’eau redonne vie à la terre.
+POUSSE = La première petite tige qui sort du sol. = Une pousse sort de terre.
+FLEUR = La partie colorée que les abeilles adorent. = La première fleur du jardin s’ouvre.
+PAPILLON = D’abord chenille, il vole ensuite sur des ailes colorées. = Un invité ailé arrive au jardin.
+@hikaye lezzetler-story-firin-v1 | Premier matin au fournil | Une odeur chaude qui réveille toute la rue. | Le premier pain est sur la table. Quand la rue s’est réveillée, tu faisais partie de son matin. | La table du matin
+FARINE = Première étape : trouve le mot FARINE. = La farine tombe doucement sur le plan de travail.
+PATE = On la pétrit, puis on la laisse lever. = Une boule toute douce attend son tour.
+FOUR = L’endroit chaud où tout dore. = Le four brille à l’intérieur.
+PAIN = Il a une croûte et se coupe en tranches. = Le premier pain sort du four.
+TABLE = On s’assoit autour pour manger. = Le petit déjeuner est prêt. Bienvenue.
+@hikaye uzay-story-gozlem-v1 | Une fenêtre sur le ciel | Approche-toi un peu de ce qui semble loin. | Par la fenêtre de l’observatoire, un ciel tout neuf s’est ouvert. Une grande découverte commence parfois avec une petite lentille. | Une nuit d’étoiles
+LENTILLE = Première étape : trouve le mot LENTILLE. = Le premier verre prend sa place.
+COUPOLE = Le toit rond de l’observatoire. = Le toit s’ouvre sur la nuit.
+LUNE = Elle tourne autour de la Terre et change de forme. = La lune se lève derrière la colline.
+PLANETE = Elle tourne autour d’une étoile ; la Terre en est une. = Une planète à anneaux apparaît.
+ETOILE = Une lumière du ciel qui brille toute seule. = La nuit se remplit de lumières.
+@hikaye muzik-story-avlu-v1 | Un soir dans la cour | Une mélodie qui rassemble les gens. | La cour s’est remplie de musique. Un soir commencé par une note est devenu la chanson de tout le monde. | Le concert de la cour
+NOTE = Première étape : trouve le mot NOTE. = La première note se glisse dans le soir tranquille.
+GUITARE = Elle a souvent six cordes et se joue avec les doigts. = Une guitare prend place sur la scène.
+RYTHME = L’ordre des temps dans la musique. = Les battements rejoignent la mélodie.
+CHORALE = Un groupe de personnes qui chantent ensemble. = Les voix se retrouvent dans la même chanson.
+BRAVO = Le mot que crie un public heureux. = Le petit concert se termine sous les applaudissements.
+
+@bilmece hayvanlar | Les secrets de la nature
+ELEPHANT=Le plus gros animal sur la terre ferme; HAMSTER=Il garde sa nourriture dans ses joues; PERROQUET=Un oiseau coloré qui répète des mots; KANGOUROU=Il porte son petit dans une poche; ARAIGNEE=Huit pattes et une maison de fil; CAMELEON=Il change de couleur, un œil de chaque côté; CASTOR=Il construit des barrages avec ses dents; PAON=Il ouvre sa queue comme un éventail; CROCODILE=Un long reptile qui attend dans le fleuve; CHEVAL=On le monte avec une selle; CHEVRE=Elle grimpe aux rochers et porte la barbe; CYGNE=Un oiseau blanc au long cou courbé; TAUPE=Elle creuse des tunnels et voit très mal; CRABE=Il marche de côté sur la plage; CIGOGNE=Elle fait son nid sur les cheminées; CANARD=Il nage sur la mare et fait coin-coin
+@bilmece lezzetler | Les secrets de la cuisine
+PIZZA=Ronde, de Naples, avec du fromage fondu; YAOURT=Épais, un peu acide et fait avec du lait; POPCORN=Du maïs qui saute dans la casserole; SUCRE=Des cristaux blancs et doux; ANANAS=Un fruit tropical avec une couronne; SANDWICH=Deux tranches et de bonnes choses au milieu; CHOCOLAT=On le fait avec des fèves de cacao; SEL=Il reste quand l’eau de mer s’évapore; POTIRON=Gros, orange et parfait pour la soupe; BANANE=Jaune, courbée et facile à éplucher; SAUCE=On la verse sur les pâtes; CEPE=Il pousse en forêt et porte un chapeau; GLACE=Des boules froides dans un cornet; CORNICHON=Un petit concombre au vinaigre; THE=Des feuilles qui attendent dans l’eau chaude; CONFITURE=Des fruits cuits pour la tartine
+@bilmece uzay | Les secrets du ciel
+HUBLOT=La petite fenêtre ronde d’une capsule; AUBE=La toute première lueur du matin; NUAGE=Il flotte dans le ciel et porte la pluie; AVERSE=Une pluie forte qui ne dure pas; OMBRE=Elle te suit quand il fait beau; NORD=L’aiguille de la boussole le montre; MAREE=La mer monte et descend à cause de la Lune; TELESCOPE=Il rapproche les astres de ton œil; ANNEAU=Saturne en a, ton doigt aussi; TONNERRE=Le bruit qui suit l’éclair; HORIZON=Là où le ciel semble toucher le sol; COMETE=Elle traverse le ciel avec une longue queue; STATION=Une maison qui tourne autour de la Terre; DECOLLAGE=Trois, deux, un… et la fusée part; SAISON=Il y en a quatre dans l’année; HIVER=Les jours y sont les plus courts de l’année
+@bilmece basketbol | Les secrets du sport
+TENNIS=Deux joueurs, un filet, une balle jaune; MARATHON=Une course de plus de quarante kilomètres; MEDAILLE=En or, en argent ou en bronze, autour du cou; SKI=Deux longues planches pour la neige; LUNETTES=Elles protègent tes yeux à la piscine; RAQUETTE=Son tamis renvoie la balle; SURF=Une planche, une vague, et tu glisses debout; ECHECS=Un jeu calme avec un roi et une dame; JUDO=Un sport japonais de prises et de ceintures; SELLE=Le cycliste s’assoit dessus; GUIDON=On le tient pour diriger le vélo; YOGA=S’étirer lentement et respirer; RELAIS=Quatre coureurs se passent un bâton; GOLF=Une petite balle et dix-huit trous; KARATE=Un art martial aux coups de pied rapides; PODIUM=Les trois premiers montent dessus
+@bilmece dunya | Les secrets de la route
+PASSEPORT=On le montre à la frontière; VALISE=On la prépare avant de partir; BOUSSOLE=Son aiguille cherche toujours le nord; PONT=Il te fait passer au-dessus du fleuve; ILE=Une terre avec de l’eau tout autour; DESERT=Chaud le jour, froid la nuit, plein de sable; TUNNEL=Une route qui traverse la montagne; ANCRE=Elle garde le bateau à sa place; CHATEAU=Des murs épais, des tours et des douves; MARCHE=Des étals, du monde et des fruits frais; FERRY=Un bateau qui porte des voitures; HOTEL=On y dort et on rend la clé; TIMBRE=Il se colle sur l’enveloppe; BILLET=Il t’en faut un pour monter dans le train; MUSEE=Des objets anciens derrière une vitre; CASCADE=Une rivière qui saute de la falaise

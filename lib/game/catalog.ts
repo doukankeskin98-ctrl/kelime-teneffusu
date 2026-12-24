@@ -1,4 +1,5 @@
 import {ORIGINAL_ROUTES,RETIRED_THEMES} from './original-content.ts';
+import {PILOT} from '../i18n/pilot.ts';
 export interface Theme { id: string; title: string; subtitle: string; category: string; color: string; icon: string; words: string[] }
 const theme = (id: string, title: string, subtitle: string, category: string, color: string, icon: string, words: string): Theme => ({id,title,subtitle,category,color,icon,words:words.split('|')});
 export const THEMES: Theme[] = [
@@ -21,10 +22,12 @@ export const THEMES: Theme[] = [
 ];
 export const ORIGINAL_THEMES:Theme[]=ORIGINAL_ROUTES.map(r=>({id:r.themeId,title:r.title,subtitle:'Her bölümde yeni bir konu.',category:'Keşif',color:r.color,icon:r.icon,words:[...new Set(r.chapters.flatMap(c=>c.words))]}));
 export const ALL_THEMES=[...THEMES,...ORIGINAL_THEMES];
-export const ACTIVE_THEMES=[...THEMES.filter(t=>!RETIRED_THEMES.has(t.id)),...ORIGINAL_THEMES];
+/** The Turkish word banks. Arena's Turkish rounds are drawn from them whatever language the phone speaks. */
+export const TURKISH_THEMES=[...THEMES.filter(t=>!RETIRED_THEMES.has(t.id)),...ORIGINAL_THEMES];
+/** The themes a player can open: another language brings its own words under the same id, colour and drawing. */
+export const ACTIVE_THEMES:Theme[]=PILOT?.modes?.themes.map(own=>({...ALL_THEMES.find(t=>t.id===own.id)!,title:own.title,subtitle:own.subtitle,words:[...own.words]}))??TURKISH_THEMES;
 export const normalize = (s: string) => s.normalize('NFC').toLocaleUpperCase('tr-TR').replace(/[^A-ZÄÇĞİÑÖŞÜ]/g, '');
-export const LEVEL_NAMES = ['Isınma Turu','İlk Kıvılcım','İz Peşinde','Çapraz Bakış','Usta İşi','Büyük Final'];
-export const findTheme = (id: string) => ALL_THEMES.find(t => t.id === id) ?? THEMES.find(t=>t.id==='uzay')!;
+export const findTheme = (id: string) => ACTIVE_THEMES.find(t => t.id === id) ?? ALL_THEMES.find(t => t.id === id) ?? THEMES.find(t=>t.id==='uzay')!;
 export function splitWord(label: string): string[] {
   if (normalize(label).length <= 13) return [normalize(label)];
   return label.split(/\s+/).map(normalize).filter(Boolean);

@@ -124,7 +124,7 @@
 @media(max-width:1199px) and (orientation:portrait){
  .game-app .scenic-play {
  &.quiet-play{--play-gap:0px;--rack-gap:2px}
- &.quiet-play .play-hud:not(:has(.story-hud,.first-play-guide)){--hud-gap:0px}
+ &.quiet-play .play-hud:not(:has(.first-play-guide)){--hud-gap:0px}
  &.quiet-play .board-panel>.play-feedback-rail{margin-top:0}
   }
 }

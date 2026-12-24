@@ -122,8 +122,24 @@ async function run(lang){
    if(!await page.evaluate(`!!document.querySelector('.hint-button[data-nudge]')`))throw new Error('ipucu ışığı yanmadı');});
   // Back after a break: the swallow greets the player and names the chapter that waits.
   await step('17-donus',()=>open({...upto(57),calendar:{days:['2026-11-30'],opened:[],spent:[]}}));
+  const T=s=>{if(lang==='tr')return s;const row=table[s];if(!row)throw new Error('katalogda yok: '+s);return row[ORDER.indexOf(lang)];};
+  // Stories, free play, clue hunt and practice need no server.
+  const games=async()=>{await open(upto(57));await click('.berrak-shortcut',T('Oyunlar'));await sleep(500);};
+  const board=async()=>{for(let i=0;i<60&&!await page.evaluate(`!!document.querySelector('.letter-board [data-cell]')`);i++)await sleep(100);if(!await page.evaluate(`!!document.querySelector('.letter-board [data-cell]')`))throw new Error('tahta gelmedi');await sleep(900);};
+  await step('47-hikayeler',async()=>{await games();await click('.games-window button',T('Hikâyeler'));await sleep(700);});
+  await step('48-hikaye',async()=>{await games();await click('.games-window button',T('Hikâyeler'));await sleep(500);await click('.story-card-grid button');await board();});
+  await step('49-serbest',async()=>{await games();await click('.games-window button',T('Serbest oyun'));await sleep(700);});
+  await step('50-serbest-acik',()=>click('.free-theme-list button'));
+  await step('51-serbest-oyun',async()=>{await games();await click('.games-window button',T('Serbest oyun'));await sleep(500);await click('.free-theme-list button');await sleep(500);
+   await page.evaluate(`[...document.querySelectorAll('dialog[open]')].pop()?.querySelector('.kt-row')?.click()`);await board();});
+  await step('52-ipucu-avi',async()=>{await games();await click('.games-window button',T('İpucu avı'));await sleep(500);});
+  await step('53-ipucu-avi-oyun',async()=>{await games();await click('.games-window button',T('İpucu avı'));await sleep(400);await click('.riddle-shelf .kt-hero');await board();});
+  await step('54-alistirma',async()=>{await games();await click('.games-window button',T('Alıştırma'));await board();});
+  await step('55-hikaye-albumu',async()=>{const stories=fixture('hikaye');await open({...upto(57),saves:{...upto(57).saves,...stories}});await click('.berrak-shortcut:nth-of-type(3)');await sleep(500);
+   await page.evaluate(`document.querySelector('.story-album')?.scrollIntoView({block:'center'})`);if(!await page.evaluate(`!!document.querySelector('.story-album')`))throw new Error('hikâye albümü yok');});
+  await step('56-hizli-tur-oyun',async()=>{await games();await click('.games-window button',T('Hızlı tur'));await sleep(600);await click('.entrance-go');await board();await sleep(3600);});
+  await step('57-bonus-oyun',async()=>{await games();await click('.games-window button',T('Bonus turları'));await sleep(600);await click('.bonus-library .kt-row');await board();await sleep(500);});
   if(api){
-   const T=s=>{if(lang==='tr')return s;const row=table[s];if(!row)throw new Error('katalogda yok: '+s);return row[ORDER.indexOf(lang)];};
    const wait=async(test,what)=>{for(let i=0;i<120;i++){if(await page.evaluate(test))return;await sleep(100);}throw new Error(what+' gelmedi');};
    const named=async who=>{await open(upto(57));const at=who.cookie.indexOf('=');await page.send('Network.setCookie',{name:who.cookie.slice(0,at),value:who.cookie.slice(at+1),url,path:'/',secure:true,httpOnly:true,sameSite:'Lax'});await page.goto(url,300);await wait(`!!document.querySelector('.native-shell[data-ready="true"]')`,'ana ekran');await sleep(500);};
    const arena=async()=>{await click('.berrak-shortcut',T('Arena'));await wait(`!!document.querySelector('.arena-entrance')`,'Arena');await sleep(700);};

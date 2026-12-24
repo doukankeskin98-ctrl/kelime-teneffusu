@@ -1,4 +1,6 @@
 import type {Journey} from './content.ts';
+import {RIDDLE_NOTE,RIDDLE_SUBTITLE,RIDDLE_TITLES} from './mode-text.ts';
+import {PILOT} from '../i18n/pilot.ts';
 
 /** Reviewed riddle-v1 vocabulary. Published IDs, answers and definitions are immutable. */
 export const RIDDLE_BANKS:{themeId:string;title:string;items:readonly (readonly [string,string])[]}[]=[
@@ -60,9 +62,11 @@ export const RIDDLE_BANKS:{themeId:string;title:string;items:readonly (readonly 
  ]},
 ];
 export const riddleId=(themeId:string,answer:string)=>`riddle-v1:${themeId}:${answer}`;
-const TITLES=['İlk ipuçları','Saklı yanıtlar','Bir bağlantı daha','Son ipuçları'];
-export const RIDDLE_CHAPTERS:Journey[]=RIDDLE_BANKS.flatMap(bank=>TITLES.map((title,i)=>{
+/** Arena's Turkish clue rounds keep reading RIDDLE_BANKS; the clue hunt a player opens speaks the language of the phone. */
+/** The banks of the language being played. */
+export const CHAPTER_BANKS:readonly {themeId:string;title:string;items:readonly (readonly [string,string])[]}[]=PILOT?.modes?.riddles??RIDDLE_BANKS;
+export const RIDDLE_CHAPTERS:Journey[]=CHAPTER_BANKS.flatMap(bank=>RIDDLE_TITLES.map((title,i)=>{
  const items=bank.items.filter((_,n)=>n<16&&n%4===i),words=items.map(([answer])=>answer);
- return {id:`riddle-${bank.themeId}-${i+1}`,themeId:bank.themeId,title:`${bank.title} · ${title}`,subtitle:'Tanımı oku, cevabı tahtada bul.',words,size:Math.max(6,...words.map(w=>w.length)),difficulty:i<2?'Rahat':'Dengeli',note:'İpucu Avı: her tanım bir kelimeyi anlatır. Harf sayısına bak; yatay, dikey ve çapraz ara.',clues:Object.fromEntries(items)} as Journey;
+ return {id:`riddle-${bank.themeId}-${i+1}`,themeId:bank.themeId,title:`${bank.title} · ${title}`,subtitle:RIDDLE_SUBTITLE,words,size:Math.max(6,...words.map(w=>w.length)),difficulty:i<2?'Rahat':'Dengeli',note:RIDDLE_NOTE,clues:Object.fromEntries(items)} as Journey;
 }));
 export const isRiddleChapter=(id?:string)=>RIDDLE_CHAPTERS.some(chapter=>chapter.id===id);

@@ -20,6 +20,8 @@ const missing=[],used=new Set(),compared=new Map();
 for(const file of [...seen].sort()){if(skip.dosyalar[file]||file.startsWith('lib/i18n/'))continue;
  const rules=skip.cumleler[file]??[],patterns=rules.filter(r=>r.startsWith('/')).map(r=>new RegExp(r.slice(1,-1))),ignore=new Set(rules.filter(r=>!r.startsWith('/'))),unused=new Set(ignore);
  for(const s of sentences(readFileSync(root+file,'utf8'),root+file)){
+  // name="Serbest oyun" gibi: çeviri bu özelliklere dokunmaz, cümle her dilde Türkçe kalırdı.
+  if(s.role==='skip'&&/^(name|kind|type|role|surface|context|scene|item|pose|icon)$/.test(s.attribute??'')&&/^\p{Lu}.* /u.test(s.message)){missing.push([file,s.line,`çevrilmeyen özelliğe (${s.attribute}) cümle yazılmış: `+s.message]);continue;}
   if(s.role==='compare'){compared.set(s.message,(compared.get(s.message)??[]).concat(file+':'+s.line));continue;}if(s.role!=='text')continue;
   if(Object.hasOwn(table,s.message)){used.add(s.message);continue;}if(ignore.has(s.message)){unused.delete(s.message);continue;}if(patterns.some(p=>p.test(s.message)))continue;
   if(s.jsx&&/[a-zçğıöşü]{2,}/i.test(s.message.replace(/\{\d+\}/g,''))||visible(s.message,s.raw)&&!technical(s.message))missing.push([file,s.line,s.message]);}

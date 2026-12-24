@@ -72,7 +72,7 @@
 @media(max-height:600px) and (orientation:portrait){
  .scenic-play[data-dense-board] .target-rack,.game-app .scenic-play[data-dense-board] .target-rack{gap:0 6px;padding:0 4px}
  .scenic-play[data-dense-board] .target-rack .word-tag,.game-app .scenic-play[data-dense-board] .target-rack .word-tag{min-height:44px;font-size:15px!important;line-height:20px}
- .quiet-play[data-dense-board] .play-hud:not(:has(.first-play-guide)):not(:has(.story-hud,.bonus-dashboard)){margin-top:var(--hud-gap,0)}
+ .quiet-play[data-dense-board] .play-hud:not(:has(.first-play-guide)):not(:has(.bonus-dashboard)){margin-top:var(--hud-gap,0)}
  .quiet-play[data-dense-board] .play-columns{margin-top:var(--play-gap,2px)}
  .quiet-play[data-dense-board] .targets-panel{margin-bottom:var(--rack-gap,4px)}
  .quiet-play[data-dense-board] .target-topic{padding-block:2px}

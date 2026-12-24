@@ -6,5 +6,5 @@ const story=()=>import('./StoryExperience');
 export const Arena=deferredGameScreen('Arena',async()=>({default:(await arena()).Arena}));
 export const Rankings=deferredGameScreen('Rankings',async()=>({default:(await arena()).Rankings}));
 export const StoryCollection=deferredGameScreen('StoryCollection',async()=>({default:(await story()).StoryCollection}));
-export const StoryHud=deferredGameScreen('StoryHud',async()=>({default:(await story()).StoryHud}));
+export const StoryStrip=deferredGameScreen('StoryStrip',async()=>({default:(await story()).StoryStrip}));
 export const StoryResult=deferredGameScreen('StoryResult',async()=>({default:(await story()).StoryResult}));

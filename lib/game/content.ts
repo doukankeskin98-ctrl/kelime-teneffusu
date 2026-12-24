@@ -8,8 +8,9 @@ import {COAST_CHAPTERS} from './coast-content.ts';
 import {ATLAS_JOURNEYS,ATLAS_REGIONS} from './atlas-content.ts';
 import {LIVING_STORIES} from './story-content.ts';
 import {RIDDLE_CHAPTERS} from './riddle-content.ts';
-import {authoredBoard,isAuthoredRevision} from './authored-journey.ts';
-import {hash,makeCustomPuzzle} from './engine.ts';
+import {authoredBoard,isAuthoredRevision,levelBoard} from './authored-journey.ts';
+import {hash,makeCustomPuzzle,makePuzzle,type Puzzle} from './engine.ts';
+import {PILOT,type ModeBoard} from '../i18n/pilot.ts';
 
 export interface Journey {
  revision?:2|3;
@@ -64,7 +65,10 @@ export const PLAYABLE_JOURNEYS=[...ALL_JOURNEYS,...TRAVEL_CHAPTERS,...RIDDLE_CHA
 export const ACTIVE_JOURNEYS=PLAYABLE_JOURNEYS.filter(j=>!CHAPTER_REPLACEMENTS[j.id]);
 const JOURNEY_BY_ID=new Map(PLAYABLE_JOURNEYS.map(j=>[j.id,j]));
 export const journeyById=(id:string)=>JOURNEY_BY_ID.get(id);
-export const journeyBoard=(j:Journey)=>(isAuthoredRevision(j.id,j.revision)?authoredBoard(j.id):undefined)??makeCustomPuzzle(j.words,hash((j.revision===2?'journey-v2:':'journey-v1:')+j.id),j.size);
+const modes=PILOT?.modes,modeBoard=(board:ModeBoard):Puzzle=>levelBoard(board);
+/** Stories and clue hunts of another language: drawn once by scripts/i18n/oyun-uret.mts and frozen since. */
+const MODE_BOARDS=new Map<string,ModeBoard>(modes?[...modes.stories.map(s=>[s.id,s.board] as const),...modes.riddles.flatMap(b=>b.boards.map((board,i)=>[`riddle-${b.themeId}-${i+1}`,board] as const))]:[]);
+export const journeyBoard=(j:Journey):Puzzle=>MODE_BOARDS.has(j.id)?modeBoard(MODE_BOARDS.get(j.id)!):(isAuthoredRevision(j.id,j.revision)?authoredBoard(j.id):undefined)??makeCustomPuzzle(j.words,hash((j.revision===2?'journey-v2:':'journey-v1:')+j.id),j.size);
 
 export interface Mystery {id:string;title:string;themeId:string;words:string[];answer:string;options:string[];bonus:string;size:number;note:string}
 export const MYSTERIES:Mystery[]=[
@@ -76,7 +80,9 @@ export const MYSTERIES:Mystery[]=[
  {id:'gok',title:'Başını biraz kaldır','themeId':'uzay',words:['YILDIZ','TELESKOP','GALAKSİ','YÖRÜNGE'],answer:'Gökyüzü gözlemi',options:['Deniz yolculuğu','Gökyüzü gözlemi','Yemek tarifi'],bonus:'EVREN',size:9,note:'Ortak bağlantı hep gözümüzün önündeydi.'},
 ];
 export const mysteryBoard=(m:Mystery)=>makeCustomPuzzle([...m.words,m.bonus],hash('mystery-v1:'+m.id),m.size);
-export const TUTORIAL=makeCustomPuzzle(['KELİME','MERAK','KEŞİF'],hash('first-discovery-v1'),6);
+export const TUTORIAL=modes?modeBoard(modes.tutorial):makeCustomPuzzle(['KELİME','MERAK','KEŞİF'],hash('first-discovery-v1'),6);
+/** Free play: six steps in every theme. */
+export const themeBoard=(themeId:string,level:number):Puzzle=>{const own=modes?.themes.find(t=>t.id===themeId)?.boards[level];return own?modeBoard(own):makePuzzle(themeId,level,hash(`campaign-v2:${themeId}:${level}`));};
 
 export const ALBUMS=[
  ...ATLAS_REGIONS.map(r=>({themeId:r.id,title:r.album,description:r.subtitle,stamp:'ALTI PARÇA, BİR YENİ DÜNYA'})),

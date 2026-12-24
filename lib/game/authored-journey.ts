@@ -14,7 +14,7 @@ export const LEGACY_REVISION_TWO_IDS=new Set(['ufuk-gok-1','ufuk-gok-2','ufuk-go
 export const authoredRevision=(id:string):2|3=>LEGACY_REVISION_TWO_IDS.has(id)?3:2;
 export const isAuthoredRevision=(id:string,revision=1)=>!!AUTHORED_JOURNEY[id]&&(revision===authoredRevision(id)||revision===1&&isAuthoredOnly(id));
 export function authoredBoard(id:string):Puzzle|undefined {const level=AUTHORED_JOURNEY[id];return level?levelBoard(level):undefined;}
-export function levelBoard(level:AuthoredLevel):Puzzle {
+export function levelBoard(level:{grid:readonly string[];placements:readonly (readonly [string,number,number,number,number])[]}):Puzzle {
  const grid=level.grid.map(row=>[...row]);
  const targets:Target[]=level.placements.map(([text],group)=>({id:group+'.0',text,label:text,group}));
  const placements:Placement[]=level.placements.map(([,r,c,y,x],index)=>({...targets[index]!,a:[r,c],b:[y,x]}));
