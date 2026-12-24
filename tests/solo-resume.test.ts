@@ -14,8 +14,6 @@ import * as journeyFlow from '../lib/game/journey-flow.ts';
 import * as navigation from '../lib/game/navigation.ts';
 import * as firstPlay from '../lib/game/first-play.ts';
 import * as wordFeedback from '../lib/game/word-feedback.ts';
-import * as nudge from '../lib/game/nudge.ts';
-import * as wordJar from '../lib/game/word-jar.ts';
 import * as worldPresentation from '../lib/game/world-presentation.ts';
 import * as scenePresentation from '../lib/game/scene.ts';
 import * as boardPresentation from '../lib/game/board-view.ts';
@@ -83,7 +81,7 @@ function harness({initial=saved([]),practice=false,known=false,reduced=true,jour
   '@/lib/game/board-quality':boardQuality,'@/lib/game/journey-presentation':safePresentation,
   react:{...hooks,useLayoutEffect(effect:()=>void|(()=>void),deps:unknown[]){const at=cursor;hooks.useEffect(effect,deps);slots[at]!.layout=true;}},'react/jsx-runtime':{jsx:(type:unknown,props:Record<string,unknown>)=>({type,props}),jsxs:(type:unknown,props:Record<string,unknown>)=>({type,props}),Fragment:'Fragment'},
   '@/lib/game/story-content':stories,'./OptionalGameScreens':{StoryHud:'StoryHud',StoryResult:'StoryResult'},'@/lib/game/riddle-content':riddleContent,'@/lib/game/catalog':catalog,'@/lib/game/engine':engine,'@/lib/game/content':content,
-  '@/lib/game/progress':progress,'@/lib/game/achievement-view':achievementView,'@/lib/game/nudge':nudge,'@/lib/game/word-jar':wordJar,'@/lib/game/word-feedback':wordFeedback,'@/lib/game/word-card':goalWordCard,'@/lib/game/discovery':discovery,
+  '@/lib/game/progress':progress,'@/lib/game/achievement-view':achievementView,'@/lib/game/word-feedback':wordFeedback,'@/lib/game/word-card':goalWordCard,'@/lib/game/discovery':discovery,
   '@/lib/studio/chapter-progress':chapterProgress,'@/lib/game/telemetry':{track(){},pilotMetric},
   '@/lib/game/main-journey':mainJourney,'@/lib/platform/activity':activity,'@/lib/platform/runtime':{gameIsActive:()=>true},
   './common':{PlayLayout:'PlayLayout',PlayControls:'PlayControls',WordList:'WordList',Modal:'Modal',Help:'Help',useChime:()=>()=>{}},
