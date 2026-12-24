@@ -102,7 +102,7 @@
 .game-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #kelime-oyunu .game-more .kt-btn{min-height:48px;padding:4px 6px;border:1.5px solid #ffffff33;border-radius:16px;background:#ffffff1a;box-shadow:none;color:#fff;font:700 var(--f2)/1.15 var(--rounded)}
 @media(max-width:340px){
- .passport-card{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:13px;& dl{gap:11px}}
+ .passport-card{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:13px;& dl{justify-content:space-between;gap:4px}& dt{letter-spacing:-.02em}}
  #kelime-oyunu .passport-photo{width:88px;height:114px;& .kt-bird{width:76px;height:76px}}
  .chest-stage .kt-item{width:124px;height:124px}
  #kelime-oyunu .game-door{height:118px;& .door-art{width:46px;height:46px}&[data-wide]{height:138px}}

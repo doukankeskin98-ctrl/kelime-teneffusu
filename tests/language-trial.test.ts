@@ -28,6 +28,11 @@ const memory=(rows:Record<string,string>={}):PlainStorage&{rows:Map<string,strin
 describe('The build makes sentences translatable and leaves the rest alone',()=>{
  const known=(s:string)=>['Kapat','{0} bölüm {1}','{0} harf','İndirildi'].includes(s);
  const out=(code:string)=>translateModule(code,'x.tsx',known);
+ it('never translates the name a thing is found by: the riddle medal could not be struck in a trial language',()=>{
+  assert.equal(out(`const a={id:'Kapat',kind:'Kapat',key:'Kapat'};`),null);assert.match(out(`const a={id:'Kapat',title:'Kapat'};`)!,/id:'Kapat',title:__t\("Kapat"\)/);
+  const table=JSON.parse(readFileSync('lib/i18n/catalogue.json','utf8')) as Record<string,unknown>,built=translateModule(readFileSync('lib/game/medals.ts','utf8'),'lib/game/medals.ts',(s:string)=>Object.hasOwn(table,s))!;
+  for(const id of ['kasif','yildiz','defter','uzak','bilmece','hafta'])assert(built.includes(`id:'${id}'`),id);
+ });
  it('wraps text, attributes and templates, with their values',()=>{
   assert.match(out(`const a='Kapat';`)!,/__t\("Kapat"\)/);
   assert.match(out(`const a=<b title="Kapat"/>;`)!,/title=\{__t\("Kapat"\)\}/);
@@ -163,6 +168,7 @@ describe('A new player is asked once in the language of the phone',()=>{
   // Measured in the iOS 26 simulator with the languages en-TR, tr-TR: the question opened.
   for(const zone of ['Europe/Istanbul','Asia/Istanbul','Turkey'])assert.equal(offeredLanguage(['en-US','en'],zone),null,zone);
   assert.equal(offeredLanguage(['en-US','en'],'Europe/London'),'en');assert.equal(offeredLanguage(['de-DE'],'Europe/Berlin'),'de');
+  for(const own of ['de','es','fr'])assert.equal(offeredLanguage([own+'-'+own.toUpperCase()],'Europe/Istanbul'),own,'a German, Spanish or French phone is asked in Turkey too');
  });
  it('remembers the answer for the whole phone, also when the language is chosen in Settings',()=>{
   const phone=memory();assert.equal(languageAsked(phone),false);

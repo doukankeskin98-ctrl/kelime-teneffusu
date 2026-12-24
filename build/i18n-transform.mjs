@@ -10,6 +10,9 @@ const LETTER=/[A-Za-zÇĞİÖŞÜçğıöşüâîû]/;
 const SKIP_ATTRIBUTES=/^(className|id|key|href|src|srcSet|type|role|name|kind|surface|context|scene|item|pose|icon|autoComplete|inputMode|htmlFor|method|rel|target|width|height|style|data-.*|aria-(live|haspopup|current|controls|labelledby|describedby|hidden))$/;
 const SKIP_CALLS=/^(querySelector|querySelectorAll|closest|matches|getItem|setItem|removeItem|addEventListener|removeEventListener|getAttribute|setAttribute|removeAttribute|hasAttribute|includes|startsWith|endsWith|indexOf|split|test|match|matchAll|replace|replaceAll|require|import|Event|CustomEvent|createElement|getElementById|add|remove|toggle|contains|has|get|matchMedia|hash|random|getPropertyValue|setProperty|DateTimeFormat|toLocaleString|toLocaleDateString|toLocaleUpperCase|toLocaleLowerCase|localeCompare|deferredGameScreen|registerPlugin)$/;
 
+/** A name the code looks things up by, never something a player reads: {id:'bilmece',title:'Bilmece ustası'}. */
+const IDENTITY=/^(id|key|kind|type|href|src|scene|pose|item|art|tab|role)$/;
+
 /** JSX's own rule for text that runs over several lines. */
 export function jsxText(raw){
  const lines=raw.replace(/&nbsp;/g,'\u00a0').replace(/&amp;/g,'&').replace(/&quot;/g,'"').split(/\r?\n/);
@@ -24,6 +27,7 @@ function role(node){
  const parent=node.parent;
  if(ts.isImportDeclaration(parent)||ts.isExportDeclaration(parent)||ts.isLiteralTypeNode(parent)||ts.isExternalModuleReference(parent)||ts.isExpressionStatement(parent)||ts.isTaggedTemplateExpression(parent))return 'skip';
  if((ts.isPropertyAssignment(parent)||ts.isPropertySignature(parent)||ts.isMethodDeclaration(parent))&&parent.name===node)return 'compare';
+ if(ts.isPropertyAssignment(parent)&&parent.initializer===node&&IDENTITY.test(parent.name.getText()))return 'skip';
  if(ts.isElementAccessExpression(parent)&&parent.argumentExpression===node||ts.isCaseClause(parent))return 'compare';
  if(ts.isBinaryExpression(parent)&&EQUALITY.has(parent.operatorToken.kind))return parent.operatorToken.kind===ts.SyntaxKind.InKeyword?'compare':'equal';
  if((ts.isCallExpression(parent)||ts.isNewExpression(parent))&&parent.arguments?.includes(node)&&SKIP_CALLS.test(calleeName(parent)))return 'skip';
