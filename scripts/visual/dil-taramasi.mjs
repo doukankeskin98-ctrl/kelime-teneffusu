@@ -77,7 +77,7 @@ async function run(lang){
   const [w,h,insets]=SIZES[width];await page.viewport(w,h,2,insets);
   const shot=async(name,edge=w<340?4:6)=>{await sleep(260);await page.screenshot(`${out}/${lang}-${width}-${name}.png`);if(name==='31-geri-sayim')return;// The board under the countdown is not on show yet.
    const rows=[...await page.evaluate(`(${textAudit})(${edge},${lang==='tr'})`),...(await page.evaluate(`(${ratioAudit})(${JSON.stringify(insets)})`)).map(x=>x.kind+': '+x.text+' '+(x.detail??''))];
-   for(const row of rows){if(/^düzensiz boy: I |^yazı düğmeye değiyor: (K|.*2\/4) /.test(row)&&/oda|mac/.test(name)||/^kartından taşıyor: \d+ |^(kenar kayması|asimetrik kenar): /.test(row)&&name==='32-mac')continue;/* The seat's breathing ring and its small flag button. */bad++;console.log(`${lang} ${width} ${name} · ${row}`);}};
+   for(const row of rows){if(/^düzensiz boy: I |^yazı düğmeye değiyor: (K|.*2\/4) /.test(row)&&/oda|mac/.test(name)||/^kartından taşıyor: \d+ |^(kenar kayması|asimetrik kenar): /.test(row)&&/^(32-mac|56-|62-)/.test(name)||/^kartından taşıyor: [^·]{1,12} \(-?\d px\)$/.test(row)&&/-sonuc$/.test(name))continue;/* The seat's breathing ring and its small flag button; the label centred under a round result button. */bad++;console.log(`${lang} ${width} ${name} · ${row}`);}};
   const step=async(name,work)=>{if(process.env['YALNIZ']&&!new RegExp(process.env['YALNIZ']).test(name))return false;try{await work();await shot(name);return true;}catch(error){bad++;await page.screenshot(`${out}/${lang}-${width}-${name}-HATA.png`).catch(()=>{});console.log(`${lang} ${width} ${name} · HATA ${String(error.message??error).slice(0,160)}`);}};
   if(process.env['DUNYA']){
    const [from,to]=process.env['DUNYA'].split('-').map(Number),size=w=>w<53?6:20,first=w=>w<53?(w-1)*6:312+(w-53)*20;
@@ -139,6 +139,21 @@ async function run(lang){
    await page.evaluate(`document.querySelector('.story-album')?.scrollIntoView({block:'center'})`);if(!await page.evaluate(`!!document.querySelector('.story-album')`))throw new Error('hikâye albümü yok');});
   await step('56-hizli-tur-oyun',async()=>{await games();await click('.games-window button',T('Hızlı tur'));await sleep(600);await click('.entrance-go');await board();await sleep(3600);});
   await step('57-bonus-oyun',async()=>{await games();await click('.games-window button',T('Bonus turları'));await sleep(600);await click('.bonus-library .kt-row');await board();await sleep(500);});
+  // Every side game played to its end: the board, the last word and what the player is offered next.
+  const side=['58','59','60','61','62','63'].some(n=>!process.env['YALNIZ']||new RegExp(process.env['YALNIZ']).test(n))?fixture('yan'):{};
+  const onBoard=word=>page.evaluate(`(word=>{const cell=(r,c)=>document.querySelector('[data-cell="'+r+','+c+'"]')?.textContent.trim()[0],all=[...document.querySelectorAll('[data-cell]')].map(e=>e.dataset.cell.split(',').map(Number));
+   for(const [r,c] of all)for(const [y,x] of [[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]])if([...word].every((letter,i)=>cell(r+y*i,c+x*i)===letter))return [[r,c],[r+y*(word.length-1),c+x*(word.length-1)]];return null;})(${JSON.stringify(word)})`);
+  const find=async(word,pause=420)=>{const line=await onBoard(word);if(!line)throw new Error('tahtada yok: '+word);await draw(line);await sleep(pause);};
+  const outcome=async()=>{for(let i=0;i<80&&!await page.evaluate(`!!document.querySelector('.achievement-modal[open],dialog.scene-result[open]')`);i++)await sleep(100);if(!await page.evaluate(`!!document.querySelector('.achievement-modal[open],dialog.scene-result[open]')`))throw new Error('sonuç gelmedi');await sleep(2600);};
+  const listed=()=>page.evaluate(`[...document.querySelectorAll('.viewport-targets [data-word-label]')].map(e=>e.textContent.trim())`);
+  await step('58-hikaye-sonuc',async()=>{await games();await click('.games-window button',T('Hikâyeler'));await sleep(500);await click('.story-card-grid button');await board();for(const word of side.hikaye)await find(word,700);await outcome();});
+  await step('59-serbest-sonuc',async()=>{await games();await click('.games-window button',T('Serbest oyun'));await sleep(500);await click('.free-theme-list button');await sleep(500);
+   await page.evaluate(`[...document.querySelectorAll('dialog[open]')].pop()?.querySelector('.kt-row')?.click()`);await board();for(const word of side.serbest)await find(word);await outcome();});
+  await step('60-ipucu-avi-sonuc',async()=>{await games();await click('.games-window button',T('İpucu avı'));await sleep(400);await click('.riddle-shelf .kt-hero');await board();for(const word of side.bilmece)await find(word);await outcome();});
+  await step('61-alistirma-sonuc',async()=>{await games();await click('.games-window button',T('Alıştırma'));await board();for(const word of side.alistirma)await find(word,900);await outcome();});
+  await step('62-hizli-tur-seri',async()=>{await games();await click('.games-window button',T('Hızlı tur'));await sleep(600);await click('.entrance-go');await board();await sleep(3300);const words=await listed();for(const word of words.slice(0,3))await find(word,260);});
+  // The clock runs on performance.now: the rest of the minute is skipped, not waited for.
+  await step('63-hizli-tur-sonuc',async()=>{await page.evaluate(`{const now=performance.now.bind(performance);performance.now=()=>now()+58000;}`);await sleep(1500);for(let i=0;i<40&&!await page.evaluate(`!!document.querySelector('dialog[open]')`);i++)await sleep(100);await sleep(900);});
   if(api){
    const wait=async(test,what)=>{for(let i=0;i<120;i++){if(await page.evaluate(test))return;await sleep(100);}throw new Error(what+' gelmedi');};
    const named=async who=>{await open(upto(57));const at=who.cookie.indexOf('=');await page.send('Network.setCookie',{name:who.cookie.slice(0,at),value:who.cookie.slice(at+1),url,path:'/',secure:true,httpOnly:true,sameSite:'Lax'});await page.goto(url,300);await wait(`!!document.querySelector('.native-shell[data-ready="true"]')`,'ana ekran');await sleep(500);};

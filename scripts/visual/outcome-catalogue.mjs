@@ -14,7 +14,7 @@ if(!source||!output)throw Error('Expected a source checkout and evidence directo
 const root=path.resolve(source),out=path.resolve(output),assets=mkdtempSync(path.join(tmpdir(),'kt-outcomes-'));
 const stages=[
  ['arena-countdown','.countdown-overlay b'],...['arena-result','arena-result-yenilgi','arena-result-berabere','arena-result-grup','arena-result-grup-ilk','arena-result-kalabalik'].map(id=>[id,'dialog[open] .arena-outcome']),
- ['world-welcome','.world-welcome-dock'],['medal-record','.victory-record'],['story-finish','.story-result']
+ ['world-welcome','.world-welcome-dock'],['medal-record','.side-result'],['story-finish','.side-result']
 ];
 const views=[['320',320,568,20,0],['393-uygulama',393,852,59,34],['430-safari',430,775,0,0]].filter(([name])=>!process.env.VIEWS||process.env.VIEWS.split(',').includes(name));
 if(!views.length)throw Error('No matching viewport');

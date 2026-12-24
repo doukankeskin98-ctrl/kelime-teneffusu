@@ -8,7 +8,7 @@
  & .kt-section>h3{color:var(--k-line)}
  /* A sheet opened from here is paper again. */
  & .kt-window .kt-section>h3{color:var(--ink-2)}
- & .riddle-shelf .kt-section{margin-top:20px}
+ & .riddle-shelf .kt-section{margin-top:20px;&>h3{font:var(--t-caption);letter-spacing:.12em}}
 }
 .travel-paper{display:grid;gap:12px;min-width:0;padding:16px;border-radius:22px;color:var(--k-brown);background:linear-gradient(105deg,var(--k-paper),var(--k-cream));box-shadow:0 4px 0 var(--k-edge);
  &>header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;& h3{margin:0;font:800 var(--f4)/1.2 var(--rounded);letter-spacing:0;color:var(--k-brown)}& span{font:700 var(--f2)/1.3 var(--sans);color:var(--k-umber);text-align:right}}}

@@ -120,7 +120,7 @@
  }
 }
 @media(min-width:900px) and (orientation:landscape){
- .modal.journey-outcome .result-stars-total,.modal.journey-outcome>.modal-head>.icon-button{position:fixed;top:calc(max(env(safe-area-inset-top),14px) + 8px)}
- .modal.journey-outcome .result-stars-total{left:max(28px,env(safe-area-inset-left))}
- .modal.journey-outcome>.modal-head>.icon-button{right:max(28px,env(safe-area-inset-right))}
+ .modal:is(.journey-outcome,.bonus-outcome) .result-stars-total,.modal:is(.journey-outcome,.bonus-outcome)>.modal-head>.icon-button{position:fixed;top:calc(max(env(safe-area-inset-top),14px) + 8px)}
+ .modal:is(.journey-outcome,.bonus-outcome) .result-stars-total{left:max(28px,env(safe-area-inset-left))}
+ .modal:is(.journey-outcome,.bonus-outcome)>.modal-head>.icon-button{right:max(28px,env(safe-area-inset-right))}
 }

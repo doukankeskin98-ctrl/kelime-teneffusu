@@ -36,7 +36,6 @@ import * as progressModule from '../lib/game/progress.ts';
 import * as authoredModule from '../lib/game/authored-journey.ts';
 import {emptyProgress,cleanSave,type Progress} from '../lib/game/progress.ts';
 import {discoveryRewards,nextJourneyAfter} from '../lib/game/discovery.ts';
-import {nextDiscovery} from '../lib/game/next-discovery.ts';
 import {playModules} from './play-modules.ts';
 
 function finish(p:Progress,id:string,hints=0,elapsed=45){const board=journeyBoard(journeyById(id)!);p.saves['route:'+id]=cleanSave({strokes:board.placements,hints,elapsed,complete:false,stars:0},board);return p;}
@@ -50,11 +49,7 @@ function component(file:string,imports:Record<string,unknown>){
  const modules:Record<string,unknown>={react:React,'@/lib/game/world-ring':worldRing,'@/lib/game/glossary':glossary,'@/lib/game/nature-content':nature,'@/lib/game/coast-content':coast,'react/jsx-runtime':jsx,'@/components/ui/icons':icons,'@/lib/game/engine':engine,'@/lib/game/world-presentation':worldPresentation,'@/lib/game/scene':scenic,'@/lib/game/discovery':expeditionData,'./SceneArt':{SceneArt:({theme,scene}:{theme?:string;scene?:any})=>React.createElement('img',{src:scenic.sceneImage(scene??scenic.sceneForTheme(theme)),alt:''})},'@/lib/game/achievement-view':achievement,'@/lib/game/main-journey':mainJourney,'@/lib/game/riddle-content':riddleContent,'@/lib/game/story-content':stories,'@/lib/game/content':{journeyBoard},'@/lib/game/season':season,'./useGameDay':{useGameDay:()=>engine.istanbulDay()},...imports};
  vm.runInNewContext(code,{exports,require:(name:string)=>name in playModules?playModules[name]:name==='@/lib/game/reward-calendar'?rewardCalendar:name==='@/lib/game/features'?gameFeatures:name==='@/lib/game/horizons-content'?horizons:name==='@/lib/game/discoveries-content'?discoveries:name==='@/lib/game/weekly-reward'?weekly:name==='@/lib/game/journey-flow'?journeyFlow:name==='@/lib/game/everyday-content'?everydayContent:modules[name]??{}});return exports;
 }
-const collection=component('components/game/Discovery.tsx',{'./WorldArt':art});
-const loop=component('components/game/AchievementLoop.tsx',{'./Discovery':collection});
-const home=component('components/game/DiscoveryStart.tsx',{'./WorldArt':art,'./AchievementLoop':loop});
 const render=(fn:any,props:Record<string,unknown>)=>renderToStaticMarkup(React.createElement(fn,props));
-const result=(p:Progress,id:string,before:Progress,extra:Record<string,unknown>={})=>render(loop['VictorySummary'],{goal:achievement.journeyGoal(p,id),rewards:discoveryRewards(before,p),stars:3,hints:0,seconds:45,total:4,...extra});
 
 describe('the visible goal follows real permanent progression',()=>{
  it('does not invent a collection goal for standard, missing or unknown chapters and never writes progress',()=>{
@@ -78,36 +73,20 @@ describe('the visible goal follows real permanent progression',()=>{
  });
 });
 
-describe('real home and victory markup',()=>{
- it('shows the exact recommended piece and stage, with permanent collection status',()=>{
-  const p=first(1),rec=nextDiscovery(p),goal=achievement.journeyGoal(p,rec.config.journey)!;
-  const html=render(home['DiscoveryStart'],{recommendation:rec,progress:p,onPlay(){},onArena(){}});
-  assert.ok(html.includes(goal.piece));assert.ok(html.includes(rec.title));assert.match(html,/1 \/ 6 koleksiyon çıkartması/);assert.match(html,/Bölüme başla/);assert.match(html,/İpuçlarıyla da çıkartmanı kazanırsın/);
+describe('the shared result of a side game',()=>{
+ const save=(hints:number,elapsed:number)=>({strokes:[],hints,elapsed,complete:true,stars:3-Math.min(2,hints)});
+ const props={scene:'kiyi',name:'Müzik',note:'İlk Kıvılcım',pieces:[true,true,false,false,false,false],current:1};
+ it('counts the finished boards of the set and marks only the one just filled',()=>{
+  const html=side({...props,save:save(1,25)});
+  assert.match(html,/Müzik/);assert.match(html,/İlk Kıvılcım/);assert.match(html,/>2\/6</);assert.equal(html.match(/world-piece earned/g)?.length,2);assert.equal(html.match(/just-earned/g)?.length,1);
+  assert.match(html,/Bu tur 2 \/ 3 yıldız/);assert.match(html,/Bir ipucuyla bitirdin/);assert.match(html,/Süre yıldızı etkilemez/);assert.doesNotMatch(html,/çıkartma|En iyi/);
  });
- it('keeps a standard continuation honest without promising an unrelated map piece',()=>{
-  const p=emptyProgress();p.last={themeId:'hababam',level:0};const b=engine.makePuzzle('hababam',0,engine.hash('campaign-v2:hababam:0'));p.saves['hababam.0']=cleanSave({strokes:[b.placements[0]!],elapsed:12,hints:0,complete:false,stars:0},b);
-  const html=render(home['DiscoveryStart'],{recommendation:nextDiscovery(p),progress:p,onPlay(){},onArena(){}});assert.match(html,/Devam et/);assert.doesNotMatch(html,/quest-collection|albümüne ekle|İlk yıldız/);
+ it('announces a personal best only when the caller confirms it, and keeps the better stars on a replay',()=>{
+  assert.doesNotMatch(side({...props,save:save(1,25)}),/kişisel en iyin/);assert.match(side({...props,save:save(1,25),improved:true}),/Yeni kişisel en iyin/);
+  const html=side({...props,current:undefined,save:save(3,90),best:save(0,45)});assert.match(html,/En iyi: ★★★/);assert.match(html,/3 yıldız · 0:45/);assert.doesNotMatch(html,/just-earned/);
  });
- it('puts the actually earned piece and new world before stats and mastery',()=>{
-  const before=first(2),p=finish(copy(before),'uzay-3',3),html=result(p,'uzay-3',before,{stars:1,hints:3});
-  assert.match(html,/YENİ ÇIKARTMAN SENİN/);assert.match(html,/YENİ DÜNYA AÇILDI/);assert.match(html,/3 \/ 6 koleksiyon çıkartması/);assert.ok(html.indexOf('victory-keepsake')<html.indexOf('victory-stats'));assert.ok(html.indexOf('Yeni dünya')<html.indexOf('victory-mastery'));assert.match(html,/Bu tur 1 \/ 3 yıldız/);assert.match(html,/Çıkartmanı kazanmak için yıldız şartı yok/);
- });
- it('shows the bonus and completed album only when their existing gates are reached',()=>{
-  const four=first(4),five=finish(copy(four),'uzay-5'),bonus=JOURNEY_BONUSES.find(j=>j.themeId==='uzay')!;
-  const fifth=result(five,'uzay-5',four);assert.match(fifth,/BONUS KEŞİF AÇILDI/);assert.doesNotMatch(fifth,/KOLEKSİYON TAMAMLANDI/);
-  const six=finish(copy(five),bonus.id),final=result(six,bonus.id,five);assert.match(final,/KOLEKSİYON TAMAMLANDI/);assert.match(final,/6 \/ 6 koleksiyon çıkartması/);
- });
- it('distinguishes the current replay from the preserved best and never awards another piece',()=>{
-  const p=first(1),best=p.saves['route:uzay-1']!,raw=JSON.stringify(p),html=result(p,'uzay-1',p,{stars:1,hints:3,seconds:90,best});
-  assert.match(html,/Bu çıkartma daha önce kazanıldı/);assert.doesNotMatch(html,/YENİ ÇIKARTMAN SENİN|Yeni dünya/);assert.match(html,/Bu tur 1 \/ 3 yıldız/);assert.match(html,/En iyi sonucun korunuyor/);assert.match(html,/3 yıldız · 0:45/);assert.equal(JSON.stringify(p),raw);
- });
- it('announces a personal best only when the real caller confirms it and explains stars for standard play',()=>{
-  const props={goal:null,rewards:[],stars:2,hints:1,seconds:25,total:4};const unknown=render(loop['VictorySummary'],props),known=render(loop['VictorySummary'],{...props,improved:true});
-  assert.doesNotMatch(unknown,/yeni kişisel en iyin|En iyi sonucun|çıkartma|albümüne/);assert.match(unknown,/Bir ipucuyla bitirdin/);assert.match(unknown,/Süre yıldızı etkilemez/);assert.match(known,/Bu bölümde yeni kişisel en iyin/);
- });
- it('shows the actual next journey and returns no misleading goal when the route is exhausted',()=>{
-  const p=first(1),next=nextJourneyAfter(p,'uzay-1')!,goal=achievement.journeyGoal(p,next.id)!;
-  const html=render(loop['NextJourneyPreview'],{goal});assert.ok(html.includes(next.title));assert.ok(html.includes(goal.piece));assert.equal(render(loop['NextJourneyPreview'],{goal:null}),'');
+ it('gives the practice board neither stars nor a count',()=>{
+  const html=side({scene:'kiyi',name:'İlk bölüm',practice:true,story:'Yolculuğuna devam etmeye hazırsın.',save:save(0,15)});assert.match(html,/Yolculuğuna devam etmeye hazırsın/);assert.doesNotMatch(html,/result-star|result-world-count|İpucusuz/);
  });
 });
 
@@ -116,8 +95,8 @@ const riddleShelf=component('components/game/RiddleShelf.tsx',{});
 const scene=component('components/game/JourneyScene.tsx',{});
 const ui=component('components/ui/GameUI.tsx',{});
 const gameArt=component('components/game/GameArt.tsx',{'@/lib/game/world-air':worldAir,'@/lib/game/stickers':stickers});
-const numberedHome=component('components/game/JourneyHome.tsx',{'./GameArt':gameArt,'../ui/GameUI':ui,'@/lib/game/progress':progressModule,'@/lib/game/authored-journey':authoredModule,'./JourneyScene':scene,'./WorldArt':art,'./AchievementLoop':loop,'./RiddleShelf':riddleShelf,'./StoryExperience':{StoryShelf:()=>null}});
-const numberedResult=component('components/game/JourneyResult.tsx',{'./GameArt':gameArt,'./Discovery':collection,'./AchievementLoop':loop});
+const numberedHome=component('components/game/JourneyHome.tsx',{'./GameArt':gameArt,'../ui/GameUI':ui,'@/lib/game/progress':progressModule,'@/lib/game/authored-journey':authoredModule,'./JourneyScene':scene,'./WorldArt':art,'./RiddleShelf':riddleShelf,'./StoryExperience':{StoryShelf:()=>null}});
+const numberedResult=component('components/game/JourneyResult.tsx',{'./GameArt':gameArt});
 describe('numbered journey home and real result',()=>{
  it('shows one primary action and chapter access without duplicate menu shortcuts',()=>{
   const html=render(numberedHome['JourneyHome'],{progress:emptyProgress(),onPlay(){},onExplore(){}});
@@ -145,20 +124,19 @@ describe('numbered journey home and real result',()=>{
   let html=render(numberedResult['JourneyResult'],props);assert.match(html,/Bölüm 3 tamamlandı/);assert.match(html,/Albüm: 2\/6 → 3\/6 çıkartma/);assert.match(html,/3\/6 çıkartma/);assert.match(html,/Sıradaki dünyanın yolu açıldı/);assert.doesNotMatch(html,/Yeni dünya açıldı/);assert.match(html,/Anadolu Patikası/);
   html=render(numberedResult['JourneyResult'],{...props,before:props.after,rewards:[]});assert.match(html,/Albümündeki çıkartma/);assert.match(html,/Albüm: 3\/6 → 3\/6 çıkartma/);assert.match(html,/3\/6 çıkartma/);assert.doesNotMatch(html,/Yeni dünya|Sıradaki dünyanın yolu açıldı/);
  });
- it('explains tutorial reward status and displays no permanent stars',()=>{
-  const html=render(loop['VictorySummary'],{goal:null,rewards:[],stars:3,hints:0,seconds:15,total:3,tutorial:true});assert.match(html,/Yolculuğuna devam etmeye hazırsın/);assert.doesNotMatch(html,/victory-stars|Bu tur 3|Yıldızlar nasıl/);
- });
+
 });
 
 
 it('numbered result announces the actually unlocked album finale without awarding it',()=>{
- const before=first(4),after=finish(copy(before),'uzay-5'),resultModule=component('components/game/JourneyResult.tsx',{'./GameArt':gameArt,'./AchievementLoop':loop,'./Discovery':collection});
+ const before=first(4),after=finish(copy(before),'uzay-5'),resultModule=component('components/game/JourneyResult.tsx',{'./GameArt':gameArt});
  const html=render(resultModule['JourneyResult'],{number:9,before:achievement.journeyGoal(before,'uzay-5'),after:achievement.journeyGoal(after,'uzay-5'),rewards:discoveryRewards(before,after),save:after.saves['route:uzay-5']});
  assert.match(html,/Final bölümü açıldı/);assert.doesNotMatch(html,/Albüm tamamlandı/);assert.equal(after.saves['route:uzay-gozlemevi'],undefined);
 });
 
-const storyScenes=component('components/game/StoryScene.tsx',{});
-const storyExperience=component('components/game/StoryExperience.tsx',{'./StoryScene':storyScenes});
+const sideResult=component('components/game/SideResult.tsx',{'./GameArt':gameArt,'./JourneyResult':numberedResult});
+const storyExperience=component('components/game/StoryExperience.tsx',{'./SideResult':sideResult});
+function side(props:Record<string,unknown>){return render(sideResult['SideResult'],props);}
 describe('actual story collection, clue scene and result markup',()=>{
  it('keeps unfinished stories in play and only completed keepsakes in the album',()=>{
   const p=emptyProgress(),story=stories.LIVING_STORIES[0]!,b=journeyBoard(story);
@@ -169,7 +147,8 @@ describe('actual story collection, clue scene and result markup',()=>{
  });
  it('never labels undiscovered step answers and explains stars independently of speed',()=>{
   const story=stories.LIVING_STORIES[0]!,b=journeyBoard(story),strip=(stage:number)=>render(storyExperience['StoryStrip'],{story,stage});assert(strip(0).includes(story.tagline));assert(strip(1).includes(story.steps[0]!.reveal));assert.doesNotMatch(strip(1),/FENER|YELKEN|LİMAN/);assert.match(strip(1),/pieces="true,false,false,false"/);
-  const save=cleanSave({strokes:b.placements,elapsed:44,hints:1,complete:false,stars:0},b),result=render(storyExperience['StoryResult'],{story,save,best:{...save,stars:3,elapsed:20}});assert.match(result,/TEKRAR TAMAMLANDI/);assert.match(result,/2 yıldız/);assert.match(result,/0:44/);assert.match(result,/Süre yıldızları etkilemez/);assert.match(result,/En iyi sonucun albümünde korunur/);assert.doesNotMatch(result,/ALBÜMÜNE EKLENDİ/);
+  const save=cleanSave({strokes:b.placements,elapsed:44,hints:1,complete:false,stars:0},b),result=render(storyExperience['StoryResult'],{story,save,best:{...save,stars:3,elapsed:20}});assert.match(result,/Zaten albümünde/);assert.match(result,/Bu tur 2 \/ 3 yıldız/);assert.match(result,/En iyi: ★★★/);assert.match(result,/0:44/);assert.match(result,/Süre yıldızı etkilemez/);assert(result.includes(story.keepsake));assert(result.includes(story.ending));assert.doesNotMatch(result,/Albümüne eklendi/);
+  assert.match(render(storyExperience['StoryResult'],{story,save}),/Albümüne eklendi/);
  });
 });
 

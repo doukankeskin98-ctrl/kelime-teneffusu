@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {WorldWelcome} from '@/components/game/WorldWelcome';
 import {Arena} from '@/components/game/Arena';
 import {StoryResult} from '@/components/game/StoryExperience';
-import {VictorySummary} from '@/components/game/AchievementLoop';
+import {SideResult} from '@/components/game/SideResult';
 import {Modal} from '@/components/game/common';
 import {MAIN_JOURNEY} from '@/lib/game/main-journey';
 import {journeyBoard} from '@/lib/game/content';
@@ -46,8 +46,8 @@ function arenaFixture():RoomView{
 }
 function Screen(){
  if(id==='world-welcome')return <WorldWelcome config={{journey:chapter.id,level:0,themeId:chapter.themeId}} onBack={noop} onPlay={noop}/>;
- if(id==='story-finish')return <Modal className={resultClass+' story-outcome'} title="Tebrikler!" scene={LIVING_STORIES[0]!.scene} onClose={noop}><StoryResult story={LIVING_STORIES[0]!} save={save}/></Modal>;
- if(id==='medal-record')return <Modal className={resultClass} title="Tebrikler!" scene={scene} onClose={noop}><VictorySummary goal={null} rewards={[]} stars={3} hints={0} seconds={38} total={6} improved best={{...save,elapsed:52}}/></Modal>;
+ if(id==='story-finish')return <Modal className={resultClass+' journey-outcome'} title="Tebrikler!" scene={LIVING_STORIES[0]!.scene} onClose={noop}><StoryResult story={LIVING_STORIES[0]!} save={save}/></Modal>;
+ if(id==='medal-record')return <Modal className={resultClass+' journey-outcome'} title="Tebrikler!" scene={scene} onClose={noop}><SideResult scene={scene} name="Hayvanlar" pieces={[true,true,false,false,false,false]} current={1} save={save} improved best={{...save,elapsed:52}}/></Modal>;
  if(id.startsWith('arena-result')||id==='arena-countdown'){
   const room=arenaFixture();
   setNativeTransport(async(url,init)=>init?.method==='POST'||!url.startsWith('/api/game?')?new Response('{}',{status:404}):Response.json(room));

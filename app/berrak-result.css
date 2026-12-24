@@ -139,10 +139,10 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
 }
 .berrak-result .reward-light{position:fixed;pointer-events:none;z-index:3;overflow:visible}
 @media(orientation:portrait) and (max-width:1199px){
- .modal.journey-outcome .result-stars-total,.modal.journey-outcome>.modal-head>.icon-button{position:fixed}
- .modal.journey-outcome .result-stars-total{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 38px) / 2);left:max(3.56vw,env(safe-area-inset-left));width:88px;height:38px;min-height:38px}
- .modal.journey-outcome .result-stars-total::before{inset:0}
- .modal.journey-outcome>.modal-head>.icon-button{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 44px) / 2);right:max(3.56vw,env(safe-area-inset-right))}
+ .modal:is(.journey-outcome,.bonus-outcome) .result-stars-total,.modal:is(.journey-outcome,.bonus-outcome)>.modal-head>.icon-button{position:fixed}
+ .modal:is(.journey-outcome,.bonus-outcome) .result-stars-total{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 38px) / 2);left:max(3.56vw,env(safe-area-inset-left));width:88px;height:38px;min-height:38px}
+ .modal:is(.journey-outcome,.bonus-outcome) .result-stars-total::before{inset:0}
+ .modal:is(.journey-outcome,.bonus-outcome)>.modal-head>.icon-button{top:calc(var(--journey-heading-top) + (var(--journey-heading-height) - 44px) / 2);right:max(3.56vw,env(safe-area-inset-right))}
 }
 .berrak-result .result-shortcuts button{position:relative}
 .berrak-result .result-shortcuts button>small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:var(--f1);line-height:18px;white-space:nowrap;color:#fff;pointer-events:auto}
@@ -197,13 +197,20 @@ html[data-reduce-motion=true] .modal.berrak-result>.modal-head h2{animation:none
 @keyframes result-bird{50%{transform:translateY(-9%) rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){.result-rays,.result-bird.kt-bird{animation:none}}
 html[data-reduce-motion=true] :is(.result-rays,.result-bird.kt-bird){animation:none}
-/* "Yıldızlar nasıl kazanılıyor?": a 44 pt row that opens. */
-.star-rule{margin:8px 0 4px;font-size:var(--f2)}
-.star-rule>summary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;font-weight:600}
-.star-rule>summary::-webkit-details-marker{display:none}
-.star-rule>summary::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-.star-rule[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
-.star-rule>p{margin:0 auto;max-width:34ch;text-align:center;line-height:1.4}
+/* A side game: the small cut picture fills the ring; a story's last sentence stands under it. */
+.berrak-result .side-result{--slot:0px;
+ & .result-world-count{min-width:52px}
+ &.has-story{--reward-extra-space:58px}
+ & .result-subtitle+.journey-result-details{margin-top:14px}
+ & .result-story{margin:12px auto 0;max-width:34ch;font-size:var(--f2);line-height:1.4;text-wrap:balance}
+}
+.modal.berrak-result.side-outcome .modal-actions .result-continue{font-size:var(--f5)}
+@media(max-height:650px){.side-result.has-story:has(.result-star-stage){& .result-subtitle:not(:has(+.journey-result-details)),& .result-world-caption small{display:none}& .result-world-medallion{--medal-size:66px}& .result-story{margin-top:6px}}}
+.berrak-result.sprint-outcome{
+ & .bonus-discovery-medal{margin-block:10px 14px}
+ & .result-details{width:min(100%,330px);margin:0 auto;padding:10px 4px;border-radius:16px;background:#1d163866;& strong{font-size:var(--f5);line-height:1.1}& small{font-size:var(--f1);line-height:1.25}}
+ @supports(height:1cqh){& .bonus-discovery-medal{width:clamp(88px,calc(100cqh - 136px),200px)}}
+}
 /* A finished world: its dated postcard lands on the table and is stamped. The card is drawn in one
  * 360×312 box; its height follows the room between the stars and the buttons. */
 .modal.berrak-result .journey-result.has-postcard{--card-room:calc(100vh - 470px);

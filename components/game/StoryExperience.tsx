@@ -1,12 +1,12 @@
 'use client';
-import {BookOpen,Check,Clock,Star} from '@/components/ui/icons';
+import {BookOpen,Check,Star} from '@/components/ui/icons';
 import {LIVING_STORIES,storyStage,type LivingStory} from '@/lib/game/story-content';
 import {journeyBoard} from '@/lib/game/content';
-import {timeLabel} from '@/lib/game/engine';
 import type {Progress,SavedLevel} from '@/lib/game/progress';
 import type {SoloConfig} from './Solo';
 import {ModeStrip} from './ModeStrip';
 import {SceneArt} from './SceneArt';
+import {SideResult} from './SideResult';
 
 type ShelfProps={progress:Progress;onPlay:(config:SoloConfig)=>void};
 const playConfig=(story:LivingStory,progress:Progress):SoloConfig=>({themeId:story.themeId,level:0,journey:story.id,...(progress.saves['route:'+story.id]?.complete?{practice:true}:{})});
@@ -24,7 +24,7 @@ export function StoryCollection({progress,onPlay,album=false}:{album?:boolean}&S
 export function StoryStrip({story,stage}:{story:LivingStory;stage:number}){
  return <ModeStrip plain scene={story.scene} pieces={story.steps.map((_,i)=>i<stage)} label={stage?story.steps[stage-1]!.reveal:story.tagline}/>;
 }
-export function StoryResult({story,save,best}:{story:LivingStory;save:SavedLevel;best?:SavedLevel}){
- const improved=best?.complete&&(save.stars>best.stars||save.stars===best.stars&&save.elapsed<best.elapsed);
- return <div className="story-result"><div className="story-result-art relative mx-auto h-32 w-full max-w-sm overflow-hidden rounded-xl [&>span]:absolute [&>span]:bottom-1 [&>span]:left-2 [&>span]:flex [&>span]:items-center [&>span]:rounded-lg [&>span]:bg-slate-950/75 [&>span]:px-2 [&>span]:text-white"><SceneArt scene={story.scene}/><span><BookOpen size={15}/>{best?.complete?'TEKRAR TAMAMLANDI':'ALBÜMÜNE EKLENDİ'}</span></div><span className="block text-xs font-bold tracking-wide">{story.keepsake}</span><h2>{story.title}</h2><p>{story.ending}</p><div className="story-result-stars" aria-label={`${save.stars} yıldız`}>{[0,1,2].map(i=><Star key={i} size={30} fill={i<save.stars?'currentColor':'none'}/>)}</div><div className="story-result-stats"><span><Check size={15}/>{story.steps.length} kelime</span><span><Clock size={15}/>{timeLabel(save.elapsed)}</span><span>{save.hints} ipucu</span></div><p className="my-2 text-sm leading-relaxed">İpuçsuz 3 · Bir ipucuyla 2 · İki veya üç ipucuyla 1 yıldız.<br/>Süre yıldızları etkilemez. Parçan her durumda senin.</p><p className="my-2 text-sm leading-relaxed">{improved?'Bu hikâyedeki en iyi sonucunu geliştirdin.':best?.complete?'En iyi sonucun albümünde korunur.':'Hikâyen albümünde. Dilediğinde yeniden canlandır.'}</p></div>;
+export function StoryResult({story,save,best,animateReward}:{story:LivingStory;save:SavedLevel;best?:SavedLevel;animateReward?:boolean}){
+ const improved=!!best?.complete&&(save.stars>best.stars||save.stars===best.stars&&save.elapsed<best.elapsed);
+ return <SideResult scene={story.scene} pieces={story.steps.map(()=>true)} current={best?.complete?undefined:story.steps.length-1} name={story.keepsake} note={best?.complete?'Zaten albümünde':'Albümüne eklendi'} story={story.ending} save={save} best={best} improved={improved} animateReward={animateReward}/>;
 }

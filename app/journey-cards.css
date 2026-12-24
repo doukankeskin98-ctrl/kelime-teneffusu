@@ -1,7 +1,7 @@
 .journey-albums .section-title {
   display:flex;align-items:center;justify-content:space-between;gap:8px
 }
-.chapter-world-cover>.scene-art,.story-card-art>.scene-art,.collection-scene>.scene-art {
+.chapter-world-cover>.scene-art,.story-card-art>.scene-art {
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%
 }
 .chapter-world-cover>div {
@@ -9,7 +9,7 @@
   background:linear-gradient(transparent,#1d1638b3 65%,#1d1638f2)
 }
 .chapter-world-cover span {color:#fff}
-.chapter-picker-grid button>span,.collection-ribbon {display:flex;align-items:center;gap:5px}
+.chapter-picker-grid button>span {display:flex;align-items:center;gap:5px}
 .chapter-picker .chapter-picker-grid {grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr));margin:0}
 .chapter-picker-grid>button {display:grid;grid-template-columns:1fr;align-content:start;gap:5px;min-height:48px;padding:6px;text-align:center;min-width:0;background:var(--control-soft)}
 .chapter-picker-grid button>span {justify-content:center;min-height:34px;border-radius:12px}
@@ -18,12 +18,7 @@
 .story-card,.published-chapter-card {overflow:hidden;padding:0;text-align:left}
 .story-card {display:grid;grid-template-rows:auto 1fr;align-content:start}
 .story-card:last-child:nth-child(odd) {grid-column:1/-1;& .story-card-art {aspect-ratio:2.9}}
-.collection-scene {aspect-ratio:2/1;background:var(--control-soft)}
-.collection-mosaic {position:absolute;inset:0;display:grid;grid-template:1fr 1fr / repeat(3,1fr)}
-.collection-mosaic span {display:grid;place-items:center}
-.collection-mosaic .covered {background:#f3f0ffe6;color:var(--control-ink)}
-.collection-mosaic .revealed i,.collection-ribbon,.story-card-number,.story-card-stars {background:#fff;padding:4px 8px;border-radius:8px;color:var(--control-ink)}
-.assembled .collection-mosaic {display:none}
+.story-card-number,.story-card-stars {background:#fff;padding:4px 8px;border-radius:8px;color:var(--control-ink)}
 .published-chapter-card>div {display:grid;gap:8px;padding:12px}
 .story-card-art {aspect-ratio:1.45}
 .published-chapter-card>.theme-art,.published-chapter-card>.world-art {display:block;width:100%;height:90px}

@@ -26,9 +26,9 @@ import {LIVING_STORIES,livingStory,storyClues,storyStage} from '@/lib/game/story
 import {StoryStrip,StoryResult} from './OptionalGameScreens';
 import {CHAPTER_BANKS,RIDDLE_CHAPTERS,isRiddleChapter} from '@/lib/game/riddle-content';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type ReactNode} from 'react';
-import {Clock,Compass,Flag,Grid3X3,RefreshCw,Star,Trophy} from '@/components/ui/icons';
+import {Clock,Flag,Grid3X3,RefreshCw,Star,Trophy} from '@/components/ui/icons';
 import {findTheme} from '@/lib/game/catalog';
-import {LEVEL_NAMES} from '@/lib/game/mode-text';
+import {LEVEL_NAMES,RIDDLE_TITLES} from '@/lib/game/mode-text';
 import {BOARD_FINALE_EXTRA_MS} from '@/lib/game/word-feedback';
 import {authoredLesson,isAuthoredRevision} from '@/lib/game/authored-journey';
 import {chapterTier} from '@/lib/game/difficulty-wave';
@@ -55,7 +55,7 @@ import type {HintLine} from './HintMoment';
 import {hintMoment,nearMissMessage,soloHintGuide,hintTarget,wordCardCopy,focusedWordGroup,wordListProgress,type WordVeil} from '@/lib/game/word-card';
 import {ModeStrip} from './ModeStrip';
 import {WorldBar} from './WorldBar';
-import {JourneyObjective,VictorySummary,NextJourneyPreview} from './AchievementLoop';
+import {SideResult} from './SideResult';
 import * as legacy from '@/lib/game/legacy';
 import type {DailyView} from '@/lib/game/server';
 import {DailyActionSession,type DailyActionState,type DailyIntent,type DailyReply} from '@/lib/game/daily-action';
@@ -339,6 +339,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const numbered=main??mainChapter(journey?.id);
  const badge=staged?{number:staged.number,label:staged.label}:numbered?{number:numbered.number}:story?{number:storyAt+1,label:'Hikâye'}:riddle?{number:riddleAt+1,label:'Bilmece'}:free?{number:config.level+1,label:'Serbest'}:null;
  const pieces=story&&stage?story.steps.map((_,i)=>i<stage.index):bank?RIDDLE_CHAPTERS.filter(c=>c.themeId===bank.themeId).map(c=>!!resultProgress.saves['route:'+c.id]?.complete):free?LEVEL_NAMES.map((_,l)=>!!progress.saves[`${config.themeId}.${l}`]?.complete||(completed&&l===config.level)):null;
+ // The arc this board filled for the first time, and whether it was the last one missing.
+ const pieceAt=bank?RIDDLE_CHAPTERS.filter(c=>c.themeId===bank.themeId).findIndex(c=>c.id===journey?.id):config.level,freshPiece=completed&&pieces&&!previousBest.current?.complete?{at:pieceAt,last:!!story||pieces.every(Boolean)}:undefined;
  const bonusWorld=main&&!config.practice&&onBonus&&completed?bonusOffer(startProgress,resultProgress,journey!.id):null;
  const startBonus=()=>{if(bonusWorld&&onBonus)onBonus(bonusWorld.id,nextJourney?{themeId:nextJourney.themeId,level:0,journey:nextJourney.id,campaign:true}:null);};
  const reviewMilestone=rewards.some(r=>r.kind==='album');
@@ -351,7 +353,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const nextNumber=main&&nextJourney?mainChapter(nextJourney.id)?.number:null;
  const continueLabel=staged?staged.continueLabel:bonusWorld?'Bonus turu':main?(nextNumber?nextWorldTitle?'Uçalım!':`Bölüm ${nextNumber}`:'Yolculuğa dön'):config.tutorial?(progress.saves['route:'+MAIN_JOURNEY[0]!.chapter.id]?.complete?'Yolculuğa dön':'Yolculuğa başla'):daily?'Günlük sayfasına dön':external?'Bölümlere dön':journey?(nextJourney?'Sonraki bölüm':story?'Hikâyelere dön':riddle?'İpucu Avı rafına dön':'Yolculuğum’a dön'):'Sonraki bölüm';
  const goal=useMemo(()=>journeyGoal(startProgress,journey?.id),[startProgress,journey?.id]);
- const [resultGoal,nextGoal]=useMemo(()=>completed?[journeyGoal(resultProgress,journey?.id),journeyGoal(resultProgress,nextJourney?.id)]:[null,null],[completed,resultProgress,journey?.id,nextJourney?.id]);
+ const resultGoal=useMemo(()=>completed?journeyGoal(resultProgress,journey?.id):null,[completed,resultProgress,journey?.id]);
  const starTotal=useMemo(()=>collectionStats(resultProgress).stars,[resultProgress]);
  const quietNotice=[' bulundu','tamamlandı'].some(part=>message.includes(part))||message==='Tekrar dene.';
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
@@ -375,7 +377,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  {exit&&<Modal className="game-library-sheet text-start" title="Oyundan çıkılsın mı?" onClose={()=>setExit(false)}><p>Günlük yarış süren ara verdiğinde de devam eder. Bu sekmede bekleyen bir işlemin varsa yeniden açılışta önce kontrol edilir.</p><div className="button-row"><button className="button secondary" onClick={()=>setExit(false)}>Oyuna dön</button><button className="button primary" onClick={onHome??onBack}>Ana sayfaya dön</button></div></Modal>}
  {completed&&resultReady&&!review&&!help&&!exit&&<Modal
   scene={story?.scene??staged?.scene??sceneForJourney(journey?.id,config.themeId)}
-  className={'achievement-modal celebration-outcome scene-result berrak-result'+(reviewMilestone&&result.animateReward?' milestone-outcome':' ordinary-outcome')+(staged?' season-outcome':'')+(chapterFrame?' journey-outcome':story?' story-outcome':'')+(bonusWorld?' has-bonus-choice':'')+(resultTitle==='Yeni çıkartma!'?' has-long-title':'')}
+  className={'achievement-modal celebration-outcome scene-result berrak-result'+((reviewMilestone||freshPiece?.last)&&result.animateReward?' milestone-outcome':' ordinary-outcome')+(staged?' season-outcome':'')+(daily?'':' journey-outcome'+(main||staged?'':' side-outcome'))+(bonusWorld?' has-bonus-choice':'')+(resultTitle==='Yeni çıkartma!'?' has-long-title':'')}
   title={resultTitle}
   resultStars={(main||onHome)?starTotal:undefined}
   resultStarGain={main&&result.animateReward?starsEarned:0}
@@ -390,11 +392,11 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
    </div>
   </>}>
-  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult words={resultProgress} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={startProgress} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
+  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current} animateReward={!!result.animateReward}/>:resultGoal?<JourneyResult words={resultProgress} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={startProgress} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>
+   :<SideResult scene={sceneForJourney(journey?.id,config.themeId)} pieces={pieces??undefined} current={freshPiece?.at} name={bank?bank.title:free?theme.title:title} note={bank?RIDDLE_TITLES[pieceAt]:free?LEVEL_NAMES[config.level]:undefined} story={config.tutorial?'Kelimeleri yatay, dikey ve çapraz bulabilirsin. Yolculuğuna devam etmeye hazırsın.':undefined} save={save} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} improved={!!improved} practice={!!config.tutorial} animateReward={!!result.animateReward}/>}
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 
-  {story||staged?null:main?(nextJourney?null:<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {DAILY_PUZZLE_ENABLED?'Günlük, Arena ve arşiv':'Arena ve Oyunlar'} açık.</p>):<NextJourneyPreview goal={nextGoal}/>}
-  {journey&&!story&&!main&&!riddle&&nextJourney&&<button className="text-button full" onClick={onMap}>Haritayı ve ödülleri gör <Compass size={15}/></button>}</Modal>}
+  {main&&!staged&&!nextJourney&&<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {DAILY_PUZZLE_ENABLED?'Günlük, Arena ve arşiv':'Arena ve Oyunlar'} açık.</p>}</Modal>}
  </>;
 }

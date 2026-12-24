@@ -119,8 +119,8 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
   footer={<>
    <button className="button primary full result-continue" onClick={onContinue}>Devam et</button>
    <div className="result-shortcuts">
-    <button type="button" aria-label="Tekrar dene" onClick={replay}><RefreshCw aria-hidden="true"/></button>
-    <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/></button>
+    <button type="button" aria-label="Tekrar dene" onClick={replay}><RefreshCw aria-hidden="true"/><small>Tekrar</small></button>
+    <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
    </div>
   </>}>
   <p className="result-subtitle">{save.found.length===0?'İlk ve son harfe dokunarak da deneyebilirsin.':word}</p>

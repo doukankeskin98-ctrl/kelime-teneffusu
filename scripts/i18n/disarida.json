@@ -54,8 +54,7 @@
   "mobile/phone.ts": "Yalnız kodun içinde görünen teknik metin: ekrana çıkmaz",
   "components/game/daily-transport.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
   "lib/game/daily-pending.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "lib/game/game-center-records.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz",
-  "components/game/AchievementLoop.tsx": "Ek bölümlerin sonuç kartı: deneme dillerinde açılmaz"
+  "lib/game/game-center-records.ts": "Çevrim içi bölüm: deneme dillerinde açılmaz"
  },
  "cumleler": {
   "components/game/App.tsx": [
@@ -136,7 +135,6 @@
    "Günlük sonucun kaydedildi.",
    "Günlük, Arena ve arşiv",
    "Arena ve Oyunlar",
-   "Haritayı ve ödülleri gör {0}",
    "+{0} sn"
   ],
   "components/game/StickerAlbum.tsx": [
