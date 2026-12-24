@@ -138,7 +138,7 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 .stars-window .kt-gold-total{margin:0 0 16px}
 .stars-window .kt-gold-total svg{border-radius:50%;background:var(--gold);padding:8px;fill:#fff;color:#fff;stroke:#fff}
 .kt-confirm .kt-head{height:0;min-height:0;padding:0}
-.kt-confirm .kt-head h2,.kt-confirm .kt-head button{position:absolute;clip-path:inset(50%);height:1px;width:1px}
+.kt-confirm .kt-head h2{position:absolute;clip-path:inset(50%);height:1px;width:1px}
 .kt-confirm .kt-head button{display:none}
 .kt-confirm .kt-body{padding:22px 18px 0}
 .kt-window.kt-confirm .kt-foot{border:0;padding:16px 18px 18px;gap:10px}
@@ -200,9 +200,7 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
   & input[type=checkbox]{width:26px;height:26px;min-height:26px;flex:none;margin:0;accent-color:var(--danger)}
 }
 @media(min-width:341px) and (min-height:680px){
- dialog.stars-window,dialog.kt-confirm{margin-inline:auto;margin-block:0;bottom:auto}
- dialog.stars-window{top:min(20svh,170px);max-height:calc(100svh - min(20svh,170px) - 16px)}
- dialog.kt-confirm{top:min(27.94svh,238px);max-height:calc(100svh - min(27.94svh,238px) - 16px)}
+ .kt-window.kt-confirm[data-kt-surface]{top:min(27.94svh,238px);max-height:calc(100svh - min(27.94svh,238px) - 16px)}
 }
 .app-shell .kt-window,.app-shell .kt-window button{font-family:var(--font)}
 .kt-window .kt-text{font-size:var(--f3)}

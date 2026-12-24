@@ -92,7 +92,7 @@ html[data-reduce-motion=true] :is(.countdown-overlay,.sprint-countdown) b{animat
 /* Meydan okuma cards and pickers. */
 #kelime-oyunu .journey-albums>.section-title{margin-bottom:12px}
 /* Window titles wrap in their own lane, clear of the close button. */
-.kt-window[data-kt-surface]>.kt-head{flex:0 0 auto;height:auto;min-height:72px;padding-block:12px}
+.kt-window[data-kt-surface]:not(.kt-confirm)>.kt-head{flex:0 0 auto;height:auto;min-height:72px;padding-block:12px}
 .kt-window[data-kt-surface]>.kt-head h2{line-height:1.08}
 .kt-window[data-kt-surface]>.kt-head button{top:50%;transform:translateY(-50%)}
 @media(max-width:340px){#kelime-oyunu dialog.kt-window>.kt-head h2{font-size:var(--f3);letter-spacing:.03em}}
