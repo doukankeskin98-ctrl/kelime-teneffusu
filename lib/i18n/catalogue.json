@@ -537,7 +537,7 @@
 "Kelimeler ters yönde de saklanır.":["Words can hide backwards too.","Wörter verstecken sich auch rückwärts.","Algunas palabras se esconden al revés.","Des mots se cachent aussi à l’envers."],
 "Bölüm {0}’{1} geç":["Go to level {0}","Weiter zu Level {0}","Ir al nivel {0}","Passer au niveau {0}"],
 "{0}: {1} bölüm daha":["{0}: {1} more {1|level|levels}","{0}: noch {1} Level","{0}: {1} {1|nivel|niveles} más","{0} : encore {1} {1|niveau|niveaux}"],
-"{0} için {1} {2} daha":["{1} more {1|level|levels} to {0}","Noch {1} Level bis {0}","{1} {1|nivel|niveles} más para {0}","Encore {1} {1|niveau|niveaux} avant {0}"],
+"{0} için {1} bölüm daha":["{1} more {1|level|levels} to {0}","Noch {1} Level bis {0}","{1} {1|nivel|niveles} más para {0}","Encore {1} {1|niveau|niveaux} avant {0}"],
 "Albümün son bölümüne {0} bölüm kaldı":["{0} {0|level|levels} to the last one of this album","Noch {0} Level bis zum letzten dieses Albums","{0|Falta|Faltan} {0} {0|nivel|niveles} para el último de este álbum","Encore {0} {0|niveau|niveaux} avant le dernier de cet album"],
 "Son bölüm açık · Albümünü tamamla":["Last level is open · Complete your album","Letztes Level offen · Vervollständige dein Album","El último nivel está abierto · Completa tu álbum","Le dernier niveau est ouvert · Complète ton album"],
 "Altı çıkartma da albümünde":["All six stickers are in your album","Alle sechs Sticker sind in deinem Album","Las seis pegatinas están en tu álbum","Les six autocollants sont dans ton album"],

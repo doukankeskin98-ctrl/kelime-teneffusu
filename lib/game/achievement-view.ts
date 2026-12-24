@@ -10,7 +10,7 @@ export function journeyGoal(progress:Pick<Progress,'saves'>,journeyId?:string){
  const state=states[index]!,chapters=[...state.chapters,state.bonus],position=chapters.findIndex(j=>j.id===journeyId),chapter=playableJourney(journeyId,progress)??chapters[position]!,nextWorld=states[index+1];
  const steps=state.expedition.pieceSteps,gate=worldGate(state.expedition),entry=index?worldGate(states[index-1]!.expedition):gate;
  const milestone=!state.unlocked?{label:`${state.previousTitle}: ${state.remaining} bölüm daha`,value:entry-state.remaining,total:entry}
-  :nextWorld&&!nextWorld.unlocked?{label:`${nextWorld.expedition.title} için ${Math.max(0,gate-state.done)} ${steps?'bölüm':'durak'} daha`,value:Math.min(gate,state.done),total:gate}
+  :nextWorld&&!nextWorld.unlocked?{label:`${nextWorld.expedition.title} için ${Math.max(0,gate-state.done)} bölüm daha`,value:Math.min(gate,state.done),total:gate}
   :!state.bonusUnlocked?{label:`Albümün son bölümüne ${state.chapters.length-state.done} bölüm kaldı`,value:state.done,total:state.chapters.length}
   :!state.complete?{label:'Son bölüm açık · Albümünü tamamla',value:state.pieces,total:6}
   :{label:'Altı çıkartma da albümünde',value:6,total:6};
