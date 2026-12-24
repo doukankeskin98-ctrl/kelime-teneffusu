@@ -23,7 +23,7 @@ export function releaseStamp(pair:ReleasePair,values:Record<string,ChapterCardPr
  const steps=pair.chapters.map(chapter=>({chapter,progress:parseCardProgress(values[chapter.id],chapter.spec)}));
  const completed=steps.filter(s=>s.progress?.complete).length,known=steps.every(s=>s.progress!==null),earned=completed===2;
  const waiting=status==='loading'?'Kayıtlarına bakılıyor…':status==='offline'?'Çevrimdışı · Eksik kayıt bağlantıda kontrol edilecek.':'Eksik kayıt henüz doğrulanamadı.';
- return {id:'pair:'+pair.date,date:pair.date,steps,completed,known,earned,detail:earned?'İki keşif tamam. Damgan arşivinde.':known?`${completed}/2 keşif tamamlandı. İkisini de bitir, damganı aç.`:completed?`Bir keşif tamam. ${waiting}`:waiting};
+ return {id:'pair:'+pair.date,date:pair.date,steps,completed,known,earned,detail:earned?'İki bölüm tamam. Damgan arşivinde.':known?`${completed}/2 bölüm tamamlandı. İkisini de bitir, damganı aç.`:completed?`Bir bölüm tamam. ${waiting}`:waiting};
 }
 /** Carry only the matching fixed pair into play, including older archive dates. */
 export function playableReleasePair(chapter:PublishedChapter,pair?:ReleasePair){

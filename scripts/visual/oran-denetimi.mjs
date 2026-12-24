@@ -173,7 +173,7 @@ export function ratioAudit(insets={top:0,bottom:0}){
   // A page taller than the screen scrolls as a whole; only what is pinned (fixed, sticky, a window) stays under the bands.
   if(document.scrollingElement.scrollHeight>vh+1){let pinned=false;for(let a=e;a&&!pinned;a=a.parentElement){const ps=getComputedStyle(a).position;pinned=ps==='fixed'||ps==='sticky'||a.tagName==='DIALOG';}if(!pinned)continue;}
   const r=e.getBoundingClientRect();
-  if((insets.top&&r.top<insets.top-1&&r.bottom>0)||(insets.bottom&&r.bottom>vh-insets.bottom+1&&r.top<vh))add('güvenli alan',e,`${Math.round(r.top)}–${Math.round(r.bottom)} / güvenli ${insets.top}–${vh-insets.bottom}`);
+  if((r.width>1||r.height>1)&&/* said to VoiceOver only */((insets.top&&r.top<insets.top-1&&r.bottom>0)||(insets.bottom&&r.bottom>vh-insets.bottom+1&&r.top<vh)))add('güvenli alan',e,`${Math.round(r.top)}–${Math.round(r.bottom)} / güvenli ${insets.top}–${vh-insets.bottom}`);
  }
  const seen=new Set();return out.filter(x=>{const k=x.kind+x.text+x.detail;if(seen.has(k))return false;seen.add(k);return true;});
 }

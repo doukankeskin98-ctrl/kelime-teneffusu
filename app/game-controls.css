@@ -83,7 +83,6 @@
   & :is(.profile-window,.game-library-sheet) :is(b,strong) {font-size:var(--f3)}
   & :is(.profile-window,.game-library-sheet) :is(p,label,li,button) {font-size:var(--f3)}
   & :is(.profile-window,.game-library-sheet) :is(small,time,em,.eyebrow,span,i) {font-size:var(--f1)}
-  & .game-library-sheet .published-chapter-card>.world-art {object-fit:contain}
 }
 
 .kt-body :is(.palette-options,.board-color-options,.support-kinds,.free-theme-list) button,

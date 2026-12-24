@@ -26,7 +26,7 @@ import {LIVING_STORIES,livingStory,storyClues,storyStage} from '@/lib/game/story
 import {StoryStrip,StoryResult} from './OptionalGameScreens';
 import {CHAPTER_BANKS,RIDDLE_CHAPTERS,isRiddleChapter} from '@/lib/game/riddle-content';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type Dispatch,type SetStateAction,type ReactNode} from 'react';
-import {Clock,Flag,Grid3X3,RefreshCw,Star,Trophy} from '@/components/ui/icons';
+import {Clock,Flag,Grid3X3,ListChecks,RefreshCw,Star,Trophy} from '@/components/ui/icons';
 import {findTheme} from '@/lib/game/catalog';
 import {LEVEL_NAMES,RIDDLE_TITLES} from '@/lib/game/mode-text';
 import {BOARD_FINALE_EXTRA_MS} from '@/lib/game/word-feedback';
@@ -80,7 +80,9 @@ const countClock=(c:PlayClock,setSave:Dispatch<SetStateAction<SavedLevel>>,least
  * writing follows right after that frame, and at once when the board is finished, hidden or left. */
 interface PlaySave {save:SavedLevel;store:(save:SavedLevel)=>void;unsaved:SavedLevel|null;opened:boolean}
 const settleSave=(p:PlaySave)=>{const waiting=p.unsaved;p.unsaved=null;if(waiting)p.store(waiting);};
-export interface SoloExternal {board:Puzzle;presentationKey?:string;save?:SavedLevel;resume?:SavedLevel;personalBestKnown?:boolean;title:string;note:string;/** `finishedOn` is the day only when the last word was found just now, never for a restored save. */onSave:(save:SavedLevel,finishedOn:string|null)=>void;result?:(save:SavedLevel)=>ReactNode;stage?:SoloStage}
+export interface SoloExternal {board:Puzzle;presentationKey?:string;save?:SavedLevel;resume?:SavedLevel;personalBestKnown?:boolean;title:string;note:string;/** `finishedOn` is the day only when the last word was found just now, never for a restored save. */onSave:(save:SavedLevel,finishedOn:string|null)=>void;outcome?:(save:SavedLevel)=>SoloOutcome|undefined;stage?:SoloStage}
+/** What a finished outside chapter belongs to, and the board that waits beside it. */
+export interface SoloOutcome {pieces:readonly boolean[];current:number;note:string;next?:{label:string;open:()=>void}}
 /** A chapter from outside the journey that is played on the journey's own stage: same board frame, hints and finale. */
 export interface SoloStage {number:number;label:string;kicker:string;scene:SceneKind;veils:Record<number,WordVeil>;clues?:Record<string,string>;finale:'words'|'board';strip?:ReactNode;pieces?:boolean[];resultTitle:string;continueLabel:string;result:(save:SavedLevel,fresh:boolean)=>ReactNode}
 export interface SoloConfig {themeId:string;level:number;classic?:boolean;journey?:string;tutorial?:boolean;practice?:boolean;campaign?:boolean;bonusWorld?:string;arrivalWorld?:string;run?:number}
@@ -153,7 +155,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  useEffect(()=>{if(noteKey&&typeof localStorage!=='undefined')writeDefinitionNote(localStorage,definitionOwnerId,noteKey,save.complete?null:note??null);},[definitionOwnerId,noteKey,note,save.complete]);
  useEffect(()=>{if(guide?.target)setPreferredGroup(guide.target.group);},[guide?.target?.id]);
  const [toolsPaused,setPaused]=useState(false),[foreground,setForeground]=useState(true),[hint,setHint]=useState<Cell|null>(null),[preview,setPreview]=useState(''),[message,setMessage]=useState(''),[help,setHelp]=useState(false),[review,setReview]=useState(false),[exit,setExit]=useState(false);
- const guideFeedback=message&&!/ bulundu|tamamlandı|^Tekrar dene\.$/.test(message)?message:undefined;
+ const quietNotice=[' bulundu','tamamlandı'].some(part=>message.includes(part))||message==='Tekrar dene.',guideFeedback=message&&!quietNotice?message:undefined;
  const paused=toolsPaused||!foreground;
  const clock=useRef<PlayClock>({at:-1,tick:0,active:true}),playSave=useRef<PlaySave>({save,store:()=>{},unsaved:null,opened:false});
  useEffect(()=>observeGameActivity(document,window,gameIsActive,active=>{if(!active){countClock(clock.current,setSave);settleSave(playSave.current);}clock.current={at:clock.current.at<0?-1:performance.now(),tick:0,active};setForeground(active);if(!active){choosingHint.current=false;setHintPicker(false);}}),[]);
@@ -335,6 +337,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const targets=wordListProgress(board,save.strokes),inlineTargets=!daily&&!config.classic&&targets.total<=8;
  // Stories, clue boards, free play and practice stand in the same frame as a chapter: the badge names the game, the strip its progress.
  const riddleAt=riddle?RIDDLE_CHAPTERS.findIndex(c=>c.id===journey!.id):-1,storyAt=story?LIVING_STORIES.indexOf(story):-1,bank=riddle?CHAPTER_BANKS.find(b=>b.themeId===config.themeId):undefined;
+ const outside=completed?external?.outcome?.(save):undefined;
  const free=framed&&!journey&&!external&&!config.tutorial;
  const numbered=main??mainChapter(journey?.id);
  const badge=staged?{number:staged.number,label:staged.label}:numbered?{number:numbered.number}:story?{number:storyAt+1,label:'Hikâye'}:riddle?{number:riddleAt+1,label:'Bilmece'}:free?{number:config.level+1,label:'Serbest'}:null;
@@ -355,7 +358,6 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const goal=useMemo(()=>journeyGoal(startProgress,journey?.id),[startProgress,journey?.id]);
  const resultGoal=useMemo(()=>completed?journeyGoal(resultProgress,journey?.id):null,[completed,resultProgress,journey?.id]);
  const starTotal=useMemo(()=>collectionStats(resultProgress).stars,[resultProgress]);
- const quietNotice=[' bulundu','tamamlandı'].some(part=>message.includes(part))||message==='Tekrar dene.';
  const visibleGuide=guide&&!paused&&!help&&!exit?guide:null;
  // One cheer where the guide stood, for the very word that ended it; the next word clears it.
  const farewell=guideAtStart&&!guideSkipped&&!guide&&!completed&&!hint&&save.strokes.length>0&&!!firstPlayStep(board as Puzzle,save.strokes.slice(0,-1)).target;
@@ -384,17 +386,17 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   glow={staged?<StickerGlow scene={staged.scene}/>:main&&rewards.some(r=>r.kind==='piece')?<StickerGlow scene={sceneForJourney(journey?.id,config.themeId)}/>:undefined}
   onClose={onHome??(main?onBack:()=>setReview(true))}
   footer={<>
-   <button className="button primary full result-continue" aria-label={!bonusWorld&&nextNumber&&nextJourney?`${continueLabel} · ${nextWorldTitle?`Bölüm ${nextNumber} · `:''}${worldChapter(nextJourney.id,nextJourney.revision)?.topic??nextJourney.title}`:undefined} onClick={bonusWorld?startBonus:daily?onBack:next}>{continueLabel}</button>
+   <button className="button primary full result-continue" aria-label={!bonusWorld&&nextNumber&&nextJourney?`${continueLabel} · ${nextWorldTitle?`Bölüm ${nextNumber} · `:''}${worldChapter(nextJourney.id,nextJourney.revision)?.topic??nextJourney.title}`:undefined} onClick={bonusWorld?startBonus:daily?onBack:outside?.next?.open??next}>{outside?.next?.label??continueLabel}</button>
    {bonusWorld&&<Button kind="secondary" className="result-bonus" onClick={next}>Bonusu geç, {nextJourney?'yolculuğa devam et':'yolculuğa dön'}</Button>}
    <div className="result-shortcuts">
     {main&&reviewMilestone&&<SharePostcard title={expeditionForChapter(main.chapter.id)?.title??'Dünya'}/>}
     {!daily&&!config.tutorial&&<button type="button" aria-label="Bir daha oyna" onClick={()=>onNext({...config,arrivalWorld:undefined,practice:true})}><RefreshCw aria-hidden="true"/><small>Tekrar</small></button>}
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
+    {outside?.next&&<button type="button" aria-label={continueLabel} onClick={next}><ListChecks aria-hidden="true"/><small>Liste</small></button>}
    </div>
   </>}>
   {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current} animateReward={!!result.animateReward}/>:resultGoal?<JourneyResult words={resultProgress} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={startProgress} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>
-   :<SideResult scene={sceneForJourney(journey?.id,config.themeId)} pieces={pieces??undefined} current={freshPiece?.at} name={bank?bank.title:free?theme.title:title} note={bank?RIDDLE_TITLES[pieceAt]:free?LEVEL_NAMES[config.level]:undefined} story={config.tutorial?'Kelimeleri yatay, dikey ve çapraz bulabilirsin. Yolculuğuna devam etmeye hazırsın.':undefined} save={save} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} improved={!!improved} practice={!!config.tutorial} animateReward={!!result.animateReward}/>}
-  {external?.result?.(save)}
+   :<SideResult scene={sceneForJourney(journey?.id,config.themeId)} pieces={outside?.pieces??pieces??undefined} current={outside?.current??freshPiece?.at} name={bank?bank.title:free?theme.title:title} note={bank?RIDDLE_TITLES[pieceAt]:free?LEVEL_NAMES[config.level]:outside?.note} story={config.tutorial?'Kelimeleri yatay, dikey ve çapraz bulabilirsin. Yolculuğuna devam etmeye hazırsın.':undefined} save={save} best={!config.classic&&!config.tutorial&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} improved={!!improved} practice={!!config.tutorial} animateReward={!!result.animateReward}/>}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 
   {main&&!staged&&!nextJourney&&<p className="my-3 text-center">Mevcut bütün bölümler tamam. Yeni bölüm eklenene kadar {DAILY_PUZZLE_ENABLED?'Günlük, Arena ve arşiv':'Arena ve Oyunlar'} açık.</p>}</Modal>}

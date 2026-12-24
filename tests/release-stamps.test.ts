@@ -30,7 +30,7 @@ describe('permanent discovery stamps',()=>{
  });
  it('shows unavailable records honestly through loading, offline and failure without inventing zero progress',()=>{
   for(const state of ['loading','offline','error','ready'] as const){const result=releaseStamp(pair,{},state);assert.equal(result.known,false);assert.equal(result.earned,false);assert(!result.detail.includes('0/2'));assert(result.steps.every(s=>s.progress===null));}
-  const values=progress(0);assert.equal(releaseStamp(pair,values,'ready').detail,'0/2 keşif tamamlandı. İkisini de bitir, damganı aç.');
+  const values=progress(0);assert.equal(releaseStamp(pair,values,'ready').detail,'0/2 bölüm tamamlandı. İkisini de bitir, damganı aç.');
  });
  it('requires both real completions and does not trust claimed completion flags or malformed targets',()=>{
   const first=pair.chapters[0],second=pair.chapters[1],done=progress();

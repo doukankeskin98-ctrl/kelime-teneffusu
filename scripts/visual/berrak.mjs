@@ -269,10 +269,10 @@ async function verifySideScreens(width){
  await click('[aria-label="Oyunlar"]');await textButton('Bonus turları');await click('.bonus-library .event-menu button');
  await waitFor("!!document.querySelector('.bonus-ready')");await sleep(650);await shot(width,'bonus-ready');
  if(!baseline){
-  assert.equal((await css('.bonus-target')).background,'rgb(116, 69, 238)');
+  assert.equal((await css('.bonus-session .target-topic')).background,'rgb(116, 69, 238)');
   assert.equal((await css('.bonus-ready>div')).background,'rgb(255, 255, 255)');
   assert.match((await css('.bonus-ready .stage-play')).fill,/linear-gradient/);
-  assert.equal((await css('.bonus-time-remaining')).stroke,(await css('.bonus-target')).background);
+  assert.equal((await css('.bonus-time-remaining')).stroke,(await css('.bonus-session .target-topic')).background);
   assert.equal((await css('.bonus-discoveries i')).background,'rgb(255, 200, 61)');
   assert(await page.evaluate("!!document.querySelector('.bonus-session .board-stars')"));
  }

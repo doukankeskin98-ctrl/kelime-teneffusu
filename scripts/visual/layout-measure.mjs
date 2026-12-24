@@ -17,7 +17,7 @@ export function capturePlayLayout() {
     ...named(word), letters:[...word.children].filter(letter => !letter.classList.contains('target-space')).map(named),
   }));
   const targets = [...screen.querySelectorAll('.target-focus-button,.clue-slot>button,.active-clue')].filter(visible).map(element=>({...named(element),minTouchHeight:44}));
-  const controls = [...screen.querySelectorAll('.play-heading>button,.play-controls button,.solo-control-dock button,.duel-controls button,.sprint-footer button')].filter(visible).map(named);
+  const controls = [...screen.querySelectorAll('.play-heading>button,.play-controls button,.solo-control-dock button,.duel-controls button')].filter(visible).map(named);
   const cells = [...board.querySelectorAll('[data-cell]')].map(rect);
   const stageElement=screen.querySelector('.board-stage'),stage=rect(stageElement);
   const paper=getComputedStyle(stageElement,'::before');

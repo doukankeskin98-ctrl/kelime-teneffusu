@@ -12,7 +12,8 @@ import {gameIsActive} from '@/lib/platform/runtime';
 import {afterFrame} from '@/lib/game/after-frame';
 import {boardIsHeld} from '@/lib/game/viewport';
 import {observeGameActivity} from '@/lib/platform/activity';
-import {GameToolsSheet,Modal,PlayLayout,useChime} from './common';
+import {GameToolsSheet,Modal,PlayLayout,TurnBoardButton,useChime} from './common';
+import {ModeStrip} from './ModeStrip';
 import {useResultPresentation} from './useResultPresentation';
 
 /** The dial moves every second, but the whole progress is stored far less often: with every word, pause and leave. */
@@ -21,7 +22,7 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
  const world=EXPEDITIONS.find(w=>w.id===worldId)!,word=BONUS_WORDS[worldId]!,scene=sceneForRoute(worldId,expeditionTheme(world));
  const {canonicalBoard,board}=useMemo(()=>{const canonicalBoard=bonusBoard(worldId);return {canonicalBoard,board:presentationBoard(canonicalBoard,'bonus:'+worldId)};},[worldId]);
  const [save,setSave]=useState(()=>{const old=cleanBonusSave(worldId,progress.bonuses?.[worldId]);return old&&!old.finished?old:freshBonus((old?.attempt??0)+1,old?.best??0);});
- const background=useRef(false),current=useRef(save),running=useRef(false),at=useRef(0),[started,setStarted]=useState(false),[paused,setPaused]=useState(false),[help,setHelp]=useState(false),[tools,setTools]=useState(false),toolsOpen=useRef(false),resumeAfterTools=useRef(false),[preview,setPreview]=useState(''),[message,setMessage]=useState(''),[review,setReview]=useState(false);
+ const background=useRef(false),current=useRef(save),running=useRef(false),at=useRef(0),[started,setStarted]=useState(false),[paused,setPaused]=useState(false),[help,setHelp]=useState(false),[tools,setTools]=useState(false),toolsOpen=useRef(false),resumeAfterTools=useRef(false),[preview,setPreview]=useState(''),[message,setMessage]=useState(''),[review,setReview]=useState(false),[turned,setTurned]=useState(false);
  const result=useResultPresentation(save.finished,worldId+':'+save.attempt),chime=useChime(progress.sound,progress.haptics);
  const stored=useRef({elapsed:save.elapsed,waiting:null as (()=>void)|null});
  const store=()=>{
@@ -58,9 +59,11 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
   const original=canonicalBoard.placements.find(p=>p.id===path?.id);
   const selected=original?selectBonus(canonicalBoard,latest,original.a,original.b):{save:latest,accepted:false};if(!selected.accepted){setMessage('Aynı kelimenin başka bir yerini bul.');return;}if(selected.save.finished)result.prepare();publish(selected.save,'later');if(!selected.save.finished)chime('word');setMessage('');};
  const back=()=>{if(started&&!current.current.finished)pause();onBack();};
- const replay=()=>{running.current=false;const next=freshBonus(current.current.attempt+1,current.current.best);current.current=next;setSave(next);setStarted(false);setPaused(false);setReview(false);setMessage('');result.skip();};
+ const replay=()=>{running.current=false;const next=freshBonus(current.current.attempt+1,current.current.best);current.current=next;setSave(next);setStarted(false);setPaused(false);setReview(false);setTurned(false);setMessage('');result.skip();};
  const openTools=()=>{resumeAfterTools.current=running.current;toolsOpen.current=true;if(started&&!current.current.finished)pause();setTools(true);};
  const closeTools=(shouldResume=true)=>{toolsOpen.current=false;setTools(false);const owned=resumeAfterTools.current;resumeAfterTools.current=false;if(owned&&shouldResume)resume();else if(!started)setPaused(false);};
+ // The note lies over the word; it steps aside by itself.
+ useEffect(()=>{if(!message)return;const timer=setTimeout(()=>setMessage(''),2400);return ()=>clearTimeout(timer);},[message]);
  const strokes=board.placements.filter(p=>save.found.includes(p.id)),seconds=Math.ceil((BONUS_DURATION-save.elapsed)/1000);
  const ready=!started&&!save.finished;
  const readiness=(
@@ -78,36 +81,42 @@ export function BonusRound({worldId,progress,onProgress,onBack,onHome,onContinue
    </div>
   </div>
  );
+ const dashboard=(
+  <div className="bonus-dashboard" role="group" aria-label={`Hedef kelime: ${word}`}>
+   <div className="bonus-discoveries" role="progressbar" aria-label="Bulunan kelimeler"
+    aria-valuenow={save.found.length} aria-valuemin={0} aria-valuemax={board.targets.length}>
+    <i style={{transform:`scaleX(${save.found.length/board.targets.length})`}}/>
+    <span data-word-counter>{save.found.length} / {board.targets.length}</span>
+   </div>
+   <span className="bonus-landing" data-bonus-sink aria-hidden="true"><Sparkles/></span>
+   <div className={seconds<=10?'bonus-dial urgent':'bonus-dial'} role="timer" aria-label={`${seconds} saniye kaldı`}>
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+     <circle cx="32" cy="32" r="27"/>
+     <circle className="bonus-time-remaining" cx="32" cy="32" r="27" pathLength="100" strokeDasharray={`${Math.max(0,Math.min(100,seconds/(BONUS_DURATION/1000)*100))} 100`}/>
+    </svg>
+    <b>{seconds}</b><small>sn</small>
+   </div>
+  </div>
+ );
  return <><div className={'bonus-session'+(ready?' is-ready':'')}>
   <PlayLayout
-   quietHeader starCount={collectionStats(progress).stars} focused scene={scene}
+   framed quietHeader turned={turned} boardNotice={message||undefined}
+   worldStrip={<ModeStrip plain label={save.best>0?`En iyi turun · ${save.best} kelime`:world.title} scene={scene} pieces={[]}/>}
+   panel={dashboard} starCount={collectionStats(progress).stars} focused scene={scene}
    headerAction={<button className="icon-button game-settings-trigger" aria-label="Ayarlar" aria-haspopup="dialog" onClick={openTools}><Settings aria-hidden="true"/></button>}
-   title={world.title} kicker="Bonus turu" onBack={back}
+   title={word} kicker="Bonus turu" onBack={back}
    board={board} strokes={strokes} wordListKey={'bonus:'+worldId+':'+save.attempt}
    effect={ready?readiness:undefined} inputBlocked={ready} inputStatus="Başlamaya hazır"
    paused={paused||help||tools} readOnly={save.finished} reviewStatus="Bonus tamamlandı" zoom={false}
    onCommit={commit} preview={preview} onPreview={setPreview} onSelectLetter={depth=>chime('letter',depth)}
    onResume={!help&&!tools?resume:undefined} departing={result.departing&&!review}
    celebrating={save.finished&&result.ready&&!review&&!help&&!tools} aside={<></>}
-   footer={<div className="play-controls bonus-controls">{save.finished&&<button className="button primary" onClick={()=>{result.skip();setReview(false);}}>Sonucu göster</button>}</div>}
+   footer={<div className="solo-control-dock"><div className="play-controls">
+    <TurnBoardButton onTurn={()=>setTurned(v=>!v)} disabled={ready||paused||save.finished} turned={turned}/>
+    {save.finished&&<button className="button primary" onClick={()=>{result.skip();setReview(false);}}>Sonucu göster</button>}
+   </div></div>}
   >
-   <div className="bonus-dashboard">
-    <div className="bonus-target"><h1 aria-label={`Hedef kelime: ${word}`} data-word-label>{word}</h1></div>
-    <span className="bonus-landing" data-bonus-sink aria-hidden="true"><Sparkles/></span>
-    <div className={seconds<=10?'bonus-dial urgent':'bonus-dial'} role="timer" aria-label={`${seconds} saniye kaldı`}>
-     <svg viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="27"/>
-      <circle className="bonus-time-remaining" cx="32" cy="32" r="27" pathLength="100" strokeDasharray={`${Math.max(0,Math.min(100,seconds/(BONUS_DURATION/1000)*100))} 100`}/>
-     </svg>
-     <b>{seconds}</b><small>sn</small>
-    </div>
-    <div className="bonus-discoveries" role="progressbar" aria-label="Bulunan kelimeler"
-     aria-valuenow={save.found.length} aria-valuemin={0} aria-valuemax={board.targets.length}>
-     <i style={{transform:`scaleX(${save.found.length/board.targets.length})`}}/>
-     <span data-word-counter>{save.found.length} / {board.targets.length}</span>
-    </div>
-   </div>
-   <p className="bonus-notice" role="status">{message}</p>
+   <p className="sr-only" role="status">{message}</p>
   </PlayLayout>
  </div>
  {tools&&<GameToolsSheet finished={save.finished} onClose={closeTools} onHome={back} sound={progress.sound} onSound={()=>{chime(progress.sound?'mute':'enable');onProgress(p=>({...p,sound:!p.sound}));}} onHelp={()=>{if(started)pause();setHelp(true);}}/>}

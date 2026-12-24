@@ -20,7 +20,7 @@ async function forward(q,r){
 }
 const server=createServer((q,r)=>{if(api&&q.url.startsWith('/api/')){void forward(q,r);return;}const f=path.join(root,'dist-mobile',decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));try{const b=readFileSync(f);r.writeHead(200,{'content-type':TYPES[path.extname(f)]??'application/octet-stream'}).end(b);}catch{r.writeHead(404).end();}});
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const url=`http://127.0.0.1:${server.address().port}/`;
-const SIZES={320:[320,568,{top:20,bottom:0,left:0,right:0}],393:[393,852,{top:59,bottom:34,left:0,right:0}],430:[430,932,{top:59,bottom:34,left:0,right:0}]};
+const SIZES={1180:[1180,820,{top:24,bottom:20,left:0,right:0}],820:[820,1180,{top:24,bottom:20,left:0,right:0}],320:[320,568,{top:20,bottom:0,left:0,right:0}],393:[393,852,{top:59,bottom:34,left:0,right:0}],430:[430,932,{top:59,bottom:34,left:0,right:0}]};
 /** Text that is cut by its own box, leaves the screen, or still has a letter only Turkish uses. */
 function textAudit(edge,turkish){
  const found=[],top=[...document.querySelectorAll('dialog[open]')].at(-1),scope=top??document.body,W=innerWidth;
@@ -183,6 +183,13 @@ async function run(lang){
    await step('38-gelen-davet',async()=>{await crew();const list=await guest.call('social?action=catalogue&frame=1&lastWorld=99'+(language.language?'&language='+language.language:'')),sent=await guest.call('social',{action:'create',chapterId:list.chapters[3].id,...language});await page.goto(url+'?meydan='+sent.code,300);await wait(`!!document.querySelector('.challenge-letter')`,'davet');await sleep(600);});
    await step('39-oyunlar',async()=>{await crew();await click('.berrak-shortcut',T('Oyunlar'));await sleep(700);});
    for(const [name,title] of [['40-hizli-tur','Hızlı tur'],['43-bonus','Bonus turları']])await step(name,async()=>{await crew();await click('.berrak-shortcut',T('Oyunlar'));await sleep(500);await click('button',T(title));await sleep(900);});
+   // The dated extra chapters are Turkish only; they are asked from the server.
+   if(lang==='tr'){
+    const extras=async()=>{await crew();await click('.berrak-shortcut',T('Oyunlar'));await sleep(500);await click('.games-window button','Ek bölümler');await wait(`!!document.querySelector('.published-chapter-card:not([disabled])')`,'ek bölümler');await sleep(700);};
+    await step('64-ek-bolumler',extras);
+    await step('65-ek-bolum',async()=>{await extras();await click('.published-chapter-card:not([disabled])');await board();});
+    await step('66-ek-bolum-sonuc',async()=>{for(const word of await listed())await find(word);await outcome();});
+   }
    await step('41-pasaport',async()=>{await crew();await click('.berrak-profile');await sleep(700);});
    await step('42-defter',async()=>{await click('.profile-window .kt-row',T('Kelime defteri'));await sleep(900);});
    await step('44-gizlilik',async()=>{await crew();await click('.settings-trigger');await sleep(400);await click('dialog[open] button',T('Gizlilik ve veriler'));await sleep(500);});

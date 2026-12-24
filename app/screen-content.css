@@ -48,7 +48,6 @@
 .kt-body .chapter-source-switch [aria-pressed=true] {background:var(--ui);color:#fff}
 .settings-window .board-color-preview {padding:2px 4px}
 .section-heading,.mechanic-guide .kt-body{overflow-wrap:break-word}
-.bonus-controls {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .privacy-copy>h3:not(:first-child) {margin-top:16px}
 .privacy-copy>h3 {margin-bottom:4px}
 .riddle-shelf>p {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px;font-size:var(--f3);line-height:1.4}

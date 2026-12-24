@@ -16,12 +16,14 @@
 .chapter-picker-grid button em {font-style:normal;font-weight:700}
 .chapter-picker-grid small span {display:inline-flex;align-items:center}
 .story-card,.published-chapter-card {overflow:hidden;padding:0;text-align:left}
+#kelime-oyunu .published-chapter-card {display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:12px;width:100%;padding:12px}
 .story-card {display:grid;grid-template-rows:auto 1fr;align-content:start}
 .story-card:last-child:nth-child(odd) {grid-column:1/-1;& .story-card-art {aspect-ratio:2.9}}
 .story-card-number,.story-card-stars {background:#fff;padding:4px 8px;border-radius:8px;color:var(--control-ink)}
-.published-chapter-card>div {display:grid;gap:8px;padding:12px}
+.published-chapter-card>div {display:grid;gap:4px}
 .story-card-art {aspect-ratio:1.45}
-.published-chapter-card>.theme-art,.published-chapter-card>.world-art {display:block;width:100%;height:90px}
+.published-chapter-card>.world-art {display:block;width:96px;height:auto;border-radius:12px}
+.published-chapters section .published-chapter-card i {display:none}
 .published-chapter-grid,.release-album-card,.story-card-grid {display:grid;gap:10px}
 .story-collection-heading {display:flex;align-items:center;justify-content:space-between}
 .story-collection {min-width:0}

@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';imp
 import * as bonus from '../lib/game/journey-bonus.ts';import * as flow from '../lib/game/journey-flow.ts';import * as discovery from '../lib/game/discovery.ts';import * as scene from '../lib/game/scene.ts';import * as progress from '../lib/game/progress.ts';import * as content from '../lib/game/content.ts';import * as feedback from '../lib/game/word-feedback.ts';
 import {playModules} from './play-modules.ts';
 const compile=(file:string)=>ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
-type N={type:any;props:Record<string,any>};const nodes=(v:any):N[]=>Array.isArray(v)?v.flatMap(nodes):v&&typeof v==='object'?[v,...['children','aside','footer','headerAction','effect'].flatMap(k=>nodes(v.props?.[k]))]:[];const text=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(text).join(''):v&&typeof v==='object'?text(v.props?.['children']):'';
+type N={type:any;props:Record<string,any>};const nodes=(v:any):N[]=>Array.isArray(v)?v.flatMap(nodes):v&&typeof v==='object'?[v,...['children','aside','footer','headerAction','effect','panel'].flatMap(k=>nodes(v.props?.[k]))]:[];const text=(v:any):string=>typeof v==='string'||typeof v==='number'?String(v):Array.isArray(v)?v.map(text).join(''):v&&typeof v==='object'?text(v.props?.['children']):'';
 /** Whether a finger is on the board. */
 const held={now:false};
 function harness(file:string,name:string,props:Record<string,any>,extra:Record<string,any>={}){

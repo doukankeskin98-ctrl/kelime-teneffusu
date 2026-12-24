@@ -12,7 +12,7 @@ import {collectionStats,type Progress} from '@/lib/game/progress';
 import {match,timeLabel} from '@/lib/game/engine';
 import {PlayerFace} from './MatchVersus';
 import {ModeStrip} from './ModeStrip';
-import {Modal,PlayLayout,MatchTools,TurnBoardButton,useChime} from './common';
+import {LeaveDialog,Modal,PlayLayout,MatchTools,TurnBoardButton,useChime} from './common';
 export function Sprint({owner,progress,onProgress,onBack,onHome}:{owner?:string;progress:Progress;onProgress:Dispatch<SetStateAction<Progress>>;onBack:()=>void;onHome?:()=>void}){
  const [seed,setSeed]=useState(1),[run,setRun]=useState(0);
  useEffect(()=>setSeed(crypto.getRandomValues(new Uint32Array(1))[0]!),[]);
@@ -70,5 +70,5 @@ function SprintRun({seed,owner,progress,onProgress,onBack,onHome,onReplay}:{seed
   </div>
   <div className="result-details"><div><strong>{state.words}</strong><small>Kelime</small></div><div><strong>{state.round}</strong><small>Tahta</small></div><div><strong>{state.bestChain}</strong><small>En uzun seri</small></div></div>
   {storageError&&<p role="status">Bu cihazda rekor veya kelime geçmişi kaydedilemedi.</p>}</Modal>}
- {exit&&playing&&<Modal title="Turdan ayrılsın mı?" onClose={()=>setExit(false)}><p>Süre devam ediyor. Ayrılırsan bu turun puanı rekoruna yazılmaz.</p><button className="button primary full" onClick={()=>setExit(false)}>Oyuna dön</button><button className="text-button full" onClick={exit==='home'?onHome:onBack}>Turdan ayrıl</button></Modal>}</>;
+ {exit&&playing&&<LeaveDialog title="Turdan ayrılsın mı?" stay="Oyuna dön" leave="Turdan ayrıl" onStay={()=>setExit(false)} onLeave={exit==='home'?onHome:onBack}>Süre devam ediyor. Ayrılırsan bu turun puanı rekoruna yazılmaz.</LeaveDialog>}</>;
 }

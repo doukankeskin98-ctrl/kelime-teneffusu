@@ -10,27 +10,27 @@
     "tr": {
      "title": "Kâşif I",
      "before": "3 dünya bitir",
-     "after": "3 dünya bitir"
+     "after": "3 dünya bitirdin"
     },
     "en-US": {
      "title": "Explorer I",
      "before": "Finish 3 worlds",
-     "after": "Finish 3 worlds"
+     "after": "You finished 3 worlds"
     },
     "de-DE": {
      "title": "Entdecken I",
      "before": "Schaffe 3 Welten",
-     "after": "Schaffe 3 Welten"
+     "after": "Du hast 3 Welten geschafft"
     },
     "es-ES": {
      "title": "Exploración I",
      "before": "Termina 3 mundos",
-     "after": "Termina 3 mundos"
+     "after": "Has terminado 3 mundos"
     },
     "fr-FR": {
      "title": "Exploration I",
      "before": "Termine 3 mondes",
-     "after": "Termine 3 mondes"
+     "after": "Tu as terminé 3 mondes"
     }
    }
   },
@@ -44,27 +44,27 @@
     "tr": {
      "title": "Kâşif II",
      "before": "25 dünya bitir",
-     "after": "25 dünya bitir"
+     "after": "25 dünya bitirdin"
     },
     "en-US": {
      "title": "Explorer II",
      "before": "Finish 25 worlds",
-     "after": "Finish 25 worlds"
+     "after": "You finished 25 worlds"
     },
     "de-DE": {
      "title": "Entdecken II",
      "before": "Schaffe 25 Welten",
-     "after": "Schaffe 25 Welten"
+     "after": "Du hast 25 Welten geschafft"
     },
     "es-ES": {
      "title": "Exploración II",
      "before": "Termina 25 mundos",
-     "after": "Termina 25 mundos"
+     "after": "Has terminado 25 mundos"
     },
     "fr-FR": {
      "title": "Exploration II",
      "before": "Termine 25 mondes",
-     "after": "Termine 25 mondes"
+     "after": "Tu as terminé 25 mondes"
     }
    }
   },
@@ -78,27 +78,27 @@
     "tr": {
      "title": "Kâşif III",
      "before": "60 dünya bitir",
-     "after": "60 dünya bitir"
+     "after": "60 dünya bitirdin"
     },
     "en-US": {
      "title": "Explorer III",
      "before": "Finish 60 worlds",
-     "after": "Finish 60 worlds"
+     "after": "You finished 60 worlds"
     },
     "de-DE": {
      "title": "Entdecken III",
      "before": "Schaffe 60 Welten",
-     "after": "Schaffe 60 Welten"
+     "after": "Du hast 60 Welten geschafft"
     },
     "es-ES": {
      "title": "Exploración III",
      "before": "Termina 60 mundos",
-     "after": "Termina 60 mundos"
+     "after": "Has terminado 60 mundos"
     },
     "fr-FR": {
      "title": "Exploration III",
      "before": "Termine 60 mondes",
-     "after": "Termine 60 mondes"
+     "after": "Tu as terminé 60 mondes"
     }
    }
   },
@@ -112,27 +112,27 @@
     "tr": {
      "title": "Yıldız avcısı I",
      "before": "50 yıldız topla",
-     "after": "50 yıldız topla"
+     "after": "50 yıldız topladın"
     },
     "en-US": {
      "title": "Star hunter I",
      "before": "Collect 50 stars",
-     "after": "Collect 50 stars"
+     "after": "You collected 50 stars"
     },
     "de-DE": {
      "title": "Sternejagd I",
      "before": "Sammle 50 Sterne",
-     "after": "Sammle 50 Sterne"
+     "after": "Du hast 50 Sterne gesammelt"
     },
     "es-ES": {
      "title": "Caza de estrellas I",
      "before": "Reúne 50 estrellas",
-     "after": "Reúne 50 estrellas"
+     "after": "Has reunido 50 estrellas"
     },
     "fr-FR": {
      "title": "Chasse aux étoiles I",
      "before": "Récolte 50 étoiles",
-     "after": "Récolte 50 étoiles"
+     "after": "Tu as récolté 50 étoiles"
     }
    }
   },
@@ -146,27 +146,27 @@
     "tr": {
      "title": "Yıldız avcısı II",
      "before": "500 yıldız topla",
-     "after": "500 yıldız topla"
+     "after": "500 yıldız topladın"
     },
     "en-US": {
      "title": "Star hunter II",
      "before": "Collect 500 stars",
-     "after": "Collect 500 stars"
+     "after": "You collected 500 stars"
     },
     "de-DE": {
      "title": "Sternejagd II",
      "before": "Sammle 500 Sterne",
-     "after": "Sammle 500 Sterne"
+     "after": "Du hast 500 Sterne gesammelt"
     },
     "es-ES": {
      "title": "Caza de estrellas II",
      "before": "Reúne 500 estrellas",
-     "after": "Reúne 500 estrellas"
+     "after": "Has reunido 500 estrellas"
     },
     "fr-FR": {
      "title": "Chasse aux étoiles II",
      "before": "Récolte 500 étoiles",
-     "after": "Récolte 500 étoiles"
+     "after": "Tu as récolté 500 étoiles"
     }
    }
   },
@@ -180,27 +180,27 @@
     "tr": {
      "title": "Yıldız avcısı III",
      "before": "1.500 yıldız topla",
-     "after": "1.500 yıldız topla"
+     "after": "1.500 yıldız topladın"
     },
     "en-US": {
      "title": "Star hunter III",
      "before": "Collect 1,500 stars",
-     "after": "Collect 1,500 stars"
+     "after": "You collected 1,500 stars"
     },
     "de-DE": {
      "title": "Sternejagd III",
      "before": "Sammle 1.500 Sterne",
-     "after": "Sammle 1.500 Sterne"
+     "after": "Du hast 1.500 Sterne gesammelt"
     },
     "es-ES": {
      "title": "Caza de estrellas III",
      "before": "Reúne 1500 estrellas",
-     "after": "Reúne 1500 estrellas"
+     "after": "Has reunido 1500 estrellas"
     },
     "fr-FR": {
      "title": "Chasse aux étoiles III",
      "before": "Récolte 1 500 étoiles",
-     "after": "Récolte 1 500 étoiles"
+     "after": "Tu as récolté 1 500 étoiles"
     }
    }
   },
@@ -214,27 +214,27 @@
     "tr": {
      "title": "Kelime defteri I",
      "before": "100 kelime bul",
-     "after": "100 kelime bul"
+     "after": "100 kelime buldun"
     },
     "en-US": {
      "title": "Word notebook I",
      "before": "Find 100 words",
-     "after": "Find 100 words"
+     "after": "You found 100 words"
     },
     "de-DE": {
      "title": "Wortheft I",
      "before": "Finde 100 Wörter",
-     "after": "Finde 100 Wörter"
+     "after": "Du hast 100 Wörter gefunden"
     },
     "es-ES": {
      "title": "Cuaderno de palabras I",
      "before": "Encuentra 100 palabras",
-     "after": "Encuentra 100 palabras"
+     "after": "Has encontrado 100 palabras"
     },
     "fr-FR": {
      "title": "Carnet de mots I",
      "before": "Trouve 100 mots",
-     "after": "Trouve 100 mots"
+     "after": "Tu as trouvé 100 mots"
     }
    }
   },
@@ -248,27 +248,27 @@
     "tr": {
      "title": "Kelime defteri II",
      "before": "1.000 kelime bul",
-     "after": "1.000 kelime bul"
+     "after": "1.000 kelime buldun"
     },
     "en-US": {
      "title": "Word notebook II",
      "before": "Find 1,000 words",
-     "after": "Find 1,000 words"
+     "after": "You found 1,000 words"
     },
     "de-DE": {
      "title": "Wortheft II",
      "before": "Finde 1.000 Wörter",
-     "after": "Finde 1.000 Wörter"
+     "after": "Du hast 1.000 Wörter gefunden"
     },
     "es-ES": {
      "title": "Cuaderno de palabras II",
      "before": "Encuentra 1000 palabras",
-     "after": "Encuentra 1000 palabras"
+     "after": "Has encontrado 1000 palabras"
     },
     "fr-FR": {
      "title": "Carnet de mots II",
      "before": "Trouve 1 000 mots",
-     "after": "Trouve 1 000 mots"
+     "after": "Tu as trouvé 1 000 mots"
     }
    }
   },
@@ -282,27 +282,27 @@
     "tr": {
      "title": "Kelime defteri III",
      "before": "4.000 kelime bul",
-     "after": "4.000 kelime bul"
+     "after": "4.000 kelime buldun"
     },
     "en-US": {
      "title": "Word notebook III",
      "before": "Find 4,000 words",
-     "after": "Find 4,000 words"
+     "after": "You found 4,000 words"
     },
     "de-DE": {
      "title": "Wortheft III",
      "before": "Finde 4.000 Wörter",
-     "after": "Finde 4.000 Wörter"
+     "after": "Du hast 4.000 Wörter gefunden"
     },
     "es-ES": {
      "title": "Cuaderno de palabras III",
      "before": "Encuentra 4000 palabras",
-     "after": "Encuentra 4000 palabras"
+     "after": "Has encontrado 4000 palabras"
     },
     "fr-FR": {
      "title": "Carnet de mots III",
      "before": "Trouve 4 000 mots",
-     "after": "Trouve 4 000 mots"
+     "after": "Tu as trouvé 4 000 mots"
     }
    }
   },
@@ -316,27 +316,27 @@
     "tr": {
      "title": "Uzak yolcu I",
      "before": "Dünya turunda ilk şehrini bitir",
-     "after": "Dünya turunda ilk şehrini bitir"
+     "after": "Dünya turunda ilk şehrini bitirdin"
     },
     "en-US": {
      "title": "Voyager I",
      "before": "Finish your first city",
-     "after": "Finish your first city"
+     "after": "You finished your first city"
     },
     "de-DE": {
      "title": "Fernreise I",
      "before": "Schaffe deine erste Stadt",
-     "after": "Schaffe deine erste Stadt"
+     "after": "Du hast deine erste Stadt geschafft"
     },
     "es-ES": {
      "title": "Larga distancia I",
      "before": "Termina tu primera ciudad",
-     "after": "Termina tu primera ciudad"
+     "after": "Has terminado tu primera ciudad"
     },
     "fr-FR": {
      "title": "Long-courrier I",
      "before": "Termine ta première ville",
-     "after": "Termine ta première ville"
+     "after": "Tu as terminé ta première ville"
     }
    }
   },
@@ -350,27 +350,27 @@
     "tr": {
      "title": "Uzak yolcu II",
      "before": "Dünya turunda 7 yer bitir",
-     "after": "Dünya turunda 7 yer bitir"
+     "after": "Dünya turunda 7 yer bitirdin"
     },
     "en-US": {
      "title": "Voyager II",
      "before": "Finish 7 places on the tour",
-     "after": "Finish 7 places on the tour"
+     "after": "You finished 7 places on the tour"
     },
     "de-DE": {
      "title": "Fernreise II",
      "before": "Schaffe 7 Orte der Weltreise",
-     "after": "Schaffe 7 Orte der Weltreise"
+     "after": "Du hast 7 Orte der Weltreise geschafft"
     },
     "es-ES": {
      "title": "Larga distancia II",
      "before": "Termina 7 lugares de la vuelta al mundo",
-     "after": "Termina 7 lugares de la vuelta al mundo"
+     "after": "Has terminado 7 lugares de la vuelta al mundo"
     },
     "fr-FR": {
      "title": "Long-courrier II",
      "before": "Termine 7 lieux du tour du monde",
-     "after": "Termine 7 lieux du tour du monde"
+     "after": "Tu as terminé 7 lieux du tour du monde"
     }
    }
   },
@@ -384,27 +384,27 @@
     "tr": {
      "title": "Uzak yolcu III",
      "before": "Dünya turunda 21 yer bitir",
-     "after": "Dünya turunda 21 yer bitir"
+     "after": "Dünya turunda 21 yer bitirdin"
     },
     "en-US": {
      "title": "Voyager III",
      "before": "Finish 21 places on the tour",
-     "after": "Finish 21 places on the tour"
+     "after": "You finished 21 places on the tour"
     },
     "de-DE": {
      "title": "Fernreise III",
      "before": "Schaffe 21 Orte der Weltreise",
-     "after": "Schaffe 21 Orte der Weltreise"
+     "after": "Du hast 21 Orte der Weltreise geschafft"
     },
     "es-ES": {
      "title": "Larga distancia III",
      "before": "Termina 21 lugares de la vuelta al mundo",
-     "after": "Termina 21 lugares de la vuelta al mundo"
+     "after": "Has terminado 21 lugares de la vuelta al mundo"
     },
     "fr-FR": {
      "title": "Long-courrier III",
      "before": "Termine 21 lieux du tour du monde",
-     "after": "Termine 21 lieux du tour du monde"
+     "after": "Tu as terminé 21 lieux du tour du monde"
     }
    }
   },
@@ -418,27 +418,27 @@
     "tr": {
      "title": "Bilmece ustası I",
      "before": "3 bilmece bölümü bitir",
-     "after": "3 bilmece bölümü bitir"
+     "after": "3 bilmece bölümü bitirdin"
     },
     "en-US": {
      "title": "Riddle master I",
      "before": "Finish 3 riddle levels",
-     "after": "Finish 3 riddle levels"
+     "after": "You finished 3 riddle levels"
     },
     "de-DE": {
      "title": "Rätselkunst I",
      "before": "Schaffe 3 Rätsellevel",
-     "after": "Schaffe 3 Rätsellevel"
+     "after": "Du hast 3 Rätsellevel geschafft"
     },
     "es-ES": {
      "title": "Mente de adivinanzas I",
      "before": "Termina 3 niveles de adivinanzas",
-     "after": "Termina 3 niveles de adivinanzas"
+     "after": "Has terminado 3 niveles de adivinanzas"
     },
     "fr-FR": {
      "title": "As des devinettes I",
      "before": "Termine 3 niveaux de devinettes",
-     "after": "Termine 3 niveaux de devinettes"
+     "after": "Tu as terminé 3 niveaux de devinettes"
     }
    }
   },
@@ -452,27 +452,27 @@
     "tr": {
      "title": "Bilmece ustası II",
      "before": "30 bilmece bölümü bitir",
-     "after": "30 bilmece bölümü bitir"
+     "after": "30 bilmece bölümü bitirdin"
     },
     "en-US": {
      "title": "Riddle master II",
      "before": "Finish 30 riddle levels",
-     "after": "Finish 30 riddle levels"
+     "after": "You finished 30 riddle levels"
     },
     "de-DE": {
      "title": "Rätselkunst II",
      "before": "Schaffe 30 Rätsellevel",
-     "after": "Schaffe 30 Rätsellevel"
+     "after": "Du hast 30 Rätsellevel geschafft"
     },
     "es-ES": {
      "title": "Mente de adivinanzas II",
      "before": "Termina 30 niveles de adivinanzas",
-     "after": "Termina 30 niveles de adivinanzas"
+     "after": "Has terminado 30 niveles de adivinanzas"
     },
     "fr-FR": {
      "title": "As des devinettes II",
      "before": "Termine 30 niveaux de devinettes",
-     "after": "Termine 30 niveaux de devinettes"
+     "after": "Tu as terminé 30 niveaux de devinettes"
     }
    }
   },
@@ -486,27 +486,27 @@
     "tr": {
      "title": "Bilmece ustası III",
      "before": "100 bilmece bölümü bitir",
-     "after": "100 bilmece bölümü bitir"
+     "after": "100 bilmece bölümü bitirdin"
     },
     "en-US": {
      "title": "Riddle master III",
      "before": "Finish 100 riddle levels",
-     "after": "Finish 100 riddle levels"
+     "after": "You finished 100 riddle levels"
     },
     "de-DE": {
      "title": "Rätselkunst III",
      "before": "Schaffe 100 Rätsellevel",
-     "after": "Schaffe 100 Rätsellevel"
+     "after": "Du hast 100 Rätsellevel geschafft"
     },
     "es-ES": {
      "title": "Mente de adivinanzas III",
      "before": "Termina 100 niveles de adivinanzas",
-     "after": "Termina 100 niveles de adivinanzas"
+     "after": "Has terminado 100 niveles de adivinanzas"
     },
     "fr-FR": {
      "title": "As des devinettes III",
      "before": "Termine 100 niveaux de devinettes",
-     "after": "Termine 100 niveaux de devinettes"
+     "after": "Tu as terminé 100 niveaux de devinettes"
     }
    }
   },
@@ -520,27 +520,27 @@
     "tr": {
      "title": "Yol arkadaşı I",
      "before": "1 haftanın kartpostalını kazan",
-     "after": "1 haftanın kartpostalını kazan"
+     "after": "1 haftanın kartpostalını kazandın"
     },
     "en-US": {
      "title": "Travel companion I",
      "before": "Earn 1 postcard of the week",
-     "after": "Earn 1 postcard of the week"
+     "after": "You earned 1 postcard of the week"
     },
     "de-DE": {
      "title": "Begleiter I",
      "before": "Verdiene 1 Postkarte der Woche",
-     "after": "Verdiene 1 Postkarte der Woche"
+     "after": "Du hast 1 Postkarte der Woche verdient"
     },
     "es-ES": {
      "title": "Compañía de viaje I",
      "before": "Gana 1 postal de la semana",
-     "after": "Gana 1 postal de la semana"
+     "after": "Has ganado 1 postal de la semana"
     },
     "fr-FR": {
      "title": "Fidèle du voyage I",
      "before": "Gagne 1 carte de la semaine",
-     "after": "Gagne 1 carte de la semaine"
+     "after": "Tu as gagné 1 carte de la semaine"
     }
    }
   },
@@ -554,27 +554,27 @@
     "tr": {
      "title": "Yol arkadaşı II",
      "before": "5 haftanın kartpostalını kazan",
-     "after": "5 haftanın kartpostalını kazan"
+     "after": "5 haftanın kartpostalını kazandın"
     },
     "en-US": {
      "title": "Travel companion II",
      "before": "Earn 5 postcards of the week",
-     "after": "Earn 5 postcards of the week"
+     "after": "You earned 5 postcards of the week"
     },
     "de-DE": {
      "title": "Begleiter II",
      "before": "Verdiene 5 Postkarten der Woche",
-     "after": "Verdiene 5 Postkarten der Woche"
+     "after": "Du hast 5 Postkarten der Woche verdient"
     },
     "es-ES": {
      "title": "Compañía de viaje II",
      "before": "Gana 5 postales de la semana",
-     "after": "Gana 5 postales de la semana"
+     "after": "Has ganado 5 postales de la semana"
     },
     "fr-FR": {
      "title": "Fidèle du voyage II",
      "before": "Gagne 5 cartes de la semaine",
-     "after": "Gagne 5 cartes de la semaine"
+     "after": "Tu as gagné 5 cartes de la semaine"
     }
    }
   },
@@ -588,27 +588,27 @@
     "tr": {
      "title": "Yol arkadaşı III",
      "before": "20 haftanın kartpostalını kazan",
-     "after": "20 haftanın kartpostalını kazan"
+     "after": "20 haftanın kartpostalını kazandın"
     },
     "en-US": {
      "title": "Travel companion III",
      "before": "Earn 20 postcards of the week",
-     "after": "Earn 20 postcards of the week"
+     "after": "You earned 20 postcards of the week"
     },
     "de-DE": {
      "title": "Begleiter III",
      "before": "Verdiene 20 Postkarten der Woche",
-     "after": "Verdiene 20 Postkarten der Woche"
+     "after": "Du hast 20 Postkarten der Woche verdient"
     },
     "es-ES": {
      "title": "Compañía de viaje III",
      "before": "Gana 20 postales de la semana",
-     "after": "Gana 20 postales de la semana"
+     "after": "Has ganado 20 postales de la semana"
     },
     "fr-FR": {
      "title": "Fidèle du voyage III",
      "before": "Gagne 20 cartes de la semaine",
-     "after": "Gagne 20 cartes de la semaine"
+     "after": "Tu as gagné 20 cartes de la semaine"
     }
    }
   }
@@ -627,23 +627,33 @@
    "text": {
     "tr": {
      "title": "Hızlı tur rekoru",
-     "unit": "puan"
+     "unit": "puan",
+     "one": "puan",
+     "about": "60 saniyelik tek bir hızlı turda topladığın en yüksek puan."
     },
     "en-US": {
      "title": "Quick round record",
-     "unit": "points"
+     "unit": "points",
+     "one": "point",
+     "about": "Your best score in a single 60-second quick round."
     },
     "de-DE": {
      "title": "Rekord der schnellen Runde",
-     "unit": "Punkte"
+     "unit": "Punkte",
+     "one": "Punkt",
+     "about": "Deine beste Punktzahl in einer einzigen schnellen Runde von 60 Sekunden."
     },
     "es-ES": {
      "title": "Récord de ronda rápida",
-     "unit": "puntos"
+     "unit": "puntos",
+     "one": "punto",
+     "about": "Tu mejor puntuación en una sola ronda rápida de 60 segundos."
     },
     "fr-FR": {
      "title": "Record de manche rapide",
-     "unit": "points"
+     "unit": "points",
+     "one": "point",
+     "about": "Ton meilleur score en une seule manche rapide de 60 secondes."
     }
    }
   },
@@ -660,23 +670,33 @@
    "text": {
     "tr": {
      "title": "En çok yıldız",
-     "unit": "yıldız"
+     "unit": "yıldız",
+     "one": "yıldız",
+     "about": "Yolculukta topladığın bütün yıldızlar."
     },
     "en-US": {
      "title": "Most stars",
-     "unit": "stars"
+     "unit": "stars",
+     "one": "star",
+     "about": "Every star you have collected on your journey."
     },
     "de-DE": {
      "title": "Meiste Sterne",
-     "unit": "Sterne"
+     "unit": "Sterne",
+     "one": "Stern",
+     "about": "Alle Sterne, die du auf deiner Reise gesammelt hast."
     },
     "es-ES": {
      "title": "Más estrellas",
-     "unit": "estrellas"
+     "unit": "estrellas",
+     "one": "estrella",
+     "about": "Todas las estrellas que has reunido en tu viaje."
     },
     "fr-FR": {
      "title": "Le plus d’étoiles",
-     "unit": "étoiles"
+     "unit": "étoiles",
+     "one": "étoile",
+     "about": "Toutes les étoiles récoltées pendant ton voyage."
     }
    }
   },
@@ -693,23 +713,62 @@
    "text": {
     "tr": {
      "title": "En çok kelime",
-     "unit": "kelime"
+     "unit": "kelime",
+     "one": "kelime",
+     "about": "Bölümlerde bulduğun farklı kelimelerin sayısı."
     },
     "en-US": {
      "title": "Most words",
-     "unit": "words"
+     "unit": "words",
+     "one": "word",
+     "about": "How many different words you have found in the levels."
     },
     "de-DE": {
      "title": "Meiste Wörter",
-     "unit": "Wörter"
+     "unit": "Wörter",
+     "one": "Wort",
+     "about": "So viele verschiedene Wörter hast du in den Leveln gefunden."
     },
     "es-ES": {
      "title": "Más palabras",
-     "unit": "palabras"
+     "unit": "palabras",
+     "one": "palabra",
+     "about": "Cuántas palabras distintas has encontrado en los niveles."
     },
     "fr-FR": {
      "title": "Le plus de mots",
-     "unit": "mots"
+     "unit": "mots",
+     "one": "mot",
+     "about": "Le nombre de mots différents trouvés dans les niveaux."
+    }
+   }
+  }
+ ],
+ "challenges": [
+  {
+   "id": "kt.challenge.tur",
+   "board": "kt.board.tur",
+   "repeatable": true,
+   "text": {
+    "tr": {
+     "title": "Hızlı tur kapışması",
+     "line": "60 saniyede en çok puanı kim toplayacak?"
+    },
+    "en-US": {
+     "title": "Quick round showdown",
+     "line": "Who scores the most in 60 seconds?"
+    },
+    "de-DE": {
+     "title": "Duell der schnellen Runde",
+     "line": "Wer holt in 60 Sekunden die meisten Punkte?"
+    },
+    "es-ES": {
+     "title": "Duelo de ronda rápida",
+     "line": "¿Quién suma más puntos en 60 segundos?"
+    },
+    "fr-FR": {
+     "title": "Duel de manche rapide",
+     "line": "Qui marquera le plus de points en 60 secondes ?"
     }
    }
   }

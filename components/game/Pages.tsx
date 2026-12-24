@@ -85,7 +85,7 @@ export function Explore({onSeason,onRewards,onDetails,onAlbums,journeyView,onJou
  {panel==='bonus'&&<Modal title="Bonus turları" className="game-library-sheet" onClose={()=>setPanel(null)}><BonusLibrary progress={progress} onPlay={openSolo}/></Modal>}
  {panel==='stories'&&<Modal title="Hikâyeler" className="game-library-sheet" onClose={()=>setPanel(null)}><StoryCollection progress={progress} onPlay={openSolo}/></Modal>}
  {panel==='riddles' &&<Modal title="İpucu avı" className="game-library-sheet" onClose={()=>setPanel(null)}><RiddleShelf progress={progress} onPlay={openSolo}/></Modal>}
- {panel==='themes'&&<Modal title="Serbest oyun" className="game-library-sheet" onClose={()=>setPanel(null)}><label className="search-box"><Search size={18}/><input aria-label="Tema ara" placeholder="Konu ara" value={search} onChange={e=>setSearch(e.target.value)}/></label><div className="free-theme-list"><Group>{visible.map(t=><Row key={t.id} icon={<WorldArt themeId={t.id} crop/>} title={t.title} end={<ArrowRight size={18}/>} onClick={()=>setTheme(t)}/>)}</Group></div>{visible.length===0&&<p className="muted">Bu isimde bir konu bulunamadı.</p>}</Modal>}
+ {panel==='themes'&&<Modal title="Serbest oyun" className="game-library-sheet" onClose={()=>setPanel(null)}><label className="search-box"><Search size={18}/><input aria-label="Tema ara" placeholder="Konu ara" value={search} onChange={e=>setSearch(e.target.value)}/></label><div className="free-theme-list"><Group>{visible.map(t=><Row key={t.id} icon={<WorldArt themeId={t.id} crop/>} title={t.title} onClick={()=>setTheme(t)}/>)}</Group></div>{visible.length===0&&<p className="muted">Bu isimde bir konu bulunamadı.</p>}</Modal>}
  {panel==='chapters'&&<Modal title="Ek bölümler" className="game-library-sheet" onClose={()=>setPanel(null)}><div className="chapter-source-switch kt-segments" role="group" aria-label="Bölüm arşivi"><button aria-pressed={chapterCollection==='releases'} onClick={()=>setChapterCollection('releases')}>Tarihli bölümler</button><button aria-pressed={chapterCollection==='studio'} onClick={()=>setChapterCollection('studio')}>Ek bölümler</button></div><PublishedChapters key={chapterCollection} userId={userId} collection={chapterCollection} initial={chapterCollection==='releases'?releases:[]} onPlay={onExtra} browseReturn={browseReturn}/></Modal>}
  </Window>;
 }
@@ -136,7 +136,7 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
   {leaving&&<ConfirmDialog title="Profilden çıkılsın mı?" onClose={()=>setLeaving(false)} footer={<><Button kind="danger" onClick={()=>{setLeaving(false);void logout();}}>Çık ve sil</Button><Button kind="secondary" onClick={()=>setLeaving(false)}>Vazgeç</Button></>}>
    <div className="kt-erasure-copy"><h3>Profilden çıkılsın mı?</h3><p>Misafir profili bir daha açılamaz. Oynadığın her dilde bölümlerin, yıldızların ve çıkartmaların silinir.</p></div></ConfirmDialog>}</section>
  </section>}
- <Group><Row icon={<Settings size={21}/>} title="Ayarlar" end={<ArrowRight size={19}/>} onClick={onSettings}/></Group>
+ <Group><Row icon={<Settings size={21}/>} title="Ayarlar" onClick={onSettings}/></Group>
 
  </Window>;
 }

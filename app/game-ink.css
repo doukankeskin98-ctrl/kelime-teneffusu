@@ -11,9 +11,8 @@
 .selection-bubble{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:100%;width:max-content;z-index:0;padding:3px 12px;background:var(--feedback-paper);color:#fff;border-radius:14px;text-align:center;font:800 var(--f4)/27px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .scenic-play[data-selection] .selection-bubble{display:flex;align-items:center;gap:8px}
 .selection-bubble [data-selection-count]{font:600 var(--f1) var(--sans)}
-.bonus-landing{grid-column:2;grid-row:2;width:36px;height:32px;display:grid;place-items:center;align-self:center;color:var(--berrak-ui-dark);background:var(--berrak-wash);border-radius:12px;flex:none}
+.bonus-landing{width:36px;height:32px;display:grid;place-items:center;align-self:center;color:var(--berrak-ui-dark);background:var(--berrak-wash);border-radius:12px;flex:none}
 .bonus-landing>svg{width:21px;height:21px}.bonus-landing[data-word-arriving]>svg{visibility:hidden}
-.bonus-dashboard .bonus-target{min-width:0;flex:1}
 .bonus-session .screen-load-state{color:var(--k-paper);background:transparent}
 .game-app.journey-session>.screen-load-state{position:relative;color:var(--k-paper);background:transparent;min-height:70svh;justify-content:center}
 @media(prefers-reduced-motion:reduce){html :is(.board-ink .found-stroke,.play-praise *,.world-arrival){animation:none}:is(.word-end-flash,.play-praise>i,.word-chain i,.shatter-layer,.word-stamp-ring,.word-shine,.celebration-particles){display:none}}
