@@ -1,6 +1,5 @@
 import type {SceneKind} from './scene.ts';
 import {seededRandom,type Point} from './shatter.ts';
-
 /** What moves in the air of each world: tulip petals in Amsterdam, bubbles over the reef, snow in
  * the Alps. The same shapes drift behind the home screen and fly up when a word is found.
  * Presentation only: no word, point, star or reward depends on it. */
@@ -8,7 +7,6 @@ export type AirShape='petal'|'leaf'|'maple'|'snow'|'star'|'bubble'|'confetti'|'s
 /** fall: down with a sway · rise: up with a wobble · float: hangs and twinkles. */
 export type AirMotion='fall'|'rise'|'float';
 export interface WorldAir {shape:AirShape;motion:AirMotion;colors:readonly string[]}
-
 const flake=[0,60,120].map(deg=>{
  const a=deg*Math.PI/180,at=(x:number,y:number)=>`${(12+x*Math.cos(a)-y*Math.sin(a)).toFixed(2)} ${(12+x*Math.sin(a)+y*Math.cos(a)).toFixed(2)}`;
  const bar=(x0:number,y0:number,x1:number,y1:number)=>`M${at(x0,y0)}L${at(x1,y0)}L${at(x1,y1)}L${at(x0,y1)}Z`;
@@ -32,6 +30,19 @@ export const AIR_PATHS:Record<AirShape,string>={
 };
 const air=(shape:AirShape,motion:AirMotion,...colors:string[]):WorldAir=>({shape,motion,colors});
 const SCENE_AIR:Record<SceneKind,WorldAir>={
+ 'kiyi-liman':air('feather','fall','#ffffff','#ffe3cf','#d3e8f2'),'kiyi-carsi':air('spark','float','#ffd98a','#ff9a5c','#fff1cf'),
+ 'kiyi-patika':air('leaf','fall','#7fbf6a','#b9dc84','#e9f2c4'),'kiyi-fener':air('spark','float','#ffd76a','#fff3c4','#a9c4ff'),
+ 'doga-bahce':air('petal','fall','#ffc4d6','#ffffff','#ffe27a'),'doga-dere':air('drop','fall','#cdeee2','#ffffff','#a9dccb'),
+ 'doga-kamp':air('spark','rise','#ffa04a','#ffd27a','#ff7a4a'),'doga-gozlem':air('star','float','#ffffff','#a9c8ff','#ffe9a0'),
+ 'renkler-bahce':air('leaf','fall','#e2553f','#f2b63f','#8fbf52'),'renkler-mutfak':air('bubble','rise','#ffffff','#fff0d2','#ffe0b0'),
+ 'renkler-atolye':air('confetti','fall','#f2738c','#5cb8c4','#f5c451','#8f7fe0'),'renkler-muzik':air('note','rise','#ffd166','#ff8f7a','#ffffff'),
+ 'kesif-zanaat':air('spark','rise','#ff9a3c','#ffd98a','#d9703a'),'kesif-kitap':air('feather','fall','#f7ead0','#e2cfa6','#ffffff'),
+ 'kesif-yolculuk':air('plane','fall','#ffffff','#ffd58a','#a8d6ee'),'kesif-zaman':air('spark','float','#e8c06a','#fff0c9','#c99a4a'),
+ 'ufuk-orman':air('leaf','fall','#4fa05c','#8fcf6a','#c9e58a'),'ufuk-gol':air('feather','fall','#ffffff','#cfe9ea','#a9d3d8'),
+ 'ufuk-yagmur':air('drop','fall','#d7ecff','#ffffff','#b9d4f5'),'ufuk-kamp':air('maple','fall','#e8842f','#f2b13c','#c9512f'),
+ 'ufuk-ada':air('bubble','rise','#ffffff','#c4f3f0','#9fe0e8'),'ufuk-kent':air('balloon','rise','#ff7a6a','#ffd15c','#7ab8f2'),
+ 'ufuk-pazar':air('confetti','fall','#6fbf5c','#f2603f','#ffc93f'),'ufuk-firin':air('spark','fall','#fff6e2','#f7dcae','#ffffff'),
+ 'ufuk-sofra':air('petal','fall','#fff3c4','#ffffff','#ffd873'),
  observatory:air('star','float','#ffe38a','#ffffff','#b9c8ff'),bosphorus:air('feather','fall','#ffffff','#e6eef8','#cfdcec'),
  school:air('plane','fall','#ffffff','#ffe08a','#bfe3ff'),garden:air('petal','fall','#ff9ec0','#fff0f5','#ffd166'),
  bakery:air('spark','float','#fff3d6','#ffe0a8','#ffffff'),courtyard:air('note','rise','#ffffff','#ffd166','#c9b8ff'),
@@ -57,7 +68,6 @@ const SCENE_AIR:Record<SceneKind,WorldAir>={
  mexico:air('petal','rise','#ff9a2e','#ffb84a','#ff7a1f'),antarctica:air('snow','fall','#ffffff','#dff4ff','#ffffff'),edirne:air('petal','fall','#ff7fa6','#ffc2d4','#ffe08a'),
 };
 export const worldAir=(scene:SceneKind):WorldAir=>SCENE_AIR[scene]??SCENE_AIR.garden;
-
 export interface AirPiece {x:number;y:number;vx:number;vy:number;size:number;angle:number;spin:number;sway:number;phase:number;color:string;life:number}
 export const MAX_AIR_PIECES=34;
 /** Pieces of the world leaving a found word. `cells` are letter centres, `cell` one square's width. */
