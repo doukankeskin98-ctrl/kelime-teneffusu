@@ -9,6 +9,9 @@ import {LANGUAGE,LANGUAGES,LANGUAGE_CHOICE,TRIAL,type TrialLanguage} from '../li
 import {PILOT,type Pilot} from '../lib/i18n/pilot.ts';
 import {pilotWorlds} from '../lib/i18n/pilot-data.ts';
 import {offeredLanguage} from '../lib/i18n/offer.ts';
+import {TITLE_LIMIT,saysRiddle,titleWidth} from '../lib/game/rack-rows.ts';
+import {MAIN_JOURNEY} from '../lib/game/main-journey.ts';
+import {worldChapter} from '../lib/game/world-presentation.ts';
 import {languageStorage,languageStore,type PlainStorage} from '../lib/platform/language-storage.ts';
 
 const TRIALS=LANGUAGES.slice(1).map(l=>l.id as TrialLanguage),PILOT_WORLDS=Object.fromEntries(TRIALS.map(l=>[l,pilotWorlds(l)])) as Record<TrialLanguage,Pilot>;
@@ -160,5 +163,17 @@ describe('A new player is asked once in the language of the phone',()=>{
   const code=readFileSync('components/game/LanguageOffer.tsx','utf8');
   assert.equal(code.match(/chooseLanguage\(/g)!.length,1);assert.match(code,/const go=\(\)=>\{[^}]*asked\(\);if\(chooseLanguage\(offer\)\)location\.reload\(\)/);
   assert.match(readFileSync('components/game/App.tsx','utf8'),/LANGUAGE_CHOICE&&!TRIAL_LANGUAGE&&<LanguageOffer fresh=/);
+ });
+});
+
+describe('A chapter title keeps to one line on the smallest phone',()=>{
+ const trial=TRIALS.flatMap(l=>Object.entries(PILOT_WORLDS[l].levels).map(([id,level])=>({id:l+' '+id,title:level.band,clues:!!level.clues})));
+ const turkish=MAIN_JOURNEY.map(({chapter:c})=>({id:c.id,title:worldChapter(c.id,c.revision)?.topic??c.title,clues:!!c.clues}));
+ it('is never wider than the 320 px band can hold (measured with scripts/visual/dil-taramasi.mjs)',()=>{
+  assert.deepEqual([...trial,...turkish].filter(t=>!t.clues&&titleWidth(t.title)>TITLE_LIMIT).map(t=>`${t.id} ${t.title} ${titleWidth(t.title)}`),[]);
+ });
+ it('says "riddle" once: in the title or in the tag, never in both',()=>{
+  assert(trial.filter(t=>t.clues).every(t=>saysRiddle(t.title)));assert(!trial.some(t=>!t.clues&&saysRiddle(t.title)));
+  assert(saysRiddle('Paris bilmecesi'));assert(!saysRiddle('Yüzen çiçek pazarı'));
  });
 });

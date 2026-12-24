@@ -63,7 +63,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
     <svg viewBox="0 0 202 202" aria-hidden="true"><defs><linearGradient id="ring-gold" x1="0" y1="0" x2="1" y2="1"><stop className="gold-1"/><stop className="gold-2" offset="1"/></linearGradient></defs><circle cx="101" cy="101" r="88"/>{completed>0&&<circle className="earned" cx="101" cy="101" r="88" pathLength="360" strokeDasharray={`${completed===finished.length?360:Math.max(1,360*completed/finished.length-6)} 360`} transform="rotate(-87 101 101)" stroke="url(#ring-gold)"/>}</svg>
     <span className="ring-count"><b>{completed}/{finished.length}</b><small>bölüm</small></span>
    </button>
-   {shortcuts.map(({label,name,item,action,badge,ready})=><button type="button" key={label} className="berrak-shortcut" onClick={action} aria-label={name}>
+   {shortcuts.map(({label,name,item,action,badge,ready})=><button type="button" key={label} className="berrak-shortcut" data-long={label.length>7||undefined} onClick={action} aria-label={name}>
     <span><ItemArt item={item}/>{badge&&<em className="kt-day-count" data-ready={ready||undefined} aria-hidden="true">{badge}</em>}</span><b>{label}</b>
    </button>)}
   </div>

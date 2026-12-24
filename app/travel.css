@@ -46,7 +46,7 @@
  & article[data-state=shadow]{border-color:#ffffff26;background:#ffffff1a;box-shadow:none}
  & article[data-state=ready]{border-color:var(--k-gold)}
  & .medal-art{width:92px;height:92px;object-fit:contain}
- & h3{margin:0;font:800 var(--f4)/1.2 var(--rounded);letter-spacing:0;color:#fff;text-transform:none}
+ & h3{max-width:100%;margin:0;font:800 var(--f4)/1.2 var(--rounded);letter-spacing:0;color:#fff;text-transform:none;hyphens:auto}
  & p{margin:0;font:600 var(--f2)/1.3 var(--sans);color:var(--k-line);text-wrap:balance}
  & small{font:700 var(--f1)/1.2 var(--sans);color:#fff}
  & progress{width:100%;height:8px;margin-top:4px}}
@@ -109,5 +109,5 @@
 }
 #kelime-oyunu .profile-window .account-settings h2{display:flex;align-items:center;gap:8px}
 /* The swallow asks once whether it may write */
-.letter-offer .kt-body{display:grid;justify-items:center;gap:10px;text-align:center;& .kt-bird{width:118px;height:118px;margin-bottom:-16px}}
+.letter-offer .kt-body{align-items:center;gap:10px;text-align:center;& .kt-bird{width:118px;height:118px;margin-bottom:-16px}}
 .letter-sample{width:100%;margin:0;padding:14px 16px;text-align:start;& b{display:block;color:var(--k-umber);font:800 var(--f1)/1.3 var(--rounded)}& p{margin:3px 0 0;color:var(--k-brown);font:700 var(--f3)/1.4 var(--sans);text-wrap:pretty}}

@@ -4,6 +4,10 @@ import {LOCALE} from '../i18n/language.ts';
 const advances:Readonly<Record<string,number>>={A:.683,B:.637,C:.746,Ç:.746,D:.71,E:.59,F:.53,G:.741,Ğ:.741,H:.734,I:.296,İ:.296,J:.513,K:.665,L:.541,M:.86,N:.729,O:.758,Ö:.758,P:.65,R:.67,S:.671,Ş:.671,T:.61,U:.726,Ü:.726,V:.653,Y:.63,Z:.68,Ä:.683,W:.989,X:.672,Q:.758};
 export const targetAdvance=(c:string,concealed=false)=>/\s/.test(c) ? .35 : Math.max(concealed ? .64 : 0,advances[c]??advances[c.normalize('NFD')[0]!]??.86);
 /** How wide a chapter title is in the band, in letters' own units, so a long one is set smaller instead of breaking. */
+/** Long titles close up a little instead of getting smaller; TITLE_LIMIT is what the 320 px band holds in one line. */
+export const TITLE_LIMIT=16.6;
+/** "Paris bilmecesi" already says what the chapter is; the tag beside it would say it twice. */
+export const saysRiddle=(title:string)=>/bilmece|riddle|rätsel|adivinanza|devinette/i.test(title);
 export const titleWidth=(title:string)=>Number([...title.toLocaleUpperCase(LOCALE)].reduce((sum,c)=>sum+targetAdvance(/[·'’.,:;?!¿¡-]/.test(c)?'I':c)+.03,0).toFixed(2));
 /** Pick contiguous rows once per puzzle. A concealed label keeps its slot when revealed. */
 export function rackRows(labels:readonly string[],concealed:readonly boolean[]=[]):number[][] {
@@ -57,3 +61,4 @@ export function rowsForTargets(targets:readonly {label:string;group:number}[],ve
  const previous=entries.get(key);if(previous)return previous;
  const rows=rackRows(targets.map(t=>t.label),concealed);entries.set(key,rows);return rows;
 }
+export const titleStyle=(title:string)=>{const em=titleWidth(title);return {'--title-em':em,...(em>14.5?{'--title-gap':'.03em'}:{})} as React.CSSProperties;};

@@ -42,7 +42,7 @@
 13 | À travers le champ de lave | SENTIER BATON GOURDE TENTE VALLEE MOUSSE CRETE PANNEAU AMPOULE CAIRN RANDONNEE MARCHEUR DESERT
 14 | Devinettes de feu | ALLUMETTE=Un petit bout de bois à tête rouge qui ne sert qu’une fois; TISON=Il rougeoie encore quand la flamme est partie; TARTINE=Du pain qui aime la confiture; TORCHE=Elle porte la flamme olympique; PIMENT=Il brûle sans flamme; PHENIX=L’oiseau qui renaît de ses cendres; POMPIER=Il court là d’où tout le monde s’enfuit; BOUGIE=Sur le gâteau, on la souffle en faisant un vœu; SOUPE=On souffle dessus avant de la goûter
 15 | Chevaux islandais | CRINIERE SABOT GALOP TROT RENES ECURIE POULAIN CAVALIER ETRIER PONEY HARNAIS AVOINE CHEVAL HENNIR
-16 | À la recherche des baleines | BALEINE NAGEOIRE SOUFFLE DAUPHIN SONAR OCEAN SURFACE HORIZON KRILL ORQUE PLONGER JUMELLES PATIENCE SAUT
+16 | En quête des baleines | BALEINE NAGEOIRE SOUFFLE DAUPHIN SONAR OCEAN SURFACE HORIZON KRILL ORQUE PLONGER JUMELLES PATIENCE SAUT
 17 | Reykjavik en couleurs | FRESQUE CONCERT PULL LIBRAIRIE EGLISE ORGUE PLACE SOUVENIR CINEMA RUE DISQUE TOIT QUARTIER VITRINE
 18 | Soleil de minuit | COUCHANT DORMIR DORE ETE JUIN REVE REVEIL SOIR HORLOGE OREILLER VOLET CLARTE JOURNEE INFINI
 19 | Aurores boréales | AURORE VERT SOLAIRE HIVER TREPIED AIMANT EMERAUDE SPIRALE LUEUR NUIT COSMOS CIEL POLAIRE ONDE FEERIE
@@ -83,18 +83,18 @@
 06 | Florence à pied | COUPOLE FLEUVE STATUES CUIR COUR ARTISTE GLACE FOULE PLAN MUSEE PALAIS ORFEVRE TOURISTE RUELLES FRESQUES
 07 | Devinettes de cuisine | SEL=On ne le remarque que lorsqu’il manque; OIGNON=Tu le coupes, et c’est toi qui pleures; LOUCHE=Une cuillère profonde au long cou; TORCHON=Il essuie tout et ne se plaint de rien; RECETTE=Elle dit tout, sauf la quantité d’amour; MIEL=Tout un été de fleurs dans un pot; PASSOIRE=Elle laisse filer l’eau et garde les pâtes; RAPE=Le fromage y entre en bloc et ressort en neige; LEVURE=Minuscule, et elle soulève tout le pain
 08 | À la recherche des truffes | FLAIR CHENE CHIEN PISTE TERRE LAISSE CREUSER BOUE CHIOT SECRET PELLE AUBE NEZ BOIS CACHETTE ODEUR
-09 | La course de chevaux de Sienne | JOCKEY SELLES GALOPER ARRIVEE VICTOIRE RIVAL SABOTS TAMBOURIN BALCONS GAGNANT DEPART BANNIERE VIRAGES QUARTIERS PISTES
+09 | Le Palio de Sienne | JOCKEY SELLES GALOPER ARRIVEE VICTOIRE RIVAL SABOTS TAMBOURIN BALCONS GAGNANT DEPART BANNIERE VIRAGES QUARTIERS PISTES
 10 | Carrière de marbre | BLOC SCIE BLANC CAMION POLIR VEINE LOURD COIN BURIN SCULPTEUR PERCEUSE GRUES MARTEAU DALLE MONTAGNE POUSSIERE
 11 | La tour de Pise | ANGLE PENCHEE TOURISTES PHOTOS POSE GRAVITE ARCHES GAZON CELEBRE NIVEAU APPUI INGENIEUR SIECLE COLONNES ETAGE CLOCHER
 12 | Champ de tournesols | GRAINES PETALES TIGE ABEILLES JAUNE ETE POLLEN NECTAR EST ALOUETTE DISQUES TIEDEUR FLORAISON COEUR BOURDON MOISSON
 13 | Atelier de la Renaissance | CROQUIS PLATRE PINCEAUX MAITRE MECENE TOILES CRAIE GENIE INVENTEUR MIROIRS ANGE PORTRAITS ANATOMIE LUTH BRONZE APPRENTI
 14 | Devinettes de la campagne | COQ=Il réveille tout le monde sans jamais s’excuser; ESCARGOT=Il emporte sa maison à chaque promenade; ANE=De longues oreilles et un avis sur tout; BLE=Du pain, bien avant d’être du pain; TAUPE=Elle creuse toute la journée et ne voit presque rien; ORTIE=Une plante que l’on ne touche qu’une fois; RUCHE=Une ville avec une seule reine; TIQUE=Une minuscule invitée dont aucun chien ne veut; CHOUETTE=Elle se couche quand le fermier se lève; ARROSOIR=Il fait la pluie, mais seulement au jardin
 15 | Fête du village | ACCORDEON DANSEUR NAPPE PETARD RIRES ROTI VOISIN CHANTEUR TOMBOLA SALADIER MAIRE BANCS ENFANTS DESSERT ESTRADE ORCHESTRE CHAISE
-16 | La ville aux tours de pierre | PORTAIL REMPART SERRURE PUITS RIVALITE FAMILLE VOUTE MEDIEVAL PERCHOIR LIERRE MARCHANDS TOITURE HEURTOIR CRENEAUX BLASON VIGIE
-17 | Longue table sous les arbres | ORIGAN MELON CIGALES SALADE CARAFE MAMIE CONTE ASSIETTES COUSIN FIGUE OLIVES PECHE ROMARIN MIETTES DIMANCHE GRILLADE OMBRES
+16 | Les tours de pierre | PORTAIL REMPART SERRURE PUITS RIVALITE FAMILLE VOUTE MEDIEVAL PERCHOIR LIERRE MARCHANDS TOITURE HEURTOIR CRENEAUX BLASON VIGIE
+17 | Table sous les arbres | ORIGAN MELON CIGALES SALADE CARAFE MAMIE CONTE ASSIETTES COUSIN FIGUE OLIVES PECHE ROMARIN MIETTES DIMANCHE GRILLADE OMBRES
 18 | La nuit des lucioles | ECLAT ETINCELLE OBSCURITE GRILLONS PRE BOCAL MURMURE DANSER ETOILES HAIES CLIGNOTER BERCEUSE HIBOUX INSECTE SIGNAL NOIR
 19 | Jour de vendange | GANT CHARRETTE CAGEOT EQUIPE BASCULE TONNEAU SUEUR TAILLER CHANTER COTE FATIGUE SEPTEMBRE DEJEUNER GUEPE HOTTE BOTTE LABEUR BRAS
-20 | Cartes postales de Toscane | ADRESSE MEMOIRE SOUVENIR VILLA CHATEAUX STYLO SOUHAITS AMIE LETTRE FACTEUR COLLINES TIMBRES BAISER
+20 | Une carte de Toscane | ADRESSE MEMOIRE SOUVENIR VILLA CHATEAUX STYLO SOUHAITS AMIE LETTRE FACTEUR COLLINES TIMBRES BAISER
 @dunya 5 serengeti-goc | Grande migration, Serengeti
 @parca Chapeau de safari | Gnou | Collier de perles | Branche d’acacia | Nacelle de ballon | Première goutte
 @not En swahili, « safari » veut simplement dire « voyage ». | Plus d’un million de gnous parcourent le Serengeti chaque année à la recherche d’herbe. | Dans les colliers massaïs, chaque couleur a un sens. | La girafe cueille les feuilles d’acacia avec sa longue langue. | Les ballons décollent au lever du soleil, quand l’air est le plus calme. | La pluie trace le chemin : les troupeaux vont là où l’herbe reverdit.
@@ -130,7 +130,7 @@
 05 | Matin de marché | BAGUETTE CERISE POIREAU POIRE MOUTARDE PRUNE CELERI PIECES LAITUE HUITRE HERBE THYM ETAL PESEE CABAS CHARIOTS
 06 | Une journée au Louvre | PYRAMIDE MOMIE GARDIEN CADRES SCULPTURE MARBRE VENUS TABLEAU COULOIRS VERRE JOCONDE EGYPTE ROYAL VISITEURS BILLETS
 07 | Devinettes de la ville | TAXI=Tu lèves la main et il s’arrête; CLE=Elle ouvre chez toi et se cache quand tu es pressé; BOUCHON=Tout le monde s’en plaint, et tout le monde est dedans; HOTEL=Une maison pleine de lits, et aucun n’est à toi; STATUE=Debout depuis cent ans, elle n’est jamais fatiguée; TRAVAUX=Beaucoup de bruit pour que ce soit joli demain; AGENT=Il danse avec les bras au milieu des voitures; VITRINE=On la lèche avec les yeux; CADRAN=Sur la gare, il rappelle à tous qu’ils sont en retard; POUBELLE=Elle se régale de ce que tu ne veux plus
-08 | Les peintres de Montmartre | BERET MOULIN MODELES ATELIER HUILES CROQUER VERNIS BUTTE TOILE TUBE ART MANSARDE CHEVALETS MARCHES POSER
+08 | Peintres à Montmartre | BERET MOULIN MODELES ATELIER HUILES CROQUER VERNIS BUTTE TOILE TUBE ART MANSARDE CHEVALETS MARCHES POSER
 09 | Au ballet | TUTU PIROUETTE RIDEAU CYGNES POINTES SCENE BOUQUETS VIOLON GRACE CHIGNON LOGE BARRE DANSEUSE SAUTS ENTRECHAT CHAUSSON REPETER
 10 | Semaine de la mode | FOULARD ROBE TALON COUTURE BOUTON DENTELLES VELOURS SACOCHE TENDANCE PATRON EPINGLES MANNEQUIN PODIUM OURLET BIJOU SEQUIN
 11 | À la pâtisserie | TARTE ECLAIR CARAMEL AMANDE PRALINE VANILLE GLACAGE MERINGUE FEUILLETE GARNITURE FOURS BOITE CHOUX MOULE FRAISIER PAPILLE

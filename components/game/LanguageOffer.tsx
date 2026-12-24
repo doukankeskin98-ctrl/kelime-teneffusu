@@ -23,7 +23,7 @@ export function LanguageOffer({fresh}:{/** Nothing has been played on this phone
  const words=WORDS[offer],asked=()=>{try{localStorage.setItem(ASKED,offer);}catch{/* Asked again next time at worst. */}};
  const stay=()=>{asked();setOffer(null);};
  const go=()=>{setBusy(true);asked();if(chooseLanguage(offer))location.reload();else setOffer(null);};
- return <Window compact title={words.title} className="travel-window letter-offer" onClose={stay} footer={<><Button kind="play" lang={offer} disabled={busy} onClick={go}>{words.yes}</Button><Button kind="text" disabled={busy} onClick={stay}>Türkçe devam et</Button></>}>
+ return <Window compact title={words.title} titleLang={offer} className="travel-window letter-offer" onClose={stay} footer={<><Button kind="play" lang={offer} disabled={busy} onClick={go}>{words.yes}</Button><Button kind="text" disabled={busy} onClick={stay}>Türkçe devam et</Button></>}>
   <Bird pose="fly"/>
   <p className="travel-line" lang={offer}>{words.text}</p>
  </Window>;

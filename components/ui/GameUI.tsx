@@ -6,6 +6,8 @@ import {openGameDialog} from '@/lib/game/legacy-ui';
 type Children={children:ReactNode};
 type WindowProps = Children & {
  title: string;
+ /** Only when the title is not in the language of the game: capitals follow the language. */
+ titleLang?: string;
  onClose: () => void;
  footer?: ReactNode;
  compact?: boolean;
@@ -18,7 +20,7 @@ type WindowProps = Children & {
  panelArt?: string;
  scene?: { background: string; decoration?: ReactNode; leading?: ReactNode; home?: boolean };
 };
-export function Window({title,onClose,children,footer,compact=false,visuallyHiddenTitle=false,className='',surface='menu',context,badge,scene,panelArt}:WindowProps){
+export function Window({title,onClose,children,footer,compact=false,visuallyHiddenTitle=false,className='',surface='menu',context,badge,scene,panelArt,titleLang}:WindowProps){
  const ref=useRef<HTMLDialogElement>(null), heading=useRef<HTMLHeadingElement>(null), id=useId();
  const close=useRef(onClose);
  useLayoutEffect(()=>{close.current=onClose;},[onClose]);
@@ -40,7 +42,7 @@ export function Window({title,onClose,children,footer,compact=false,visuallyHidd
   {scene?.decoration}
   <header className={scene?'modal-head':'kt-head'}>
    {scene?.leading}{badge&&<span className="kt-badge">{badge}</span>}
-   <h2 id={id} className={visuallyHiddenTitle?'sr-only':undefined} tabIndex={-1} ref={heading}>{title}</h2>
+   <h2 id={id} className={visuallyHiddenTitle?'sr-only':undefined} lang={titleLang} tabIndex={-1} ref={heading}>{title}</h2>
    <button type="button" className={scene?'icon-button':'kt-close'} onClick={onClose} aria-label={scene?.home?'Ana sayfa':'Kapat'}>{scene?.home?<House/>:<X/>}</button>
   </header>
   <div className={scene?'modal-content':'kt-body'}>{children}</div>

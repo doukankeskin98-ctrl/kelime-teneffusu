@@ -34,6 +34,8 @@
   &>span{position:relative;display:grid;place-items:center;width:var(--tile);height:var(--tile);border-radius:30%;background:linear-gradient(#fff,var(--k-line));box-shadow:0 5px 0 var(--k-lilac),0 11px 20px #1d163866}
   & .kt-item{width:88%;height:88%;object-fit:contain}
   &>b{padding:3px 9px;border-radius:99px;background:#1d1638cc;font:800 var(--f1)/1.2 var(--rounded);white-space:nowrap}
+  /* A word wider than its tile grows towards the middle, never off the screen. */
+  &[data-long]{grid-template-columns:100%}&[data-long]>b{justify-self:start;margin-inline:-4px;padding-inline:6px;letter-spacing:-.02em}&[data-long]:nth-last-child(-n+2)>b{justify-self:end}
   &:active>span{transform:translateY(3px);box-shadow:0 2px 0 var(--k-lilac)}
  }
  & .home-bird{position:absolute;pointer-events:none;width:clamp(76px,22vw,104px);animation:home-bird 9s ease-in-out infinite;
