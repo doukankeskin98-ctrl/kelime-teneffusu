@@ -1,0 +1,241 @@
+# Prueba en español: diez mundos de veinte niveles. Las palabras se eligieron en español para cada título, no se tradujeron. En el tablero no hay tildes; la Ñ sí es una letra. Sin palabras que resulten groseras en algún país hispanohablante.
+@dunya 1 amsterdam-bahar | Primavera en Ámsterdam
+@parca Bulbo de tulipán | Timbre de bici | Aspa de molino | Rueda de queso | Billete de barco | Corona naranja
+@not En la fiebre del tulipán, un solo bulbo raro llegó a costar lo que una casa. | En Ámsterdam hay más bicicletas que habitantes. | Durante siglos, los molinos holandeses sacaron agua para ganar tierra al mar. | En el mercado de Alkmaar, los quesos aún se llevan en andas de madera. | El anillo de canales del siglo XVII es Patrimonio Mundial de la UNESCO. | El 27 de abril, Día del Rey, toda la ciudad se viste de naranja.
+@bonus TULIPAN
+01 | Hola, Ámsterdam | CANAL PUENTE TULIPAN CASA BICI
+02 | Sobre dos ruedas | PEDAL SILLIN CADENA CESTA FRENO TIMBRE
+03 | Campo de tulipanes | PETALO TALLO BULBO FLOR HOJA AMARILLO
+04 | En el barco | ANCLA REMO CUERDA AGUA PATO TIMON CUBIERTA
+05 | Mercado de quesos | GOUDA CORTEZA LECHE BALANZA NATA TROZO SABOR
+06 | Dentro del molino | HARINA GRANO SACO TORRE VIENTO ASPAS TRIGO
+07 | Adivinanzas de lluvia | PARAGUAS=Se abre cuando el cielo se cierra; CHARCO=Los niños saltan en él después de la lluvia; TRUENO=Se oye después del relámpago; BOTAS=Mantienen los pies secos; NUBE=Pasa por encima de ti y nunca aterriza; ABRIGO=Lo último que te pones y lo primero que te quitas; TORMENTA=El tiempo cuando pierde la paciencia; GRANIZO=Hielo que cae del cielo; GOTA=El pedacito más pequeño de la lluvia
+08 | Casas altas del canal | LADRILLO VENTANA ESCALERA DESVAN CHIMENEA CORTINA PUERTA FACHADA
+09 | La panadería de la esquina | GOFRE SIROPE TORTITA HORNO MASA AZUCAR CANELA VITRINA
+10 | En el museo | MARCO LIENZO PINCEL RETRATO SALA ENTRADA BOCETO ESTATUA PINTURA
+11 | Puesto de flores | ROSA LIRIO ORQUIDEA VIOLETA RAMO JARRON LAZO PEONIA NARCISO MARGARITA
+12 | Un día en el parque | BANCO COLUMPIO FUENTE CESPED COMETA ARDILLA ESTANQUE MANTA PASEO MERIENDA
+13 | En el puerto | FERRY GAVIOTA GRUA MARINERO CAPITAN BRUJULA OLAS MUELLE MASTIL CARGA BOYA
+14 | Adivinanzas holandesas | ZUECOS=Zapatos tallados en madera; PATINES=Dos cuchillas para un canal helado; NARANJA=El color del país entero el Día del Rey; ARENQUE=Un pez que allí se come sujeto por la cola; DIQUE=Sujeta el mar para que no entre en casa; BICICLETA=En la ciudad hay más de estas que personas; MOLINO=Gira todo el día y nunca se mueve de su sitio; REMBRANDT=El pintor que llenó la noche de luz; QUESO=Tiene agujeros y nadie se queja
+15 | El Día del Rey | CORONA DESFILE MUSICA PUESTO GENTIO BAILE GLOBO CONFETI TROMPETA BANDERA GANGA
+16 | El estudio del pintor | CABALLETE PALETA SOMBRA MODELO PIGMENTO CARBON ESPEJO TABURETE BARNIZ LAPIZ ESPONJA
+17 | Café junto al agua | TETERA TAZA CUCHARA PASTEL CAMARERO CARTA BANDEJA LIMONADA TERRAZA AZUCARERO
+18 | Noche en el canal | FAROL LUNA ESTRELLA BRISA SUSURRO REFLEJO BUHO SILENCIO BARCA SERENO
+19 | Desfile de flores | CARROZA APLAUSO TRACTOR GUIRNALDA TAMBOR BALCON DISFRAZ JACINTO CLAVEL CAMARA AROMA PRADO
+20 | Tulipanes por todas partes | JARDIN SOL ROSADO MORADO FOTO SONRISA VISITA MARIPOSA ABEJA COLORES
+@dunya 2 izlanda-ates-buz | Fuego y hielo en Islandia
+@parca Gorro de lana | Guijarro negro | Cristal de hielo | Casco vikingo | Herradura | Aurora boreal
+@not La lana de las ovejas islandesas protege del frío y de la lluvia. | La playa de Reynisfjara es negra porque su arena viene de lava enfriada. | Los glaciares cubren cerca de una décima parte de Islandia. | Los cascos vikingos de verdad no tenían cuernos; los puso el teatro. | El caballo islandés tiene un paso especial y suave llamado tölt. | El cielo brilla cuando partículas del Sol chocan con el aire.
+@bonus GEISER
+01 | Aterrizaje en el norte | ISLA CHAQUETA BUFANDA MALETA GUANTES PASAPORTE NORTE AVION FRIO
+02 | Playa de arena negra | GUIJARRO BASALTO COLUMNA ESPUMA MAREA CUEVA ORILLA ROCA
+03 | Volcán | LAVA CRATER MAGMA HUMO ERUPCION CUMBRE CHISPA CALOR CENIZA RUGIDO
+04 | Aguas termales | VAPOR TOALLA MINERAL BURBUJA NADAR RELAJO TIBIO ALBORNOZ PISCINA AZUFRE
+05 | Granja de ovejas | CORDERO LANA ESTABLO PASTOR PASTO VALLA OVILLO TEJER HENO REBAÑO
+06 | Cascada | BRUMA SALTO ROCIO RIO ESTRUENDO PEÑASCO CORRIENTE CAÑON TORRENTE SALPICAR CAIDA
+07 | Adivinanzas heladas | CARAMBANO=Crece hacia abajo y solo cuando hace frío; MUÑECO=Tiene nariz de zanahoria y teme a la primavera; IGLU=Una casa redonda con paredes de nieve; MANOPLA=Un guante donde cuatro dedos viven juntos; TIRITAR=Lo que hace el cuerpo para entrar en calor; ESCARCHA=Dibuja flores blancas en la ventana; TRINEO=Te baja la cuesta y tú lo vuelves a subir; NEVERA=El sitio más frío de la cocina; ESTUFA=En invierno todos quieren sentarse a su lado
+08 | Acantilado de aves | PICO NIDO PLUMA BANDADA CORNISA POLLUELO ALA HUEVO ALCATRAZ GRITO VUELO
+09 | Pueblo de pescadores | RED CEBO SALMON BACALAO CAJA CAPTURA LANGOSTA GAMBA MUELLES BARCO MEJILLON ANZUELO
+10 | Sobre el glaciar | CRAMPON PIOLET CRISTAL TUNEL ICEBERG LADERA GRIETA AZUL DESHIELO CASCO GUIA CUERDAS
+11 | Barco vikingo | ESCUDO ESPADA DRAGON REMERO VIAJE GUERRERO SAGA RUNA FORJA CUERNO VELA HACHA
+12 | Elfos y troles | GIGANTE MAGIA HECHIZO LEYENDA CASTILLO TESORO FANTASMA DESEO ENANO ACERTIJO HADA BOSQUE
+13 | Por el campo de lava | SENDERO MOCHILA BASTON TERMO TIENDA VALLE MUSGO CRESTA SEÑAL AMPOLLA DESIERTO CAMINAR POLVO
+14 | Adivinanzas de fuego | CERILLA=La rascas una vez y se enciende; BRASA=Sigue brillando cuando la llama ya se fue; TOSTADA=Pan que ha conocido el calor; ANTORCHA=Lleva la llama olímpica; PIMIENTA=Quema sin tener llama; FENIX=El ave que renace de sus cenizas; HOGUERA=En la playa, de noche, todos se sientan alrededor; BOMBERO=Llega corriendo cuando todos se van corriendo; VOLCANES=Montañas con muy mal genio
+15 | Caballos islandeses | CRIN CASCOS GALOPE TROTE RIENDAS CUADRA POTRO JINETE ESTRIBO PONI ARNES COLA AVENA SILLA RELINCHO
+16 | En busca de ballenas | BALLENA ALETA SALTAR DELFIN SONAR OCEANO HORIZONTE KRILL ORCA BUCEAR CHORRO LOMO PACIENCIA
+17 | Reikiavik de colores | MURAL CONCIERTO JERSEY LIBRERIA IGLESIA ORGANO PLAZA RECUERDO CINE CALLE DISCO TEJADO BARRIO
+18 | Sol de medianoche | OCASO DORMIR DORADO VERANO JUNIO SUEÑO DESPIERTO TARDE RELOJ ALMOHADA PERSIANA CLARIDAD DIA INFINITO
+19 | Auroras boreales | AURORA VERDE SOLAR INVIERNO TRIPODE ASOMBRO IMAN ESMERALDA ESPIRAL DESTELLO NOCHE COSMOS CIELO POLAR ONDAS
+20 | Fuegos de Año Nuevo | COHETE CANTAR AMIGOS BRINDIS ABRAZO ESPERANZA ENERO FIESTA BENGALA RISAS CUENTA UVAS
+@dunya 3 kyoto-sonbahar | Otoño en Kioto
+@parca Cuenco de té | Grulla de papel | Galleta de ciervo | Jarrón de barro | Tablero de go | Farolillo de papel
+@not El matcha es la hoja de té entera, molida en polvo muy fino. | Dicen que quien dobla mil grullas ve cumplido su deseo. | En la vecina Nara, los ciervos se inclinan para pedir una galleta. | En el ikebana, el arte floral japonés, el vacío importa tanto como la flor. | En el juego del go, siempre empiezan las negras. | En las callejuelas de Gion, los farolillos se encienden al anochecer.
+@bonus ARCE
+01 | Primeras hojas rojas | OCTUBRE ESCARLATA RAMA COSECHA CRUJIDO BELLOTA AMBAR CASTAÑA ARCE GRANATE COPA
+02 | Bosque de bambú | BAMBU CAÑA TALLOS BALANCEO SOMBRAS RAIZ BROTE ALTURA SENDA VERDOR LUZ
+03 | Ceremonia del té | BATIDOR CUENCO INVITADO TATAMI AMARGO RITUAL MATCHA SORBO ANFITRION RODILLAS PAUSA KIMONO
+04 | Mil puertas rojas | SANTUARIO ESCALON ZORRO PIEDRA ORACION COLINA ARCO PEREGRINO INCIENSO TORII BERMELLON PASILLO
+05 | Jardín del templo | GRAVA RASTRILLO BONSAI CARPA ARMONIA PINO SETO ZEN PUENTES CALMA TORTUGA MUSGOS
+06 | Kimono | SEDA MANGA FAJA DIBUJO SANDALIA CUELLO SASTRE AGUJA HILO TELA PLIEGUE HORQUILLA BORDADO
+07 | Adivinanzas de otoño | ERIZO=Una bola de pinchos que duerme todo el invierno; CALABAZA=Una gigante naranja a la que le ponen cara; SETA=Tiene sombrero pero no cabeza; NIEBLA=La ves, y ella esconde todo lo demás; MERMELADA=Fruta de verano guardada en un tarro; MANZANA=Nunca cae lejos del árbol; ARAÑA=Cuelga su propia red y espera; NUEZ=Parece un cerebro diminuto dentro de una cáscara; ESPANTAJO=De pie en el campo, y no persigue ni a un gorrión
+08 | Comida callejera | FIDEOS RAMEN SUSHI BROCHETA PARRILLA ARROZ TEMPURA WASABI CALDO JENGIBRE TOFU SESAMO PULPO SOJA
+09 | Callejuelas de Gion | GEISHA SOMBRILLA CALLEJON SAUCE PAPEL CELOSIA PEINE BIOMBO MASCARA FLAUTA ABANICO MADERA FAROLES
+10 | Taller de cerámica | ARCILLA TORNO ESMALTE ALFARERO TARRO BARRO GIRAR REPARAR VASIJA ESTANTE FORMA PLATO DELANTAL ORO
+11 | Los ciervos de Nara | ASTA CERVATO GALLETA MANADA MANSO HIERBA PASTAR HOCICO CIERVA SUAVE TIMIDO ARBOLEDA SALUDO OREJA
+12 | Tren bala | ANDEN EXPRESO VIA ASIENTO VELOZ EQUIPAJE LLEGADA MOTOR HORARIO REVISOR BILLETE FIAMBRERA VAGON
+13 | Castillo de samuráis | YELMO FOSO MURALLA GUARDIA KATANA LEAL ARQUERO FORTALEZA VALIENTE LANZA NINJA ALMENA SEÑOR ARMADURA HONOR
+14 | Adivinanzas de papel | ORIGAMI=Un pájaro hecho de una hoja, y sin tijeras; HAIKU=Un poema de diecisiete sílabas; SOBRE=Guarda un secreto y al final lo rompen; BORRADOR=Se hace más pequeño con cada error; SELLO=Viaja por el mundo sin salir de su esquina; DIARIO=Conoce todos tus días; TEBEO=Una historia contada en viñetas; MARCADOR=Nunca lee, pero siempre sabe la página; TIJERAS=Dos hojas que cortan las demás
+15 | Mirando la luna | CONEJO POEMA PLATA GRILLO REDONDA HALO CRECIENTE LUNAR ECLIPSE ANOCHECER MAREAS COJIN PORCHE LUMINOSA GALAXIA
+16 | Montañas de niebla | PICOS CEDRO MONO ARROYO ECO ESCALAR HELECHO PAGODA ERMITAÑO CATARATA MIRADOR NUBES ALIENTO SILBIDO
+17 | En el mercado cubierto | RABANO ALGA CUCHILLO TENDERO ESPECIA ANGUILA CALAMAR CAQUI ALUBIA CABALLA BOLSA MUESTRA ATUN BERENJENA ENCURTIDO
+18 | Faroles al anochecer | LAMPARA PENUMBRA LLAMA TEMPLO FULGOR VELAS CALLEJA PAPELES MECHA ALUMBRAR CALIDO FILA ESTELA
+19 | El gran cortejo | EMPERADOR TAMBORES CARRO PALACIO DAMA CABALLO NOBLE MARCHA ANTIGUO CARRUAJE TUNICA SEQUITO BUEY TRADICION TRAJE GONG
+20 | Una alfombra de hojas | ALFOMBRA GRACIAS GINKGO ESTACION CESTO DESPEDIDA POSTAL AMARILLAS REGRESO RECORDAR OCRE LADERAS
+@dunya 4 toskana-hasat | Cosecha en la Toscana
+@parca Taza de café | Racimo de uvas | Rama de olivo | Trozo de mármol | Llave del castillo | Corona de cosecha
+@not En Italia, el café suele tomarse de pie, junto a la barra. | En la Toscana, la uva se recoge casi siempre en septiembre. | Un olivo puede vivir cientos de años y seguir dando fruto. | Miguel Ángel talló su David en un bloque de mármol de Carrara. | San Gimignano es famoso por las torres de piedra que guarda de la Edad Media. | Los girasoles jóvenes siguen al Sol; ya abiertos, miran siempre al este.
+@bonus RACIMO
+01 | Mañana en la plaza | ESPRESSO PALOMA CAMPANA PERIODICO MOTO MESA CRUASAN SOPORTAL SALUDAR VENDEDOR ADOQUIN IGLESIAS SOL QUIOSCO
+02 | En el viñedo | UVA RACIMO CEPA CANASTA TIJERA MADURA SUELO PARRA DULCE ZUMO HILERA HOJAS CUBO SARMIENTO TIERRA
+03 | La almazara | OLIVA ACEITE PRENSA BOTELLA PAN ESCALERA MANTAS CAMPESINO PLATEADO AROMA MUELA VERDE EMBUDO TOSTADO OLIVAR
+04 | Pasta fresca | RAVIOLI TOMATE ALBAHACA AJO QUESOS SALSA TENEDOR LASAÑA HERVIR MACARRON RODILLO SEMOLA OLLA HUEVOS
+05 | El camino de cipreses | CURVA COLINAS TRACTOR GRANJA POLVO AVENIDA CICLISTA BUZON LAGARTIJA CIPRES BRUMOSO LEJANIA CIGARRA GRAVILLA
+06 | Florencia a pie | CUPULA RIO ESTATUAS CUERO PATIO PALACETE ARTISTA HELADO GENTE MAPA GALERIA PUENTE FRESCO ORFEBRE TORRES
+07 | Adivinanzas de cocina | SAL=Solo se nota cuando falta; CEBOLLA=La cortas tú y el que llora eres tú; CUCHARON=Hondo y de mango largo, reparte la sopa; MANDIL=Se queda las manchas para que tú no las tengas; RECETA=Lo cuenta todo menos la cantidad de cariño; MIEL=Un verano entero de flores en un tarro; COLADOR=Deja pasar lo pequeño y se queda lo grande; RALLADOR=El queso entra en bloque y sale como nieve; LEVADURA=Es diminuta y levanta el pan entero
+08 | En busca de trufas | OLFATO ROBLE PERRO RASTRO TIERRA RAICES CORREA TESORO LINTERNA CAVAR FANGO BOSQUES CACHORRO SECRETO PALA ALBA
+09 | La carrera de Siena | JOCKEY SILLAS BANDERA GALOPAR META TROMPETA VICTORIA RIVAL CASCO DESFILE TAMBOR BALCON PLAZAS BARRIOS GANADOR CURVAS
+10 | Cantera de mármol | BLOQUE SIERRA BLANCO CAMION PULIR VETA PESADO CUÑA CINCEL ESCULTOR TALADRO GRUAS MARTILLO LOSA MONTE
+11 | La torre de Pisa | ANGULO INCLINADA PELDAÑO TURISTA FOTO POSE GRAVEDAD ARCOS CESPED FAMOSA NIVEL SOPORTE INGENIERO SIGLO CATEDRAL COLUMNAS
+12 | Campo de girasoles | PIPA PETALOS TALLO ABEJA AMARILLA VERANO POLEN NECTAR ESTE ALONDRA DISCO GIRO FLORECER SEMILLA CAMPO MARIPOSAS CALUROSO
+13 | Taller del Renacimiento | FRESCOS BOCETOS YESO PINCELES MAESTRO MECENAS LIENZOS TIZA GENIO INVENTOR ESPEJOS ANGEL RETRATOS ANATOMIA ANDAMIO LAUD BRONCE
+14 | Adivinanzas del campo | GALLO=Despierta a todos y nunca pide perdón; CARACOL=Se lleva la casa a cada paseo; BURRO=Orejas largas y opinión propia; TRIGO=Pan, mucho antes de ser pan; ARCOIRIS=Para verlo, sol y lluvia tienen que ponerse de acuerdo; TOPO=Cava todo el día y no ve casi nada; ORTIGA=Una planta que solo se toca una vez; GARRAPATA=Una invitada diminuta que ningún perro quiere; COLMENA=Una ciudad con una sola reina
+15 | Fiesta del pueblo | ACORDEON BAILARIN MANTEL PETARDO RISA ASADO VECINO GUIRNALDA CANTANTE RIFA FUENTE VERBENA ALCALDE BANCOS NIÑOS POSTRE TARIMA ORQUESTA SILLA
+16 | El pueblo de las torres | PORTON MURALLAS CERRADURA POZO RIVALIDAD FAMILIA CALLEJON MEDIEVAL CERRO POSTIGO HIEDRA MERCADER TEJADOS ALDABA ALMENAS VIGIA ESCUDOS PIEDRAS
+17 | Mesa larga bajo los árboles | OREGANO MELON CHICHARRA ENSALADA JARRA ABUELA CUENTO PLATOS PRIMO SOMBRA HIGO ACEITUNA TOSTADAS DURAZNO ROMERO DOMINGO BANQUETA MIGAS
+18 | Noche de luciérnagas | BRILLO CHISPAS OSCURIDAD GRILLOS PRADERA POLILLA FRASCO SUSURRO DANZA TEMPLADA ESTRELLAS SETOS PARPADEO NANA BUHOS INSECTO SEÑALES
+19 | Día de vendimia | GUANTES CARRETA CAJON EQUIPO BOTAS BASCULA SOMBRERO BARRIL SUDOR PODAR CANTOS CUESTA CANSANCIO SETIEMBRE ALMUERZO AVISPA FAENA JORNADA UVITAS SOLEADO
+20 | Postales de la Toscana | DIRECCION MEMORIA RECUERDO VILLA CASTILLOS COSTA CERAMICA BOLIGRAFO DESEOS AMIGA CARTA CARTERO ESQUINA SELLOS
+@dunya 5 serengeti-goc | Gran migración, Serengueti
+@parca Sombrero de safari | Ñu | Collar de cuentas | Rama de acacia | Cesta de globo | Primera gota de lluvia
+@not En suajili, «safari» significa simplemente «viaje». | Más de un millón de ñus recorre cada año el Serengueti en busca de hierba. | En los collares masáis, cada color tiene un significado. | Las jirafas arrancan las hojas de la acacia con su larga lengua. | Los globos despegan al amanecer, cuando el aire está más tranquilo. | La lluvia dibuja la ruta: las manadas van adonde la hierba reverdece.
+@bonus LEON
+01 | Amanecer en la sabana | LEON HIERBA JIRAFA ESPINA AGUILA HORIZONTE BOSTEZO LLANURA TERMITA ANTILOPE DORADA INMENSO ARBUSTO ROCIO
+02 | En el jeep del safari | CONDUCTOR CAMARA RUEDA BACHE TECHO MOTOR HUELLA RADIO VOLANTE AGUA GUARDA BOCINA MAPA NEUMATICO CHOFER
+03 | La manada de rayas | CEBRA RAYA POTRILLO PEZUÑA NEGRO BLANCA CRINES COZ SEGUIR CIENTOS TROTAR PASTOS GEMELAS
+04 | En la charca | BUFALO SED BARRO ELEFANTE BABUINO GARZA TROMPA CIGUEÑA BEBER RANA JUNCO ONDA BAÑO MANADAS CHAPOTEO ORILLAS
+05 | Desayuno de jirafas | ACACIA LENGUA CUELLOS MANCHA ESPINAS PESTAÑA RAMAS MASTICAR CUERNOS COPAS ALTISIMA ESTIRAR ALCANZAR TERNURA
+06 | La familia del león | RUGIDO MELENA CACHORRO LEONA BIGOTE ZARPA CAZA SIESTA GARRA JUGUETON PADRE PACIENCIA ACECHO FIERA
+07 | Adivinanzas de animales | LORO=Lo repite todo y no entiende nada; CAMELLO=Lleva la despensa a la espalda; TORTUGA=Le ganó una carrera a la liebre; CAMALEON=Se cambia de ropa sin pasar por casa; AVESTRUZ=El ave más grande del mundo, y no vuela; CANGURO=Una madre con bolsillo; PEREZOSO=Nunca ha tenido prisa; FLAMENCO=Es rosa por lo que come; HAMSTER=Guarda el almuerzo en los mofletes
+08 | Cruzar el río | COCODRILO CORRIENTE MANADA SALTO RIESGO NADAR FANGOSO VALOR TERNERO ESTAMPIDA MANDIBULA HONDO PELIGRO SALPICAR ROCAS EMPUJON
+09 | La velocidad del guepardo | CARRERA MUSCULO GACELA SEGUNDO AGIL ESBELTO GIRAR ALIENTO RAPIDEZ RECORD ACECHAR GUEPARDO ZANCADA COLAS LOMO
+10 | Aldea masái | CUENTAS LANZA GANADO CERCA ROJO GUERRERO CHOZA ANCIANO COLLAR CANTO CALABAZA LECHE PASTORES FUEGO SANDALIA SALTOS TRADICION
+11 | Globo al amanecer | QUEMADOR FLOTAR PILOTO CUERDA VISTA LLAMA ATERRIZAR CALMA ALTITUD SEDA NUBE VIENTO CANASTO DESAYUNO ASCENSO SOMBRA SILENCIO
+12 | Aves de la llanura | BUITRE PLUMAS NIDOS ALAS HALCON TEJEDOR PICO BANDADA GRULLA POSARSE PLANEAR TRINO PLUMAJE GARRAS
+13 | Huellas en el polvo | HIENA PISADA LEOPARDO PISTA CHACAL SENDA TALON FRESCA RASTREAR ROTA MANGOSTA ARAÑAZO ARENA FORMAS GUIAS VENTOSO OLFATEAR
+14 | Adivinanzas de la sabana | MOSQUITO=Pequeño para verlo, ruidoso para dejarte dormir; BAOBAB=Un árbol que parece plantado al revés; OREJAS=El elefante las usa de abanico; SEQUIA=Toda la tierra espera que se acabe; GORILA=Se golpea el pecho y vive de hojas; MARFIL=Vale más cuando lo lleva el elefante; SERPIENTE=Se quita la piel como una camisa vieja; HORMIGA=Carga más que ella misma y nunca se queja; ESPEJISMO=Un lago que se aleja cuando te acercas
+15 | Historias junto a la fogata | BRASAS LEÑA HUMO MANTA GUITARRA OYENTE CREPITAR TETERA TIENDA LEYENDAS NOCHE CIRCULO GUISO ASOMBRO FOGATA AULLIDO LINTERNA RELATO ABRIGO
+16 | Cráter del Ngorongoro | VOLCAN BORDE SELVA LAGO FLAMENCOS SALINA DESCENSO ELEFANTES EMPINADO NIEBLA MIRADOR MANANTIAL CONO ANTIGUO FONDO PARED VERDOSO
+17 | Ritmo de África | TAMBORES RITMO PALMAS DANZAR MASCARAS FLAUTAS ARPA SONAJERO CORO FESTIVAL PISOTON MARIMBA PASO VOZ GONG PULSO SONRISA
+18 | Safari de noche | FOCO OJOS BUHO GALAGO LUNA AULLAR AGACHARSE OSCURO CAZADOR ESCORPION BRILLAR SIGILO SERPIENTE CRUJIR OLOR GATO QUIETUD
+19 | El gran viaje | INSTINTO TERNEROS MILLON TORMENTA NORTE KILOMETRO LLEGADA HAMBRE INFINITA PRADERAS LIDER VUELTA JUNTOS REGRESAR ESFUERZO SUR CRIAS ESPERANZA
+20 | Por fin llueve | CHARCOS TRUENO BROTES ALEGRIA FLORES PRADO ARCOIRIS RAYO GOTAS FRESCOR PERFUME MOJADO RAICES EMPAPADO
+@dunya 6 paris-aksamustu | Media tarde en París
+@parca Azucarero de plata | Grabado antiguo | Paleta de pintor | Zapatilla de ballet | Trozo de vidriera | Acordeón de la calle
+@not En los cafés de París, las sillas suelen mirar a la calle y no unas a otras. | Los puestos de libros del Sena llevan allí más de 400 años. | Monet pintaba el mismo paisaje una y otra vez, según cambiaba la luz. | Las bailarinas eran uno de los temas favoritos del pintor Degas. | Los rosetones de Notre-Dame son del siglo XIII. | El vals parisino llamado «musette» se toca con acordeón.
+@bonus PINTOR
+01 | Café de la esquina | CAMARERO TOLDO CRUASAN SILLA PLATILLO CANICHE ACERA MENU CHARLA CREMA VELADOR AZUCAR REVISTA PIZARRA TERRAZAS
+02 | A orillas del Sena | BARCAZA MUELLE PUENTE PESCADOR GAVIOTAS FAROLA SAUCES PASEAR CORRIENTE PAREJA REFLEJOS ISLOTE ANCLAS GABARRA VELERO
+03 | La torre Eiffel | HIERRO ASCENSOR REMACHE ANTENA TORNILLO DESTELLOS SIMBOLO ACERO PICNIC CIMA PATAS CATALEJO COLA VISTAS
+04 | Libros junto al río | NOVELA POETA CAPITULO CUBIERTA ESTANTES PAGINA CARTEL COMIC AUTOR LECTOR EDICION GRABADO VERSO TOMO IMANES
+05 | Mañana de mercado | RABANITO BAGUETTE CEREZA PUERRO PERA BASCULA MOSTAZA CIRUELA QUESERO APIO MONEDAS PUESTOS LECHUGA OSTRA HIERBAS TOMILLO
+06 | Un día en el Louvre | PIRAMIDE MOMIA GUARDIAN MARCOS ESCULTURA MARMOL VENUS CORONA CUADRO PASILLO VISITANTE VIDRIO SONRIENTE RETRATO EGIPCIO REAL
+07 | Adivinanzas de ciudad | TAXI=Levantas la mano y se detiene; SEMAFORO=Con él en rojo, todos tienen tiempo; LLAVE=Abre tu casa y se esconde cuando tienes prisa; TRAFICO=Todos se quejan de él y todos están dentro; ESPEJO=Muestra a todos y no se acuerda de nadie; HOTEL=Una casa llena de camas y ninguna es tuya; ESTATUA=Lleva cien años de pie y no se cansa; OBRAS=Mucho ruido hoy para que mañana quede bonito; BUZON=Come cartas y nunca engorda
+08 | Pintores de Montmartre | BOINA CABALLETE PALETAS MOLINO MODELO TALLER OLEO BOCETO BARNIZ CUESTA LIENZO TURISTAS TUBO ARTE BUHARDA ESCALINAS
+09 | En el ballet | TUTU PIRUETA TELON ORQUESTA CISNE PUNTAS ESCENA RAMOS VIOLIN ENSAYO GRACIA VESTUARIO MOÑO PALCO BARRA BAILARINA SALTOS
+10 | Semana de la moda | PASARELA BUFANDA VESTIDO TACON COSTURA AGUJA BOTON ENCAJE BOLSO TENDENCIA PERFUME SEDAS MODISTA PATRON ALFILER
+11 | En la pastelería | TARTA NATA CARAMELO ALMENDRA BRIOCHE PRALINE VAINILLA GLASEADO MERENGUE HOJALDRE RELLENO HORNOS CAJITA CHOCOLATE CAPAS MOLDE
+12 | Jardines al sol | CARRUSEL VELEROS ROSAL ESTANQUE AJEDREZ GORRION TITERE SETO PONI QUIOSCO ROSALEDA FUENTES CORREDOR PARTERRE GRAVA TULIPANES
+13 | Notre-Dame | GARGOLA ORGANO AGUJAS CORO ARCOS CIRIO GOTICO CAPILLA ROBLES ANDAMIO ROSETON PILAR PLOMO CANTERO NAVE BOVEDA RESTAURAR
+14 | Adivinanzas de arte | PIANO=Tiene 88 teclas y no abre ninguna puerta; SOMBRA=Copia todo lo que haces, pero nunca en color; CUADERNO=Escucha tus ideas y las guarda en renglones; APLAUSO=El ruido de manos que más gusta a los artistas; MAGO=Primero te enseña las mangas vacías; RIMA=Hace que el gato encuentre un zapato; MUSA=Visita al poeta cuando le da la gana; PAYASO=Se tropieza a propósito; ESCULTOR=Quita todo lo que no es caballo
+15 | En el metro | TUNEL ANDENES LINEA SALIDA PASAMANOS HORARIO TORNO AZULEJO MUSICO VAGON PRISA PUERTAS ASIENTOS SEÑAL VIAJERO RIELES PLANO
+16 | Palacio de Versalles | REY REINA TRONO CARROZA JARDINERO LAMPARA PELUCA ESPEJOS CORTESANO LUJO CANALES ORO TERRAZA BANQUETE MARMOLES SALON DORADOS ALCOBA PAJE
+17 | Músicos callejeros | ACORDEON SOMBRERO MONEDA VALS MELODIA SAXOFON ESQUINA VIOLINES CLARINETE BANJO RITMOS CANCION PROPINA APLAUDIR GUITARRAS PUBLICO BAJO NOTAS
+18 | Lluvia sobre los tejados | CHIMENEA GATO CANALON LLOVIZNA PARAGUAS TRAGALUZ PIZARRAS PALOMAS ANTENAS CHARCO GOTERA ZINC DESVANES TRUENOS VENTANAL TEJA GRISES MOJARSE CLARABOYA
+19 | La hora dorada | PUESTA FACHADAS BRONCE MIEL SILUETA TIBIEZA CUPULAS FOTOS BALCONES SOMBRAS LUZ ENAMORADO AMBAR PUENTES BRILLOS OCASO INSTANTE TEJADO CIELOS FULGOR RIBERA
+20 | Hasta pronto, París | MALETA BESO TREN ANDEN ADIOS PERFUMES POSTAL LAGRIMA ABRAZO REGRESO ALBUM PROMESA RECUERDOS PAÑUELO
+@dunya 7 mercan-denizi | Buceo en el mar del Coral
+@parca Máscara de buceo | Pez payaso | Ancla oxidada | Correa de surf | Submarino amarillo | Coral rosa
+@not La Gran Barrera de Coral mide unos 2.300 kilómetros. | El pez payaso vive a salvo entre los tentáculos urticantes de la anémona. | Con el tiempo, los barcos hundidos se vuelven hogar de corales y peces. | La caracola crece junto con el animal que vive dentro. | El periscopio usa espejos para ver desde el agua lo que pasa arriba. | El coral no es una planta: lo construyen animales diminutos.
+@bonus CORAL
+01 | Listos para bucear | ALETAS GAFAS TRAJE BOTELLA BURBUJAS OXIGENO BARCO CINTURON PESAS ESCALERA RESPIRAR COMPAÑERO SEGURIDAD REGULADOR TUBO
+02 | Jardín de coral | POLIPO ARRECIFE ESPONJA ANEMONA COLONIA ERIZO ALGAS ROSADA RAMITA CALIZA FRAGIL CORALES TURQUESA VIVO ESTRELLA
+03 | La casa del pez payaso | HOGAR AMIGO NADAR TENTACULO NARANJA RAYAS REFUGIO HUEVOS DIMINUTO GUARDIAN AMISTAD BRANQUIA ESCONDITE FAMILIA VECINOS PICADURA MECERSE
+04 | Playa de las tortugas | CAPARAZON NIDO ARENAL LUNA HUELLAS ARRASTRAR ENTERRAR OCEANO PALMERA LENTITUD MAREA ISLA CRIAS DUNA NACER BAHIA
+05 | El barco hundido | NAUFRAGIO ANCLA OXIDO TESORO CAPITAN MASTIL CAÑONES CASCO MISTERIO HELICE TORMENTA CARGA COFRE BARRILES PROA TIMON
+06 | Amigos delfines | SALTO SILBIDO SONRISA CHASQUIDO LISTO CURIOSO VELOZ OLAS HOCICO ACROBATA JUEGO SONAR CHAPUZON GRUPO DELFINES ALEGRE
+07 | Adivinanzas de playa | CANGREJO=Camina de lado y lleva tijeras; OLA=Llega, rompe y vuelve a llegar; TOALLA=Te guarda el sitio en la arena mientras nadas; CARACOLA=Póntela en la oreja y oirás el mar; HAMACA=Una cama que necesita dos árboles; MEDUSA=Es casi toda agua y aun así pica; GAVIOTA=Cuidado con tu bocadillo, ya lo está mirando; SOMBRILLA=En la playa hace de árbol, pero se cierra y se lleva; CASTILLO=De arena, dura hasta que sube la marea
+08 | Criaturas del abismo | PULPO LUZ OJOS SONDA CALAMAR PRESION TINIEBLA COLMILLO FOSA ANGUILA FRIO GIGANTES RARO VAMPIRO SILENCIO FAROLILLO PROFUNDO ABISMOS LUMINOSO
+09 | Clase de surf | TABLA CERA REMAR CAIDA CRESTA ESPUMA SAL POSTURA ORILLA RODILLA BRAZADA NOVATO VIENTO CORREA MAR
+10 | Pescadores de perlas | PERLA OSTRA PULMON CUCHILLO COLLAR BRILLO CESTA HONDURA JOYERO REDONDO LAGUNA RAREZA BLANCURA NACAR SOGA MOLUSCO ANILLO
+11 | El submarino amarillo | ESCOTILLA MARINERO BOTONES RADAR SIRENA PALANCA MOTOR LITERA MANDO LASTRE HUNDIRSE CABINA TUBERIA AMARILLO
+12 | Vida en la isla | COCO CABAÑA PESCA CANOA LORO MANGO PALMAR BANANO DESCALZO RED SOLEADO TUCAN BRISA PIRAGUA GALLO HAMACAS LAGUNAS PIÑA
+13 | Tiburón a la vista | TIBURON JAULA DIENTES ALETA MARTILLO TIGRE RONDAR PELIGRO MANDIBULA REMORA OLFATO BUZO SIGILO NERVIOS CICATRIZ RESPETO ALERTA
+14 | Adivinanzas submarinas | BALLENA=La cantante más grande del mar; PLANCTON=La comida más pequeña del animal más grande; LANGOSTA=Se pone roja cuando ya es tarde; MAREA=La Luna tira de ella dos veces al día; NUTRIA=Duerme de la mano de su pareja para no perderse; SARDINA=Viaja apretada hasta en la lata; ICEBERG=Solo te enseña la punta; HIPOCAMPO=Aquí es el padre quien lleva a los bebés; ATLANTIDA=El continente que nadie ha sabido encontrar
+15 | Ballet de mantarrayas | ALAS PLANEAR ELEGANTE VOLTERETA VIENTRE BOCA GRUPO LENTO GIRO BAILAR MANCHAS LIMPIEZA CIRCULOS INMENSA NOCHE COLA ARMONIA VUELO ESTELA
+16 | Colores del arrecife | VIOLETA ESMERALDA PURPURA INDIGO ESCAMA LIMON CAMARON CAMUFLAJE NEON BABOSA DORADO ARCOIRIS PLATA CARMESI AZULADO CELESTE GOBIO ROJIZO
+17 | Salvar el arrecife | CIENCIA PLASTICO PROTEGER LIMPIAR CLIMA LEY PLANTAR FUTURO DATOS PARQUE ESPERANZA ESCUELA BASURA RECICLAR VIVERO SANAR CUIDAR
+18 | Inmersión nocturna | LINTERNA CANGREJOS DORMIDO MORENA HAZ PULPOS GESTO CUERDA PARPADEAR QUIETO NEGRURA FLOTAR LUCES CALAMARES DESTELLO OSCURO
+19 | Todo el océano | DELFIN TROPICAL TORTUGA HORIZONTE RAYA PELICANO BARRACUDA ATUN ARENQUE INMENSO EXPLORAR BALLENAS KELP PEZ VIDA SARDINAS FOCA ATOLON MERLUZA
+20 | De vuelta a la superficie | SOL TOALLAS DIARIO SONRIENTE EQUIPO AMIGOS DUCHA AVENTURA HISTORIA FOTO PUERTO SECARSE AIRE REIR
+@dunya 8 newyork-yilbasi | Nochevieja en Nueva York
+@parca Cucurucho de castañas | Disco de jazz | Pala de pizza | Camiseta de básquet | Pase de prensa | Bola de Año Nuevo
+@not En invierno, las esquinas huelen a castañas asadas. | En los años veinte, los clubes de jazz de Harlem sonaban hasta la madrugada. | La primera pizzería famosa de la ciudad abrió en Manhattan en 1905. | La primera canasta de baloncesto fue una cesta de melocotones. | Times Square se llama así por el periódico que se mudó allí. | La bola de Año Nuevo de Times Square bajó por primera vez en 1907.
+@bonus CIUDAD
+01 | Taxi amarillo | CHOFER BOCINA ATASCO PROPINA MALETERO CRUCE RECIBO SEMAFORO FRENOS PRISAS TARIFA ESQUINAS MOTORES AVENIDAS TIMBRAZO
+02 | Rascacielos | PISO CRISTAL ACERO ASCENSOR OFICINA VENTANAS CEMENTO ALTURA AZOTEA VESTIBULO GRUA PLANTAS NUBES VERTIGO ANTENA CIMIENTO
+03 | Desayuno en el diner | ROSCA TORTITAS CAFE TOCINO SIROPE CAMARERA TORTILLA GRAMOLA TOSTADA GOFRE MOSTRADOR KETCHUP MAGDALENA BATIDO
+04 | Invierno en Central Park | TRINEO MUÑECO ARDILLA PATINADOR BANCO BUFANDA COPO GORRO HELADA CARRUAJE CACAO RAMAS HIELO GUANTE FAROLAS NEVADA
+05 | En Broadway | MUSICAL FOCOS TELONES ACTOR ACTRIZ CARTELERA ENTRADAS GUION BIS CORISTA PELUCAS BUTACA ESTRENO LETRA TAQUILLA CANTAR
+06 | Club de jazz en Harlem | TROMPETA SWING SOLO BLUES RITMO NOTAS BAR COMPAS BATERIA TROMBON TABURETE NOCTURNO CONTRABAJO PUBLICO IMPROVISA SAXOFON PIANO
+07 | Adivinanzas de invierno | RADIADOR=Hace ruidos en el rincón y todos lo quieren; MANTA=Una amiga cálida que dejas cada mañana; RENO=Uno de ellos es famoso por su nariz roja; PALA=Trabaja más la mañana después de la nevada; CALCETIN=En la lavadora pierde a su gemelo; ALMANAQUE=El último día de diciembre lo pierde todo; RESFRIADO=Te visita sin avisar y se va con tus pañuelos; CANELA=Una ramita que huele a Navidad; CHIMENEA=Por ella sube el humo y baja Papá Noel; PANTUFLA=Solo sale de paseo hasta la cocina
+08 | Viaje en metro | TUNELES EXPRESO RIEL MAPAS RETRASO GRAFITI MOCHILA MUSICOS MANIJA TARJETA ESTACION QUEENS BRONX PASAJERO LINEAS BANCA ANUNCIO
+09 | Una porción de pizza | CORTEZA SALAMI HORNO MASA SALSA OREGANO CEBOLLA CAJA TRIANGULO PICANTE DOBLAR QUESO HAMBRE HARINA SETAS ALBAHACA REBANADA
+10 | Noche de baloncesto | CANASTA BOTE ARBITRO CAMISETA SILBATO CANCHA REBOTE PUNTOS FALTA AFICION PASE TRIPLE PRORROGA BANQUILLO TIRO MATE JUGADA
+11 | Patinar sobre hielo | PISTA CUCHILLA CAIDAS CORDONES GIROS MANOPLA ARBOL MUSICA CIRCULO TROPEZON ALQUILER CASCOS DESLIZAR LUCES RAYON
+12 | Puente de Brooklyn | CABLES PILARES RIO FERRY CICLISTA MADERA TORRES GAVIOTA GRANITO CANDADO INGENIERA PASARELAS ARCADA BARCOS SELFI HILERAS
+13 | Estatua de la Libertad | ANTORCHA CORONAS COBRE ISLA PUERTO TUNICA REGALO TABLILLA PEDESTAL PELDAÑOS LLAMAS VERDE SANDALIA VISITAS EMBLEMA RAYOS LIBRE
+14 | Adivinanzas de gran ciudad | PORTERO=Tiene todas las llaves y ningún piso; HIDRANTE=Espera en la acera a que haya un incendio; COLADA=Da vueltas y vueltas y sale limpia; NEON=El gas que escribe letreros en la noche; PALOMA=Cruza la plaza como si pagara el alquiler; REPORTERO=Hoy pregunta lo que mañana lees; ALARMA=Cobra por interrumpir tus sueños; GRUAS=Las jirafas de la ciudad; ESCOBA=Baila por la acera cada mañana y lo deja todo limpio; PATINETE=Dos ruedas, un pie y mucha prisa
+15 | En la redacción | TITULAR COLUMNA EDITOR IMPRENTA NOTICIA LIBRETA TELEFONO CAMARA FUENTE PORTATIL ARTICULO TINTA CITA PAPEL PORTADA CIERRE TECLADO TIEMPO CRONICA
+16 | De escaparates | MANIQUI DESCUENTO LAZO JUGUETE REBAJAS CAJERO PERFUME PAQUETE PELUCHE JOYA OSITO ESPEJO CAMPANA GUIRNALDA CLIENTA REGALOS OFERTA BOMBON
+17 | Tormenta de nieve | VENTISCA PALAS CARAMBANO SIRENAS BOTAS SAL COPOS PARKA RAFAGA SOPA RADIO ESCARCHA COLEGIO ATRAPADO MANTAS TERMO BLANCO HELAR
+18 | Luces de la ciudad | NEONES FAROLES VENTANA VELAS LETRERO CHISPA BOMBILLA REFLEJO FAROS TORRE LUNA COHETES ADORNAR PURPURINA CLARIDAD GUIÑO DESLUMBRE ESTRELLAS
+19 | Medianoche en Times Square | CONFETI MULTITUD GLOBO BESOS SEGUNDOS RELOJ ENERO GORROS PANTALLA CANCION TURISTA ABRAZOS CAMPANADA BANDA DIEZ GRITO FELIZ BRINDAR POLICIA GUANTES BOLA
+20 | La primera mañana del año | PROPOSITO AMANECER DESFILE AGENDA ESPERANZA DORMIR NIEVE DESEO LLAMADA FUTURO SUERTE CHURROS ESTRENAR SILENCIO
+@dunya 9 nil-gun-batimi | Atardecer en el Nilo
+@parca Hoja de papiro | Faluca | Máscara de oro | Frasco de perfume | Columna de templo | Huevo pintado
+@not La palabra «papel» viene del papiro. | La faluca baja hacia el norte con la corriente y sube al sur con el viento. | La máscara de oro de Tutankamón pesa unos diez kilos. | En el antiguo Egipto se usaba perfume en todas partes, del templo a la casa. | La gran sala de Karnak tiene 134 columnas enormes. | Los egipcios reciben la primavera en Sham el-Nessim con huevos pintados.
+@bonus LOTO
+01 | Navegar por el Nilo | FALUCA VELA TIMON BRISAS PALMERAS COJIN CAPITANES GARZA RIBERAS AMARRE NUDO CUBIERTA MASTILES TOLDOS REMEROS ORILLA
+02 | Juncos y papiro | JUNCO PAPIRO ROLLO TINTAS LOTO PANTANO BALSA PATO LIBELULA ESCRIBA PRENSAR TIRAS TALLO FIBRA TRENZAR HOJAS SECAR
+03 | Las pirámides | PIRAMIDE RAMPA CAMARAS FARAON DESIERTO TUMBA CALIZA BLOQUES TRIANGULO OBRERO ARISTA GALERIAS GUIZA MILENIO CUSPIDE ARENA
+04 | La esfinge callada | ESFINGE GARRA NARIZ ACERTIJO GUARDIA PIEDRA SONRISA LEON SECRETO MIRADA SUEÑO CUERPO ENIGMA EROSION CABEZA SOLEMNE
+05 | Paseo en camello | JOROBA MONTURA RIENDA DUNAS CARAVANA SED TURBANTE NOMADA OASIS BALANCEO PALMERAL BEDUINO MANTA CENCERRO PASO HUELLAS
+06 | Bazar de El Cairo | LAMPARA SEDA FRUTA VOCES TETERA ALFOMBRA ESPECIA LATON REGATEAR ESCARABEO BANDEJA CALLEJON COMINO MOSAICO DATIL COBRE MERCADER MENTA FAROLILLO GENTIO
+07 | Adivinanzas del desierto | CACTUS=Bebe poco y lleva agujas; ESCORPION=Cuanto más pequeña la cola, mayor la sorpresa; BRUJULA=Siempre señala el mismo lado; TIENDA=Una casa que se enrolla y se lleva a cuestas; LAGARTO=Pierde la cola y se hace otra; COMETA=Vuela atada y nunca se queja; RELOJ=El de arena mide el tiempo grano a grano; VIENTO=Mueve las dunas y nadie lo ha visto; MOMIA=Va envuelta como un regalo, pero no es para ti; SOMBRA=En el desierto vale más que el oro
+08 | Jeroglíficos | SIGNO AGUILA CARTUCHO SERPIENTE DESCIFRAR ONDAS IDIOMA TALLAR PLUMA OJO SABIO BASALTO MURO ESCRIBIR LETRAS IMAGEN SIMBOLOS PIE BUHO
+09 | La reina Cleopatra | TRONO PERLA CORONA BARCAZA ROMANO CESAR BELLEZA ALFOMBRAS PALACIO SIRVIENTA ALIADO DINASTIA BRAZALETE JOYAS ASTUTA LECHE PODER ORO
+10 | Templo de Karnak | COLUMNA OBELISCO SACERDOTE CARNERO OFRENDA LAGO SALA INCIENSO AVENIDA RELIEVE TECHO CEREMONIA RUINA ANTORCHAS ESTATUAS PILONO GIGANTE
+11 | Valle de los Reyes | TUMBAS CARTER MASCARA TESORO SELLO CARRO ESCALERAS OCULTO PINTURA AMULETO LADRON HALLAZGO COFRES DORADA REYES LINTERNAS MISTERIOS
+12 | Dioses halcón y gato | HALCON CHACAL HORUS GATO IBIS COBRA ANUBIS BALANZA BASTET ALAS DIOSA CORAZON MITO OSIRIS DISCO SABIDURIA PLUMAS JUEZ
+13 | Abu Simbel | COLOSO RAMSES RESCATE FACHADA FEBRERO SIERRAS PRESA GRUAS ARENISCA REINA OCTUBRE TRASLADO UNESCO PIES LUZ ENTRADA INGENIERO FAMILIA ROCA
+14 | Adivinanzas del Nilo | COCODRILO=Sonríe con todos los dientes y no lo dice en serio; ROSETA=La piedra que nos enseñó a leer a los faraones; EGIPTO=El país que el río Nilo hace florecer; CLEOPATRA=La última reina del antiguo Egipto; AFRICA=El continente que el Nilo cruza hacia el norte; DELTA=Donde el río abre los dedos al llegar al mar; SANDALIAS=El faraón las llevaba de oro; ANZUELO=Espera callado a que alguien pique; MEDIODIA=La hora en que tu sombra es más corta; COMPUERTA=Deja pasar el agua cuando le parece
+15 | Koshari y té de menta | LENTEJA GARBANZO MACARRON ARROZ FALAFEL MENTAS CUCHARA CEBOLLAS VINAGRE TOMATES HUMUS AZUCAR SESAMO GUINDILLA PLATO HIBISCO CUENCO CACAHUETE VASO PICANTES
+16 | Buceo en el mar Rojo | ARRECIFES TORTUGAS CORALES RAYAS CLARO SINAI PECIO ALETAS SALADO HOTEL PECES CALIDO MORENAS LANCHA NAPOLEON BUCEADOR TURQUESAS ESPONJAS
+17 | El perfumista | JAZMIN FRASCO ROSA GOTA ESENCIA ALMIZCLE LIRIO NARIZ ACEITES AROMAS AMBAR EMBUDO CORCHO VAINILLA LIMON MIRRA MEZCLA PETALOS CEDRO MUÑECA
+18 | Bajo las estrellas del desierto | ORION FOGATA GALAXIA COMETA SILENCIO METEORO ZORRO TAMBOR PLANETA VENUS JUPITER LUCERO FRESCO NORTE SATELITE RELATOS BRASAS LACTEA
+19 | Banquete del faraón | ARPISTA BAILARINA HIGOS PANES GANSO INVITADO LOTOS TROMPETAS ACROBATA UVAS PLATOS ABANICO NOBLES VISIR PRINCESA ESMERALDA COPERO JARRAS
+20 | Ocaso sobre el río | OCASO NARANJA ONDAS ROSADO AVES CALMA BARCOS PALMERA HORIZONTE ORACION FULGOR PESCADOR TARDE REFLEJOS
+@dunya 10 yorunge-safak | 16 amaneceres en órbita
+@parca Módulo de estación | Saco de dormir | Guante espacial | Brazo robótico | Botón de cápsula | Cápsula y paracaídas
+@not La estación espacial da unas dieciséis vueltas a la Tierra cada día. | Los astronautas atan el saco de dormir a la pared para no salir flotando. | Los guantes espaciales llevan pequeños calentadores en la punta de los dedos. | El brazo robótico de la estación mide más de 17 metros. | De vuelta a casa, la cápsula vuela a más de 27.000 kilómetros por hora. | Primero frena la cápsula el aire y después unos paracaídas enormes.
+@bonus COHETE
+01 | Cuenta atrás | COHETE DESPEGUE MOTORES HUMAREDA FUEGO TRIPULAR EMPUJE IGNICION CASCO RUGIR CERO TORRES CONTROL RAMPAS TENSION NUMEROS
+02 | Sin gravedad | FLOTA GRAVEDAD VOLTERETA BURBUJA CORREA TECHOS PELO CALCETIN MAREO GIRAR EMPUJAR LIGERO RISA CABEZAZO PLUMA AGARRE ORBITAR
+03 | La estación espacial | MODULO PANEL ESCLUSA COMPUERTA ORBITA CABLE ANTENAS FILTRO PASILLO OXIGENO ACOPLAR ORDENADOR PORTILLO ENERGIA PARED TUNEL
+04 | Ventana a la Tierra | NUBES OCEANOS TORMENTAS CIUDADES CURVAS AZUL ISLAS RELAMPAGO GLACIAR CUPULA VOLCANES RIOS HOGAR ATLAS NEVADO
+05 | Cocina espacial | TORTILLA BOLSA MIGA GAMBA IMAN PAJITA TIJERAS PUDIN CUCHARITA NUEZ BEBIDA CALENTAR SECO RACION SALERO
+06 | Un día en órbita | CINTA EJERCICIO HORARIOS REPARAR LIMPIAR ASPIRADOR PLANTA CORREO VIDEO CHAMPU SIESTA RUTINA DATOS BICICLETA ALMUERZO DUCHA
+07 | Adivinanzas cósmicas | SOL=Nuestra estrella más cercana, y nadie la mira de frente; SATURNO=El planeta que nunca se quita los anillos; PLUTON=Fue planeta y no se quejó cuando dejó de serlo; ESTRELLA=Puedes pedirle un deseo, pero no tocarla; TIERRA=El único planeta donde venden helados; ECLIPSE=La Luna se pone delante del Sol; UNIVERSO=No tiene afuera y no para de crecer; NOCHE=En la estación espacial dura menos de una hora
+08 | Paseo espacial | GUANTE VALOR PASO TRAJE CORDON VISERA LLAVE MOCHILA CASCO TORNILLO TRAJES TALADRO OSCURIDAD GANCHO PRESIONES CUIDADO PAREJA LINTERNA LEJOS
+09 | Hacia la Luna | CRATER NAVE SALTO MAPA BANDERA APOLO AGUILA POLVO ROCAS HUELLA MUESTRA PISADA CRECIENTE HISTORIA ROVER ALUNIZAR SOMBRAS LUNARES GRIS MARTILLO
+10 | El planeta rojo | MARTE OXIDO CAÑON DUNA VOLCAN ROBOT DRON POLO HIELO SEÑAL COLONIA RUEDAS VIDA BUSCAR GUIJARRO SUELO POLVAREDA FOTOS
+11 | Anillos y gigantes | ANILLO GAS URANO TITAN EUROPA NEPTUNO SONDA LUNAS METANO TEMPESTAD MANCHA CINTURON VOYAGER GALILEO JUPITER HELADO REMOLINO HIDROGENO
+12 | Familia de estrellas | GALAXIAS ESPIRAL NEBULOSA CUMULO ENANA GIGANTE ORION PULSAR SIRIO POLAR NACER BINARIA SUPERNOVA DISTANCIA VEGA AÑOS
+13 | El brazo robótico | CODO MANDO PINZA CARGAS HOMBRO PANTALLA CAMARAS MOTOR JUNTA SATELITE SENSOR PRECISO PALANCA METAL AGARRAR ROTAR MANO DESPACIO BRAZOS
+14 | Adivinanzas de astronautas | AEROLITO=Una piedra que llega del cielo sin avisar; MARCIANO=Es verde en todas las películas y nadie lo ha visto; LASER=Luz que camina en línea recta; VACIO=No es nada, y el espacio está lleno de él; NOSTALGIA=El equipaje más pesado de un viaje largo; SPUTNIK=Así se llamó el primer satélite del mundo; DESEO=Cada estrella fugaz te regala uno; GAGARIN=El primer ser humano que viajó al espacio; NAVE=Un barco que no necesita mar; COLUMPIO=Lo más parecido a volar que hay en el parque
+15 | El secreto de los agujeros negros | TIEMPO EINSTEIN DENSO HORIZONTE COLAPSO CUASAR DISCO TEORIA HAWKING MASA ESPACIO ONDAS CENTRO INVISIBLE ESCAPAR DETECTOR CURVAR LUZ MISTERIO RADIACION ATRAER
+16 | Huerto espacial | LECHUGA SEMILLAS LAMPARAS RAIZ ZINNIA BROTE REGAR TOMATE HOJA COSECHA PIMIENTO CRECER ESPUMA RABANOS TRIGO HUMEDAD FLOR ABONO TIERNO VERDURA
+17 | Control de misión | SALA CAFE PLAN DATOS AURICULAR CONSOLA MONITOR HOUSTON DIRECTORA SEÑALES RADAR DECISION MENSAJE TURNO EQUIPOS TECLADO CALMA PROBLEMA RESPUESTA RUMBO VOZ RELOJES MAPA
+18 | Entre asteroides | METEORITO CHOQUE NIQUEL HIERRO SONDAS CERES FRAGMENTO COLA FUGAZ LLUVIA IMPACTO ROCOSO ESQUIVAR TROZOS BOLIDO PERSEIDAS VELOCIDAD PIEDRAS RUTA
+19 | De vuelta a casa | CAPSULA CALOR ESCUDO OCEANO DESCENSO RESCATES FAMILIAS BOTON PLASMA ATERRIZAR LAGRIMAS ESTEPA MANTAS ABRAZO LLAMAS CHAPUZON FRENAR PLANETA
+20 | Dieciséis amaneceres | ALBA DORADO SUEÑOS CIRCULO BRILLO INFINITO ASOMBRO PLANETAS VIAJE AMIGOS AURORA MAÑANA MARAVILLA CERCA

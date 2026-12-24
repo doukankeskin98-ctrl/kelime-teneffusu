@@ -1,0 +1,241 @@
+# Essai en français : dix mondes de vingt niveaux. Les mots sont choisis en français pour chaque titre, pas traduits. Sur la grille et dans la liste, pas d’accents ni de cédille.
+@dunya 1 amsterdam-bahar | Printemps à Amsterdam
+@parca Bulbe de tulipe | Sonnette de vélo | Aile de moulin | Meule de fromage | Billet de bateau | Couronne orange
+@not Au temps de la folie des tulipes, un seul bulbe rare valait le prix d’une maison. | Amsterdam compte plus de vélos que d’habitants. | Pendant des siècles, les moulins ont pompé l’eau pour gagner des terres sur la mer. | Au marché d’Alkmaar, on porte encore les meules sur des brancards en bois. | La ceinture de canaux du XVIIe siècle est inscrite au patrimoine mondial de l’UNESCO. | Le 27 avril, pour la fête du Roi, toute la ville s’habille en orange.
+@bonus TULIPE
+01 | Bonjour, Amsterdam | CANAL PONT TULIPE MAISON VELO
+02 | Sur deux roues | PEDALE SELLE CHAINE PANIER FREIN GUIDON
+03 | Champ de tulipes | PETALE TIGE BULBE FLEUR JAUNE FEUILLE
+04 | Sur le bateau | ANCRE RAME CORDE EAU CANARD VOILE CABINE
+05 | Marché aux fromages | GOUDA CROUTE TRANCHE BALANCE LAIT CREME GOUT
+06 | Dans le moulin | FARINE GRAIN MEUNIER SAC TOUR VENT AILES
+07 | Devinettes sous la pluie | PARAPLUIE=Il s’ouvre quand le ciel se ferme; FLAQUE=Les enfants sautent dedans après la pluie; TONNERRE=On l’entend après l’éclair; BOTTES=Elles gardent les pieds au sec; NUAGE=Il passe au-dessus de toi et n’atterrit jamais; MANTEAU=On le met en dernier et on l’enlève en premier; TEMPETE=Le vent quand il perd patience; GRELE=De la glace qui tombe du ciel; GOUTTE=Le plus petit morceau de pluie
+08 | Hautes maisons du canal | BRIQUE FENETRE ESCALIER GRENIER CHEMINEE RIDEAU PORTE PIGNON
+09 | La boulangerie du coin | GAUFRE SIROP CREPE BEURRE FOUR PATE SUCRE CANNELLE BRIOCHE
+10 | Au musée | CADRE TOILE PINCEAU PORTRAIT GALERIE TICKET CROQUIS STATUE PEINTURE
+11 | L’étal du fleuriste | ROSE IRIS ORCHIDEE VIOLETTE BOUQUET VASE RUBAN PIVOINE JONQUILLE LILAS
+12 | Un jour au parc | BANC FONTAINE PELOUSE ECUREUIL ETANG PLAID JOGGEUR GOUTER MERLE CYGNE
+13 | Au port | FERRY MOUETTE GRUE MARIN CAPITAINE BOUSSOLE VAGUES QUAI MAT CARGO BOUEE
+14 | Devinettes hollandaises | SABOTS=Des chaussures taillées dans le bois; PATINS=Deux lames pour un canal gelé; ORANGE=La couleur de tout un pays le jour du Roi; HARENG=Un petit poisson que l’on tient là-bas par la queue; DIGUE=Elle retient la mer devant la maison; CIGOGNE=Un oiseau à longues pattes qui livre les bébés, dit-on; REMBRANDT=Le peintre qui a mis de la lumière dans la nuit; TRAMWAY=Il traverse la ville sur des rails; MOULINS=Ils tournent toute la journée sans bouger de place
+15 | La fête du Roi | COURONNE DEFILE MUSIQUE BROCANTE FOULE DANSE BALLON CONFETTI TROMPETTE DRAPEAU
+16 | L’atelier du peintre | CHEVALET PALETTE OMBRE MODELE PIGMENT FUSAIN MIROIR TABOURET VERNIS CRAYON EPONGE
+17 | Café au bord de l’eau | THEIERE TASSE CUILLERE GATEAU SERVEUR CARTE SERVIETTE PLATEAU LIMONADE TERRASSE
+18 | Nuit sur le canal | LANTERNE LUNE ETOILE BRISE MURMURE REFLET HIBOU SILENCE BARQUE MINUIT CALME
+19 | Le défilé des fleurs | CHAR BRAVO TRACTEUR GUIRLANDE TAMBOUR BALCON COSTUME JACINTHE OEILLET PARFUM PHOTO PRAIRIE
+20 | Des tulipes partout | JARDIN SOLEIL ROSE VIOLET SOURIRE PAPILLON ABEILLE VISITEUR ROSEE COULEUR
+@dunya 2 izlanda-ates-buz | Feu et glace en Islande
+@parca Bonnet de laine | Galet noir | Cristal de glace | Casque viking | Fer à cheval | Aurore boréale
+@not La laine des moutons islandais protège du froid comme de la pluie. | La plage de Reynisfjara est noire, car son sable vient de lave refroidie. | Les glaciers couvrent environ un dixième de l’Islande. | Les vrais casques vikings n’avaient pas de cornes ; le théâtre les a ajoutées. | Le cheval islandais possède une allure douce et unique, le tölt. | Le ciel s’illumine quand des particules du Soleil frappent l’air.
+@bonus GEYSER
+01 | Atterrissage dans le Nord | ILE BLOUSON ECHARPE VALISE GANTS PASSEPORT NORD AVION FROID
+02 | Plage de sable noir | GALET BASALTE COLONNE ECUME MAREE GROTTE RIVAGE FALAISE ROCHER
+03 | Volcan | LAVE CRATERE MAGMA FUMEE ERUPTION SOMMET BRAISE CHALEUR CENDRE FRACAS
+04 | Source chaude | VAPEUR BASSIN MINERAL BULLE NAGER DETENTE TIEDE PEIGNOIR SOUFRE DOUCHE
+05 | La ferme aux moutons | AGNEAU LAINE ETABLE BERGER PATURAGE CLOTURE PELOTE TRICOT FOIN BREBIS
+06 | Cascade | BRUME CHUTE EMBRUN FLEUVE GORGE ROC COURANT TORRENT RAVIN GRONDER MOUILLE
+07 | Devinettes glacées | GLACON=Il disparaît dans ton verre sans qu’on le boive; BONHOMME=De neige, il a un nez en carotte et craint le printemps; IGLOO=Une maison ronde aux murs de neige; MOUFLE=Un gant où quatre doigts vivent ensemble; FRISSON=Le corps le fait pour se réchauffer; GIVRE=Il dessine des fleurs blanches sur la vitre; LUGE=Elle te descend, puis c’est toi qui la remontes; PINGOUIN=Il porte un smoking toute l’année; POELE=En hiver, tout le monde veut s’asseoir près de lui
+08 | Falaise aux oiseaux | MACAREUX BEC NID PLUME TERRIER VOLEE CORNICHE POUSSIN AILE OEUF ENVOL CRI
+09 | Village de pêcheurs | CHALUT APPAT SAUMON MORUE CAISSE PRISE HOMARD CREVETTE FILET PORT MOULE HAMECON
+10 | Sur le glacier | CRAMPON PIOLET CRISTAL TUNNEL ICEBERG PENTE CREVASSE BLEU FONTE CASQUE GUIDE CORDEE
+11 | Navire viking | BOUCLIER EPEE DRAGON RAMEUR VOYAGE GUERRIER SAGA RUNE FORGE CORNE PROUE HACHE
+12 | Elfes et trolls | GEANT MAGIE SORT LEGENDE CHATEAU TRESOR FANTOME SOUHAIT NAIN ENIGME FEE FORET LUTIN
+13 | À travers le champ de lave | SENTIER BATON GOURDE TENTE VALLEE MOUSSE CRETE PANNEAU AMPOULE CAIRN RANDONNEE MARCHEUR DESERT
+14 | Devinettes de feu | ALLUMETTE=Un petit bout de bois à tête rouge qui ne sert qu’une fois; TISON=Il rougeoie encore quand la flamme est partie; TARTINE=Du pain qui aime la confiture; TORCHE=Elle porte la flamme olympique; PIMENT=Il brûle sans flamme; PHENIX=L’oiseau qui renaît de ses cendres; POMPIER=Il court là d’où tout le monde s’enfuit; BOUGIE=Sur le gâteau, on la souffle en faisant un vœu; SOUPE=On souffle dessus avant de la goûter
+15 | Chevaux islandais | CRINIERE SABOT GALOP TROT RENES ECURIE POULAIN CAVALIER ETRIER PONEY HARNAIS AVOINE CHEVAL HENNIR
+16 | À la recherche des baleines | BALEINE NAGEOIRE SOUFFLE DAUPHIN SONAR OCEAN SURFACE HORIZON KRILL ORQUE PLONGER JUMELLES PATIENCE SAUT
+17 | Reykjavik en couleurs | FRESQUE CONCERT PULL LIBRAIRIE EGLISE ORGUE PLACE SOUVENIR CINEMA RUE DISQUE TOIT QUARTIER VITRINE
+18 | Soleil de minuit | COUCHANT DORMIR DORE ETE JUIN REVE REVEIL SOIR HORLOGE OREILLER VOLET CLARTE JOURNEE INFINI
+19 | Aurores boréales | AURORE VERT SOLAIRE HIVER TREPIED AIMANT EMERAUDE SPIRALE LUEUR NUIT COSMOS CIEL POLAIRE ONDE FEERIE
+20 | Feux du Nouvel An | FUSEE CHANSON AMIS BISOU VOEUX ESPOIR JANVIER FETE ETINCELLE RIRE DOUZE COTILLON
+@dunya 3 kyoto-sonbahar | Automne à Kyoto
+@parca Bol à thé | Grue en papier | Biscuit aux daims | Vase en argile | Plateau de go | Lanterne en papier
+@not Le matcha, c’est la feuille de thé entière réduite en poudre très fine. | On dit que plier mille grues exauce un vœu. | À Nara, tout près, les daims s’inclinent pour demander un biscuit. | Dans l’ikebana, l’art floral japonais, le vide compte autant que la fleur. | Au jeu de go, ce sont toujours les noirs qui commencent. | Dans les ruelles de Gion, les lanternes s’allument au crépuscule.
+@bonus ERABLE
+01 | Premières feuilles rouges | OCTOBRE ECARLATE BRANCHE RECOLTE GLAND AMBRE MARRON ERABLE GRENAT CIME CRAQUER
+02 | Forêt de bambous | BAMBOU BOSQUET BALANCER OMBRAGE RACINE POUSSE HAUTEUR ALLEE LUMIERE VERDURE TIGES
+03 | Cérémonie du thé | FOUET BOL INVITE TATAMI AMER RITUEL MATCHA GORGEE HOTE GENOU PAUSE POUDRE
+04 | Mille portes rouges | MARCHE RENARD PIERRE PRIERE COLLINE ARCHE PELERIN ENCENS TORII VERMILLON COULOIR
+05 | Jardin du temple | GRAVIER RATEAU BONSAI CARPE HARMONIE PIN HAIE ZEN TORTUE SERENITE NENUPHAR
+06 | Kimono | SOIE MANCHE CEINTURE MOTIF SANDALE COL TAILLEUR AIGUILLE FIL TISSU PLI EPINGLE BRODERIE
+07 | Devinettes d’automne | HERISSON=Une boule de piquants qui dort tout l’hiver; CEPE=Il a un chapeau mais pas de tête; CONFITURE=L’été gardé dans un pot; POMME=Elle ne tombe jamais loin de l’arbre; ARAIGNEE=Elle tend sa propre toile et attend; NOIX=On dirait un petit cerveau dans une coquille; RENTREE=Elle remplit les cartables et vide les plages; CHATAIGNE=Il faut ouvrir sa boule piquante pour la manger
+08 | Cuisine de rue | NOUILLE RAMEN SUSHI BROCHETTE GRIL RIZ TEMPURA WASABI BOUILLON GINGEMBRE TOFU SESAME POULPE SOJA
+09 | Ruelles de Gion | GEISHA OMBRELLE RUELLE SAULE PAPIER PEIGNE PARAVENT MASQUE FLUTE EVENTAIL BOIS LAMPION
+10 | Atelier de poterie | ARGILE TOURNER EMAIL POTIER JARRE CERAMIQUE FELURE REPARER ETAGERE FORME ASSIETTE TABLIER CUISSON TERRE
+11 | Les daims de Nara | RAMURE FAON BISCUIT TROUPEAU HERBE BROUTER MUSEAU BICHE CERF DOUX TIMIDE CLAIRIERE SALUT OREILLE
+12 | Train à grande vitesse | GARE EXPRESS VOIE SIEGE RAPIDE BAGAGE ARRIVEE MOTEUR HORAIRE BILLET WAGON CONTROLE PAYSAGE SIFFLET
+13 | Château des samouraïs | DOUVE MURAILLE GARDE KATANA LOYAL ARCHER BRAVE LANCE NINJA CRENEAU SEIGNEUR ARMURE HONNEUR DOJO
+14 | Devinettes de papier | ORIGAMI=Un oiseau dans une feuille, et sans ciseaux; HAIKU=Un poème de dix-sept syllabes; ENVELOPPE=Elle garde un secret et finit déchirée; GOMME=Elle rapetisse à chaque erreur; TIMBRE=Il fait le tour du monde sans quitter son coin; JOURNAL=On y écrit ses secrets avant de dormir; BUVARD=Il boit l’encre et ne dit jamais merci; SIGNET=Il ne lit jamais, mais connaît toujours la page; CISEAUX=Deux lames qui séparent les feuilles
+15 | En regardant la lune | LAPIN POEME ARGENT GRILLON RONDE HALO CROISSANT LUNAIRE ECLIPSE MAREES COUSSIN VERANDA GALAXIE PALE
+16 | Montagnes dans la brume | PIC CEDRE SINGE RUISSEAU ECHO GRIMPER FOUGERE PAGODE ERMITE CASCADES BELVEDERE NUEE HALEINE SIFFLER ROSEAU
+17 | Au marché couvert | RADIS ALGUE COUTEAU MARCHAND EPICE ANGUILLE CALAMAR KAKI HARICOT MAQUEREAU SACHET THON AUBERGINE ETALAGE BONITE
+18 | Lanternes du soir | LAMPE PENOMBRE FLAMME TEMPLE BOUGIES MECHE LUEURS SENTE ECLAIRER RANGEE ENCRE OBSCUR BRILLANT CHAUD PORCHE
+19 | Le grand cortège | EMPEREUR TAMBOURS CARROSSE PALAIS DAME CHEVAUX NOBLE ANCIEN TUNIQUE BOEUF TRADITION COSTUMES GONG ESCORTE CHARIOT SUITE LENTEUR
+20 | Un tapis de feuilles | TAPIS MERCI GINKGO SAISON CORBEILLE ADIEU CARTE JAUNIR RETOUR OCRE BALADE PARURE
+@dunya 4 toskana-hasat | Récolte en Toscane
+@parca Tasse de café | Grappe de raisin | Rameau d’olivier | Éclat de marbre | Clé du château | Couronne de blé
+@not En Italie, l’expresso se boit le plus souvent debout, au comptoir. | En Toscane, le raisin se récolte presque toujours en septembre. | Un olivier peut vivre des centaines d’années et donner encore des fruits. | Michel-Ange a taillé son David dans un bloc de marbre de Carrare. | San Gimignano est célèbre pour ses tours de pierre du Moyen Âge. | Les jeunes tournesols suivent le Soleil ; ouverts, ils regardent vers l’est.
+@bonus RAISIN
+01 | Matin sur la place | EXPRESSO PIGEON CLOCHE JOURNAL SCOOTER TABLE ARCADE PAVE SALUER VENDEUR KIOSQUE FONTAINE MATINEE AUVENT
+02 | Dans les vignes | RAISIN GRAPPE CEP PANIER SECATEUR MUR SOL SUCRE JUS RANGS SEAU TREILLE COTEAU CHAPEAU GRAINE
+03 | Le moulin à huile | OLIVE HUILE PRESSOIR BOUTEILLE PAIN ECHELLE PAYSAN ARGENTE AROME MEULE VERT ENTONNOIR FILETS OLIVIER
+04 | Pâtes fraîches | RAVIOLI TOMATE BASILIC AIL FROMAGE SAUCE LASAGNE BOUILLIR PENNE ROULEAU SEMOULE MARMITE OEUFS
+05 | L’allée de cyprès | VIRAGE COLLINES TRACTEUR FERME POUSSIERE AVENUE CYCLISTE LEZARD CYPRES HORIZON CIGALE CAILLOU LOINTAIN BOITE
+06 | Florence à pied | COUPOLE FLEUVE STATUES CUIR COUR ARTISTE GLACE FOULE PLAN MUSEE PALAIS ORFEVRE TOURISTE RUELLES FRESQUES
+07 | Devinettes de cuisine | SEL=On ne le remarque que lorsqu’il manque; OIGNON=Tu le coupes, et c’est toi qui pleures; LOUCHE=Une cuillère profonde au long cou; TORCHON=Il essuie tout et ne se plaint de rien; RECETTE=Elle dit tout, sauf la quantité d’amour; MIEL=Tout un été de fleurs dans un pot; PASSOIRE=Elle laisse filer l’eau et garde les pâtes; RAPE=Le fromage y entre en bloc et ressort en neige; LEVURE=Minuscule, et elle soulève tout le pain
+08 | À la recherche des truffes | FLAIR CHENE CHIEN PISTE TERRE LAISSE CREUSER BOUE CHIOT SECRET PELLE AUBE NEZ BOIS CACHETTE ODEUR
+09 | La course de chevaux de Sienne | JOCKEY SELLES GALOPER ARRIVEE VICTOIRE RIVAL SABOTS TAMBOURIN BALCONS GAGNANT DEPART BANNIERE VIRAGES QUARTIERS PISTES
+10 | Carrière de marbre | BLOC SCIE BLANC CAMION POLIR VEINE LOURD COIN BURIN SCULPTEUR PERCEUSE GRUES MARTEAU DALLE MONTAGNE POUSSIERE
+11 | La tour de Pise | ANGLE PENCHEE TOURISTES PHOTOS POSE GRAVITE ARCHES GAZON CELEBRE NIVEAU APPUI INGENIEUR SIECLE COLONNES ETAGE CLOCHER
+12 | Champ de tournesols | GRAINES PETALES TIGE ABEILLES JAUNE ETE POLLEN NECTAR EST ALOUETTE DISQUES TIEDEUR FLORAISON COEUR BOURDON MOISSON
+13 | Atelier de la Renaissance | CROQUIS PLATRE PINCEAUX MAITRE MECENE TOILES CRAIE GENIE INVENTEUR MIROIRS ANGE PORTRAITS ANATOMIE LUTH BRONZE APPRENTI
+14 | Devinettes de la campagne | COQ=Il réveille tout le monde sans jamais s’excuser; ESCARGOT=Il emporte sa maison à chaque promenade; ANE=De longues oreilles et un avis sur tout; BLE=Du pain, bien avant d’être du pain; TAUPE=Elle creuse toute la journée et ne voit presque rien; ORTIE=Une plante que l’on ne touche qu’une fois; RUCHE=Une ville avec une seule reine; TIQUE=Une minuscule invitée dont aucun chien ne veut; CHOUETTE=Elle se couche quand le fermier se lève; ARROSOIR=Il fait la pluie, mais seulement au jardin
+15 | Fête du village | ACCORDEON DANSEUR NAPPE PETARD RIRES ROTI VOISIN CHANTEUR TOMBOLA SALADIER MAIRE BANCS ENFANTS DESSERT ESTRADE ORCHESTRE CHAISE
+16 | La ville aux tours de pierre | PORTAIL REMPART SERRURE PUITS RIVALITE FAMILLE VOUTE MEDIEVAL PERCHOIR LIERRE MARCHANDS TOITURE HEURTOIR CRENEAUX BLASON VIGIE
+17 | Longue table sous les arbres | ORIGAN MELON CIGALES SALADE CARAFE MAMIE CONTE ASSIETTES COUSIN FIGUE OLIVES PECHE ROMARIN MIETTES DIMANCHE GRILLADE OMBRES
+18 | La nuit des lucioles | ECLAT ETINCELLE OBSCURITE GRILLONS PRE BOCAL MURMURE DANSER ETOILES HAIES CLIGNOTER BERCEUSE HIBOUX INSECTE SIGNAL NOIR
+19 | Jour de vendange | GANT CHARRETTE CAGEOT EQUIPE BASCULE TONNEAU SUEUR TAILLER CHANTER COTE FATIGUE SEPTEMBRE DEJEUNER GUEPE HOTTE BOTTE LABEUR BRAS
+20 | Cartes postales de Toscane | ADRESSE MEMOIRE SOUVENIR VILLA CHATEAUX STYLO SOUHAITS AMIE LETTRE FACTEUR COLLINES TIMBRES BAISER
+@dunya 5 serengeti-goc | Grande migration, Serengeti
+@parca Chapeau de safari | Gnou | Collier de perles | Branche d’acacia | Nacelle de ballon | Première goutte
+@not En swahili, « safari » veut simplement dire « voyage ». | Plus d’un million de gnous parcourent le Serengeti chaque année à la recherche d’herbe. | Dans les colliers massaïs, chaque couleur a un sens. | La girafe cueille les feuilles d’acacia avec sa longue langue. | Les ballons décollent au lever du soleil, quand l’air est le plus calme. | La pluie trace le chemin : les troupeaux vont là où l’herbe reverdit.
+@bonus LION
+01 | L’aube dans la savane | LION HERBES GIRAFE EPINE AIGLE BAILLER PLAINE TERMITE ANTILOPE DOREE IMMENSE BUISSON HORIZON SILENCE
+02 | En jeep de safari | CHAUFFEUR CAMERA ROUE BOSSE MOTEUR TRACE RADIO VOLANT RANGER EAU KLAXON CARTE PNEU TOIT SECOUSSE
+03 | Le troupeau rayé | ZEBRE RAYURE POULAINS NOIRE BLANCHE CRINS RUADE SUIVRE CENT TROTTER OREILLES JUMEAUX PRES MOTIFS
+04 | Au point d’eau | HIPPO BUFFLE SOIF ELEPHANT BABOUIN HERON TROMPE BOIRE CIGOGNES CRAPAUD ROSEAUX MARE REMOUS BAIGNADE BERGE
+05 | Petit déjeuner des girafes | ACACIA LANGUE COU TACHE EPINES CIL BRANCHES MACHER CORNES ETIRER GRANDE TENDRE FEUILLAGE ATTEINDRE
+06 | La famille du lion | CRINIERES LIONNE MOUSTACHE PATTE CHASSE SIESTE GRIFFE JOUEUR PERE RUGIR FAUVE LIONCEAU AFFUT OMBRE CROC
+07 | Devinettes d’animaux | PERROQUET=Il répète tout et ne comprend rien; CHAMEAU=Il porte son garde-manger sur le dos; CAMELEON=Il se change sans rentrer à la maison; AUTRUCHE=Le plus grand oiseau du monde, et il ne vole pas; KANGOUROU=Une maman avec une poche; PARESSEUX=Il n’a jamais été pressé; FLAMANT=Il est rose à cause de ce qu’il mange; HAMSTER=Son repas l’attend dans ses joues; LIEVRE=Il a perdu une course contre une tortue; FOURMI=Elle porte plus lourd qu’elle et ne se plaint jamais
+08 | Traverser la rivière | CROCODILE COURANTS BOND RISQUE NAGE VASE COURAGE VEAU MACHOIRE PROFOND DANGER ROCHES POUSSER HORDE ELAN RIVE
+09 | La vitesse du guépard | SPRINT MUSCLE GAZELLE SECONDE EQUILIBRE AGILE MINCE RECORD GUETTER GUEPARD FOULEE VITE DETENTE
+10 | Village massaï | PERLES LANCES BETAIL ROUGE HUTTE COLLIER CHANT CALEBASSE LAIT FEU SANDALES SAUTER BERGERS ENCLOS ANCETRE GUERRIERS
+11 | Ballon au lever du soleil | BRULEUR FLOTTER PILOTE CORDAGE VUE FLAMMES ATTERRIR ALTITUDE SOIERIE NUAGES VENT NACELLE ASCENSION SURVOL CIEL ENVOLEE
+12 | Oiseaux de la plaine | VAUTOUR PLUMES NIDS FAUCON TISSERIN BECS COQUILLE NUEES GRUE PERCHER PLANER TRILLE PLUMAGE SERRE AILES OUTARDE
+13 | Traces dans la poussière | HYENE EMPREINTE LEOPARD INDICE CHACAL TALON FRAICHE PISTER BRISE MANGOUSTE GRIFFER SABLE FORMES RENIFLER PASSAGE
+14 | Devinettes de la savane | MOUSTIQUE=Trop petit pour le voir, assez bruyant pour veiller; BAOBAB=Un arbre qui semble planté à l’envers; OREILLE=L’éléphant s’en sert d’éventail; GORILLE=Il se frappe la poitrine et vit de feuilles; IVOIRE=Il vaut le plus quand l’éléphant le porte; SERPENT=Il quitte sa peau comme une vieille chemise; MIRAGE=Un lac qui recule quand tu avances; RHINO=Il porte son arme sur le nez; AVERSE=Toute la savane danse quand elle arrive
+15 | Histoires au coin du feu | BRAISES BUCHE FUMEES GUITARE CREPITER TENTES LEGENDES CERCLE RAGOUT CONTEUR VEILLEE HURLEMENT FRISSONS CHOCOLAT TISANE
+16 | Le cratère du Ngorongoro | VOLCAN BORD JUNGLE LAC FLAMANTS SEL DESCENTE ELEPHANTS RAIDE CONE ANTIQUE FOND PAROI SOURCE BUFFLES
+17 | Rythme d’Afrique | RYTHME PALME DANSES MASQUES FLUTES HARPE HOCHET CHOEUR FESTIVAL MARIMBA PAS VOIX GONGS SOURIRES CLAQUER BATTEMENT
+18 | Safari de nuit | TORCHES YEUX GALAGO HURLER ACCROUPI SOMBRE CHASSEUR SCORPION BRILLER FURTIF ODEURS VIPERE LUNES ECOUTER LYNX GUET FELIN GENETTE
+19 | Le grand voyage | INSTINCT VEAUX MILLION ORAGE KILOMETRE FAIM INFINIE PRAIRIES GUIDES SAISONS BOUCLE ENSEMBLE EFFORT SUD PETITS ESPERANCE NORD GNOUS LONGUE
+20 | Enfin la pluie | FLAQUES ORAGES POUSSES JOIE FLEURS ARCENCIEL ECLAIR GOUTTES FRAICHEUR PARFUMS TREMPE RACINES VERDIR RENOUVEAU
+@dunya 6 paris-aksamustu | Fin d’après-midi à Paris
+@parca Sucrier en argent | Vieille gravure | Palette de peintre | Chausson de danse | Éclat de vitrail | Accordéon de rue
+@not Dans les cafés parisiens, les chaises regardent souvent la rue. | Les bouquinistes sont au bord de la Seine depuis plus de 400 ans. | Monet a peint le même paysage encore et encore, au fil de la lumière. | Les danseuses étaient l’un des sujets préférés du peintre Degas. | Les rosaces de Notre-Dame datent du XIIIe siècle. | La valse musette se joue à l’accordéon.
+@bonus PEINTRE
+01 | Le café du coin | CROISSANT GARCON STORE CHAISES MACARON SOUCOUPE CANICHE TROTTOIR MENU POTINS BEURRE NOISETTE ARDOISE COMPTOIR ADDITION
+02 | Le long de la Seine | PENICHE QUAIS PONTS PECHEUR MOUETTES SAULES FLANER COUPLE REFLETS ILOT AMARRE REVERBERE BATELIER ECLUSE
+03 | La tour Eiffel | FER ASCENSEUR RIVET ANTENNE BOULON SCINTILLE SYMBOLE ACIER SOMMETS PILIER LONGUEVUE FILE PANORAMA ESCALIERS DENTELLE
+04 | Chez le bouquiniste | ROMAN POETE CHAPITRE RELIURE RAYON PAGE AFFICHE AUTEUR LECTEUR EDITION GRAVURE VERS TOME AIMANTS
+05 | Matin de marché | BAGUETTE CERISE POIREAU POIRE MOUTARDE PRUNE CELERI PIECES LAITUE HUITRE HERBE THYM ETAL PESEE CABAS CHARIOTS
+06 | Une journée au Louvre | PYRAMIDE MOMIE GARDIEN CADRES SCULPTURE MARBRE VENUS TABLEAU COULOIRS VERRE JOCONDE EGYPTE ROYAL VISITEURS BILLETS
+07 | Devinettes de la ville | TAXI=Tu lèves la main et il s’arrête; CLE=Elle ouvre chez toi et se cache quand tu es pressé; BOUCHON=Tout le monde s’en plaint, et tout le monde est dedans; HOTEL=Une maison pleine de lits, et aucun n’est à toi; STATUE=Debout depuis cent ans, elle n’est jamais fatiguée; TRAVAUX=Beaucoup de bruit pour que ce soit joli demain; AGENT=Il danse avec les bras au milieu des voitures; VITRINE=On la lèche avec les yeux; CADRAN=Sur la gare, il rappelle à tous qu’ils sont en retard; POUBELLE=Elle se régale de ce que tu ne veux plus
+08 | Les peintres de Montmartre | BERET MOULIN MODELES ATELIER HUILES CROQUER VERNIS BUTTE TOILE TUBE ART MANSARDE CHEVALETS MARCHES POSER
+09 | Au ballet | TUTU PIROUETTE RIDEAU CYGNES POINTES SCENE BOUQUETS VIOLON GRACE CHIGNON LOGE BARRE DANSEUSE SAUTS ENTRECHAT CHAUSSON REPETER
+10 | Semaine de la mode | FOULARD ROBE TALON COUTURE BOUTON DENTELLES VELOURS SACOCHE TENDANCE PATRON EPINGLES MANNEQUIN PODIUM OURLET BIJOU SEQUIN
+11 | À la pâtisserie | TARTE ECLAIR CARAMEL AMANDE PRALINE VANILLE GLACAGE MERINGUE FEUILLETE GARNITURE FOURS BOITE CHOUX MOULE FRAISIER PAPILLE
+12 | Jardins au soleil | MANEGE VOILIER ROSIER ETANG ECHECS MOINEAU GUIGNOL PONEY KIOSQUE STATUE COUREUR PARTERRE ALLEES BASSINS PELOUSES PROMENADE
+13 | Notre-Dame | ORGUES FLECHE ARCS CIERGE GOTHIQUE CHAPELLE CHENES CHARPENTE ROSACE PILIERS PLOMB NEF CHANTIER CLOCHES TAILLEURS VITRAIL
+14 | Devinettes d’artistes | PIANO=Il a 88 touches et n’ouvre aucune porte; CAHIER=Il écoute tes idées et les range entre ses lignes; BRAVOS=Le bruit que préfèrent les comédiens; MAGICIEN=Il te montre d’abord ses manches vides; RIME=Elle marie la lune et la dune; MUSE=Elle rend visite au poète quand ça lui chante; CLOWN=Il trébuche exprès; SOUFFLEUR=Il sait tous les rôles et ne monte jamais sur scène; SILENCE=Le chef d’orchestre le demande avec sa baguette
+15 | Dans le métro | TUNNELS LIGNE SORTIE RAMPE GUICHET CARRELAGE MUSICIEN RAMES PORTILLON BANQUETTE SIGNAUX VOYAGEUR RAILS AFFICHES QUAI HATE FOULES
+16 | Château de Versailles | ROI REINE TRONE CARROSSES JARDINIER LUSTRE PERRUQUE GLACES LUXE CANAUX TERRASSES BANQUET SALON DORURE COURTISAN PAGE ORANGERIE BOUGEOIR ETIQUETTE
+17 | Musiciens de rue | ACCORDEON CHAPEAU PIECE VALSE MELODIE SAXOPHONE ANGLE VIOLONS BANJO RYTHMES CHANSONS POURBOIRE APPLAUDIR GUITARES PUBLIC BASSE REFRAIN
+18 | Pluie sur les toits | CHEMINEE CHAT GOUTTIERE BRUINE LUCARNE ARDOISES PIGEONS ANTENNES FLAQUE FUITE ZINC GRENIERS TONNERRES GRISAILLE TUILE VOLETS CAPUCHE
+19 | L’heure dorée | COUCHANTS FACADE BRONZES DOUCEUR COUPOLES CLICHE BALCON OMBRES LUMIERES AMOUREUX AMBREE PONT BRILLE INSTANT TOITS CIEUX LUEUR SEINE FLANEUR ROSEE
+20 | À bientôt, Paris | VALISE BISE TRAIN ADIEUX PARFUM CARTES LARME CALIN RETOURS ALBUM PROMESSE MOUCHOIR SOUVENIRS REVENIR DEPARTS
+@dunya 7 mercan-denizi | Plongée en mer de Corail
+@parca Masque de plongée | Poisson-clown | Ancre rouillée | Leash de surf | Sous-marin jaune | Corail rose
+@not La Grande Barrière de corail mesure environ 2 300 kilomètres. | Le poisson-clown vit à l’abri entre les bras piquants de l’anémone de mer. | Avec le temps, les navires coulés deviennent la maison des coraux et des poissons. | Le coquillage grandit avec l’animal qui vit dedans. | Le périscope utilise des miroirs pour voir au-dessus de l’eau. | Le corail n’est pas une plante : de tout petits animaux le construisent.
+@bonus CORAIL
+01 | Prêts à plonger | PALME MASQUE TUBA BULLES OXYGENE BATEAU CEINTURE LEST ECHELLE RESPIRER BOUTEILLE DETENDEUR EQUIPIER SECURITE
+02 | Le jardin de corail | POLYPE RECIF EPONGES ANEMONE COLONIE OURSIN ALGUES ROSE RAMIFIE CALCAIRE FRAGILE CORAIL TURQUOISE VIVANT ETOILES
+03 | Chez le poisson-clown | RAYURES ABRI MAISON OEUFS MINUSCULE GARDIENNE AMITIE BRANCHIE CACHER FAMILLES PIQUANT ORANGES VOISINS TENTACULE BERCER
+04 | La plage des tortues | CARAPACE SABLES LUNE TRACES RAMPER ENTERRER OCEANS PALMIER LENTE MAREE ILES ECLORE DUNE NAITRE BAIE TORTUES
+05 | L’épave | EPAVE ANCRE ROUILLE HUBLOT TRESOR CAPITAINE CANON COQUE MYSTERE HELICE TEMPETE COFFRE BARIL PONTON GOUVERNER MATS
+06 | Nos amis les dauphins | BOND SIFFLETS SOURIRE CLIQUETIS MALIN CURIEUX VAGUES MUSEAU ACROBATE JEU SONARS PLONGEON GROUPE GAIETE PIRUETTE
+07 | Devinettes de plage | CRABE=Il marche de côté et porte des pinces; VAGUE=Elle arrive, se casse et revient toujours; HAMAC=Un lit qui a besoin de deux arbres; MEDUSE=Presque rien que de l’eau, et pourtant elle pique; GOELAND=Attention à ton goûter, il l’a déjà repéré; PARASOL=Il fait de l’ombre là où il n’y a pas d’arbre; SABLIER=Le temps y tombe grain à grain; PELLE=Elle creuse des douves pour un château d’un jour; CREME=On l’étale pour que le soleil ne morde pas; TONGS=Elles claquent à chaque pas en été
+08 | Créatures des abysses | NOIR ENCRE LUEUR PIEUVRE CALMAR PRESSION TENEBRES DENTS FOSSE ANGUILLES FROIDEUR GEANTS BIZARRE VAMPIRE LANTERNES PROFOND ABYSSE LUMINEUX VERS
+09 | Leçon de surf | PLANCHE CIRE RAMER EQUILIBRE CRETES ECUMES SEL POSTURE RIVAGES GENOUX GLISSER DEBUTANT HOULE CHUTES ROULEAUX
+10 | Pêcheurs de perles | PERLE HUITRES POUMON COUTEAUX NACRE COLLIERS JOAILLIER LAGON RARE BLANCHEUR CORDES BAGUE PANIERS APNEE ECLATS
+11 | Le sous-marin jaune | PERISCOPE ECOUTILLE EQUIPAGE BOUTONS RADAR SIRENE LEVIER MOTEURS SURFACES COUCHETTE BALLAST COULER CABINES TUYAU JAUNES CADRANS
+12 | La vie sur l’île | COCO CABANE PECHE PIROGUE PERRUCHE MANGUE BANANE PIEDS ANANAS TOUCAN ALIZE LAGUNE FRUITS BAMBOUS SOLEILS HAMACS
+13 | Requin en vue | REQUIN CAGE MARTEAUX TIGRE RODER DANGERS MACHOIRES REMORA ODORAT PLONGEUR DISCRET NERFS CICATRICE RESPECT ALERTE
+14 | Devinettes sous-marines | BALEINE=La plus grande chanteuse des mers; PLANCTON=Le plus petit repas du plus gros animal; HOMARD=Il devient rouge quand il est trop tard; LOUTRE=Elle dort en tenant la patte de sa voisine; SARDINE=Elle voyage serrée, même en boîte; ICEBERG=Il ne montre que sa pointe; NAUTILUS=Le sous-marin du capitaine Nemo; ATLANTIDE=Le continent que personne n’a su retrouver; ETOILE=Elle a cinq bras et ne brille pas dans le ciel
+15 | Le ballet des raies manta | RAIES AILE PLANEUR ELEGANTE VENTRE BOUCHE MUETTE TOURNOYER DANSEUR TACHES NETTOYAGE CERCLES IMMENSES NOCTURNE VOLTIGE SILLAGE OMBRE
+16 | Couleurs du récif | VIOLET EMERAUDE POURPRE INDIGO ECAILLE CITRON CREVETTES CAMOUFLE NEON LIMACE DORADE ARGENTES CARMIN AZUR TURQUOISE GOBIE ROUGIR
+17 | Sauver le récif | SCIENCE PLASTIQUE PROTEGER NETTOYER CLIMAT LOI PLANTER AVENIR DONNEES PARC ESPOIRS ECOLE DECHET RECYCLER PEPINIERE GUERIR
+18 | Plongée de nuit | LAMPES CRABES ENDORMI MURENE FAISCEAU POULPES ETOILEE FRISSON GESTE CORDON CLIGNER IMMOBILE NOIRCEUR FLOTTEUR LANGOUSTE
+19 | Tout l’océan | DAUPHIN TROPICAL TORTUE HORIZONS PELICAN BARRACUDA THON HARENG EXPLORER BALEINES VARECH POISSON COURANT VIE SARDINES PHOQUE ATOLL MERLAN LARGE
+20 | De retour à la surface | SOLEIL SERVIETTE CARNET AMIS DOUCHES AVENTURE RECIT PHOTOS PORT SECHER RIRE GOUTER AIR SOURIANT
+@dunya 8 newyork-yilbasi | Réveillon à New York
+@parca Cornet de marrons | Disque de jazz | Pelle à pizza | Maillot de basket | Carte de presse | Boule du Nouvel An
+@not En hiver, les coins de rue sentent les marrons grillés. | Dans les années 1920, les clubs de jazz de Harlem jouaient jusque tard dans la nuit. | La première pizzeria célèbre de la ville a ouvert à Manhattan en 1905. | Le tout premier panier de basket était un cageot de pêches. | Times Square porte le nom du journal qui s’y est installé. | La boule du Nouvel An de Times Square est descendue pour la première fois en 1907.
+@bonus VILLE
+01 | Le taxi jaune | CHAUFFEUR COMPTEUR POURBOIRE COFFRE CARREFOUR RECU FREINS PRESSE TARIF BANQUETTE AVENUES PORTIERE TRAFIC BOUCHON
+02 | Gratte-ciel | ETAGES VITRE ACIERS BUREAU FENETRES BETON HAUTEURS TERRASSE HALL VERTIGE NUAGE ASCENSEUR GRUTIER ANTENNE TOURS
+03 | Petit déjeuner au diner | BAGEL PANCAKE CAFE BACON SIROPS SERVEUSE BANQUETTE OMELETTE JUKEBOX TOAST GAUFRES COMPTOIR KETCHUP MUFFIN BEURRE
+04 | L’hiver à Central Park | LUGES ECUREUILS PATINEUR ECHARPES FLOCON BONNET GEL CALECHE CACAO BRANCHAGE MITAINE BANCS NEIGE MARCHEURS
+05 | À Broadway | ROLE SALLE CHANT TROUPE COMEDIE RIDEAUX ACTEUR ACTRICE BILLET SCENARIO RAPPEL CHORISTE PERRUQUES FAUTEUIL PREMIERE PAROLES GUICHETS ENSEIGNE CHANTER DECOR
+06 | Club de jazz à Harlem | TROMPETTE SAXO CLAVIER BATTERIE SWING SOLO BLUES TROMBONE TEMPO NOTES CAVE IMPROVISE MICRO CLUB SCENES
+07 | Devinettes d’hiver | RADIATEUR=Il fait du bruit dans son coin et tout le monde l’aime; COUETTE=Une amie bien chaude que tu quittes chaque matin; RENNE=L’un d’eux est célèbre pour son nez rouge; RHUME=Il arrive sans prévenir et repart avec tes mouchoirs; CANNELLE=Un bâton qui sent bon Noël; AGENDA=Au premier janvier, il a toutes ses pages devant lui; CHEMINEE=La fumée y monte et le Père Noël y descend; PANTOUFLE=Elle ne va pas plus loin que la cuisine; VERGLAS=On ne le voit pas, on s’assoit dessus
+08 | Trajet en métro | JETON EXPRES RAIL PLANS RETARD GRAFFITI MUSICIENS POIGNEE STATION QUEENS BRONX PASSAGER LIGNES ANNONCE SIEGES
+09 | Une part de pizza | CROUTES PEPPERONI FOUR PATE SAUCES ORIGAN OIGNONS CARTON TRIANGLE PIQUANTE PLIER FAIM FARINES ROQUETTE FONDANT COUPER
+10 | Soir de basket | PANIER DRIBBLE ARBITRE MAILLOT SIFFLER PARQUET REBOND POINTS FAUTE PASSE BANC TIR PRESSING MATCH SMASH FILET SUPPORTER
+11 | Patiner sur la glace | PATINOIRE LAME LACETS TOURS MOUFLES SAPIN MUSIQUES GLISSE TREBUCHER LOCATION CASQUES LUMIERE CHUTE SPIRALES VITESSE
+12 | Le pont de Brooklyn | CABLES PILE RIVIERE FERRY CYCLISTES PLANCHES GRANIT CADENAS ARCHE HAUBANS SELFIE COUREURS VENTEUX JOGGEUR FIERTE
+13 | La statue de la Liberté | FLAMBEAU COURONNES CUIVRE PORTS TOGE CADEAU TABLETTE SOCLE MARCHE VERTE VISITE EMBLEME RAYONS LIBRE ACCUEIL FRANCE DRAPE ARRIVANT
+14 | Devinettes de la grande ville | CONCIERGE=Il a toutes les clés et connaît tous les potins; NEON=Le gaz qui écrit des enseignes dans la nuit; PIGEON=Il traverse la place comme s’il payait le loyer; REPORTER=Il demande aujourd’hui ce que tu liras demain; ALARME=Elle est payée pour interrompre tes rêves; HOTDOG=Une saucisse qui se mange en marchant; BALAI=Chaque matin, il danse sur le trottoir; BOUCHE=De métro, elle avale les gens et les recrache plus loin; GRUES=Les girafes de la ville; IMMEUBLE=Il ne bouge pas, et pourtant il a mille adresses
+15 | À la rédaction | TITRE COLONNES EDITEUR INTERVIEW IMPRIMEUR DEPECHE TELEPHONE CAMERAS SOURCES ARTICLE ENCRE CITATION PAPIER UNE CLAVIERS METEO CHRONIQUE STYLOS
+16 | Lèche-vitrines | MANNEQUIN SOLDES NOEUD JOUETS CAISSIER PARFUMS PAQUET PELUCHE BIJOUX MIROIRS CLOCHETTE CLIENTE CADEAUX PROMOTION BONBON COURONNE RUBANS ETIQUETTE
+17 | Tempête de neige | BLIZZARD PELLES GLACONS SIRENES BOTTES SEL FLOCONS PARKA RAFALE SOUPE RADIO CONGERE ECOLES COINCE COUETTES GELER BLANC BOUILLON
+18 | Lumières de la ville | LAMPE SPOT ECLAT JAUNE NEONS REVERBERE FENETRE CHANDELLE ENSEIGNES GUIRLANDE AMPOULES REFLET PHARES TOUR FUSEES DECORER PAILLETTE CLARTES CLIN EBLOUIR VEILLEUSE
+19 | Minuit à Times Square | DOUZE BOULE JOIE COEUR CONFETTIS MULTITUDE BALLONS BISOUS SECONDES HORLOGE JANVIER CHAPEAUX ECRAN REFRAINS TOURISTE EMBRASSER DECOMPTE FANFARE DIX CRI HEUREUX POLICE GANTS FOULE
+20 | Le premier matin de l’année | BONNE LETTRE DEFILES PROMENER ESPOIR DORMIR NEIGES VOEU APPEL FUTUR CHANCE BRUNCH CALME AUBE CARNETS
+@dunya 9 nil-gun-batimi | Coucher de soleil sur le Nil
+@parca Feuille de papyrus | Felouque | Masque d’or | Flacon de parfum | Colonne de temple | Œuf peint
+@not Le mot « papier » vient du papyrus. | La felouque descend vers le nord avec le courant et remonte au sud avec le vent. | Le masque d’or de Toutânkhamon pèse environ dix kilos. | Dans l’Égypte ancienne, on parfumait tout, du temple à la maison. | La grande salle de Karnak compte 134 colonnes géantes. | Les Égyptiens fêtent le printemps, Cham el-Nessim, avec des œufs peints.
+@bonus LOTUS
+01 | Naviguer sur le Nil | FELOUQUE VOILES BRISES PALMIERS COUSSINS HERON RIVES AMARRES NOEUDS PONTS THE TAUD RAMEURS BARRES FLEUVES VOGUER
+02 | Roseaux et papyrus | ROSEAU PAPYRUS ROULEAU ENCRES LOTUS MARAIS RADEAU CANARDS LIBELLULE SCRIBE PRESSER BANDE FIBRE TRESSER TIGE SECHAGE
+03 | Les pyramides | PYRAMIDE CHAMBRE PHARAON DESERTS TOMBE CALCAIRE BLOCS TRIANGLES OUVRIER ARETE GALERIES GIZEH SOMMET TRAINEAU
+04 | Le sphinx muet | SPHINX GRIFFES NEZ ENIGMES GARDER PIERRES LIONS SECRETS REGARD REVES CORPS TETE USURE STATUE SOLENNEL PATTES
+05 | Balade à dos de chameau | BOSSES SELLE RENE DUNES CARAVANE SABLES TURBAN NOMADE OASIS PALMERAIE BEDOUIN CLOCHETTE PAS FOULARDS
+06 | Le bazar du Caire | LAMPE TAPIS EPICES LAITON SCARABEE PLATEAU RUELLE CUMIN MOSAIQUE DATTE CUIVRES VENDEURS MENTHE SOIES THEIERES MARCHANDE
+07 | Devinettes du désert | CACTUS=Il boit peu et porte des aiguilles; BOUSSOLE=Elle montre toujours la même direction; TENTE=Une maison que l’on roule et que l’on emporte; LEZARD=Il perd sa queue et s’en refait une autre; GOURDE=Le plus précieux de tous les bagages du désert; VENT=Il déplace les dunes et personne ne l’a vu; MOMIE=Enveloppée comme un cadeau, mais pas pour toi; OMBRE=Dans le désert, elle vaut plus que l’or; FENNEC=Un petit renard aux très grandes oreilles; SOIF=Elle grandit tant qu’on ne trouve pas de puits
+08 | Hiéroglyphes | SIGNE AIGLES CARTOUCHE SERPENTS DECHIFFRE ONDES LANGUES GRAVER PLUME OEIL SAVANT GRANITE ECRITURE LETTRES IMAGE MUR PIED CHOUETTES VOYELLE
+09 | La reine Cléopâtre | TRONE PERLES DIADEME BARQUES ROMAIN CESAR BEAUTE PALAIS SERVANTE ALLIE DYNASTIE BRACELET RUSEE POUVOIR KHOL SOUVERAIN
+10 | Le temple de Karnak | OBELISQUE PRETRE BELIER OFFRANDE LAC SALLE ENCENS RELIEF PLAFOND CEREMONIE RUINE PYLONE GEANTE SACRE PORCHES COLONNADE
+11 | La vallée des Rois | TOMBES CARTER MASQUE TRESORS SCEAU CHAR ESCALIER CACHE FRESQUE AMULETTE VOLEUR DECOUVRIR COFFRET ROIS LANTERNE MYSTERES
+12 | Dieux faucon et chat | FAUCONS CHACALS HORUS CHATS IBIS COBRA ANUBIS BALANCES BASTET DEESSE COEUR MYTHE OSIRIS DISQUE SAGESSE JUGE HIPPOS
+13 | Abou Simbel | COLOSSE RAMSES SAUVETAGE FACADES FEVRIER SCIES BARRAGE GRES REINE OCTOBRE DEPLACER UNESCO PUZZLE RAYON ENTREE FALAISES NUBIE
+14 | Devinettes du Nil | CROCODILE=Il sourit de toutes ses dents sans être gentil; ROSETTE=La pierre qui nous a appris à lire les pharaons; EGYPTE=Le pays que le Nil fait fleurir; CLEOPATRE=La dernière reine de l’ancien royaume des pharaons; AFRIQUE=Le continent que le Nil traverse vers le nord; DELTA=Là, le fleuve ouvre ses doigts avant la mer; HAMECON=Il attend en silence que quelqu’un morde; MIDI=À cette heure-là, ton ombre est la plus courte; SANDALE=Le pharaon en portait une en or à chaque pied; CRUE=Elle recouvre les champs et les rend fertiles
+15 | Kochari et thé à la menthe | LENTILLE MACARONI RIZ FALAFEL MENTHES CUILLERES OIGNONS VINAIGRE TOMATES HOUMOUS SUCRES SESAME PIMENTS HIBISCUS BOL ARACHIDE VERRES AIL FEVE GALETTE
+16 | Plongée en mer Rouge | RECIFS TORTUES CORAUX RAIE CLAIRE SINAI EPAVES PALMES SALEE HOTEL POISSONS CHAUDE MURENES CANOT NAPOLEON BOUTEILLE LAGONS EPONGE
+17 | Le parfumeur | JASMIN FLACON ROSES GOUTTE ESSENCE MUSC LYS NARINE HUILE AROMES AMBRE ENTONNOIR LIEGE VAPEUR CITRONS MYRRHE MELANGE PETALE SANTAL POIGNET
+18 | Sous les étoiles du désert | ORION BIVOUAC GALAXIE COMETE SILENCES METEORE FENNECS TAMBOUR PLANETE VENUS JUPITER BERGERE TELESCOPE FRAICHE NORD SATELLITE BRAISE LACTEE
+19 | Le festin du pharaon | HARPISTE DANSEUSES FIGUES PAINS OIE MUSICALE INVITES JONGLEUR RAISINS PLATS EVENTAILS NOBLES VIZIR PRINCESSE EMERAUDES MIELS ECHANSON GRENADE
+20 | Le soir sur le fleuve | COUCHANT ORANGE ROSES OISEAUX CALMES BARQUE PALMES HORIZON PRIERES LUEURS PECHEURS SOIREE REFLETS
+@dunya 10 yorunge-safak | Seize aurores en orbite
+@parca Module de station | Sac de couchage | Gant spatial | Bras robotisé | Bouton de capsule | Capsule sous parachute
+@not La station spatiale fait environ seize fois le tour de la Terre par jour. | Les astronautes attachent leur sac de couchage au mur pour ne pas dériver. | Les gants spatiaux ont de petits chauffages au bout des doigts. | Le bras robotisé de la station mesure plus de 17 mètres. | Au retour, la capsule vole à plus de 27 000 kilomètres à l’heure. | L’air freine d’abord la capsule, puis d’immenses parachutes prennent le relais.
+@bonus FUSEE
+01 | Compte à rebours | FUSEE DECOLLAGE MOTEUR FUMEE FEU EQUIPAGES POUSSEE ALLUMAGE CASQUE GRONDER ZERO CONTROLE TENSION CHIFFRES RAMPES DEPART
+02 | En apesanteur | FLOTTE GRAVITE CULBUTE SANGLE PLAFONDS CHEVEUX NAUSEE TOURNER POUSSER LEGER RIRES PLUMES AGRIPPER BULLE LIBERTE
+03 | La station spatiale | MODULE PANNEAUX SAS ORBITE CABLE ANTENNES FILTRE CHERCHEUR COULOIR AIR TOILETTES ARRIMER ECRANS HUBLOTS ENERGIE PAROIS LABO
+04 | Fenêtre sur la Terre | CONTINENT TYPHON CITES COURBE BLEUE ILE ECLAIRS GLACIERS COUPOLE VOLCANS RIVIERES FOYER ATLAS NUAGEUX OCEAN FORETS
+05 | La cuisine spatiale | TORTILLA SACHETS MIETTE CREVETTE AIMANT PAILLE CISEAUX PUDDING CUILLER NOIX BOISSON CHAUFFER SEC RATION SALIERE MENUS
+06 | Une journée en orbite | LIT REPAS SPORT REVEIL SAVON TRAVAIL REPARER PLANTES VIDEO DENTS SIESTE COURRIER EXERCICE HORAIRES NETTOYER ASPIRER SHAMPOING ROUTINE VELO PAUSE
+07 | Devinettes cosmiques | LUNE=Chaque nuit elle change, et c’est toujours la même; SATURNE=La planète qui n’enlève jamais ses anneaux; PLUTON=Il a été planète, puis on a changé d’avis; TERRE=La seule planète où l’on vend des glaces; ECLIPSE=La Lune passe devant le Soleil; UNIVERS=Il n’a pas de dehors et grandit sans arrêt; ETOILES=On leur demande des vœux, mais on ne les touche pas; NUIT=Sur la station, elle dure moins d’une heure; FILANTE=Le genre d’étoile qu’il ne faut pas rater
+08 | Sortie dans l’espace | GANTELET CABLES VISIERE OUTIL SACOCHE COURAGES VIS PERCER OBSCURITE CROCHET PRUDENCE BINOME LAMPE LOIN VIDE CLEF ATTACHE CASQUES NOIR
+09 | Vers la Lune | CRATERE DRAPEAU APOLLO AIGLE POUSSIERE ROCHE SAUT EMPREINTE ALUNIR CROISSANT HISTOIRE ROVER GRIS MARTEAU OMBRE PAS
+10 | La planète rouge | MARS OXYDE CANYON VOLCAN ROBOT DRONE POLE GLACE SIGNAL COLONIE ROUES CHERCHER GALET SOL DUNES VIES ROUILLE
+11 | Anneaux et géantes | ANNEAU GAZ URANUS TITAN EUROPE NEPTUNE SONDE LUNES METHANE TACHE CEINTURE VOYAGER GALILEE JUPITER GELEE HYDROGENE ORAGES
+12 | La famille des étoiles | SPIRALE NEBULEUSE AMAS NAINE GEANTE ORION PULSAR SIRIUS POLAIRE NAISSANCE BINAIRE SUPERNOVA DISTANCE VEGA LUEUR ANNEES
+13 | Le bras robotisé | COUDE MANETTE PINCE CARGAISON EPAULE ECRAN CAMERA JOINT SATELLITE CAPTEUR PRECIS LEVIERS METAL SAISIR PIVOTER MAIN LENTEMENT MOTRICE
+14 | Devinettes d’astronautes | METEORITE=Une pierre qui arrive du ciel sans prévenir; MARTIEN=Il est vert dans tous les films et personne ne l’a vu; LASER=Une lumière qui marche en ligne droite; NOSTALGIE=Le bagage le plus lourd d’un long voyage; SPOUTNIK=Le tout premier satellite s’appelait ainsi; GAGARINE=Le premier être humain dans l’espace; REVEUR=Il voyage dans l’espace sans quitter sa chaise; PARACHUTE=Il s’ouvre en descendant, et tout le monde respire; HUBLOT=La meilleure place du vaisseau; TELESCOPE=Il rapproche ce qui est loin sans le déplacer
+15 | Le secret des trous noirs | TEMPS EINSTEIN DENSE HORIZON EFFONDRER QUASAR DISQUES THEORIE HAWKING MASSE ESPACE ONDE CENTRE INVISIBLE FUIR DETECTEUR COURBER LUMIERE ENIGME ATTIRER
+16 | Potager spatial | LAITUES SEMENCE LAMPES RACINE ZINNIA POUSSE ARROSER TOMATE FEUILLES RECOLTE POIVRON CROITRE MOUSSE RADIS BLE HUMIDITE FLEURIR ENGRAIS LEGUME
+17 | Contrôle de mission | CASQUE CONSOLE HOUSTON SALLE PLAN SIGNAUX RADARS DECISION MESSAGE RELEVE EQUIPES CLAVIER CALME PROBLEME REPONSE CAP VOIX HORLOGES CARTE MICROS
+18 | Parmi les astéroïdes | METEORES CHOC NICKEL FER SONDES CERES FRAGMENT PLUIE IMPACT ROCHEUX ESQUIVER BOLIDE PERSEIDES VITESSES CAILLOUX ROUTE DEBRIS CEINTURES
+19 | Retour à la maison | CAPSULE CHALEUR BOUCLIER OCEAN DESCENTE SECOURS FAMILLE BOUTON PLASMA CEINTURON ATTERRIR LARMES STEPPE FLAMME PLOUF FREINER HELICO TOILES ETREINTE RADIO
+20 | Seize levers de soleil | AUBE DORE REVE CERCLE ECLAT INFINI PLANETES VOYAGE AMIS AURORE MATIN MERVEILLE PROCHE LUMIERE

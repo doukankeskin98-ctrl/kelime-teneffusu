@@ -141,7 +141,9 @@
   "components/game/LanguageSettings.tsx": [
    "Türkçe devam et",
    "Play in English",
-   "Auf Deutsch spielen"
+   "Auf Deutsch spielen",
+   "Jugar en español",
+   "Jouer en français"
   ],
   "components/game/MechanicGuide.tsx": [
    "Ortak bağlantıyı bul",

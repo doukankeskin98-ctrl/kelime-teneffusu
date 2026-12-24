@@ -39,8 +39,8 @@ html,body{margin:0;background:#3d2296}
  const rendered=()=>window.webkit?.messageHandlers?.ktBootPainted?.postMessage(null);
  const mark=document.querySelector('#native-boot .boot-bird');
  // The chosen language is known before the game is loaded; every language keeps its own last place.
- let language='tr';try{const chosen=localStorage.getItem('kt-language-v1');if(chosen==='en'||chosen==='de')language=chosen;}catch{/* Turkish. */}
- const words={tr:['Yolculuk hazırlanıyor…','Kaldığın yer: ','Oyun açılamadı. Yeniden deneyebilirsin.','Yeniden dene'],en:['Packing for the journey…','Back to: ','The game could not open. Please try again.','Try again'],de:['Die Reise wird vorbereitet…','Weiter in: ','Das Spiel konnte nicht geöffnet werden. Versuch es noch einmal.','Noch einmal']}[language];
+ let language='tr';try{const chosen=localStorage.getItem('kt-language-v1');if(['en','de','es','fr'].includes(chosen))language=chosen;}catch{/* Turkish. */}
+ const words={tr:['Yolculuk hazırlanıyor…','Kaldığın yer: ','Oyun açılamadı. Yeniden deneyebilirsin.','Yeniden dene'],en:['Packing for the journey…','Back to: ','The game could not open. Please try again.','Try again'],de:['Die Reise wird vorbereitet…','Weiter in: ','Das Spiel konnte nicht geöffnet werden. Versuch es noch einmal.','Noch einmal'],es:['Preparando el viaje…','Sigues en: ','No se pudo abrir el juego. Inténtalo de nuevo.','Reintentar'],fr:['Préparation du voyage…','Reprise : ','Le jeu n’a pas pu s’ouvrir. Réessaie.','Réessayer']}[language];
  document.querySelector('#native-boot [data-boot-status]').textContent=words[0];document.documentElement.lang=language;
  // The home screen leaves the last world here, so the cover opens onto the place the player left.
  try{

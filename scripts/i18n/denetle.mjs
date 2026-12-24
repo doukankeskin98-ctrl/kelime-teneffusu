@@ -2,6 +2,8 @@
 // Deneme dillerinde açılabilen her dosyadaki her görünür cümle ya çevrilmiş ya da nedeniyle dışarıda bırakılmış olmalı. Eksik varsa çıkış 1.
 import {readFileSync,existsSync} from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
 import {sentences} from '../../build/i18n-transform.mjs';
+import {LANGUAGES} from '../../lib/i18n/language.ts';import {yaz} from './kurallar.mjs';
+const diller=LANGUAGES.slice(1).map(l=>l.id);
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const option=(name,file)=>{const i=process.argv.indexOf(name);return JSON.parse(readFileSync(i<0?root+file:process.argv[i+1],'utf8'));};
 const table=option('--katalog','lib/i18n/catalogue.json'),skip=option('--disarida','scripts/i18n/disarida.json');
@@ -22,10 +24,12 @@ for(const file of [...seen].sort()){if(skip.dosyalar[file]||file.startsWith('lib
   if(s.jsx&&/[a-zçğıöşü]{2,}/i.test(s.message.replace(/\{\d+\}/g,''))||visible(s.message,s.raw)&&!technical(s.message))missing.push([file,s.line,s.message]);}
  for(const u of unused)missing.push([file,0,'disarida.json’da var ama dosyada yok: '+u]);}
 const errors=[];
-for(const [message,[en,de]] of Object.entries(table)){
+for(const [message,texts] of Object.entries(table)){
+ if(texts.length!==diller.length||texts.some(x=>typeof x!=='string'||!x.trim())){errors.push(`her dilde bir çeviri olmalı (${diller.join(', ')}): ${message}`);continue;}
  const slots=text=>[...new Set([...text.matchAll(/\{(\d+)/g)].map(m=>m[1]))].sort().join();
- for(const [name,text] of [['en',en],['de',de]])if(slots(text)!==slots(message)&&!skip.degerler?.[message])errors.push(`${name}: değer yerleri farklı: ${message} → ${text}`);
- if(/[ğışİ]/.test((en+de).replaceAll('Kelime Teneffüsü','')))errors.push('çeviride Türkçe harf: '+message);
+ for(const [i,text] of texts.entries()){const name=diller[i];if(yaz(text,name)!==text)errors.push(`${name}: noktalama boşluğu yanlış (birlestir.mjs düzeltir): ${message}`);if(/\{\d+\|[^}]*$|\{\d+\|[^|}]*\}/.test(text))errors.push(`${name}: tekil/çoğul kalıbı bozuk: ${message} → ${text}`);
+  if(slots(text)!==slots(message)&&!skip.degerler?.[message])errors.push(`${name}: değer yerleri farklı: ${message} → ${text}`);}
+ if(/[ğışİ]/.test(texts.join(' ').replaceAll('Kelime Teneffüsü','')))errors.push('çeviride Türkçe harf: '+message);
  if(!used.has(message)&&!skip.kullanilmayan?.includes(message))errors.push('katalogda var, kodda yok: '+message);
  if(compared.has(message)&&used.has(message)&&!skip.karsilastirma?.[message])errors.push(`çevrilen cümle kodda değer olarak karşılaştırılıyor: ${message} (${compared.get(message).join(', ')})`);}
 if(process.argv.includes('--liste')){let last='';for(const [f,l,m] of missing){if(f!==last)console.log('## '+f);last=f;console.log(l+'\t'+m);}}

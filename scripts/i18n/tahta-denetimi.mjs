@@ -2,16 +2,16 @@
  *  Kullanım: node --experimental-strip-types scripts/i18n/tahta-denetimi.mjs [--dosya <pilot-data.ts>] */
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import {DILLER,EGRI,UYGUNSUZ,bankaOku,eleVerir,tersi,TEKRAR} from './kurallar.mjs';
+import {DILLER,EGRI,UYGUNSUZ,bankaOku,eleVerir,tersi,yalin,TEKRAR} from './kurallar.mjs';
 const at=process.argv.indexOf('--dosya'),dosya=at>0?pathToFileURL(resolve(process.argv[at+1])):new URL('../../lib/i18n/pilot-data.ts',import.meta.url);
-const {PILOT_WORLDS}=await import(dosya.href);
+const {pilotWorlds}=await import(dosya.href);
 const HATA=[],YON=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
 let tahta=0;
-for(const dil of ['en','de']){
- const P=PILOT_WORLDS[dil],kural=DILLER[dil],son=new Map(),e=(yer,s)=>HATA.push(`${dil} ${yer}: ${s}`),banka=bankaOku(dil);
+for(const dil of Object.keys(DILLER)){
+ const P=pilotWorlds(dil),kural=DILLER[dil],son=new Map(),e=(yer,s)=>HATA.push(`${dil} ${yer}: ${s}`),banka=bankaOku(dil);
  if(!P){HATA.push(`${dil}: dil yok`);continue;}
- if(P.worlds.length!==3)e('dünya',`3 dünya bekleniyordu, ${P.worlds.length}`);
- if(Object.keys(P.levels).length!==60)e('bölüm',`60 bölüm bekleniyordu, ${Object.keys(P.levels).length}`);
+ if(P.worlds.length!==EGRI.length)e('dünya',`${EGRI.length} dünya bekleniyordu, ${P.worlds.length}`);
+ if(Object.keys(P.levels).length!==EGRI.length*20)e('bölüm',`${EGRI.length*20} bölüm bekleniyordu, ${Object.keys(P.levels).length}`);
  for(const d of banka){
   const w=P.worlds.find(x=>x.id===d.id),det=P.details[d.id];
   if(!w||w.title!==d.baslik||w.number!==d.no)e(d.id,'dünya adı ya da sırası bankadan farklı');
@@ -30,8 +30,8 @@ for(const dil of ['en','de']){
    if(kelimeler.length!==(b.bilmece?8:bek))e(yer,`kelime sayısı ${kelimeler.length}, beklenen ${bek}`);
    if(kelimeler.length>12)e(yer,'12 kelimeden çok');if(new Set(kelimeler).size!==kelimeler.length)e(yer,'aynı kelime iki kez');
    if(L.hiddenIds.length!==(b.bilmece?0:gizBek))e(yer,`gizli sayısı ${L.hiddenIds.length}, beklenen ${gizBek}`);
-   for(const id of L.hiddenIds){const w=kelimeler[Number(id.split('.')[0])];if(!w||!/^\d+\.0$/.test(id)){e(yer,`gizli kimlik bozuk: ${id}`);continue;}if(w.length<4)e(yer,`3 harfli gizli: ${w}`);if(eleVerir(w,b.baslik,kural.locale))e(yer,`başlık gizliyi ele veriyor: ${w}`);}
-   if(b.bilmece){for(const w of kelimeler){const t=L.clues?.[w];if(!t||t!==b.tanim[w])e(yer,`tanım bankadan farklı: ${w}`);else{if(t.toLocaleUpperCase(kural.locale).split(/[^A-ZÄÖÜß]+/).some(x=>x===w||x.length>3&&w.length>3&&x.slice(0,4)===w.slice(0,4)))e(yer,`tanım cevabı söylüyor: ${w}`);if(t.length>62)e(yer,`tanım uzun (${t.length}): ${w}`);}}}
+   for(const id of L.hiddenIds){const w=kelimeler[Number(id.split('.')[0])];if(!w||!/^\d+\.0$/.test(id)){e(yer,`gizli kimlik bozuk: ${id}`);continue;}if(w.length<4)e(yer,`3 harfli gizli: ${w}`);if(eleVerir(w,b.baslik,dil))e(yer,`başlık gizliyi ele veriyor: ${w}`);}
+   if(b.bilmece){for(const w of kelimeler){const t=L.clues?.[w];if(!t||t!==b.tanim[w])e(yer,`tanım bankadan farklı: ${w}`);else{if(yalin(t,dil).split(/[^A-ZÄÖÜÑß]+/).some(x=>x===w||x.length>3&&w.length>3&&x.slice(0,4)===w.slice(0,4)))e(yer,`tanım cevabı söylüyor: ${w}`);if(t.length>62)e(yer,`tanım uzun (${t.length}): ${w}`);}}}
    else if(L.clues)e(yer,'bilmece olmayan bölümde tanım var');
    const hucreler=[];let cap=0,ters=0;
    for(const [w,r1,c1,r2,c2] of L.placements){
@@ -53,4 +53,4 @@ for(const dil of ['en','de']){
   }}
 }
 if(HATA.length){console.error(HATA.join('\n'));console.error(`\n${HATA.length} HATA, ${tahta} tahta`);process.exit(1);}
-console.log(`Temiz: ${tahta} tahta, iki dil`);
+console.log(`Temiz: ${tahta} tahta, ${Object.keys(DILLER).length} dil`);
