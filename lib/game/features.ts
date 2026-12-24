@@ -5,5 +5,6 @@ export const DAILY_PUZZLE_ENABLED=false;
  * Its clue-card styles were removed in 0.9.3 (restore from app/modes.css at 34a840a if re-enabled). */
 export const MYSTERY_ENABLED=false;
 /** English, German, Spanish and French are a trial on the phone. They have their own journey, albums, notebook, Arena,
- * challenges and quick rounds. Stories, free play, the season calendar and Game Center records are still Turkish only. */
+ * challenges, quick rounds, stories, free play, clue hunt and practice. The season calendar and the dated extra chapters
+ * are written around Turkish days and stay Turkish only; Game Center records count the Turkish journey. */
 export {TRIAL as TRIAL_LANGUAGE} from '../i18n/language.ts';
