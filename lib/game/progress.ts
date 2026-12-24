@@ -144,17 +144,26 @@ export function collectionStats(p:Progress){
  return {completed:credits.size,stars:[...credits.values()].reduce((n,s)=>n+s.stars,0),worlds:worlds.size};
 }
 
-/** Count a multi-part answer only when all of its strokes are discovered. */
-export function foundWordCount(saves:Progress['saves']){
- const counts=new Map<string,number>();
- for(const [key,save] of Object.entries(saves)){
+/** The words found in one chapter, oldest board first. A chapter played again on today's board keeps both
+ * results, so the words of both count, whichever of the two is the better one. A multi-part answer
+ * counts only when all of its strokes are discovered. */
+export function foundLabels({saves,revisionSaves}:Pick<Progress,'saves'|'revisionSaves'>,key:string):string[]{
+ const versions:Record<string,SavedLevel>={...revisionSaves?.[key]},main=saves[key],words=new Set<string>();
+ if(main)versions[savedRevision(main)]=main;
+ for(const [revision,save] of Object.entries(versions)){
   if(!save.strokes.length)continue;
-  const board=progressBoard(key,savedRevision(save));if(!board)continue;
-  const found=new Set(save.strokes.map(s=>s.id)),groups=new Set(board.targets.map(t=>t.group));
-  for(const target of board.targets)if(!found.has(target.id))groups.delete(target.group);
+  const board=progressBoard(key,Number(revision));if(!board)continue;
+  const found=new Set(save.strokes.map(s=>s.id)),open=new Set(board.targets.filter(t=>!found.has(t.id)).map(t=>t.group));
+  for(const {id} of save.strokes){const target=board.targets.find(t=>t.id===id);if(target&&!open.has(target.group))words.add(target.label);}
+ }
+ return [...words];
+}
+export function foundWordCount(progress:Pick<Progress,'saves'|'revisionSaves'>){
+ const counts=new Map<string,number>();
+ for(const key of Object.keys(progress.saves)){
   const replacement=key.startsWith('route:')?CHAPTER_REPLACEMENTS[key.slice(6)]:undefined;
   const canonical=replacement?'route:'+replacement:key;
-  counts.set(canonical,Math.max(groups.size,counts.get(canonical)??0));
+  counts.set(canonical,Math.max(foundLabels(progress,key).length,counts.get(canonical)??0));
  }
  return [...counts.values()].reduce((sum,n)=>sum+n,0);
 }

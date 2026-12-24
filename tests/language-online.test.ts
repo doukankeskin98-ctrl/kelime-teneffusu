@@ -188,3 +188,8 @@ describe('Cards on the iPhone speak the language of the game',()=>{
  });
  it('names seven days in every language',()=>{const days=swift.match(/private static let days = \[([^\]]+)\]/)![1]!;for(const {id} of LANGUAGES)assert.equal([...days.match(new RegExp(`"${id}": "([^"]+)"`))![1]!].length,7,id);});
 });
+it('a word lost to another player and a hidden name are said in the language of the phone',()=>{
+ const said=inside('en',`import {serverText} from './lib/i18n/server-text-phone.ts';import {playerName} from './lib/i18n/play-language.ts';
+  console.log(JSON.stringify([serverText('Bu kelimeyi Ali kaptı.'),serverText('Bu kelimeyi Silinen oyuncu kaptı.'),playerName('Oyuncu'),playerName('Oyuncu 7')]));`);
+ assert.deepEqual(said,['Ali already took this word.','Deleted player already took this word.','Player','Oyuncu 7']);
+});

@@ -16,6 +16,6 @@ export function gameCenterRecords(progress:Progress,sprintBest:number):CenterRec
  const values=medalValues(progress);
  return {
   medals:MEDALS.flatMap(({id,at})=>at.map((need,i)=>({id:medalRecordId(id,(i+1) as 1|2|3),percent:Math.min(100,Math.floor((values[id]??0)/need*100))}))).filter(m=>m.percent>0),
-  scores:[{id:SCOREBOARDS[0].id,value:sprintBest},{id:SCOREBOARDS[1].id,value:collectionStats(progress).stars},{id:SCOREBOARDS[2].id,value:foundWordCount(progress.saves)}].filter(s=>s.value>0),
+  scores:[{id:SCOREBOARDS[0].id,value:sprintBest},{id:SCOREBOARDS[1].id,value:collectionStats(progress).stars},{id:SCOREBOARDS[2].id,value:foundWordCount(progress)}].filter(s=>s.value>0),
  };
 }

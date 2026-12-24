@@ -7,7 +7,8 @@ import {WORD_CARD_TOTAL,cardFound,chapterCard,notebookPages,wordsOfWorld,worldCa
 import {EXPEDITIONS,expeditionForChapter} from '../lib/game/discovery.ts';
 import {MAIN_JOURNEY,mainChapter} from '../lib/game/main-journey.ts';
 import {journeyBoard} from '../lib/game/content.ts';
-import type {Progress,SavedLevel} from '../lib/game/progress.ts';
+import {emptyProgress,foundWordCount,mergeProgress,progressBoard,type Progress,type SavedLevel} from '../lib/game/progress.ts';
+import {authoredRevision} from '../lib/game/authored-journey.ts';
 
 const finished=(id:string,revision?:2|3):SavedLevel=>{
  const board=journeyBoard(mainChapter(id)!.chapter);
@@ -66,8 +67,26 @@ test('the notebook has one page per started world with the found and missing car
 });
 test('words of a world come from the finished strokes, without repeats and only from that world',()=>{
  const chapters=MAIN_JOURNEY.filter(m=>expeditionForChapter(m.chapter.id)?.id==='rio-karnaval').slice(0,3).map(m=>m.chapter.id);
- const saves=Object.assign({},...chapters.map(saveOf)) as Progress['saves'],words=wordsOfWorld(saves,'rio-karnaval');
+ const saves=Object.assign({},...chapters.map(saveOf)) as Progress['saves'],words=wordsOfWorld({saves},'rio-karnaval');
  assert.equal(new Set(words).size,words.length);
  assert.ok(words.includes('RÖVEŞATA'));
- assert.deepEqual(wordsOfWorld(saves,'paris-aksamustu'),[]);
+ assert.deepEqual(wordsOfWorld({saves},'paris-aksamustu'),[]);
+});
+test('playing an old chapter again on its new board adds the new words, whichever result is the better one',()=>{
+ const id='turkiye-kartpostal',key='route:'+id,play=(revision:number,elapsed:number):SavedLevel=>{
+  const board=progressBoard(key,revision)!;return {strokes:board.placements.map(p=>({id:p.id,a:p.a,b:p.b})),elapsed,hints:0,complete:true,stars:3,...(revision>1?{revision}:{})} as SavedLevel;};
+ const empty=emptyProgress(),with_=(save:SavedLevel)=>({...empty,saves:{[key]:save}});
+ const old=mergeProgress(empty,with_(play(1,40))),labels=(revision:number)=>progressBoard(key,revision)!.targets.map(t=>t.label);
+ const today=authoredRevision(id),both=new Set([...labels(1),...labels(today)]);
+ for(const elapsed of [20,150]){
+  const after=mergeProgress(old,with_(play(today,elapsed)));
+  assert.equal(foundWordCount(after),both.size,`${elapsed} s`);assert.deepEqual(new Set(wordsOfWorld(after,expeditionForChapter(id)!.id)),both);
+ }
+ assert.equal(foundWordCount(old),labels(1).length);
+});
+test('a word stands once on a board, so words can be counted by their name',()=>{
+ for(const {chapter} of MAIN_JOURNEY)for(const revision of new Set([1,chapter.revision??1,authoredRevision(chapter.id)])){
+  const board=progressBoard('route:'+chapter.id,revision);if(!board)continue;
+  assert.equal(new Set(board.targets.map(t=>t.label)).size,new Set(board.targets.map(t=>t.group)).size,`${chapter.id} ${revision}`);
+ }
 });

@@ -1,5 +1,5 @@
 'use client';
-import {LOCALE} from '@/lib/i18n/language';
+import {LANGUAGE,LOCALE} from '@/lib/i18n/language';
 import {ChevronLeft,ChevronRight} from '@/components/ui/icons';
 import {useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {foundWordCount,type Progress} from '@/lib/game/progress';
@@ -10,6 +10,9 @@ import {Button,Window} from '../ui/GameUI';
 import {Bird,ItemArt} from './GameArt';
 import {SceneArt} from './SceneArt';
 
+/** Boards have no accents in French and Spanish, and German nouns start with a capital: small letters would look misspelt there. */
+const inList=(word:string)=>LANGUAGE==='tr'||LANGUAGE==='en'?word.toLocaleLowerCase(LOCALE):word;
+type Found=Pick<Progress,'saves'|'revisionSaves'>;
 /** The word in the same tiles the board draws it with. */
 function WordTiles({word}:{word:string}){
  const letters=[...word];
@@ -17,33 +20,33 @@ function WordTiles({word}:{word:string}){
 }
 
 /** On the result of a chapter that brought a card: the word and what it means. Opens the notebook. */
-export function WordCardMini({card,saves}:{card:WordCard;saves:Progress['saves']}){
+export function WordCardMini({card,progress}:{card:WordCard;progress:Found}){
  const [open,setOpen]=useState(false);
  return <><button type="button" className="word-card-mini" aria-label={`Kelime defterine eklendi: ${card.word}. ${card.meaning} Defteri aç`} onClick={()=>setOpen(true)}>
    <em>Defterine eklendi</em><WordTiles word={card.word}/><span>{card.meaning}</span></button>
-  {open&&<WordNotebook saves={saves} card={card} onClose={()=>setOpen(false)}/>}</>;
+  {open&&<WordNotebook progress={progress} card={card} onClose={()=>setOpen(false)}/>}</>;
 }
 /** The same news in one line, for a chapter that also gave a sticker. */
-export function WordCardLine({card,saves}:{card:WordCard;saves:Progress['saves']}){
+export function WordCardLine({card,progress}:{card:WordCard;progress:Found}){
  const [open,setOpen]=useState(false);
  return <><button type="button" className="word-card-line" aria-label={`Kelime defterine eklendi: ${card.word}. Defteri aç`} onClick={()=>setOpen(true)}><ItemArt item="defter"/><span>Defterine eklendi: <b>{card.word}</b></span><ChevronRight size={16} aria-hidden="true"/></button>
-  {open&&<WordNotebook saves={saves} card={card} onClose={()=>setOpen(false)}/>}</>;
+  {open&&<WordNotebook progress={progress} card={card} onClose={()=>setOpen(false)}/>}</>;
 }
 
 /** Real words the player drew although no list asked for them. */
 function WordJar(){
  const [words]=useState(jarWords),[all,setAll]=useState(false),shown=words.slice().reverse();
  return <section className="travel-paper notebook-words notebook-jar"><header><ItemArt item="kavanoz"/><h3>Kelime kavanozu</h3>{words.length>0&&<span>{words.length} kelime</span>}</header>
-  <p>{words.length?(all?shown:shown.slice(0,24)).map(w=>w.toLocaleLowerCase(LOCALE)).join(', '):'Tahtada listede olmayan gerçek bir kelime yakalarsan buraya girer.'}</p>
+  <p>{words.length?(all?shown:shown.slice(0,24)).map(inList).join(', '):'Tahtada listede olmayan gerçek bir kelime yakalarsan buraya girer.'}</p>
   {words.length>24&&<Button kind="text" onClick={()=>setAll(!all)}>{all?'Son yakaladıklarım':'Bütün kelimeler'}</Button>}</section>;
 }
-export function WordNotebook({saves,card,onClose}:{saves:Progress['saves'];/** The card to open at. Default: the newest one. */card?:WordCard;onClose:()=>void}){
- const pages=useMemo(()=>notebookPages(saves),[saves]),total=useMemo(()=>foundWordCount(saves),[saves]);
+export function WordNotebook({progress,card,onClose}:{progress:Found;/** The card to open at. Default: the newest one. */card?:WordCard;onClose:()=>void}){
+ const pages=useMemo(()=>notebookPages(progress.saves),[progress.saves]),total=useMemo(()=>foundWordCount(progress),[progress]);
  const count=pages.reduce((sum,page)=>sum+page.found,0);
  const [at,setAt]=useState(()=>{const own=card?pages.findIndex(page=>page.worldId===card.worldId):-1;return own<0?Math.max(0,pages.map(page=>page.found>0).lastIndexOf(true)):own;});
  const [chosen,setChosen]=useState<string|undefined>(card?.word),[allWords,setAllWords]=useState(false);
  const page=pages[at],shown=page?.cards.find(c=>c.found&&c.word===chosen)??page?.cards.filter(c=>c.found).at(-1);
- const words=useMemo(()=>page?wordsOfWorld(saves,page.worldId):[],[saves,page]);
+ const words=useMemo(()=>page?wordsOfWorld(progress,page.worldId):[],[progress,page]);
  const top=useRef<HTMLDivElement>(null);
  useLayoutEffect(()=>{writeSeenCards(count);},[count]);
  const turn=(to:number)=>{setAt(to);setChosen(undefined);setAllWords(false);};
@@ -63,7 +66,7 @@ export function WordNotebook({saves,card,onClose}:{saves:Progress['saves'];/** T
    <div className="notebook-slots">{page.cards.map(c=>c.found?<button type="button" key={c.word} className="notebook-slot" aria-pressed={c.word===shown?.word} onClick={()=>choose(c.word)}>{c.word}</button>
     :<span key={c.word} className="notebook-slot">{c.chapter}. bölüm</span>)}</div>
    {words.length>0&&<section className="travel-paper notebook-words"><header><h3>Bu dünyada bulduklarım</h3><span>{words.length} kelime</span></header>
-    <p>{(allWords?words:words.slice(-24)).map(w=>w.toLocaleLowerCase(LOCALE)).join(', ')}</p>
+    <p>{(allWords?words:words.slice(-24)).map(inList).join(', ')}</p>
     {words.length>24&&<Button kind="text" onClick={()=>setAllWords(!allWords)}>{allWords?'Son bulduklarım':'Bütün kelimeler'}</Button>}</section>}
    <WordJar/>
   </>}

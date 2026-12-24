@@ -3,6 +3,7 @@ import {beforeEach,describe,it} from 'node:test';
 import {journeyBoard} from '../lib/game/content.ts';
 import {exactLine,isCell,type Cell} from '../lib/game/engine.ts';
 import {setCollectionOwner} from '../lib/game/collection-owner.ts';
+import {risingBoard,seenBoard,specialBoard} from '../lib/game/special-boards.ts';
 import {inside} from './inside-language.ts';
 import {fillJar,jarWord,jarWords,ownWords,parseJars,todaysChapters} from '../lib/game/word-jar.ts';
 
@@ -44,5 +45,22 @@ describe('word jar',()=>{
     const end:Cell=[r+dr*k,c+dc*k];if(!isCell(end,b.size)||!exactLine([r,c],end,b.size))break;const w=jarWord(b,[r,c],end);if(w){found=true;assert(!own.has(w));}}
    if(found)boards++;}
   assert(boards>400,`${boards} boards`);
+ });
+ it('reads a balloon board as it lies on the screen, not as it was laid out',()=>{
+  const known=ownWords();let boards=0,read=0;
+  for(const {chapter} of todaysChapters()){
+   if(specialBoard(chapter.id)!=='balon')continue;boards++;
+   const b=journeyBoard(chapter),gone:string[]=[];
+   for(const {id} of b.placements.slice(0,-1)){
+    gone.push(id);const view=risingBoard(b,gone),seen=seenBoard(b,view,gone);
+    for(let r=0;r<view.grid.length;r++)for(let c=0;c<view.grid[r]!.length;c++)for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]] as const)for(let k=3;k<8;k++){
+     const end:Cell=[r+dr*k,c+dc*k];if(!isCell(end,b.size))break;
+     const letters=Array.from({length:k+1},(_,i)=>view.grid[r+dr*i]?.[c+dc*i]||' ').join(''),word=jarWord(seen,[r,c],end,known);
+     if(word){read++;assert(word===letters||word===[...letters].reverse().join(''),`${chapter.id} ${word} ${letters}`);}
+     else if(known.has(letters)&&!b.targets.some(t=>t.text===letters))assert(seen.placements.some(p=>p.text.includes(letters)||[...p.text].reverse().join('').includes(letters)),`${chapter.id} ${letters}`);
+    }
+   }
+  }
+  assert(boards>20&&read>50,`${boards} boards, ${read} words`);
  });
 });

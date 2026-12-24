@@ -285,6 +285,10 @@ export function risingBoard(board:Placed,found:readonly string[],turned=false):R
  return {grid:at.map(row=>row.map(cell=>cell?board.grid[cell[0]]![cell[1]]!:'')),toView:([r,c])=>place.get(key(r,c))??null,fromView:([r,c])=>at[r]?.[c]??null,fell};
 }
 
+/** The balloon board as it lies on the screen: its letters and the words still on it, where they stand now. */
+export const seenBoard=<B extends Placed>(board:B,view:RisingBoard,gone:readonly string[]):B=>({...board,grid:view.grid,
+ placements:board.placements.filter(p=>!gone.includes(p.id)).flatMap(p=>{const a=view.toView(p.a),b=view.toView(p.b);return a&&b?[{...p,a,b}]:[];})});
+
 /* ---------- Rüzgâr ---------- */
 /** Where a cell lies after that many gusts. The page turns over sideways, then upside down, and so on:
  * the board keeps its shape, a word stays one straight line, and the fourth gust brings it back.

@@ -126,14 +126,14 @@ it('restores a paired quick room even if its result arrived before a delayed que
 describe('visible room win table',()=>{
  it('shows every recorded win directly and gives no inferred victory to an empty series',()=>{
   const exports:Record<string,any>={},jsx=(type:unknown,props:Record<string,unknown>)=>({type,props});
-  vm.runInNewContext(compiled,{exports,require:(name:string)=>{if(name==='react')return {useState:(v:unknown)=>[v,()=>{}]};if(name==='react/jsx-runtime')return {jsx,jsxs:jsx};if(name==='@/components/ui/icons')return new Proxy({},{get:(_t,k)=>String(k)});return {};}});
+  vm.runInNewContext(compiled,{exports,require:(name:string)=>{if(name==='react')return {useState:(v:unknown)=>[v,()=>{}]};if(name==='react/jsx-runtime')return {jsx,jsxs:jsx};if(name==='@/components/ui/icons')return new Proxy({},{get:(_t,k)=>String(k)});return lobbyWords[name]??{};}});
   const series={rounds:3,players:[{id:'alice',name:'Alice',rank:1,wins:2,played:3,draws:1,score:480,active:true},{id:'bob',name:'Bora',rank:2,wins:0,played:3,draws:1,score:300,active:true}]};
   const tree=exports['ArenaSeriesBoard']({series,you:'alice'});assert.equal(tree.type,'section');assert.equal(nodes(tree).some(n=>n.type==='details'),false);assert.equal(nodes(tree).filter(n=>n.type==='li').length,2);assert.match(text(tree),/Oda galibiyetleri/);assert.match(text(tree),/Sen\s+2\s+galibiyet/);assert.match(text(tree),/Bora/);
   const empty=exports['ArenaSeriesBoard']({series:{...series,rounds:0},you:'alice'});assert.match(text(empty),/İlk tamamlanan maçtan sonra/);assert.equal(nodes(empty).filter(n=>n.type==='li').length,0);
  });
  it('keeps large-room tables paginated without silently dropping players',()=>{
   const exports:Record<string,any>={},jsx=(type:unknown,props:Record<string,unknown>)=>({type,props});let current=0;
-  vm.runInNewContext(compiled,{exports,require:(name:string)=>{if(name==='react')return {useState:()=>[current,(v:number)=>{current=v;}]};if(name==='react/jsx-runtime')return {jsx,jsxs:jsx};if(name==='@/components/ui/icons')return new Proxy({},{get:(_t,k)=>String(k)});return {};}});
+  vm.runInNewContext(compiled,{exports,require:(name:string)=>{if(name==='react')return {useState:()=>[current,(v:number)=>{current=v;}]};if(name==='react/jsx-runtime')return {jsx,jsxs:jsx};if(name==='@/components/ui/icons')return new Proxy({},{get:(_t,k)=>String(k)});return lobbyWords[name]??{};}});
   const series={rounds:1,players:Array.from({length:16},(_,i)=>({id:'u'+i,name:'Oyuncu '+i,rank:i+1,wins:i===0?1:0,played:1,draws:0,score:0,active:true}))};
   let tree=exports['ArenaSeriesBoard']({series,you:'u0'});assert.equal(nodes(tree).filter(n=>n.type==='li').length,12);nodes(tree).find(n=>n.type==='button'&&text(n)==='Sonraki')!.props['onClick']();tree=exports['ArenaSeriesBoard']({series,you:'u0'});assert.equal(nodes(tree).filter(n=>n.type==='li').length,4);assert.match(text(tree),/Oyuncu 15/);
  });
@@ -178,7 +178,7 @@ describe('actual Arena invitation sharing',()=>{
  for(const result of ['shared','copied','cancelled','failed'] as const)it(`handles ${result} without false success`,async()=>{
   setNativeTransport(async()=>{throw Error('No real network');});
   const h=harness(room('waiting',null,null),undefined,undefined,false,async()=>result);
-  try{await h.settle();h.click(/Arkadaşlarını davet et/);await h.settle();
+  try{await h.settle();h.click(/Arkadaş davet et/);await h.settle();
    assert.equal(h.shares[0]!.url,'https://kelime-teneffusu.kaya-klima-stok.workers.dev/?oda=ABCDEFGH');
    assert.equal(h.events.filter(e=>e==='invite_share').length,sharing.shareSucceeded(result)?1:0);
    if(result==='cancelled')assert(!h.copy().includes('Davet paylaşıldı.')&&!h.copy().includes('Davet bağlantısı kopyalandı.'));
@@ -189,7 +189,7 @@ describe('actual Arena invitation sharing',()=>{
   let resolve!:(result:sharing.ShareResult)=>void;const gate=new Promise<sharing.ShareResult>(r=>{resolve=r;});
   setNativeTransport(async()=>{throw Error('No real network');});
   const h=harness(room('waiting',null,null),undefined,undefined,false,()=>gate);
-  await h.settle();h.click(/Arkadaşlarını davet et/);h.close();resolve('shared');await h.settle();assert.equal(h.events.filter(e=>e==='invite_share').length,0);setNativeTransport(null);
+  await h.settle();h.click(/Arkadaş davet et/);h.close();resolve('shared');await h.settle();assert.equal(h.events.filter(e=>e==='invite_share').length,0);setNativeTransport(null);
  });
 });
 

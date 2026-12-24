@@ -58,7 +58,7 @@
 .medal-art.is-shadow{filter:grayscale(1) brightness(.42) contrast(.8);opacity:.75}
 .medal-grades{display:flex;gap:4px;& i{width:7px;height:7px;border-radius:50%;background:#ffffff33;&[data-on]{background:var(--k-gold)}}}
 #kelime-oyunu .medal-grid .kt-btn{min-height:44px;margin-top:4px;text-transform:uppercase;letter-spacing:.03em}
-@media(max-width:350px){.medal-grid article{grid-template-columns:minmax(0,1fr);padding-inline:8px;& h3{font-size:var(--f3)}}#kelime-oyunu .medal-grid .kt-btn{max-width:100%;padding-inline:10px;font-size:var(--f2);letter-spacing:0}}
+@media(max-width:350px){.medal-grid article{grid-template-columns:minmax(0,1fr);padding-inline:8px}#kelime-oyunu .medal-grid h3{font-size:var(--f3)}#kelime-oyunu .medal-grid .kt-btn{max-width:100%;padding-inline:10px;font-size:var(--f2);letter-spacing:0}}
 :is(.medal-grid,.passport-card) progress{appearance:none;border:0;border-radius:8px;overflow:hidden;background:#ffffff33;&::-webkit-progress-bar{background:#ffffff33}&::-webkit-progress-value{border-radius:8px;background:var(--k-gold)}}
 @media(prefers-reduced-motion:no-preference){html:not([data-reduce-motion=true]) :is(.medal-grid article[data-picked] .medal-art,.chest-stage[data-open] .kt-item){animation:travel-pop .6s var(--game-ease,ease)}}
 @keyframes travel-pop{0%{transform:scale(.7) rotate(-9deg)}45%{transform:scale(1.16) rotate(5deg)}}

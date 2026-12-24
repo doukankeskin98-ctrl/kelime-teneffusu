@@ -19,7 +19,7 @@ import {WorldBar} from './WorldBar';
 import {newerChallenge} from '@/lib/game/challenge-state';
 import type {ChallengeChoice} from '@/lib/game/challenge-content';
 import type {Language} from '@/lib/i18n/language';
-import {foreignLanguage,IN_LANGUAGE,LANGUAGE_QUERY} from '@/lib/i18n/play-language';
+import {foreignLanguage,IN_LANGUAGE,LANGUAGE_QUERY,playerName} from '@/lib/i18n/play-language';
 import {MYSTERY_ENABLED} from '@/lib/game/features';
 import {LAST_WORLD} from '@/lib/game/progress-catalogue';
 
@@ -80,7 +80,7 @@ export function Challenges({authenticated,onLogin,onHome,progress,onProgress,inv
  }
  const nudge=<p className="travel-line">Süre tahtayı açınca başlar. Her kodda tek süre hakkın var.</p>;
  return <Window title="Meydan okuma" surface="arena" className="travel-window challenge-window" onClose={onClose??onHome??(()=>{})} footer={catalogueError&&!preview?undefined:preview?<><Button kind="play" disabled={busy} onClick={()=>void start(preview.code)}>{authenticated?'Meydan okumayı aç':'Bir ad seç ve katıl'}</Button><Button kind="text" onClick={()=>setPreview(null)}>Kendim meydan okuyayım</Button></>:<Button kind="play" disabled={busy||!selected} onClick={()=>void start()}>{busy?'Hazırlanıyor…':'Önce ben oynayayım'}</Button>}>
-  {preview?<><section className="travel-paper challenge-letter"><Bird pose="fly"/><h3>{preview.nickname} sana meydan okudu</h3><p>{preview.title??findTheme(preview.themeId).title} bölümünde aynı kelimeleri kim daha hızlı bulacak?</p>{foreignLanguage(preview.language)&&<p><Globe size={16} aria-hidden="true"/> <b>{foreignLanguage(preview.language)}</b></p>}</section>{nudge}</>
+  {preview?<><section className="travel-paper challenge-letter"><Bird pose="fly"/><h3>{playerName(preview.nickname)} sana meydan okudu</h3><p>{preview.title??findTheme(preview.themeId).title} bölümünde aynı kelimeleri kim daha hızlı bulacak?</p>{foreignLanguage(preview.language)&&<p><Globe size={16} aria-hidden="true"/> <b>{foreignLanguage(preview.language)}</b></p>}</section>{nudge}</>
   :catalogueError?<BirdState pose="sad" title="Bölümler gelmedi" action={<Button onClick={()=>{setCatalogueError('');setCatalogueAttempt(n=>n+1);}}><RefreshCw size={19} aria-hidden="true"/>Yeniden dene</Button>}>Bağlantın kopmuş olabilir. Bir daha uçup bakayım mı?</BirdState>
   :!catalogue.length?<Notice running>Bölümler hazırlanıyor…</Notice>
   :<><p className="travel-line">Bir dünya seç, bölümü oyna, süreni arkadaşına yolla.</p><ChallengePicker catalogue={catalogue} value={selected?.id??''} onChange={setChapterId}/></>}

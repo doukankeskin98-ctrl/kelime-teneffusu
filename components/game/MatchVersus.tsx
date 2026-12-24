@@ -39,7 +39,8 @@ export function MatchVersus({me,rival,players,seconds,urgent,gains}:{me:ArenaPar
 /** The word somebody else just took, named where it lies on the board. */
 export function TakenFlag({taken,rows,columns,at}:{taken:TakenWord;rows:number;columns:number;at:(cell:Cell)=>Cell}){
  const a=at(taken.a),b=at(taken.b),x=(a[1]+b[1]+1)/2/columns*100,y=(a[0]+b[0]+1)/2/rows*100;
- return <span className="taken-flag" aria-hidden="true" style={{...seatStyle(taken.seat),left:Math.max(24,Math.min(76,x))+'%',top:Math.max(6,Math.min(94,y))+'%'} as CSSProperties}>{taken.name} kaptı!{taken.points>0&&<b> +{taken.points}</b>}</span>;
+ // Pushed back by the same share as it is moved in, so even a long name never hangs over the edge of the board.
+ return <span className="taken-flag" aria-hidden="true" style={{...seatStyle(taken.seat),left:x+'%',translate:-x+'% -50%',top:Math.max(6,Math.min(94,y))+'%'} as CSSProperties}>{taken.name} kaptı!{taken.points>0&&<b> +{taken.points}</b>}</span>;
 }
 /** Four faces and no text. On a short screen they wait behind one button. */
 export function ReactionTray({onSend,inline=false}:{onSend:(kind:number)=>void;inline?:boolean}){

@@ -1,6 +1,6 @@
 'use client';
 import {LOCALE} from '@/lib/i18n/language';
-import {Button,Chip,Group,Row,RowGroup,Window,Segmented} from '../ui/GameUI';
+import {Button,Chip,ConfirmDialog,Group,Row,RowGroup,Window,Segmented} from '../ui/GameUI';
 import {chatGptSignIn} from '@/lib/platform/runtime';
 import {gameCenterBoundUser} from '@/lib/platform/game-center';
 import {NetworkState} from './NetworkState';
@@ -103,7 +103,9 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
  const [tab,setTab]=useState<'profile'|'achievements'|'account'>('profile');
  useEffect(()=>{setTab('profile');},[openProfile]);
  const stats=collectionStats(progress),[logoutError,setLogoutError]=useState('');
- const words=useMemo(()=>foundWordCount(progress.saves),[progress.saves]);
+ // A guest profile has no way back: one tap must not take the whole journey with it.
+ const [leaving,setLeaving]=useState(false),logout=async()=>{try{await onLogout();}catch{setLogoutError('Çıkış yapılamadı. Tekrar dene.');}};
+ const words=useMemo(()=>foundWordCount(progress),[progress]);
  const [notebook,setNotebook]=useState(false);
  const cards=useMemo(()=>notebookPages(progress.saves).reduce((sum,page)=>sum+page.found,0),[progress.saves]),newCards=notebook?0:Math.max(0,cards-readSeenCards());
  const nickname=account.profile?.nickname||'Kelime avcısı';
@@ -122,7 +124,7 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
   <div className="medal-strip">{shown.map(({family,tier,waiting:ready})=><button key={family.id} type="button" aria-label={`${family.title} madalyası${ready?', toplanmayı bekliyor':''}`} onClick={()=>setTab('achievements')}><MedalArt art={family.art} struck={tier>0}/><b>{family.title}</b>{ready>0&&<em>Topla</em>}</button>)}</div>
   {waiting>3&&<p className="travel-line">{waiting} madalya toplanmayı bekliyor.</p>}
   <Group><Row icon={<Compass/>} title="Yolculuğum" note={`${stats.completed} bölüm bitirdin`} onClick={()=>onMap()}/><Row icon={<ItemArt item="defter"/>} title="Kelime defteri" note={`${words.toLocaleString(LOCALE)} kelime buldun`} end={newCards>0?<Chip>{newCards} yeni</Chip>:undefined} onClick={()=>setNotebook(true)}/></Group>
-  {notebook&&<WordNotebook saves={progress.saves} onClose={()=>setNotebook(false)}/>}
+  {notebook&&<WordNotebook progress={progress} onClose={()=>setNotebook(false)}/>}
  </section>}
  {tab==='achievements'&&<section role="tabpanel" id="collection-panel-achievements" aria-labelledby="collection-tab-achievements">
   <Medals progress={progress}/><WeeklyKeepsakes progress={progress}/><WordTrail progress={progress} onSelect={id=>onProgress({...progress,trailBadge:id})}/>
@@ -130,7 +132,9 @@ export function ProfilePage({onHome,onArena,serviceError='',onServiceRetry,openP
  </section>}
  {tab==='account'&&<section role="tabpanel" id="collection-panel-account" aria-labelledby="collection-tab-account">
  {serviceError?<NetworkState onRetry={onServiceRetry??(()=>{})}/>:<RowGroup title="Arena"><Row icon={<Trophy/>} title={account.rating?`${arenaTitle(account.rating.value)} · ${account.rating.value} puan`:'Arena'} note={account.stats?`${account.stats.wins} galibiyet · ${account.stats.played} maç`:'Kelime yarışına katıl'} onClick={onArena}/></RowGroup>}
- <section className="settings-card account-settings"><h2><User size={22}/>Oyuncu profilin</h2>{account.profile?<Nickname current={account.profile.nickname} onChange={nickname=>setAccount({...account,profile:{...account.profile!,nickname}})}/>:<><p>Bir ad seçip arkadaşlarınla yarışabilirsin.</p><button className="button primary" onClick={onLogin}>Profil oluştur</button></>}{account.authenticated&&<div className="auth-account">{account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id?<><small>GAME CENTER İLE BAĞLI</small><p>Oyunu bu iPhone’da ya da yeni telefonunda açtığında ilerlemen kendiliğinden gelir. Bu cihazda başka biri oynayacaksa iPhone Ayarlar › Game Center’dan çıkış yapılmalı.</p></>:account.kind==='guest'?<><small>MİSAFİR PROFİLİ</small><p>Bu profil bu cihazda hatırlanır. Çıkış yaptığında tekrar açamazsın.</p>{chatGptSignIn()&&<button className="button secondary" onClick={onLogin}>Kalıcı hesabımla devam et</button>}</>:<><small>{account.kind==='email'?'E-POSTA ADRESİN':'CHATGPT İLE BAĞLI'}</small><p>{account.email}</p></>}{!(account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id)&&<button className="text-button" onClick={async()=>{try{await onLogout();}catch{setLogoutError('Çıkış yapılamadı. Tekrar dene.');}}}>Bu profilden çıkış yap</button>}{logoutError&&<p role="alert">{logoutError}</p>}</div>}</section>
+ <section className="settings-card account-settings"><h2><User size={22}/>Oyuncu profilin</h2>{account.profile?<Nickname current={account.profile.nickname} onChange={nickname=>setAccount({...account,profile:{...account.profile!,nickname}})}/>:<><p>Bir ad seçip arkadaşlarınla yarışabilirsin.</p><button className="button primary" onClick={onLogin}>Profil oluştur</button></>}{account.authenticated&&<div className="auth-account">{account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id?<><small>GAME CENTER İLE BAĞLI</small><p>Oyunu bu iPhone’da ya da yeni telefonunda açtığında ilerlemen kendiliğinden gelir. Bu cihazda başka biri oynayacaksa iPhone Ayarlar › Game Center’dan çıkış yapılmalı.</p></>:account.kind==='guest'?<><small>MİSAFİR PROFİLİ</small><p>Bu profil bu cihazda hatırlanır. Çıkış yaptığında tekrar açamazsın.</p>{chatGptSignIn()&&<button className="button secondary" onClick={onLogin}>Kalıcı hesabımla devam et</button>}</>:<><small>{account.kind==='email'?'E-POSTA ADRESİN':'CHATGPT İLE BAĞLI'}</small><p>{account.email}</p></>}{!(account.kind==='guest'&&account.profile&&gameCenterBoundUser()===account.profile.id)&&<button className="text-button" onClick={()=>account.kind==='guest'?setLeaving(true):void logout()}>Bu profilden çıkış yap</button>}{logoutError&&<p role="alert">{logoutError}</p>}</div>}
+  {leaving&&<ConfirmDialog title="Profilden çıkılsın mı?" onClose={()=>setLeaving(false)} footer={<><Button kind="danger" onClick={()=>{setLeaving(false);void logout();}}>Çık ve sil</Button><Button kind="secondary" onClick={()=>setLeaving(false)}>Vazgeç</Button></>}>
+   <div className="kt-erasure-copy"><h3>Profilden çıkılsın mı?</h3><p>Misafir profili bir daha açılamaz. Oynadığın her dilde bölümlerin, yıldızların ve çıkartmaların silinir.</p></div></ConfirmDialog>}</section>
  </section>}
  <Group><Row icon={<Settings size={21}/>} title="Ayarlar" end={<ArrowRight size={19}/>} onClick={onSettings}/></Group>
 

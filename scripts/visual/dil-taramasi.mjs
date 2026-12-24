@@ -24,9 +24,14 @@ const SIZES={320:[320,568,{top:20,bottom:0,left:0,right:0}],393:[393,852,{top:59
 /** Text that is cut by its own box, leaves the screen, or still has a letter only Turkish uses. */
 function textAudit(edge,turkish){
  const found=[],top=[...document.querySelectorAll('dialog[open]')].at(-1),scope=top??document.body,W=innerWidth;
+ /** A shelf the finger slides sideways may show the start of its next card. */
+ const sideways=e=>{for(let p=e;p&&p!==document.body;p=p.parentElement)if(/auto|scroll/.test(getComputedStyle(p).overflowX)&&p.scrollWidth>p.clientWidth+1)return true;return false;};
+ for(const i of scope.querySelectorAll('img'))if(i.complete&&!i.naturalWidth)found.push('resim yok: '+i.getAttribute('src'));
  for(const e of scope.querySelectorAll('*')){
   const own=[...e.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(!own.length||!e.checkVisibility({opacityProperty:true,visibilityProperty:true})||e.closest('.sr-only,[data-cell],.map-sheet,.letter-board,svg,.world-air,script,style'))continue;
   const text=own.map(n=>n.textContent.trim()).join(' ').slice(0,60),range=document.createRange();range.selectNodeContents(e);const r=range.getBoundingClientRect(),b=e.getBoundingClientRect();if(!r.width||!r.height)continue;
+  // A word that starts on one line and ends on the next: "Amsterd / am".
+  for(const n of own)for(const m of n.textContent.matchAll(/[\p{L}\p{N}’']{3,}/gu)){const w=document.createRange();w.setStart(n,m.index);w.setEnd(n,m.index+m[0].length);const tops=[...w.getClientRects()].map(q=>q.top);if(tops.length>1&&Math.max(...tops)-Math.min(...tops)>4)found.push('bölünmüş kelime: '+m[0]);}
   if(!turkish&&/[ğşıİĞŞ]/.test(text)&&!/^(Türkçe|T)/.test(text))found.push('Türkçe: '+text);
   if([...text].length<2)continue;// A letter, a plus or a number inside a round badge is measured by the ratio check.
   if([...(function*(){for(let p=e;p&&p!==document.body;p=p.parentElement)yield p;})()].some(p=>p.offsetWidth<=1&&p.offsetHeight<=1))continue;// Said to VoiceOver only.
@@ -36,7 +41,7 @@ function textAudit(edge,turkish){
   let card=null;for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(parseFloat(c.borderTopLeftRadius)>=8&&(c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.backgroundImage!=='none')){card=p;break;}}
   if(card){const q=card.getBoundingClientRect();if(r.left<q.left+2||r.right>q.right-2)found.push('kartından taşıyor: '+text+` (${Math.round(Math.max(q.left-r.left,r.right-q.right))} px)`);}
   const band=e.closest('.target-topic');if(band&&e.closest('h1')){const q=band.getBoundingClientRect();if(r.top<q.top-1||r.bottom>q.bottom+1||r.left<q.left-1||r.right>q.right+1)found.push('başlık bandına sığmıyor: '+text);}
-  if(b.right>W-edge+.5&&b.left<W&&b.width<W*.9&&!e.closest('[class*=scroll],[role=tablist]'))found.push('kenara dayalı: '+text+` (sağdan ${Math.round(W-b.right)} px)`);
+  if(b.right>W-edge+.5&&b.left<W&&b.width<W*.9&&!e.closest('[class*=scroll],[role=tablist]')&&!sideways(e))found.push('kenara dayalı: '+text+` (sağdan ${Math.round(W-b.right)} px)`);
   else if(b.left<edge-.5&&b.right>0&&b.width<W*.9)found.push('kenara dayalı: '+text+` (soldan ${Math.round(b.left)} px)`);
  }
  return [...new Set(found)];
@@ -67,7 +72,7 @@ async function run(lang){
   const {identifier}=await page.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(window===top&&!sessionStorage.getItem('dolu')){sessionStorage.setItem('dolu','1');for(const [k,v] of Object.entries(${JSON.stringify(items)}))localStorage.setItem(k,v);}`});
   await page.goto(url,300);for(let i=0;i<120;i++){if(await page.evaluate(`!!document.querySelector('.berrak-orbit')&&!document.getElementById('native-boot')`))break;await sleep(50);if(i===119)throw new Error(lang+': ana ekran açılmadı');}
   await page.send('Page.removeScriptToEvaluateOnNewDocument',{identifier});};
- const click=async(sel,text='')=>{const ok=await page.evaluate(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(x=>x.checkVisibility()&&(x.textContent+' '+(x.getAttribute('aria-label')??'')).includes(${JSON.stringify(text)})).at(0);e?.click();return !!e;})()`);if(!ok)throw new Error(`${lang}: bulunamadı ${sel} ${text}`);await sleep(420);};
+ const click=async(sel,text='')=>{const ok=await page.evaluate(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(x=>x.checkVisibility()&&(x.textContent+' '+(x.getAttribute('aria-label')??'')).includes(${JSON.stringify(text)})).sort((a,b)=>(b.textContent.trim()===${JSON.stringify(text)})-(a.textContent.trim()===${JSON.stringify(text)}))[0];e?.click();return !!e;})()`);if(!ok)throw new Error(`${lang}: bulunamadı ${sel} ${text}`);await sleep(420);};
  try{for(const width of widths.split(',')){
   const [w,h,insets]=SIZES[width];await page.viewport(w,h,2,insets);
   const shot=async(name,edge=w<340?4:6)=>{await sleep(260);await page.screenshot(`${out}/${lang}-${width}-${name}.png`);if(name==='31-geri-sayim')return;// The board under the countdown is not on show yet.
@@ -89,7 +94,7 @@ async function run(lang){
   await step('05-bolumler',()=>click('.map-actions .kt-secondary'));
   await step('06-sandik',async()=>{await open(upto(57));await click('.berrak-shortcut:nth-of-type(2)');});
   await step('07-album',async()=>{await open(upto(57));await click('.berrak-shortcut:nth-of-type(3)');});
-  await step('08-pasaport',async()=>{await open(upto(57));await click('.berrak-shortcut:nth-of-type(4)');});
+  await step('08-pasaport',async()=>{await open(upto(57));await click('.berrak-profile');});
   await step('09-madalya',()=>click('[role=tab]:nth-of-type(2)'));
   await step('10-ana-fener',()=>open(upto(57)));
   await step('11-fener',()=>click('.stage-play'));
@@ -142,6 +147,7 @@ async function run(lang){
    await step('45-hesap-sil',()=>page.evaluate(`[...document.querySelectorAll('dialog[open]')].pop().querySelector('[data-window-body],.kt-window-body,.kt-body')?.scrollTo(0,99999)`));
   }
   // Every chapter title in the real band: one line, inside its own space (the board above has a word counter and a special badge).
+  if(!process.env['YALNIZ']){await open(upto(3));await click('.stage-play');}// The titles are measured on a chapter's own band.
   const long=await page.evaluate(`(()=>{const h=document.querySelector('.target-topic.has-word-counter h1');if(!h)return ${JSON.stringify(process.env['YALNIZ']?[]:['band yok'])};const out=[];for(const {number,title,em,style,clues} of ${JSON.stringify(titles)}){if(clues)continue;h.removeAttribute('style');for(const [k,v] of Object.entries(style))h.style.setProperty(k,v);h.textContent=title;const r=document.createRange();r.selectNodeContents(h);const c=getComputedStyle(h),b=h.getBoundingClientRect(),q=r.getBoundingClientRect(),lines=new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size;if(lines>1||q.right>b.right-parseFloat(c.paddingRight)+1||q.left<b.left+parseFloat(c.paddingLeft)-1)out.push(number+' '+title+' · '+em+' em · '+lines+' satır · '+c.fontSize);}return out;})()`);
   for(const row of long){bad++;console.log(`${lang} ${width} başlık · ${row}`);}
  }}finally{await page.close();}

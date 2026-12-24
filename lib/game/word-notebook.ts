@@ -4,8 +4,7 @@ import {EXPEDITIONS,expeditionForChapter} from './discovery.ts';
 import {MAIN_JOURNEY} from './main-journey.ts';
 import {AUTHORED_JOURNEY} from './authored-journey.ts';
 import {chapterCredit} from './original-content.ts';
-import {savedRevision} from './journey-revisions.ts';
-import {progressBoard,type Progress} from './progress.ts';
+import {foundLabels,type Progress} from './progress.ts';
 
 /** The word notebook. Nothing here is saved: which cards are in it follows from the finished chapters. */
 export interface WordCard{word:string;meaning:string;fact:string;worldId:string;/** Number of the chapter that brings it. */chapter:number;chapterId:string}
@@ -46,17 +45,13 @@ export function notebookPages(saves:Progress['saves']):NotebookPage[]{
  });
 }
 /** All words found in one world, in the order they were found, without repeats. */
-export function wordsOfWorld(saves:Progress['saves'],worldId:string):string[]{
+export function wordsOfWorld(progress:Pick<Progress,'saves'|'revisionSaves'>,worldId:string):string[]{
  const words=new Set<string>();
  for(const {chapter} of MAIN_JOURNEY){
   if(expeditionForChapter(chapter.id)?.id!==worldId)continue;
-  const save=chapterCredit({saves},chapter.id);if(!save?.strokes.length)continue;
-  const key=saves['route:'+chapter.id]===save?'route:'+chapter.id:Object.keys(saves).find(k=>saves[k]===save);
-  const board=key?progressBoard(key,savedRevision(save)):null;if(!board)continue;
-  for(const stroke of save.strokes){
-   const target=board.targets.find(t=>t.id===stroke.id);if(!target)continue;
-   if(board.targets.filter(t=>t.group===target.group).every(t=>save.strokes.some(s=>s.id===t.id)))words.add(target.label);
-  }
+  const save=chapterCredit(progress,chapter.id);if(!save)continue;
+  const key=progress.saves['route:'+chapter.id]===save?'route:'+chapter.id:Object.keys(progress.saves).find(k=>progress.saves[k]===save);
+  if(key)for(const word of foundLabels(progress,key))words.add(word);
  }
  return [...words];
 }

@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties} from 'react';
 import type {Cell,Puzzle,Stroke} from '@/lib/game/engine';
-import {risingBoard,windAxis,windCell,windGrid} from '@/lib/game/special-boards';
+import {risingBoard,seenBoard,windAxis,windCell,windGrid} from '@/lib/game/special-boards';
 import {viewCell} from '@/lib/game/board-view';
 import {boardIsHeld} from '@/lib/game/viewport';
 import {lanternLight} from '@/components/ui/art-palette';
@@ -64,7 +64,9 @@ const NOTHING_FELL:ReadonlyMap<string,number>=new Map();
 export type Gust={phase:'out'|'in';axis:'x'|'y';step:number};
 export type Lift={id:string;step:number;letters:{text:string;cell:Cell}[]};
 /** The board as it is shown now, and the way back to the cells that are saved. */
-type Shown={board:Pick<Puzzle,'grid'|'size'|'targets'|'authored'>;strokes:Stroke[];cell:(cell:Cell)=>Cell;stroke:(a:Cell,b:Cell)=>Pick<Stroke,'a'|'b'>|null;ledger:(strokes:Stroke[])=>Stroke[];fell:ReadonlyMap<string,number>;step:number;lift:Lift|null;/** The page is in the air: it folds away on one axis and opens again. */gust?:Gust|null};
+/** A line as the player reads it on the screen, on a board whose letters have moved. */
+export interface SeenLine {board:Puzzle;a:Cell;b:Cell}
+type Shown={board:Pick<Puzzle,'grid'|'size'|'targets'|'authored'>;strokes:Stroke[];cell:(cell:Cell)=>Cell;stroke:(a:Cell,b:Cell)=>Pick<Stroke,'a'|'b'>|null;ledger:(strokes:Stroke[])=>Stroke[];/** The board as it lies on the screen, when lines on it are not lines of the original. */seen?:Puzzle;fell:ReadonlyMap<string,number>;step:number;lift:Lift|null;/** The page is in the air: it folds away on one axis and opens again. */gust?:Gust|null};
 /** Found words leave a moment after they are found and never while a finger is drawing. Returns
  * nothing on every other board and when a finished board is looked at again. */
 export function useRisingBoard({active,finished,board,strokes,turned}:{active:boolean;finished:boolean;board:Puzzle;strokes:Stroke[];turned:boolean}):Shown|null{
@@ -94,7 +96,7 @@ export function useRisingBoard({active,finished,board,strokes,turned}:{active:bo
  return useMemo(()=>{
   if(!view)return null;
   const shown={...board,grid:view.grid},here=(s:Stroke)=>{const a=view.toView(s.a),b=view.toView(s.b);return a&&b?{...s,a,b}:null;};
-  return {board:shown,fell:lift&&lift.step+1===gone.length?view.fell:NOTHING_FELL,step:gone.length,lift:aloft,cell:p=>view.toView(p)??p,
+  return {board:shown,seen:seenBoard(board,view,gone),fell:lift&&lift.step+1===gone.length?view.fell:NOTHING_FELL,step:gone.length,lift:aloft,cell:p=>view.toView(p)??p,
    strokes:strokes.filter(s=>!gone.includes(s.id)).flatMap(s=>here(s)??[]),
    // A word that has left keeps its place in the ledgers, without a bar on the board.
    ledger:list=>list.map(s=>(gone.includes(s.id)?null:here(s))??{...s,a:[0,0],b:[0,0]}),

@@ -21,7 +21,7 @@ function WaitClock({since}:{since:number}){
 }
 
 /** Seats with their own page state (12 a page), so the lobby itself stays a plain function. */
-function LobbyBench({room,members,group,shared,friend,searching}:{room:RoomView;members:ArenaParticipant[];group:boolean;shared:boolean;friend:boolean;searching:boolean}){
+function LobbyBench({room,members,group,shared,friend,searching,onInvite}:{room:RoomView;members:ArenaParticipant[];group:boolean;shared:boolean;friend:boolean;searching:boolean;onInvite?:()=>void}){
  const page=12,[want,setCurrent]=useState(0);
  const seats=lobbySeats(members,{group,shared}),pages=Math.ceil(seats.length/page),current=Math.min(want,pages-1),shown=seats.slice(current*page,current*page+page);
  const readyCount=members.filter(p=>p.ready).length,capped=!group||seats.some(s=>s.color);
@@ -31,13 +31,13 @@ function LobbyBench({room,members,group,shared,friend,searching}:{room:RoomView;
      ?<li key={s.player.id} className={'arena-seat'+(s.color?'':' is-plain')+(s.player.id===room.you.id?' is-you':'')+(s.player.ready?' is-ready':'')} style={s.color?{'--seat':s.color,'--seat-pattern':`var(--pat-${inkPattern(s.color)})`} as CSSProperties:undefined}>
        <span className="arena-seat-avatar" aria-hidden="true">{[...s.player.name][0]?.toLocaleUpperCase(LOCALE)??'?'}{s.player.ready&&<i className="arena-seat-ok"><Check/></i>}{s.player.id===room.you.id&&<i className="arena-seat-you">SEN</i>}</span>
        <b>{s.player.name}{s.player.id===room.you.id&&<span className="sr-only"> · Sen</span>}</b>
-       <small>{!s.player.online?'Bağlantı yok':s.player.ready?'Hazır':'Hazırlanıyor'}</small>
+       <small>{!s.player.online?'Bağlantı yok':s.player.ready?'Hazır':'Bekliyor'}</small>
        {s.player.id!==room.you.id&&<PlayerSafety id={s.player.id} name={s.player.name}/>}
       </li>
      :<li key={'open'+i} className={'arena-seat is-open'+(s.color?'':' is-plain')+(searching?' is-searching':'')} style={s.color?{'--seat':s.color,'--seat-pattern':`var(--pat-${inkPattern(s.color)})`} as CSSProperties:undefined}>
        <span className="arena-seat-avatar" aria-hidden="true">{(searching||friend)&&<><i/><i/></>}{friend?'+':searching?'?':''}</span>
-       <b>{searching?'Aranıyor':'Boş koltuk'}</b>
-       {friend?<small>Davetle gelir</small>:searching&&<small aria-hidden="true"><span className="arena-lobby-dots"><i/><i/><i/></span></small>}
+       <b>{searching?'Aranıyor':'Boş'}</b>
+       {friend?<><small>Davet et</small>{onInvite&&<button type="button" className="arena-seat-add" aria-label="Bu koltuğa arkadaşını davet et" onClick={onInvite}/>}</>:searching&&<small aria-hidden="true"><span className="arena-lobby-dots"><i/><i/><i/></span></small>}
       </li>)}</ol>
     {pages>1&&<nav className="arena-lobby-pages" aria-label="Oyuncu sayfaları"><button className="text-button" disabled={current===0} onClick={()=>setCurrent(current-1)}>Önceki</button><span>{current+1}/{pages}</span><button className="text-button" disabled={current>=pages-1} onClick={()=>setCurrent(current+1)}>Sonraki</button></nav>}
    </div>;
@@ -69,7 +69,7 @@ export function ArenaLobby({room,members,group,host,busy,joinedAt,share,error,re
    <h1 id="arena-lobby-title" className="arena-lobby-title">{title}</h1>
    {/* The wait clock ticks every second, so it stays out of the live region. */}
    <p className="arena-lobby-sub" role={searching?undefined:'status'}>{sub}</p>
-   {!cancelled&&<LobbyBench room={room} members={members} group={group} shared={shared} friend={friend} searching={searching}/>}
+   {!cancelled&&<LobbyBench room={room} members={members} group={group} shared={shared} friend={friend} searching={searching} onInvite={friend&&!busy?onShare:undefined}/>}
    {!cancelled&&<ul className="arena-lobby-facts" aria-label="Maç">
     <li>{clue?<Puzzle aria-hidden="true"/>:<Swords aria-hidden="true"/>}{!group?'Kelime düellosu':clue?'Bilmeceli tur':'Normal tur'}</li>
     <li><Clock aria-hidden="true"/>120 sn</li>
@@ -87,7 +87,7 @@ export function ArenaLobby({room,members,group,host,busy,joinedAt,share,error,re
    {room.roundUnavailable&&<p className="error-box" role="status">{serverText(room.roundUnavailable)}</p>}
    {waitAlternative&&<div className="arena-lobby-alt"><p>Beklemek istemezsen aynı bulmacada farklı saatlerde yarışabilirsin.</p><button className="arena-lobby-pill" disabled={busy} onClick={onChallenge}>Meydan okumaya geç <ArrowRight size={18}/></button></div>}
    {cancelled?null:waiting?(friend
-     ?<button className="arena-lobby-cta" disabled={busy} onClick={onShare}><Share2/>Arkadaşlarını davet et</button>
+     ?<button className="arena-lobby-cta" disabled={busy} onClick={onShare}><Share2/>Arkadaş davet et</button>
      :!waitAlternative&&searching&&<p className="arena-lobby-hint">Bir oyuncu daha gelince hazırlık başlar</p>)
     :startable
      ?<button className="arena-lobby-cta is-gold" disabled={!(room.canStart??(members.length>=2&&members.every(p=>p.ready)))||busy} onClick={onStart}>{busy?<LoaderCircle className="spin"/>:null}Maçı başlat <ArrowRight/></button>

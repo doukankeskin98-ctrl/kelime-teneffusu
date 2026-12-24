@@ -29,7 +29,7 @@
 .challenge-letter{justify-items:center;gap:6px;padding:14px 20px 24px;text-align:center;& .kt-bird{width:min(210px,26dvh);height:min(210px,26dvh);object-fit:contain}& h3{margin:0;font:900 var(--f6)/1.15 var(--rounded);text-wrap:balance}& p{margin:0;font:600 var(--f3)/1.4 var(--sans);color:var(--k-umber);text-wrap:balance}& svg{vertical-align:-2px}
  &.is-code .kt-bird{height:min(150px,18dvh)}& small{font:800 var(--f1)/1.2 var(--rounded);letter-spacing:.08em;color:var(--k-umber)}& strong{max-width:100%;margin:2px 0 6px;padding:11px 14px;border-radius:14px;background:#fff;box-shadow:0 3px 0 var(--k-edge);font:800 var(--f5)/1.1 var(--berrak-font);letter-spacing:.1em;user-select:all;-webkit-user-select:all}}
 @media(max-height:640px){.challenge-worlds{grid-template-rows:auto}}
-@media(max-width:340px){.challenge-worlds{margin:0 -12px;padding-inline:12px;scroll-padding:12px}.challenge-numbers{gap:7px}}
+@media(max-width:340px){.challenge-worlds{margin:0 -12px;padding-inline:12px;scroll-padding:12px}#kelime-oyunu .challenge-worlds>button{&>span{padding-inline:5px}& b{font-size:var(--f1);letter-spacing:-.03em}}.challenge-numbers{gap:7px}}
 
 /* Arkadaşlarım on the evening purple */
 .friends-window{& .friends-none{color:var(--k-line)}& .kt-text{color:#fff}}

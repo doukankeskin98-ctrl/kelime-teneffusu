@@ -3,7 +3,7 @@ import {GAME_TERMS} from '@/lib/game/glossary';
 import {LIVING_STORIES} from '@/lib/game/story-content';
 import {DAILY_PUZZLE_ENABLED,TRIAL_LANGUAGE} from '@/lib/game/features';
 import {CALENDAR_CHESTS,rewardStatus} from '@/lib/game/reward-calendar';
-import {daysAway} from '@/lib/game/welcome-back';
+import {daysAway,greetedFor,rememberGreeting} from '@/lib/game/welcome-back';
 import {sceneFocus,sceneForRoute} from '@/lib/game/scene';
 import {isAuthoredRevision} from '@/lib/game/authored-journey';
 import {chapterTier} from '@/lib/game/difficulty-wave';
@@ -12,7 +12,7 @@ import {mainJourneyChapters,mainJourneyState} from '@/lib/game/main-journey';
 import {worldChapter} from '@/lib/game/world-presentation';
 import {journeyGoal} from '@/lib/game/achievement-view';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
-import {useEffect,type CSSProperties} from 'react';
+import {useEffect,useState,type CSSProperties} from 'react';
 import type {SoloConfig} from './Solo';
 import {SceneArt} from './SceneArt';
 import {homeSeason,type SeasonEvent} from '@/lib/game/season';
@@ -46,7 +46,9 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  // A first-time player meets the journey first; the calendar joins once the opening chapters are done.
  const season=onSeason&&!TRIAL_LANGUAGE&&!story&&chapters.filter(c=>c.complete).length>=3?homeSeason(progress.seasons,today):undefined;
  // After a few days away the swallow remembers where the player stopped.
- const back=!story&&!season&&current&&daysAway(progress.calendar,today)?worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title:null;
+ const stopped=progress.calendar?.days.at(-1),[greeted]=useState(()=>greetedFor(stopped));
+ const back=!story&&!season&&!greeted&&current&&daysAway(progress.calendar,today)?worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title:null;
+ useEffect(()=>{if(back&&stopped)rememberGreeting(stopped);},[back,stopped]);
  // What the next chapter brings: the album piece on its way and how far along it is.
  const steps=world.pieceSteps,from=goal&&steps?steps[goal.pieceIndex-1]??0:0,to=goal&&steps?steps[goal.pieceIndex]!:6;
  const near=goal&&!goal.earned?steps?{text:`${goal.piece} ${goal.untilPiece} bölüm uzakta`,fill:(completed-from)/(to-from)}:{text:`Bu bölümde: ${goal.piece}`,fill:goal.state.pieces/6}:null;

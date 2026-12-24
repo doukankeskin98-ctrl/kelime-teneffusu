@@ -23,7 +23,7 @@ export interface MedalState {family:MedalFamily;value:number;/** 0–3 struck so
 const RIDDLES=MAIN_JOURNEY.filter(item=>item.chapter.clues).map(item=>'route:'+item.chapter.id);
 export function medalValues(progress:Progress):Record<string,number>{
  const states=discoveryState(progress),stats=collectionStats(progress);
- return {kasif:states.filter(s=>s.complete).length,yildiz:stats.stars,defter:foundWordCount(progress.saves),
+ return {kasif:states.filter(s=>s.complete).length,yildiz:stats.stars,defter:foundWordCount(progress),
   uzak:states.filter(s=>s.complete&&worldPlace(s.expedition.id)).length,
   bilmece:RIDDLES.filter(key=>progress.saves[key]?.complete).length,hafta:progress.weekly?.earned.length??0};
 }

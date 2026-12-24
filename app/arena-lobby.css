@@ -34,6 +34,7 @@
 .arena-seat.is-open .arena-seat-avatar>i+i{inset:-10px;border-color:color-mix(in srgb,var(--seat) 16%,transparent);animation-delay:.6s}
 .arena-seat.is-open>b{color:var(--al-soft)}
 .arena-seat.is-open>small{color:var(--seat)}
+#kelime-oyunu .arena-seat-add{position:absolute;inset:0;border:0;border-radius:16px;background:transparent}
 .arena-lobby-dots{display:inline-flex;gap:4px}.arena-lobby-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:al-dot 1.2s ease-in-out infinite}
 .arena-lobby-dots i:nth-child(2){animation-delay:.2s}.arena-lobby-dots i:nth-child(3){animation-delay:.4s}
 #kelime-oyunu .arena-lobby-pages{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#fff}#kelime-oyunu .arena-lobby-pages .text-button{color:#fff}
@@ -70,8 +71,8 @@ html[data-reduce-motion=true] .arena-lobby *,html[data-reduce-motion=true] .aren
  .arena-lobby{padding-bottom:12px}.arena-lobby-stage{gap:8px;padding:6px 0}
  .arena-lobby .arena-lobby-title{font-size:var(--f6)}.arena-lobby-sub{font-size:var(--f1);margin-top:-2px}
  .arena-lobby-rule{display:none}
- .arena-lobby-bench{padding:10px 6px 12px;border-radius:20px}.arena-lobby-bench-head{padding-bottom:8px;font-size:var(--f1)}
- .arena-lobby-seats{column-gap:2px}.arena-seat-avatar{width:42px;font-size:var(--f4);margin-bottom:4px}.arena-seat>b{font-size:var(--f1)}.arena-seat>small{font-size:var(--f1)}
+ .arena-lobby-bench{padding:10px 6px 12px;border-radius:20px}.arena-lobby-bench-head{padding-bottom:8px}
+ .arena-lobby-seats{column-gap:2px}.arena-seat-avatar{width:42px;font-size:var(--f4);margin-bottom:4px}.arena-seat>b{font-size:var(--f1)}
  .arena-lobby-facts li{min-height:30px;padding:0 9px;gap:4px;font-size:var(--f1)}.arena-lobby-facts svg{width:14px;height:14px}
  .arena-lobby-code i{width:25px;font-size:var(--f3)}.arena-lobby-label{margin:0 0 6px;font-size:var(--f1)}
  .arena-lobby-foot{gap:8px}#kelime-oyunu .arena-lobby-cta{min-height:50px;border-radius:16px}.arena-lobby-hint{font-size:var(--f1)}

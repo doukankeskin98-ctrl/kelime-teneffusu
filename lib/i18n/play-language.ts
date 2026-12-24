@@ -6,6 +6,6 @@ export const IN_LANGUAGE:{language?:Language}=LANGUAGE==='tr'?{}:{language:LANGU
 export const LANGUAGE_QUERY=LANGUAGE==='tr'?'':'&language='+LANGUAGE;
 /** The name of the language a friend's board is in, when it is not the language of this phone. */
 export const foreignLanguage=(language:Language='tr'):string|undefined=>language===LANGUAGE?undefined:LANGUAGES.find(l=>l.id===language)?.name;
-/** Names belong to the players and are never translated, except the two the server writes when a name is gone. */
-const STAND_INS=['Silinen oyuncu','Bir kelime avcısı'];
+/** Names belong to the players and are never translated, except those the server writes when a name is gone or hidden. */
+const STAND_INS=['Silinen oyuncu','Bir kelime avcısı','Oyuncu'];
 export const playerName=(name:string)=>STAND_INS.includes(name)?t(name):name;

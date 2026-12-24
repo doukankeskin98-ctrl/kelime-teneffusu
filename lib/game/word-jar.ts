@@ -26,7 +26,7 @@ const vocabulary=()=>known??=new Set([...ownWords(),...(LANGUAGE==='tr'?EXTRA_WO
 export function jarWord(board:Pick<Puzzle,'grid'|'size'|'targets'>&{placements?:Puzzle['placements']},a:Cell,b:Cell,words:ReadonlySet<string>=vocabulary()):string|null{
  const cells=exactLine(a,b,board.size);
  if(!cells||cells.length<JAR_LETTERS)return null;
- const letters=cells.map(([r,c])=>board.grid[r]?.[c]??' ');
+ const letters=cells.map(([r,c])=>board.grid[r]?.[c]||' ');
  const word=[letters.join(''),letters.reverse().join('')].find(w=>words.has(w));
  if(!word||board.targets.some(t=>t.text===word))return null;
  const inside=(p:Puzzle['placements'][number])=>{const line=new Set((exactLine(p.a,p.b,board.size)??[]).map(String));return cells.every(cell=>line.has(String(cell)));};

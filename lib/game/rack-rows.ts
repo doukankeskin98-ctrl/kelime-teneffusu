@@ -61,4 +61,4 @@ export function rowsForTargets(targets:readonly {label:string;group:number}[],ve
  const previous=entries.get(key);if(previous)return previous;
  const rows=rackRows(targets.map(t=>t.label),concealed);entries.set(key,rows);return rows;
 }
-export const titleStyle=(title:string)=>{const em=titleWidth(title);return {'--title-em':em,...(em>14.5?{'--title-gap':'.03em'}:{})} as React.CSSProperties;};
+export const titleStyle=(title:string)=>{const em=titleWidth(title);return {'--title-em':em,...(em>14.5?{'--title-gap':em>15.5?'-.01em':'.03em'}:{})} as React.CSSProperties;};

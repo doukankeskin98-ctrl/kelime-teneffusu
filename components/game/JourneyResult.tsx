@@ -32,7 +32,7 @@ export function useResultMotion(root:RefObject<HTMLDivElement|null>,id:string|un
 export function ResultStars({stars,children}:{stars:number;children?:ReactNode}){
  return <div className="result-star-stage" aria-label={`Bu tur ${stars} / 3 yıldız`}>{[0,1,2].map(i=><div className={'result-star'+(i<stars?' earned':'')} key={i}><Star fill={i<stars?'currentColor':'none'} aria-hidden="true"/></div>)}{children}</div>;
 }
-export function JourneyResult({before,after,rewards,save,best,reward,nextStop,saves,animateReward=true}:{/** Everything finished so far, for the word notebook. */saves?:Progress['saves'];/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
+export function JourneyResult({before,after,rewards,save,best,reward,nextStop,words,animateReward=true}:{/** Everything finished so far, for the word notebook. */words?:Pick<Progress,'saves'|'revisionSaves'>;/** The world that comes next, once this one is finished. */nextStop?:string;animateReward?:boolean;reward?:ReactNode;before:ReturnType<typeof journeyGoal>;after:ReturnType<typeof journeyGoal>;rewards:DiscoveryReward[];save:SavedLevel;best?:SavedLevel}){
  const root=useRef<HTMLDivElement>(null);
  useResultMotion(root,after?.chapter.id,animateReward);
  // The world this very chapter finished: its dated postcard takes the place of the world ring.
@@ -49,7 +49,7 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,sa
  const mastery=masteryCopy(save.hints),chapter=mainChapter(after.chapter.id);
  const subtitle=!newPiece?(newChapter?`Bölüm ${chapter?.number} tamamlandı.`:'Bölümü yeniden tamamladın.'):after.state.pieces===6?'Albüm tamamlandı.':`${['','İlk','İkinci','Üçüncü','Dördüncü','Beşinci'][after.state.pieces]} çıkartma senin!`;
  // A little-known word of this chapter goes into the notebook, the first time the chapter is finished.
- const wordCard=saves&&newChapter?chapterCard(after.chapter.id):undefined,cardPlace=wordCard&&!newPiece&&!openedWorld;
+ const wordCard=words&&newChapter?chapterCard(after.chapter.id):undefined,cardPlace=wordCard&&!newPiece&&!openedWorld;
  if(finishedWorld){
   const {chapters,bonus}=after.state,all=[...chapters,bonus];
   return <div ref={root} className={'journey-result world-reward has-postcard has-new-piece'+(nextStop?' has-next-stop':'')}>
@@ -86,6 +86,6 @@ export function JourneyResult({before,after,rewards,save,best,reward,nextStop,sa
     {best?.complete&&<p>Önceki en iyi turun · {best.stars} yıldız · {timeLabel(best.elapsed)}</p>}
    </div>
   </details>
-  {saves&&wordCard&&(cardPlace?<WordCardMini card={wordCard} saves={saves}/>:<WordCardLine card={wordCard} saves={saves}/>)}
+  {words&&wordCard&&(cardPlace?<WordCardMini card={wordCard} progress={words}/>:<WordCardLine card={wordCard} progress={words}/>)}
  </div>;
 }

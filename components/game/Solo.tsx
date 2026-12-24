@@ -61,6 +61,7 @@ import {dailyIntentStore} from '@/lib/game/daily-pending';
 import {requestDaily} from './daily-transport';
 import {DailyActionNotice} from './DailyActionNotice';
 import {Help,Modal,PlayControls,PlayLayout,useChime,WordList} from './common';
+import type {SeenLine} from './SpecialBoards';
 /** The clock is not on screen while playing; only a best time and the "Devam et" card read it. */
 const CLOCK_SAVE_SECONDS=10;
 interface PlayClock {/** Below zero while the board is not being played. */at:number;tick:number;active:boolean}
@@ -226,14 +227,14 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   return ()=>{session.dispose();if(dailySession.current===session)dailySession.current=null;};
  },[initialDaily?.id]);
  useEffect(()=>{if(dailyRetired.current)dailySession.current?.dispose();},[ownerId]);
- const commit=async(a:Cell,b:Cell)=>{
+ const commit=async(a:Cell,b:Cell,seen?:SeenLine)=>{
   if(paused||completed||help||exit||mechanic||dailyLocked)return;
   const target=match(board,a,b);
   if(!target){
    const visible=story||clues||daily||external&&!staged?[]:board.targets.filter(t=>
     (veils[t.group]??'open')==='open'&&!foundRef.current.some(s=>s.id===t.id));
    // A real word that merely is not on the list is a find, not a mistake.
-   const extra=story||daily||config.tutorial?null:jarWord(board as Puzzle,a,b);
+   const extra=story||daily||config.tutorial?null:seen?jarWord(seen.board,seen.a,seen.b):jarWord(board as Puzzle,a,b);
    if(extra){
     const jar=fillJar(extra);chime('select');document.querySelector('.letter-board .rejected-selection')?.setAttribute('data-jar','');
     setMessage(!jar.fresh?`${extra} kavanozunda var.`:jar.count===1?`${extra} gerçek bir kelime! Kavanozuna girdi.`:`${extra} kavanozuna girdi!`);return;
@@ -303,7 +304,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const resume=()=>{if(!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked&&!document.hidden&&gameIsActive()){chime('start');setHint(null);setHintEnd(null);setPreview('');setPaused(false);}};
  const gifts=daily||config.tutorial?0:giftHints(progress.calendar),giftReady=save.hints>=3&&gifts>0;
  const hintsLeft=giftReady?gifts:Math.max(0,3-save.hints);
- const nudge=nudgeKey({quiet:!framed||paused||completed||!!guide||!!hint||!!daily||!!config.tutorial,hints:hintsLeft,found:save.strokes.length});
+ const nudge=nudgeKey({quiet:!framed||paused||completed||help||!!exit||!!mechanic||hintPicker||!!guide||!!hint||!!daily||!!config.tutorial,hints:hintsLeft,found:save.strokes.length});
  const controls=(settingsOnly=false)=><PlayControls nudge={settingsOnly?null:nudge} settingsOnly={settingsOnly} hideSettings={!settingsOnly} onHome={()=>daily&&!completed?setExit(true):(onHome??onBack)()}
   turned={turned} onTurn={!daily&&!guide?()=>{setTurned(v=>!v);setPreview('');setMessage('Tahta döndürüldü.');}:undefined}
   paused={paused} completed={completed} blocked={dailyLocked} busy={busy}
@@ -381,7 +382,7 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
     <button type="button" aria-label="Tahtayı incele" onClick={()=>setReview(true)}><Grid3X3 aria-hidden="true"/><small>Tahta</small></button>
    </div>
   </>}>
-  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult saves={resultProgress.saves} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={startProgress} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
+  {staged?staged.result(save,!!result.animateReward):story?<StoryResult story={story} save={save} best={previousBest.current}/>:main?<JourneyResult words={resultProgress} nextStop={bonusWorld?undefined:nextWorldTitle} animateReward={!!result.animateReward} reward={<TrailResult before={startProgress} after={resultProgress}/>} before={goal} after={resultGoal} rewards={rewards} save={save} best={creditedBefore?.complete?creditedBefore:previousBest.current}/>:<VictorySummary goal={resultGoal} rewards={rewards} stars={3-Math.min(2,save.hints)} hints={save.hints} seconds={seconds} total={targets.total} improved={!!improved} best={!config.classic&&(!external||external.personalBestKnown===true)?previousBest.current:undefined} tutorial={!!config.tutorial} daily={!!daily}/>}
   {external?.result?.(save)}
   {daily&&<>{dailyNamed?<p className="center muted">Sonucun günlük sıralamaya kaydedildi.</p>:onDailyNamed?<DailyRankingJoin ownerId={ownerId!} onNamed={onDailyNamed}/>:<p className="center muted">Günlük sonucun kaydedildi.</p>}<DailyReminder offer/></>}
 

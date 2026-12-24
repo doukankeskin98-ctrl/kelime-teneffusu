@@ -281,3 +281,4 @@ dialog.kt-window:not(.kt-small):not(.definition-dialog){inset:max(24px,env(safe-
 .friend-score{text-align:end}.friend-score small{display:block;font:600 var(--f1) var(--font);color:var(--ink-2)}
 .friends-none{text-align:center;color:var(--ink-2)}.friends-panel{display:grid;gap:12px}.friend-accept{width:auto}
 .arena-roster small{color:var(--k-lilac)}
+@media(max-width:340px){#kelime-oyunu .kt-segments button{flex:1 1 auto;padding-inline:4px}}

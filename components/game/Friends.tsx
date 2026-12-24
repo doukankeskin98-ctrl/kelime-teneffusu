@@ -47,7 +47,7 @@ export function Friends({authenticated,onLogin,invitation='',onDuel,onChallenge,
  </div></>}
  <Button kind="text" disabled={loading||busy} onClick={()=>void refresh()}><RefreshCw size={18} className={loading?'spin':''} aria-hidden="true"/>Listeyi yenile</Button>
  </>}</>}
- {code&&<Window title="Ekibine birini çağır" surface="arena" className="travel-window" onClose={()=>setCode('')} footer={<Button kind="play" onClick={()=>void share('Kelime Teneffüsü’nde arkadaş olalım!',inviteLink('arkadas',code))}>Davet bağlantısını paylaş</Button>}>
+ {code&&<Window title="Ekibine birini çağır" surface="arena" className="travel-window" onClose={()=>setCode('')} footer={<Button kind="play" onClick={()=>void share('Kelime Teneffüsü’nde arkadaş olalım!',inviteLink('arkadas',code))}>Bağlantıyı paylaş</Button>}>
   <CodeLetter label="ARKADAŞ DAVET KODUN" code={code}>7 gün geçerli · Kabul edilince arkadaş olursunuz.</CodeLetter>
   <p className="travel-line">Arkadaşın bu kodu Arkadaşlar ekranına da yazabilir.</p>{notice&&<p className="kt-notice" role="status"><Check aria-hidden="true"/>{notice}</p>}
  </Window>}
