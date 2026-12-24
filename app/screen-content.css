@@ -3,7 +3,7 @@
 .bonus-library,.riddle-chapter-list,.clue-copy,.victory-mastery,.victory-stats,.story-result {display:grid;gap:10px}
 .event-menu,.install-setting,.auth-submit {margin-top:12px}
 .journey-map .journey-map-back,.support-preview-toggle {justify-self:start}
-.chapter-lock-note,.search-box,.sprint-footer,.sprint-best,.weekly-pips,
+.chapter-lock-note,.search-box,.sprint-footer,.weekly-pips,
 .standings-personal,.victory-stars,.victory-record,.story-result-stars,.story-result-stats,.release-stamp {display:flex;align-items:center;gap:8px}
 .world-welcome {min-height:100dvh;padding-block:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom))}
 .world-welcome,.arena-result {--btn-h:44px}
@@ -24,11 +24,6 @@
 .arena-series,.standings-personal {color:var(--ink);background:var(--paper);border-radius:12px}
 .standings-personal,.sprint-footer {justify-content:space-between;padding:8px}
 .countdown-overlay,.sprint-countdown {position:fixed;inset:0;z-index:60;display:grid;align-content:center;justify-items:center;background:#1d1638e6;color:#fff}
-.countdown-overlay b,.sprint-countdown b,.sprint-intro-art>span {font-size:clamp(48px,14vw,80px);line-height:1.1}
-.sprint-intro-art>span {padding:10px 18px;background:var(--berrak-ui);border-radius:22px;transform:rotate(-8deg)}
-.sprint-intro-art i {position:absolute;top:6%;left:8%;width:32px;text-align:center;padding:2px 0;background:#fff;border-radius:6px;font-weight:bold;transform:rotate(-9deg)}
-.sprint-intro-art i:nth-child(3) {right:6%;left:auto;transform:rotate(8deg)}
-.sprint-intro-art i:last-child {top:auto;bottom:6%;left:auto;right:8%}
 .sprint-clock {position:relative;width:50px;height:50px;display:grid;place-items:center}
 .sprint-clock svg {position:absolute;inset:0;fill:none;stroke:var(--line);stroke-width:5;transform:rotate(-90deg)}
 .sprint-clock circle+circle {stroke:var(--berrak-ui);stroke-dasharray:163.4}
@@ -37,7 +32,7 @@
 .chain-meter,.word-trail-meter,.weekly-pips i {height:7px;overflow:hidden;border-radius:8px;background:#554f7266}
 .chain-meter i,.word-trail-meter i,.weekly-pips .earned {display:block;height:100%;background:var(--gold)}
 .weekly-pips i {flex:1}
-.sprint-best,.victory-record,.victory-stars,.story-result-stars,.story-result-stats {justify-content:center;flex-wrap:wrap}
+.victory-record,.victory-stars,.story-result-stars,.story-result-stats {justify-content:center;flex-wrap:wrap}
 .victory-stars,.story-result-stars {color:var(--k-gold)}
 .victory-medal,.auth-mail-icon {display:grid;place-items:center}
 .victory-scene {width:min(85%,250px)}

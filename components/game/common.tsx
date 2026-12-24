@@ -1,4 +1,5 @@
 'use client';
+import {startNudge} from '@/lib/game/nudge';
 import {TakenFlag} from './MatchVersus';
 import type {TakenWord} from '@/lib/game/match-feel';
 import {DefinitionStrip,type DefinitionState} from './DefinitionStrip';
@@ -259,12 +260,13 @@ export function MatchTools({sound,onSound,zoom,onZoom,onHome,onHelp,finished=fal
 export function TurnBoardButton({onTurn,disabled,turned}:{onTurn:()=>void;disabled:boolean;turned:boolean}){
  return <button className="turn-board" onClick={event=>{onTurn();event.currentTarget.closest('.viewport-play')?.querySelector<HTMLElement>('.letter-board')?.focus({preventScroll:true});}} disabled={disabled} aria-label="Tahtayı döndür" aria-pressed={turned}><svg className="turn-board-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M12 8v12M16 8v12M8 12h12M8 16h12M4 12a10 10 0 0 1 17-5M21 3v4h-4M24 16a10 10 0 0 1-17 5M7 25v-4h4"/></svg></button>;
 }
-export function PlayControls({settingsOnly=false,hideSettings=false,onHome,paused,onPause,zoom,onZoom,sound,onSound,hints,gift=false,onHint,onHelp,canPause=true,completed=false,blocked=false,busy=false,onTurn,turned=false,onSkipResult}:{gift?:boolean;settingsOnly?:boolean;hideSettings?:boolean;onHome?:()=>void;onTurn?:()=>void;turned?:boolean;paused:boolean;onPause:()=>void;zoom:boolean;onZoom:()=>void;sound:boolean;onSound:()=>void;hints:number;onHint:()=>void;onHelp:()=>void;canPause?:boolean;completed?:boolean;blocked?:boolean;busy?:boolean;onSkipResult?:()=>void}){
- const [menu,setMenu]=useState(false),resume=useRef(false);
+export function PlayControls({nudge=null,settingsOnly=false,hideSettings=false,onHome,paused,onPause,zoom,onZoom,sound,onSound,hints,gift=false,onHint,onHelp,canPause=true,completed=false,blocked=false,busy=false,onTurn,turned=false,onSkipResult}:{/** While this stays the same the player has found nothing new (nudge.ts). */nudge?:string|null;gift?:boolean;settingsOnly?:boolean;hideSettings?:boolean;onHome?:()=>void;onTurn?:()=>void;turned?:boolean;paused:boolean;onPause:()=>void;zoom:boolean;onZoom:()=>void;sound:boolean;onSound:()=>void;hints:number;onHint:()=>void;onHelp:()=>void;canPause?:boolean;completed?:boolean;blocked?:boolean;busy?:boolean;onSkipResult?:()=>void}){
+ const [menu,setMenu]=useState(false),resume=useRef(false),lamp=useRef<HTMLButtonElement>(null);
+ useEffect(()=>nudge===null?undefined:startNudge(on=>lamp.current?.toggleAttribute('data-nudge',on)),[nudge]);
  const open=()=>{resume.current=canPause&&!paused&&!completed;if(resume.current)onPause();setMenu(true);};
  const close=(shouldResume=true)=>{setMenu(false);const owned=resume.current;resume.current=false;if(owned&&shouldResume)onPause();};
  return <>{!settingsOnly&&<div className={'play-controls'+(completed?' is-review':'')}>
- {!completed&&<button className={'button primary hint-button'+(gift?' is-gift':'')} aria-label={gift?`Hediye ipucu · ${hints} kaldı · yıldızını etkilemez`:`İpucu · ${hints} kaldı`} disabled={paused||blocked||hints===0} aria-busy={busy||undefined} onClick={onHint}>{busy?<LoaderCircle size={19} className="spin"/>:<Lightbulb aria-hidden="true"/>}<span aria-hidden="true">{hints}</span></button>}
+ {!completed&&<button ref={lamp} className={'button primary hint-button'+(gift?' is-gift':'')} aria-label={gift?`Hediye ipucu · ${hints} kaldı · yıldızını etkilemez`:`İpucu · ${hints} kaldı`} disabled={paused||blocked||hints===0} aria-busy={busy||undefined} onClick={onHint}>{busy?<LoaderCircle size={19} className="spin"/>:<Lightbulb aria-hidden="true"/>}<span aria-hidden="true">{hints}</span></button>}
  {completed&&(onSkipResult
   ? <button type="button" className="button journey-skip-reward" onClick={onSkipResult}>Sonuca geç<ArrowRight size={16} aria-hidden="true"/></button>
   : <span className="flex items-center gap-3"><Check size={17}/>İnceleme</span>)}

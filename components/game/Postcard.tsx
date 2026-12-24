@@ -46,9 +46,9 @@ export function SharePostcard({title,wide=false}:{title:string;wide?:boolean}){
  const [label,setLabel]=useState('Gönder');
  const send=async(button:HTMLElement)=>{
   const card=button.closest('dialog')?.querySelector<SVGSVGElement>('svg.postcard');if(!card)return;
-  setLabel('Hazırlanıyor');const result=await sharePostcard(card,`${title} kartpostalım`);
+  setLabel('Hazırlanıyor…');const result=await sharePostcard(card,`${title} kartpostalım`);
   setLabel(result==='failed'?'Tekrar dene':result==='saved'?'İndirildi':'Gönder');
  };
- if(wide)return <Button kind="primary" aria-busy={label==='Hazırlanıyor'} onClick={event=>{if(label!=='Hazırlanıyor')void send(event.currentTarget);}}><Share size={20} aria-hidden="true"/><span role="status">{label==='Gönder'?'Kartpostalı gönder':label}</span></Button>;
- return <button type="button" aria-label="Kartpostalı gönder" aria-busy={label==='Hazırlanıyor'} onClick={event=>{if(label!=='Hazırlanıyor')void send(event.currentTarget);}}><Share aria-hidden="true"/><small role="status">{label}</small></button>;
+ if(wide)return <Button kind="primary" aria-busy={label==='Hazırlanıyor…'} onClick={event=>{if(label!=='Hazırlanıyor…')void send(event.currentTarget);}}><Share size={20} aria-hidden="true"/><span role="status">{label==='Gönder'?'Kartpostalı gönder':label}</span></Button>;
+ return <button type="button" aria-label="Kartpostalı gönder" aria-busy={label==='Hazırlanıyor…'} onClick={event=>{if(label!=='Hazırlanıyor…')void send(event.currentTarget);}}><Share aria-hidden="true"/><small role="status">{label}</small></button>;
 }

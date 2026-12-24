@@ -1,4 +1,5 @@
 'use client';
+import {nudgeKey} from '@/lib/game/nudge';
 import {Button} from '../ui/GameUI';
 import {chapterPraise} from '@/lib/game/play-praise';
 import {RULES_COPY} from '@/lib/game/rules-copy';
@@ -294,14 +295,16 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const seconds=daily?(daily.finished!==null?daily.duration/1000:Math.max(0,(dailyNow+dailyOffset.current-daily.starts)/1000)):save.elapsed;
  const resume=()=>{if(!daily&&paused&&!completed&&!help&&!exit&&!mechanic&&!dailyLocked&&!document.hidden&&gameIsActive()){chime('start');setHint(null);setHintEnd(null);setPreview('');setPaused(false);}};
  const gifts=daily||config.tutorial?0:giftHints(progress.calendar),giftReady=save.hints>=3&&gifts>0;
- const controls=(settingsOnly=false)=><PlayControls settingsOnly={settingsOnly} hideSettings={!settingsOnly} onHome={()=>daily&&!completed?setExit(true):(onHome??onBack)()}
+ const hintsLeft=giftReady?gifts:Math.max(0,3-save.hints);
+ const nudge=nudgeKey({quiet:!framed||paused||completed||!!guide||!!hint||!!daily||!!config.tutorial,hints:hintsLeft,found:save.strokes.length});
+ const controls=(settingsOnly=false)=><PlayControls nudge={settingsOnly?null:nudge} settingsOnly={settingsOnly} hideSettings={!settingsOnly} onHome={()=>daily&&!completed?setExit(true):(onHome??onBack)()}
   turned={turned} onTurn={!daily&&!guide?()=>{setTurned(v=>!v);setPreview('');setMessage('Tahta döndürüldü.');}:undefined}
   paused={paused} completed={completed} blocked={dailyLocked} busy={busy}
   onPause={()=>{chime(paused?'start':'pause');setHint(null);setHintEnd(null);setPreview('');setPaused(p=>!p);}}
   onSkipResult={completed&&!resultReady?result.skip:undefined}
   zoom={progress.zoom} onZoom={()=>onProgress(p=>({...p,zoom:!p.zoom}))}
   sound={progress.sound} onSound={()=>{chime(progress.sound?'mute':'enable');onProgress(p=>({...p,sound:!p.sound}));}}
-  hints={giftReady?gifts:Math.max(0,3-save.hints)} gift={giftReady} onHint={openHint} onHelp={()=>setHelp(true)} canPause={!daily}/>;
+  hints={hintsLeft} gift={giftReady} onHint={openHint} onHelp={()=>setHelp(true)} canPause={!daily}/>;
  const tutorialHint=config.tutorial&&!guideSkipped&&!save.strokes.some(s=>s.id===TUTORIAL.targets[0]!.id)?(board as Puzzle).placements.find(p=>p.id===TUTORIAL.targets[0]!.id)!.a:null;
  const improved=(!external||external.personalBestKnown===true)&&completed&&!daily&&!config.classic&&!config.tutorial&&previousBest.current?.complete&&(save.stars>previousBest.current.stars||(save.stars===previousBest.current.stars&&save.elapsed<previousBest.current.elapsed));
  const resultProgress=useMemo(()=>journey&&completed?mergeProgress(progress,{...progress,...(progress.revisionSaves?{revisionSaves:{}}:{}),saves:{[key]:{...save,...(journey.revision?{revision:journey.revision}:{})}}}):progress,[completed,progress,key,save,journey]);

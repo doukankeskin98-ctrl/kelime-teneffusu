@@ -53,7 +53,7 @@
  & p {color:var(--muted)}
 }
 .native-shell {
-& :is(.daily-rules,.week-dots,.invite-ticket,.daily-week) svg{color:var(--berrak-ui)}
+& :is(.daily-rules,.week-dots,.daily-week) svg{color:var(--berrak-ui)}
 & .week-dots .done{background:var(--berrak-ui);color:#fff}
 & .week-dots .done svg{color:#fff}
 & .arena-roster>*, & .match-standings li{background:var(--k-deep);color:#fff;border-color:var(--k-muted)}

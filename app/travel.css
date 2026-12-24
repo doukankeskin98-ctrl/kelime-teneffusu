@@ -38,6 +38,11 @@
  &.is-today{background:var(--k-pine);color:#fff;border-color:var(--k-pine)}
  &.is-future{color:var(--k-umber)}}
 .hint-button.is-gift{background:var(--k-gold);color:var(--k-umber);box-shadow:inset 0 -4px var(--k-bronze)}
+/* A stuck player: a ring opens around the lamp three times. Only opacity and scale move, so the board is never redrawn. */
+.hint-button[data-nudge]::before{content:'';position:absolute;inset:-7px;border:4px solid var(--k-gold);border-radius:inherit;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){html:not([data-reduce-motion=true]) .hint-button[data-nudge]{&::before{animation:lamp-ring 1s ease-out 3 both}&>svg{animation:lamp-sway 1s ease-in-out 3}}}
+@keyframes lamp-ring{0%{opacity:0;transform:scale(.86)}35%{opacity:1}100%{opacity:0;transform:scale(1.22)}}
+@keyframes lamp-sway{20%{transform:rotate(-13deg)}45%{transform:rotate(11deg)}70%{transform:rotate(-6deg)}}
 
 /* Madalyalar */
 .medal-total{margin:0;text-align:center;font:700 var(--f3)/1.3 var(--sans);color:var(--k-line);& b{color:#fff;font:800 var(--f4)/1 var(--rounded)}}
@@ -105,7 +110,8 @@
  .passport-card{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:13px;& dl{justify-content:space-between;gap:4px}& dt{letter-spacing:-.02em}}
  #kelime-oyunu .passport-photo{width:88px;height:114px;& .kt-bird{width:76px;height:76px}}
  .chest-stage .kt-item{width:124px;height:124px}
- #kelime-oyunu .game-door{height:118px;& .door-art{width:46px;height:46px}&[data-wide]{height:138px}}
+ #kelime-oyunu .game-door{height:118px;& .door-art{width:46px;height:46px}&[data-wide]{height:138px}&:not([data-wide]) .door-copy{inset-inline:11px 8px;& b{font-size:var(--f3)}}}
+ #kelime-oyunu .game-more .kt-btn{padding-inline:3px;letter-spacing:-.03em}
 }
 #kelime-oyunu .profile-window .account-settings h2{display:flex;align-items:center;gap:8px}
 /* The swallow asks once whether it may write */

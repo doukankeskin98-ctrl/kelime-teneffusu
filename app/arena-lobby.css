@@ -6,7 +6,7 @@
 .arena-lobby-top svg{width:22px;height:22px}
 #kelime-oyunu .arena-lobby-back{background:#fff;color:var(--berrak-ui);box-shadow:0 3px 0 #1d163866}
 #kelime-oyunu .arena-lobby-help{background:#ffffff1a;color:#fff}
-.arena-lobby-kicker{justify-self:center;max-width:100%;margin:0;padding:6px 14px;overflow:hidden;border-radius:99px;background:#1d1638cc;font:800 var(--f1)/1.25 var(--berrak-font);letter-spacing:.07em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.arena-lobby-kicker{justify-self:center;max-width:100%;margin:0;padding:6px 14px;border-radius:18px;background:#1d1638cc;font:800 var(--f1)/1.25 var(--berrak-font);letter-spacing:.07em;text-align:center;text-transform:uppercase;text-wrap:balance}
 .arena-lobby-stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.9svh,16px);padding:12px 0}
 .arena-lobby .arena-lobby-title{margin:0;color:var(--berrak-gold);font:900 var(--f7)/1.05 var(--kt-round);letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 3px 0 var(--k-umber),0 0 26px #ffc83d4d}
 .arena-lobby-sub{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 0;color:var(--al-soft);font:700 var(--f3)/1.35 var(--berrak-font)}
@@ -46,7 +46,7 @@
 .arena-lobby-code>span[aria-hidden]{display:flex;gap:4px}
 .arena-lobby-code i{display:grid;place-items:center;width:clamp(27px,8.2vw,34px);aspect-ratio:.86;border-radius:8px;background:#fff;box-shadow:0 3px 0 var(--k-lilac);color:var(--cell-ink,var(--k-letter));font:800 var(--f5)/1 var(--berrak-font);font-style:normal}
 .arena-lobby-code i:nth-child(4){margin-right:6px}
-#kelime-oyunu .arena-lobby-copy{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#ffffff1a;color:#fff}
+#kelime-oyunu .arena-lobby-copy{flex:none;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#ffffff1a;color:#fff}
 .arena-lobby-copy svg{width:19px;height:19px}
 #kelime-oyunu .arena-lobby-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}#kelime-oyunu .arena-lobby-links .text-button{color:var(--k-lilac)}
 .arena-lobby-foot{display:grid;justify-items:center;gap:12px;padding-top:6px}
@@ -66,12 +66,13 @@
 html[data-reduce-motion=true] .arena-lobby *,html[data-reduce-motion=true] .arena-lobby *::before{animation:none!important}
 /* Short phones (320×568): same order, tighter rhythm; only the one-line rule gives way. */
 @media(max-height:640px){
+ .arena-lobby-kicker{padding-inline:8px;letter-spacing:0}
  .arena-lobby{padding-bottom:12px}.arena-lobby-stage{gap:8px;padding:6px 0}
  .arena-lobby .arena-lobby-title{font-size:var(--f6)}.arena-lobby-sub{font-size:var(--f1);margin-top:-2px}
  .arena-lobby-rule{display:none}
  .arena-lobby-bench{padding:10px 6px 12px;border-radius:20px}.arena-lobby-bench-head{padding-bottom:8px;font-size:var(--f1)}
  .arena-lobby-seats{column-gap:2px}.arena-seat-avatar{width:42px;font-size:var(--f4);margin-bottom:4px}.arena-seat>b{font-size:var(--f1)}.arena-seat>small{font-size:var(--f1)}
  .arena-lobby-facts li{min-height:30px;padding:0 9px;gap:4px;font-size:var(--f1)}.arena-lobby-facts svg{width:14px;height:14px}
- .arena-lobby-code i{width:26px;font-size:var(--f3)}.arena-lobby-label{margin:0 0 6px;font-size:var(--f1)}
+ .arena-lobby-code i{width:25px;font-size:var(--f3)}.arena-lobby-label{margin:0 0 6px;font-size:var(--f1)}
  .arena-lobby-foot{gap:8px}#kelime-oyunu .arena-lobby-cta{min-height:50px;border-radius:16px}.arena-lobby-hint{font-size:var(--f1)}
 }

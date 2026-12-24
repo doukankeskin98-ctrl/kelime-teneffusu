@@ -1,13 +1,24 @@
 // Deneme dillerinin ekranları, telefon paketi (dist-mobile) üstünde. Önce: vite build --config mobile/vite.config.ts
 // node scripts/visual/dil-taramasi.mjs <çıktı klasörü> [en,de,es,fr] [320,393]
-// YALNIZ=balon: yalnız o ekran ve bütün bölüm başlıkları (Türkçe için tek anlamlı kullanım: tr dili + YALNIZ=balon).
+// YALNIZ=balon: yalnız adı bu kalıba uyan ekranlar ve bütün bölüm başlıkları (Türkçe için tek anlamlı kullanım: tr dili + YALNIZ=balon).
 // DUNYA=74-80: Türkçe dünyaların ana ekranı, ilk ve son bölümü, haritası ve albümü (dil: tr).
+// SUNUCU=http://127.0.0.1:5173: Arena, arkadaşlar, meydan okuma ve Hızlı tur da gezilir; iki oyuncuyla gerçek bir maç oynanır. Yalnız bu bilgisayardaki sunucu.
 // Yazı taşması, ekran dışına çıkan yazı, Türkçe kalmış harf ve orantı bulguları yazılır; varsa çıkış 1.
 import {execFileSync} from 'node:child_process';import {mkdirSync,readFileSync} from 'node:fs';import path from 'node:path';import {createServer} from 'node:http';
 import {launch,sleep} from './chrome.mjs';import {ratioAudit} from './oran-denetimi.mjs';
 const root=process.cwd(),[out,langs='en,de,es,fr',widths='320,393']=process.argv.slice(2);if(!out)throw new Error('Çıktı klasörü yok.');mkdirSync(out,{recursive:true});
 const TYPES={'.js':'text/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
-const server=createServer((q,r)=>{const f=path.join(root,'dist-mobile',decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));try{const b=readFileSync(f);r.writeHead(200,{'content-type':TYPES[path.extname(f)]??'application/octet-stream'}).end(b);}catch{r.writeHead(404).end();}});
+const api=process.env['SUNUCU']&&new URL(process.env['SUNUCU']).origin;
+if(api&&!['127.0.0.1','localhost'].includes(new URL(api).hostname))throw new Error('Arena taraması yalnız bu bilgisayardaki sunucuyla çalışır.');
+/** The phone build asks its own address; the scan passes those questions on to the local server. */
+async function forward(q,r){
+ const parts=[];for await(const part of q)parts.push(part);const gone=new AbortController();r.on('close',()=>gone.abort());
+ try{const a=await fetch(api+q.url,{method:q.method,headers:{origin:api,...(q.headers.cookie?{cookie:q.headers.cookie}:{}),...(q.headers['content-type']?{'content-type':q.headers['content-type']}:{})},...(parts.length?{body:Buffer.concat(parts)}:{}),signal:gone.signal});
+  r.writeHead(a.status,{'content-type':a.headers.get('content-type')??'application/json','cache-control':'no-store',...(a.headers.getSetCookie().length?{'set-cookie':a.headers.getSetCookie()}:{})});
+  if(a.body)for await(const chunk of a.body)r.write(chunk);r.end();
+ }catch{if(!r.headersSent)r.writeHead(502);r.end();}
+}
+const server=createServer((q,r)=>{if(api&&q.url.startsWith('/api/')){void forward(q,r);return;}const f=path.join(root,'dist-mobile',decodeURIComponent(new URL(q.url,'http://x').pathname).replace(/\/$/,'/index.html'));try{const b=readFileSync(f);r.writeHead(200,{'content-type':TYPES[path.extname(f)]??'application/octet-stream'}).end(b);}catch{r.writeHead(404).end();}});
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const url=`http://127.0.0.1:${server.address().port}/`;
 const SIZES={320:[320,568,{top:20,bottom:0,left:0,right:0}],393:[393,852,{top:59,bottom:34,left:0,right:0}],430:[430,932,{top:59,bottom:34,left:0,right:0}]};
 /** Text that is cut by its own box, leaves the screen, or still has a letter only Turkish uses. */
@@ -17,6 +28,9 @@ function textAudit(edge,turkish){
   const own=[...e.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(!own.length||!e.checkVisibility({opacityProperty:true,visibilityProperty:true})||e.closest('.sr-only,[data-cell],.map-sheet,.letter-board,svg,.world-air,script,style'))continue;
   const text=own.map(n=>n.textContent.trim()).join(' ').slice(0,60),range=document.createRange();range.selectNodeContents(e);const r=range.getBoundingClientRect(),b=e.getBoundingClientRect();if(!r.width||!r.height)continue;
   if(!turkish&&/[ğşıİĞŞ]/.test(text)&&!/^(Türkçe|T)/.test(text))found.push('Türkçe: '+text);
+  if([...text].length<2)continue;// A letter, a plus or a number inside a round badge is measured by the ratio check.
+  if([...(function*(){for(let p=e;p&&p!==document.body;p=p.parentElement)yield p;})()].some(p=>p.offsetWidth<=1&&p.offsetHeight<=1))continue;// Said to VoiceOver only.
+  if(getComputedStyle(e).textOverflow==='ellipsis'&&e.scrollWidth>e.clientWidth+1&&!/^(Kaptan|Kuzey) /.test(text))found.push('üç noktayla kesik: '+text);
   let clip=null;for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(/hidden|clip/.test(c.overflowX)){clip=p;break;}if(/auto|scroll/.test(c.overflowX))break;}
   if(clip&&getComputedStyle(e).textOverflow!=='ellipsis'&&!/^[✱*]+$/.test(text)){const q=clip.getBoundingClientRect();if(r.left<q.left-1||r.right>q.right+1)found.push('kesik: '+text+` (${Math.round(Math.max(q.left-r.left,r.right-q.right))} px)`);}
   let card=null;for(let p=e;p&&p!==document.body;p=p.parentElement){const c=getComputedStyle(p);if(parseFloat(c.borderTopLeftRadius)>=8&&(c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.backgroundImage!=='none')){card=p;break;}}
@@ -28,6 +42,19 @@ function textAudit(edge,turkish){
  return [...new Set(found)];
 }
 let bad=0;
+const table=JSON.parse(readFileSync(path.join(root,'lib/i18n/catalogue.json'),'utf8')),ORDER=['en','de','es','fr'];
+/** Another player, without a screen. */
+async function player(name){
+ const r=await fetch(api+'/api/session',{method:'POST',headers:{origin:api,'content-type':'application/json'},body:JSON.stringify({name})});if(!r.ok)throw new Error('oyuncu açılamadı '+r.status);
+ const cookie=r.headers.getSetCookie()[0].split(';')[0],call=async(where,body)=>{const a=await fetch(api+'/api/'+where,{method:body?'POST':'GET',headers:{origin:api,cookie,'content-type':'application/json'},...(body?{body:JSON.stringify(body)}:{})}),v=await a.json();if(!a.ok)throw new Error(where+' '+a.status+' '+v.error);return v;};
+ return {cookie,call};
+}
+/** Where a word stands on a board the way a player reads it: a straight line in any of eight directions. */
+function lookup({grid,targets},id){
+ const word=[...targets.find(t=>t.id===id).text],n=grid.length;
+ for(let y=0;y<n;y++)for(let x=0;x<grid[0].length;x++)for(const [dy,dx] of [[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]])if(word.every((c,i)=>grid[y+dy*i]?.[x+dx*i]===c))return {a:[y,x],b:[y+dy*(word.length-1),x+dx*(word.length-1)]};
+ throw new Error('kelime tahtada yok: '+word.join(''));
+}
 async function run(lang){
  const fx=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings','--import','./scripts/i18n/dil-kancasi.mjs','scripts/visual/tahta-fixture.ts','hepsi'],{encoding:'utf8',maxBuffer:16e6,env:{...process.env,KT_DIL:lang}}));
  const titles=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings','--import','./scripts/i18n/dil-kancasi.mjs','scripts/visual/baslik-fixture.ts'],{encoding:'utf8',maxBuffer:16e6,env:{...process.env,KT_DIL:lang}}));
@@ -43,16 +70,16 @@ async function run(lang){
  const click=async(sel,text='')=>{const ok=await page.evaluate(`(()=>{const e=[...document.querySelectorAll(${JSON.stringify(sel)})].filter(x=>x.checkVisibility()&&(x.textContent+' '+(x.getAttribute('aria-label')??'')).includes(${JSON.stringify(text)})).at(0);e?.click();return !!e;})()`);if(!ok)throw new Error(`${lang}: bulunamadı ${sel} ${text}`);await sleep(420);};
  try{for(const width of widths.split(',')){
   const [w,h,insets]=SIZES[width];await page.viewport(w,h,2,insets);
-  const shot=async(name,edge=w<340?4:6)=>{await sleep(260);await page.screenshot(`${out}/${lang}-${width}-${name}.png`);
+  const shot=async(name,edge=w<340?4:6)=>{await sleep(260);await page.screenshot(`${out}/${lang}-${width}-${name}.png`);if(name==='31-geri-sayim')return;// The board under the countdown is not on show yet.
    const rows=[...await page.evaluate(`(${textAudit})(${edge},${lang==='tr'})`),...(await page.evaluate(`(${ratioAudit})(${JSON.stringify(insets)})`)).map(x=>x.kind+': '+x.text+' '+(x.detail??''))];
-   for(const row of rows){bad++;console.log(`${lang} ${width} ${name} · ${row}`);}};
-  const step=async(name,work)=>{if(process.env['YALNIZ']&&!name.includes(process.env['YALNIZ']))return;try{await work();await shot(name);}catch(error){bad++;console.log(`${lang} ${width} ${name} · HATA ${String(error.message??error).slice(0,160)}`);}};
+   for(const row of rows){if(/^düzensiz boy: I |^yazı düğmeye değiyor: (K|.*2\/4) /.test(row)&&/oda|mac/.test(name)||/^kartından taşıyor: \d+ |^(kenar kayması|asimetrik kenar): /.test(row)&&name==='32-mac')continue;/* The seat's breathing ring and its small flag button. */bad++;console.log(`${lang} ${width} ${name} · ${row}`);}};
+  const step=async(name,work)=>{if(process.env['YALNIZ']&&!new RegExp(process.env['YALNIZ']).test(name))return false;try{await work();await shot(name);return true;}catch(error){bad++;console.log(`${lang} ${width} ${name} · HATA ${String(error.message??error).slice(0,160)}`);}};
   if(process.env['DUNYA']){
-   const [from,to]=process.env['DUNYA'].split('-').map(Number),first=w=>w<53?null:312+(w-53)*20;
-   for(let w=from;w<=(to??from);w++){const before=first(w);if(before===null)throw new Error('53. dünyadan önce kullanılmaz.');
-    await step(`d${w}-ana`,()=>open(upto(before+4)));await step(`d${w}-ilk`,async()=>{await open(upto(before));await click('.stage-play');});
-    await step(`d${w}-orta`,async()=>{await open(upto(before+15));await click('.stage-play');});await step(`d${w}-son`,async()=>{await open(upto(before+19));await click('.stage-play');});}
-   const all=first(to??from)+20;await step('harita',async()=>{await open(upto(all-3));await click('.berrak-orbit');});await step('album',async()=>{await open(upto(all-3));await click('.berrak-shortcut:nth-of-type(3)');});
+   const [from,to]=process.env['DUNYA'].split('-').map(Number),size=w=>w<53?6:20,first=w=>w<53?(w-1)*6:312+(w-53)*20;
+   for(let w=from;w<=(to??from);w++){const before=first(w),last=size(w)-1;
+    await step(`d${w}-ana`,()=>open(upto(before+Math.min(4,last-2))));await step(`d${w}-ilk`,async()=>{await open(upto(before));await click('.stage-play');});
+    await step(`d${w}-orta`,async()=>{await open(upto(before+Math.round(last*.8)));await click('.stage-play');});await step(`d${w}-son`,async()=>{await open(upto(before+last));await click('.stage-play');});}
+   const all=first(to??from)+size(to??from);await step('harita',async()=>{await open(upto(all-3));await click('.berrak-orbit');});await step('album',async()=>{await open(upto(all-3));await click('.berrak-shortcut:nth-of-type(3)');});
    continue;
   }
   await step('01-ilk',()=>open(null));
@@ -69,6 +96,41 @@ async function run(lang){
   await step('12-bilmece',async()=>{await open(upto(13));await click('.stage-play');});
   await step('13-buz',async()=>{await open(upto(150));await click('.stage-play');});
   await step('14-balon',async()=>{await open(upto(lang==='tr'?316:158));await click('.stage-play');});
+  if(api){
+   const T=s=>{if(lang==='tr')return s;const row=table[s];if(!row)throw new Error('katalogda yok: '+s);return row[ORDER.indexOf(lang)];};
+   const wait=async(test,what)=>{for(let i=0;i<120;i++){if(await page.evaluate(test))return;await sleep(100);}throw new Error(what+' gelmedi');};
+   const named=async who=>{await open(upto(57));const at=who.cookie.indexOf('=');await page.send('Network.setCookie',{name:who.cookie.slice(0,at),value:who.cookie.slice(at+1),url,path:'/',secure:true,httpOnly:true,sameSite:'Lax'});await page.goto(url,300);await wait(`!!document.querySelector('.native-shell[data-ready="true"]')`,'ana ekran');await sleep(500);};
+   const arena=async()=>{await click('.berrak-shortcut',T('Arena'));await wait(`!!document.querySelector('.arena-entrance')`,'Arena');await sleep(700);};
+   const close=async()=>{await page.evaluate(`[...document.querySelectorAll('dialog[open]')].pop()?.querySelector('.kt-close,[data-close]')?.click()`);await sleep(350);};
+   await step('20-arena-adsiz',async()=>{await open(upto(57));await arena();});
+   await step('21-ad-sec',()=>click('.entrance-card.is-note'));
+   const language=lang==='tr'?{}:{language:lang};let host,guest,room;
+   const crew=async()=>{if(!host)[host,guest]=await Promise.all([player('Kaptan '+lang+width),player('Kuzey '+lang+width)]);await named(host);};
+   await step('22-arena',async()=>{await crew();await arena();await wait(`!!document.querySelector('.entrance-card:not(.is-waiting)')`,'sıralama');});
+   await step('23-arena-alt',()=>page.evaluate(`document.querySelector('.entrance-more')?.scrollIntoView({block:'end'})`));
+   if(await step('24-kurallar',()=>click('.arena-entrance .kt-row',T('Kurallar'))))await close();
+   if(await step('25-siralama',()=>click('.arena-entrance .kt-row',T('Sıralama'))))await close();
+   if(await step('26-hafta',async()=>{await click('.entrance-card');await sleep(300);}))await close();
+   await step('27-ozel-oda',async()=>{if(!await page.evaluate(`!!document.querySelector('.arena-entrance')`)){await crew();await arena();}await click('.entrance-pair button');});
+   await step('28-oda',async()=>{await click('dialog[open] button',T('Özel oda aç'));await wait(`!!document.querySelector('.arena-lobby-code')`,'oda');});
+   await step('29-oda-iki',async()=>{const mine=await host.call('game?action=room');room=await guest.call('game',{action:'enter',kind:'friend',mode:'group',code:mine.code,...language});if(room.language!==(language.language))throw new Error('oda dili '+room.language);await guest.call('game',{action:'ready',id:room.id,round:room.round,board:'shared'});await sleep(1500);});
+   await step('30-oda-hazir',async()=>{await click('.arena-lobby-cta');await wait(`!!document.querySelector('.arena-lobby-cta.is-gold:not([disabled])')`,'başlat düğmesi');});
+   await step('31-geri-sayim',()=>click('.arena-lobby-cta.is-gold'));
+   await step('32-mac',async()=>{await wait(`!!document.querySelector('.letter-board')&&!document.querySelector('.countdown-stage')`,'tahta');await sleep(4200);
+    room=await guest.call('game?action=room');const id=room.board.targets[0].id;await guest.call('game',{action:'claim',id:room.id,round:room.round,...lookup(room.board,id)});await guest.call('game',{action:'react',id:room.id,round:room.round,kind:'bravo'}).catch(()=>{});await sleep(900);});
+   await step('33-mac-sonu',async()=>{for(const t of room.board.targets.slice(1)){await guest.call('game',{action:'claim',id:room.id,round:room.round,...lookup(room.board,t.id)});await sleep(120);}await wait(`!!document.querySelector('.arena-outcome-window')`,'sonuç');await sleep(1800);});
+   await step('34-arkadaslar',async()=>{if(room)await host.call('game',{action:'leave',id:room.id,round:room.round}).catch(()=>{});await crew();await arena();await click('.entrance-pair button:nth-of-type(2)');await wait(`!!document.querySelector('.friends-window .kt-tiles')`,'arkadaşlar');await sleep(900);});
+   await step('35-davet',async()=>{await click('.friends-window button',T('Davet gönder'));await sleep(900);});
+   await step('36-meydan',async()=>{await crew();await arena();await click('.arena-entrance button',T('Meydan okuma'));await wait(`!!document.querySelector('.challenge-numbers')`,'bölümler');await sleep(500);});
+   await step('37-meydan-oyun',async()=>{await click('.challenge-window .kt-hero,.challenge-window footer button,.challenge-window .kt-play');await wait(`!!document.querySelector('.letter-board')`,'tahta');await sleep(1200);});
+   await step('38-gelen-davet',async()=>{await crew();const list=await guest.call('social?action=catalogue&frame=1&lastWorld=99'+(language.language?'&language='+language.language:'')),sent=await guest.call('social',{action:'create',chapterId:list.chapters[3].id,...language});await page.goto(url+'?meydan='+sent.code,300);await wait(`!!document.querySelector('.challenge-letter')`,'davet');await sleep(600);});
+   await step('39-oyunlar',async()=>{await crew();await click('.berrak-shortcut',T('Oyunlar'));await sleep(700);});
+   for(const [name,title] of [['40-hizli-tur','Hızlı tur'],['43-bonus','Bonus turları']])await step(name,async()=>{await crew();await click('.berrak-shortcut',T('Oyunlar'));await sleep(500);await click('button',T(title));await sleep(900);});
+   await step('41-pasaport',async()=>{await crew();await click('.berrak-profile');await sleep(700);});
+   await step('42-defter',async()=>{await click('.profile-window .kt-row',T('Kelime defteri'));await sleep(900);});
+   await step('44-gizlilik',async()=>{await crew();await click('.settings-trigger');await sleep(400);await click('dialog[open] button',T('Gizlilik ve veriler'));await sleep(500);});
+   await step('45-hesap-sil',()=>page.evaluate(`[...document.querySelectorAll('dialog[open]')].pop().querySelector('[data-window-body],.kt-window-body,.kt-body')?.scrollTo(0,99999)`));
+  }
   // Every chapter title in the real band: one line, inside its own space (the board above has a word counter and a special badge).
   const long=await page.evaluate(`(()=>{const h=document.querySelector('.target-topic.has-word-counter h1');if(!h)return ['band yok'];const out=[];for(const {number,title,em,style,clues} of ${JSON.stringify(titles)}){if(clues)continue;h.removeAttribute('style');for(const [k,v] of Object.entries(style))h.style.setProperty(k,v);h.textContent=title;const r=document.createRange();r.selectNodeContents(h);const c=getComputedStyle(h),b=h.getBoundingClientRect(),q=r.getBoundingClientRect(),lines=new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size;if(lines>1||q.right>b.right-parseFloat(c.paddingRight)+1||q.left<b.left+parseFloat(c.paddingLeft)-1)out.push(number+' '+title+' · '+em+' em · '+lines+' satır · '+c.fontSize);}return out;})()`);
   for(const row of long){bad++;console.log(`${lang} ${width} başlık · ${row}`);}

@@ -28,7 +28,8 @@ const files=styles(root).map(file=>{
 // five files were deleted first; what is left buys new screens, not repeats. 250 KB while it is built.
 // 0.14: a real tablet layout (app/wide.css) on top of the phone screens.
 // 0.15.0 colours are named once in palette.css and referred to by name, which spells longer than a hex code.
-const MAX_BYTES=270000;
+// 0.17: the road of the first 52 worlds, invite sheets that fit five languages, the light for a stuck player; the shelf rules went.
+const MAX_BYTES=272000;
 const bytes=files.reduce((n,file)=>n+file.bytes,0);
 const important=files.reduce((n,file)=>n+file.important,0);
 console.log(JSON.stringify({files,bytes,important,maximumBytes:MAX_BYTES,maximumImportant:20},null,2));

@@ -2,8 +2,8 @@
 import {LOCALE} from '@/lib/i18n/language';
 import {PlayerSafety} from './PlayerSafety';
 import {inviteLink,shareMessage,shareSucceeded} from '@/lib/platform/sharing';
-import {useEffect,useRef,useState} from 'react';
-import {ArrowRight,Check,RefreshCw,Share2,Swords,Trash2,Trophy,UserPlus,Users} from '@/components/ui/icons';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
+import {ArrowRight,Check,RefreshCw,Swords,Trash2,Trophy,UserPlus,Users} from '@/components/ui/icons';
 import {Button,Group,Notice,Row,RowGroup,Segmented,Tile,Window} from '@/components/ui/GameUI';
 import type {SocialOverview} from '@/lib/game/social';
 import type {RoomView} from '@/lib/game/server';
@@ -11,6 +11,7 @@ import {IN_LANGUAGE,playerName} from '@/lib/i18n/play-language';
 import {api,getSocial,Modal,shareLink,socialApi} from './common';
 import {track} from '@/lib/game/telemetry';
 import {BirdState} from './BirdState';
+import {Bird} from './GameArt';
 export function Friends({authenticated,onLogin,invitation='',onDuel,onChallenge,onClose}:{authenticated:boolean;onLogin:()=>void;invitation?:string;onDuel:()=>void;onChallenge:()=>void;onClose:()=>void}){
  const [data,setData]=useState<SocialOverview|null>(null),[error,setError]=useState(''),[refreshError,setRefreshError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(authenticated),[code,setCode]=useState(''),[name,setName]=useState(''),[remove,setRemove]=useState<{id:string;nickname:string}|null>(null),[join,setJoin]=useState(invitation),[search,setSearch]=useState(''),[view,setView]=useState<'team'|'league'|'history'>('team'),[roomInvite,setRoomInvite]=useState<{room:RoomView;name:string}|null>(null),[codeOpen,setCodeOpen]=useState(!!invitation);
  const active=useRef(true),lock=useRef(false),readId=useRef(0),shareContext=useRef('');
@@ -46,9 +47,19 @@ export function Friends({authenticated,onLogin,invitation='',onDuel,onChallenge,
  </div></>}
  <Button kind="text" disabled={loading||busy} onClick={()=>void refresh()}><RefreshCw size={18} className={loading?'spin':''} aria-hidden="true"/>Listeyi yenile</Button>
  </>}</>}
- {code&&<Modal title="Ekibine birini çağır" onClose={()=>setCode('')}><div className="invite-ticket"><Users size={35}/><small>ARKADAŞ DAVET KODUN</small><strong>{code}</strong><span>7 gün geçerli · Kabul edilince arkadaş olursunuz.</span></div><button className="button primary full" onClick={()=>void share('Kelime Teneffüsü’nde arkadaş olalım!',inviteLink('arkadas',code))}><Share2 size={18}/>Davet bağlantısını paylaş</button><p className="center muted">Arkadaşın bu kodu Arkadaşlar ekranına da yazabilir.</p>{notice&&<p role="status" className="center">{notice}</p>}</Modal>}
- {roomInvite&&<Modal title={roomInvite.room.kind==='friend'&&roomInvite.room.phase==='waiting'?'Düello odan hazır':'Devam eden bir odan var'} onClose={()=>setRoomInvite(null)}>{roomInvite.room.kind==='friend'&&roomInvite.room.phase==='waiting'?<><div className="invite-ticket"><Swords size={35}/><small>ÖZEL ODA KODUN</small><strong>{roomInvite.room.code}</strong><span>{roomInvite.name?`${roomInvite.name} ile bağlantıyı paylaş. Katıldığında birlikte hazır olun.`:'Bağlantıyı arkadaşınla paylaş. Katıldığında birlikte hazır olun.'}</span></div><button className="button primary full" onClick={()=>void share('Kelime Teneffüsü’nde bir düelloya var mısın?',inviteLink('oda',roomInvite.room.code))}><Share2 size={18}/>Oda davetini paylaş</button><small className="block p-4 text-center text-sm">Davet otomatik gönderilmez. Bağlantıyı sen paylaşırsın.</small></>:<p>Yeni oda açmadan önce mevcut odana dönüp maçı tamamlayabilir veya odadan ayrılabilirsin.</p>}{notice&&<p role="status" className="center">{notice}</p>}<button className="button secondary full" onClick={()=>{setRoomInvite(null);onDuel();}}>Odaya geç <ArrowRight size={18}/></button></Modal>}
+ {code&&<Window title="Ekibine birini çağır" surface="arena" className="travel-window" onClose={()=>setCode('')} footer={<Button kind="play" onClick={()=>void share('Kelime Teneffüsü’nde arkadaş olalım!',inviteLink('arkadas',code))}>Davet bağlantısını paylaş</Button>}>
+  <CodeLetter label="ARKADAŞ DAVET KODUN" code={code}>7 gün geçerli · Kabul edilince arkadaş olursunuz.</CodeLetter>
+  <p className="travel-line">Arkadaşın bu kodu Arkadaşlar ekranına da yazabilir.</p>{notice&&<p className="kt-notice" role="status"><Check aria-hidden="true"/>{notice}</p>}
+ </Window>}
+ {roomInvite&&(roomInvite.room.kind==='friend'&&roomInvite.room.phase==='waiting'?<Window title="Düello odan hazır" surface="arena" className="travel-window" onClose={()=>setRoomInvite(null)} footer={<><Button kind="play" onClick={()=>void share('Kelime Teneffüsü’nde bir düelloya var mısın?',inviteLink('oda',roomInvite.room.code))}>Oda davetini paylaş</Button><Button kind="text" onClick={()=>{setRoomInvite(null);onDuel();}}>Odaya geç</Button></>}>
+  <CodeLetter label="ÖZEL ODA KODUN" code={roomInvite.room.code}>{roomInvite.name?`${roomInvite.name} ile bağlantıyı paylaş. Katıldığında birlikte hazır olun.`:'Bağlantıyı arkadaşınla paylaş. Katıldığında birlikte hazır olun.'}</CodeLetter>
+  <p className="travel-line">Davet otomatik gönderilmez. Bağlantıyı sen paylaşırsın.</p>{notice&&<p className="kt-notice" role="status"><Check aria-hidden="true"/>{notice}</p>}
+ </Window>:<Window title="Devam eden bir odan var" surface="arena" className="travel-window" onClose={()=>setRoomInvite(null)} footer={<Button kind="play" onClick={()=>{setRoomInvite(null);onDuel();}}>Odaya geç</Button>}>
+  <p className="travel-line">Yeni oda açmadan önce mevcut odana dönüp maçı tamamlayabilir veya odadan ayrılabilirsin.</p>
+ </Window>)}
  {remove&&<Modal title="Arkadaş listesinden çıkarılsın mı?" onClose={()=>setRemove(null)}><p>{remove.nickname} ile arkadaş bağlantınız kaldırılacak. Oyun sonuçların korunur.</p><div className="button-row"><button className="button secondary" onClick={()=>setRemove(null)}>Vazgeç</button><button className="button primary" disabled={busy} onClick={()=>void action(async()=>{await socialApi('remove',{friendId:remove.id});if(!active.current)return;setRemove(null);setNotice('Arkadaş bağlantısı kaldırıldı.');await refresh();})}>Arkadaşlıktan çıkar</button></div></Modal>}
  </Window>;
 }
+/** A code to pass on, on the bird's letter paper. */
+function CodeLetter({label,code,children}:{label:string;code:string;children:ReactNode}){return <section className="travel-paper challenge-letter is-code"><Bird pose="fly"/><small>{label}</small><strong>{code}</strong><p>{children}</p></section>;}
 export function MatchHistory({history}:{history:SocialOverview['history']}){return history.length===0?<BirdState small pose="spyglass" title="Henüz düello yok">Tamamladığın maçların skorlarını buraya getiririm.</BirdState>:<RowGroup title="Son düelloların"><>{history.map(h=><Row key={h.roomId} icon={<span className={'friend-initial '+(h.win?'win':h.opponentWin?'loss':'draw')}>{h.win?'G':h.opponentWin?'M':'B'}</span>} title={h.opponent?playerName(h.opponent):'Rakip'} note={new Intl.DateTimeFormat(LOCALE,{day:'numeric',month:'short',timeZone:'Europe/Istanbul'}).format(new Date(h.created))} end={<b className="friend-score">{h.score}:{h.opponentScore??0}</b>}/>)}</></RowGroup>;}

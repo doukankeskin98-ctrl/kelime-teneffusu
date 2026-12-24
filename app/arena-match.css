@@ -44,4 +44,4 @@ html[data-reduce-motion=true] .match-tug>i{transition:none}
  #kelime-oyunu .react-dock[data-open]:not(.is-inline) .react-tray{display:flex;gap:4px;padding:4px;border-radius:22px;background:#1d1638e6;& button{width:46px;height:46px;border-radius:16px;box-shadow:none}}
 }
 @media(max-width:340px){.react-pop{width:44px;height:44px;padding:5px}.match-side:not(.is-you) .react-pop{margin-left:-22px}.match-versus{right:52px;height:50px;gap:4px;padding:0 6px 6px}.match-side>em{left:34px!important}.match-side:not(.is-you)>em{left:auto!important;right:34px}.match-face{width:28px;height:28px;& .kt-bird{width:30px;height:30px}&>b{font-size:var(--f3)}}.match-side{gap:5px}.match-who strong{font-size:var(--f3)}.match-versus .match-clock{min-width:52px;padding:5px 6px;font-size:var(--f4)}}
-@media(max-width:340px){.arena-outcome{gap:9px}.arena-vs-side{min-width:0}.arena-vs-score{white-space:nowrap;font-size:26px;letter-spacing:-.02em;& small{letter-spacing:0}}}
+@media(max-width:340px){.arena-outcome{gap:9px}.arena-vs-side{min-width:0}.arena-vs-score{font-size:24px;letter-spacing:-.02em;& small{font-size:var(--f1);letter-spacing:-.01em}}}

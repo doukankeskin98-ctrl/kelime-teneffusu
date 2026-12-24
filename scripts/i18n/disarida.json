@@ -107,7 +107,6 @@
    "Günlük bulmaca",
    "Bugün tamamlandı",
    "Herkese aynı tahta",
-   "Her gün bir damga",
    "İpucu avı",
    "Tema ara",
    "Konu ara",
@@ -175,6 +174,7 @@
   ],
   "components/game/WorldMap.tsx": [
    "{0}Dünya turu Amsterdam&apos;da başlıyor. Önce bu {1} küçük dünya.",
+   "Dünya turu haritası",
    "Yola çıkmadan önce"
   ],
   "components/game/common.tsx": [
