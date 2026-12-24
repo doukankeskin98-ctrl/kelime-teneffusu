@@ -64,10 +64,10 @@ describe('album stickers',()=>{
   });
   assert.equal(stickerSlug('Işıklı İğne Şöleni'),'isikli-igne-soleni');assert.equal(stickerImage('uzay',9),null);assert.equal(stickerImage('yok',0),null);
  });
- it('real places carry one short note per sticker; the training road simply has none',()=>{
-  const real=EXPEDITIONS.slice(52).map(w=>w.id);assert.deepEqual([...NOTED_WORLDS].sort(),[...real].sort());
+ it('every sticker of every world has its own short, true note',()=>{
+  const real=EXPEDITIONS.map(w=>w.id),all=real.flatMap(id=>[0,1,2,3,4,5].map(i=>stickerNote(id,i)));assert.deepEqual([...NOTED_WORLDS].sort(),[...real].sort());assert.equal(new Set(all).size,all.length);
   for(const id of real)for(let i=0;i<6;i++){const note=stickerNote(id,i)!;assert(note.length>=20&&note.length<=92,`${id} ${i}: ${note.length}`);assert.match(note,/[.]$/);assert.doesNotMatch(note,/['"]/);}
-  assert.equal(stickerNote('uzay',0),null);assert.equal(stickerNote(real[0]!,6),null);
+  assert.equal(stickerNote('yok',0),null);assert.equal(stickerNote(real[0]!,6),null);
  });
  it('marks only stickers earned since the album was last opened, and never a wall of old ones',()=>{
   const earned=[true,true,false,true,false,false];assert.equal(earnedMask(earned),11);
