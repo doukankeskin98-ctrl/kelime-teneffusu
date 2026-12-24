@@ -2,6 +2,8 @@
  *  Kullanım: node --experimental-strip-types scripts/i18n/tahta-denetimi.mjs [--dosya <pilot-data.ts>] */
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
+/** LOCHER ile Löcher aynı köktendir: karşılaştırma noktasız harfle yapılır. */
+const sade=x=>x.normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','SS');
 import {DILLER,EGRI,UYGUNSUZ,bankaOku,eleVerir,tersi,yalin,TEKRAR} from './kurallar.mjs';
 const at=process.argv.indexOf('--dosya'),dosya=at>0?pathToFileURL(resolve(process.argv[at+1])):new URL('../../lib/i18n/pilot-data.ts',import.meta.url);
 const {pilotWorlds}=await import(dosya.href);
@@ -31,7 +33,7 @@ for(const dil of Object.keys(DILLER)){
    if(kelimeler.length>12)e(yer,'12 kelimeden çok');if(new Set(kelimeler).size!==kelimeler.length)e(yer,'aynı kelime iki kez');
    if(L.hiddenIds.length!==(b.bilmece?0:gizBek))e(yer,`gizli sayısı ${L.hiddenIds.length}, beklenen ${gizBek}`);
    for(const id of L.hiddenIds){const w=kelimeler[Number(id.split('.')[0])];if(!w||!/^\d+\.0$/.test(id)){e(yer,`gizli kimlik bozuk: ${id}`);continue;}if(w.length<4)e(yer,`3 harfli gizli: ${w}`);if(eleVerir(w,b.baslik,dil))e(yer,`başlık gizliyi ele veriyor: ${w}`);}
-   if(b.bilmece){for(const w of kelimeler){const t=L.clues?.[w];if(!t||t!==b.tanim[w])e(yer,`tanım bankadan farklı: ${w}`);else{if(yalin(t,dil).split(/[^A-ZÄÖÜÑß]+/).some(x=>x===w||x.length>3&&w.length>3&&x.slice(0,4)===w.slice(0,4)))e(yer,`tanım cevabı söylüyor: ${w}`);if(t.length>62)e(yer,`tanım uzun (${t.length}): ${w}`);}}}
+   if(b.bilmece){for(const w of kelimeler){const t=L.clues?.[w];if(!t||t!==b.tanim[w])e(yer,`tanım bankadan farklı: ${w}`);else{if(yalin(t,dil).split(/[^A-ZÄÖÜÑß]+/).map(sade).some(x=>x===sade(w)||x.length>3&&w.length>3&&x.slice(0,4)===sade(w).slice(0,4)))e(yer,`tanım cevabı söylüyor: ${w}`);if(t.length>62)e(yer,`tanım uzun (${t.length}): ${w}`);}}}
    else if(L.clues)e(yer,'bilmece olmayan bölümde tanım var');
    const hucreler=[];let cap=0,ters=0;
    for(const [w,r1,c1,r2,c2] of L.placements){

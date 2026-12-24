@@ -23,7 +23,7 @@ The boards change with the place. In the Sahara you search by lantern light. In 
 
 Journey levels have no timer and play offline. For company there is a live Arena: friends share one board, and whoever sees a word first takes it in their own colour.
 
-It is made in Turkey and written in Turkish first. A notebook of 343 word cards explains the less common words you meet along the way.
+It is made in Turkey and written in Turkish first. A notebook of 433 word cards explains the less common words you meet along the way.
 ```
 
 > Oyun, bir gezginin defteri gibi kurulmuş bir kelime avı. Kurye bir kırlangıç oyuncuyu resimli 80 yere götürüyor: İstanbul'da ilk vapurdan Kyoto'da sonbahara. Her yerin kendi kelimeleri, kendi havası ve kazanılacak altı çıkartması var; toplam 872 bölüm.
@@ -32,7 +32,7 @@ It is made in Turkey and written in Turkish first. A notebook of 343 word cards 
 >
 > Yolculuk bölümlerinde süre yok ve internet gerekmiyor. Birlikte oynamak isteyene canlı Arena var: arkadaşlar tek tahtayı paylaşıyor, kelimeyi ilk gören onu kendi rengiyle kapıyor.
 >
-> Oyun Türkiye'de, önce Türkçe için yapıldı. 343 kartlık kelime defteri, yolda karşılaşılan az bilinen kelimeleri anlatıyor.
+> Oyun Türkiye'de, önce Türkçe için yapıldı. 433 kartlık kelime defteri, yolda karşılaşılan az bilinen kelimeleri anlatıyor.
 
 **Ek bilgi** (en çok 500 karakter)
 

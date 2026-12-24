@@ -9,6 +9,8 @@ import {GameError,type Database} from './server.ts';
 import type {Puzzle} from './engine.ts';
 import {hash} from './engine.ts';
 import {isAuthoredOnly} from './authored-journey.ts';
+import {AUTHORED_WORLDS} from './authored-worlds.ts';
+import {LAST_WORLD} from './progress-catalogue.ts';
 import {expeditionForChapter} from './discovery.ts';
 import {presentationBoard} from './journey-presentation.ts';
 import {safeSnapshot} from './board-quality.ts';
@@ -18,10 +20,14 @@ export interface ChallengeChoice {id:string;title:string;themeId:string;world:st
 export interface ChallengeContent {version:1;chapterId:string;title:string;themeId:string;board:Puzzle;clues?:Record<string,string>}
 const ordered=[...MAIN_JOURNEY.map(x=>x.chapter),...ACTIVE_JOURNEYS.filter(j=>!MAIN_JOURNEY.some(x=>x.chapter.id===j.id))];
 const coreChoices=ordered.map((j):ChallengeChoice=>({id:j.id,title:worldChapter(j.id)?.topic??j.title,themeId:originalThemeId(j.themeId),world:isAuthoredOnly(j.id)?expeditionForChapter(j.id)?.title??findTheme(originalThemeId(j.themeId)).title:findTheme(originalThemeId(j.themeId)).title,words:j.words.length,kind:'journey',number:MAIN_JOURNEY.find(x=>x.chapter.id===j.id)?.number}));
+/** A phone that does not know a world would pile its chapters on the riddle shelf. Versions up to 0.15.1 draw the frame
+ * but do not say how far they reach; they know 73 worlds. */
+export const challengeReach=(lastWorld:string|null)=>lastWorld&&/^\d{1,4}$/.test(lastWorld)?Number(lastWorld):73;
+const worldOf=(id:string)=>isAuthoredOnly(id)?AUTHORED_WORLDS.find(w=>id.startsWith(w.id+'-'))?.number??Infinity:0;
 /** `framed`: the client draws challenges in the journey frame. Older ones do not, and the newer
  * worlds' 12-word boards would be tiny there, so those chapters are not offered to them. */
-export async function challengeCatalogue(db:Database,now:number,framed=true):Promise<ChallengeChoice[]>{
- const entries:ChallengeChoice[]=[...coreChoices.filter(c=>framed||!isAuthoredOnly(c.id)),...(MYSTERY_ENABLED?MYSTERIES:[]).map(m=>({id:'mystery:'+m.id,title:m.answer,themeId:originalThemeId(m.themeId),world:'Gizli Tema',words:m.words.length+1,kind:'journey' as const}))],store=new ChapterStore(db,()=>now);
+export async function challengeCatalogue(db:Database,now:number,framed=true,lastWorld=LAST_WORLD):Promise<ChallengeChoice[]>{
+ const entries:ChallengeChoice[]=[...coreChoices.filter(c=>worldOf(c.id)<=(framed?lastWorld:0)),...(MYSTERY_ENABLED?MYSTERIES:[]).map(m=>({id:'mystery:'+m.id,title:m.answer,themeId:originalThemeId(m.themeId),world:'Gizli Tema',words:m.words.length+1,kind:'journey' as const}))],store=new ChapterStore(db,()=>now);
  // Source releases are immutable. Traverse every batch, not the 24-card shelf page.
  for(const batch of RELEASE_BATCHES)for(const {chapter} of batch.chapters){
   if(batch.date>new Date(now).toISOString().slice(0,10)||chapter.publishedAt>now||RETIRED_RELEASE_IDS.has(chapter.id))continue;

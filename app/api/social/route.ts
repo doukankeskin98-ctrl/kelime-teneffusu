@@ -1,4 +1,4 @@
-import {challengeCatalogue} from '@/lib/game/challenge-content';
+import {challengeCatalogue,challengeReach} from '@/lib/game/challenge-content';
 import {safetyFailure} from '@/lib/game/player-safety';
 import {env} from 'cloudflare:workers';
 import {authJson,boundedJson,gameMember,requireSameOrigin} from '@/lib/auth/server';
@@ -11,7 +11,7 @@ export const dynamic='force-dynamic';
 function service(){if(!env.DB)throw new GameError('Oyun bağlantısı kurulamadı.',503);return new SocialService(env.DB);}
 export async function GET(request:Request){try{
  const url=new URL(request.url),game=service(),code=url.searchParams.get('code')?.toUpperCase()??'',action=url.searchParams.get('action');
- if(action==='catalogue')return authJson({chapters:await challengeCatalogue(env.DB!,Date.now(),url.searchParams.get('frame')==='1')});
+ if(action==='catalogue')return authJson({chapters:await challengeCatalogue(env.DB!,Date.now(),url.searchParams.get('frame')==='1',challengeReach(url.searchParams.get('lastWorld')))});
  if(action==='preview')return authJson(await game.preview(code));
  if(action==='invitation'){const {nickname}=await game.invitation(code);return authJson({nickname});}
  const member=await gameMember(request);if(!member)throw new GameError('Bir oyuncu profiliyle devam et.',401);

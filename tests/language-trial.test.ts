@@ -12,7 +12,7 @@ import {offeredLanguage} from '../lib/i18n/offer.ts';
 import {TITLE_LIMIT,saysRiddle,titleWidth} from '../lib/game/rack-rows.ts';
 import {MAIN_JOURNEY} from '../lib/game/main-journey.ts';
 import {worldChapter} from '../lib/game/world-presentation.ts';
-import {languageStorage,languageStore,type PlainStorage} from '../lib/platform/language-storage.ts';
+import {languageAsked,languageStorage,languageStore,rememberLanguageAsked,type PlainStorage} from '../lib/platform/language-storage.ts';
 
 const TRIALS=LANGUAGES.slice(1).map(l=>l.id as TrialLanguage),PILOT_WORLDS=Object.fromEntries(TRIALS.map(l=>[l,pilotWorlds(l)])) as Record<TrialLanguage,Pilot>;
 const FLAGS=['--no-warnings','--experimental-strip-types','--experimental-transform-types'];
@@ -159,9 +159,21 @@ describe('A new player is asked once in the language of the phone',()=>{
   for(const [phone,offer] of [[['tr-TR'],null],[['tr'],null],[['tr-TR','en-US'],null],[['en-TR','tr-TR'],null],[['en-US'],'en'],[['en-GB','de-DE'],'en'],[['de-AT'],'de'],[['es-419'],'es'],[['fr-CA','en-CA'],'fr'],[['it-IT','fr-FR'],'fr'],[['it-IT','tr-TR'],null],[['ja-JP'],'en'],[['zh-Hans-CN'],'en'],[[],null],[[''],null]] as const)
    assert.equal(offeredLanguage(phone),offer,phone.join());
  });
+ it('does not ask on a phone in English that lives in Turkey, though the web view leaves Turkish out of the list',()=>{
+  // Measured in the iOS 26 simulator with the languages en-TR, tr-TR: the question opened.
+  for(const zone of ['Europe/Istanbul','Asia/Istanbul','Turkey'])assert.equal(offeredLanguage(['en-US','en'],zone),null,zone);
+  assert.equal(offeredLanguage(['en-US','en'],'Europe/London'),'en');assert.equal(offeredLanguage(['de-DE'],'Europe/Berlin'),'de');
+ });
+ it('remembers the answer for the whole phone, also when the language is chosen in Settings',()=>{
+  const phone=memory();assert.equal(languageAsked(phone),false);
+  rememberLanguageAsked(languageStorage(phone,'en'));assert.equal(languageAsked(phone),true);assert.equal(languageAsked(languageStorage(phone,'de')),true);
+  assert.equal(languageAsked({getItem(){throw new Error('closed');}}),true);
+  assert.match(readFileSync('components/game/LanguageSettings.tsx','utf8'),/rememberLanguageAsked\(\);\s*if\(chooseLanguage\(chosen\)\)/);
+ });
+ it('closes by itself when a save or an invitation arrives after the question opened',()=>assert.match(readFileSync('components/game/LanguageOffer.tsx','utf8'),/if\(!offer\|\|!fresh\)return null;/));
  it('never switches by itself: only the button writes the choice',()=>{
   const code=readFileSync('components/game/LanguageOffer.tsx','utf8');
-  assert.equal(code.match(/chooseLanguage\(/g)!.length,1);assert.match(code,/const go=\(\)=>\{[^}]*asked\(\);if\(chooseLanguage\(offer\)\)location\.reload\(\)/);
+  assert.equal(code.match(/chooseLanguage\(/g)!.length,1);assert.match(code,/const go=\(\)=>\{[^}]*rememberLanguageAsked\(\);if\(chooseLanguage\(offer\)\)location\.reload\(\)/);
   assert.match(readFileSync('components/game/App.tsx','utf8'),/LANGUAGE_CHOICE&&!TRIAL_LANGUAGE&&<LanguageOffer fresh=/);
  });
 });
@@ -175,5 +187,13 @@ describe('A chapter title keeps to one line on the smallest phone',()=>{
  it('says "riddle" once: in the title or in the tag, never in both',()=>{
   assert(trial.filter(t=>t.clues).every(t=>saysRiddle(t.title)));assert(!trial.some(t=>!t.clues&&saysRiddle(t.title)));
   assert(saysRiddle('Paris bilmecesi'));assert(!saysRiddle('Yüzen çiçek pazarı'));
+ });
+});
+
+describe('Every medal can be struck in a trial journey',()=>{
+ for(const language of TRIALS)it(language,()=>{
+  const goals=inside(language,`const {MEDALS}=await import('./lib/game/medals.ts');console.log(JSON.stringify(Object.fromEntries(MEDALS.map(m=>[m.id,m.at]))))`) as Record<string,number[]>;
+  const pilot=PILOT_WORLDS[language],levels=Object.values(pilot.levels),most:Record<string,number>={kasif:pilot.worlds.length,yildiz:levels.length*3,defter:levels.reduce((sum,l)=>sum+l.placements.length,0),uzak:pilot.worlds.length,bilmece:levels.filter(l=>l.clues).length};
+  for(const [id,limit] of Object.entries(most)){assert(goals[id]![2]!<=limit,`${id} ${goals[id]} > ${limit}`);assert(goals[id]![0]!<goals[id]![1]!&&goals[id]![1]!<goals[id]![2]!);}
  });
 });

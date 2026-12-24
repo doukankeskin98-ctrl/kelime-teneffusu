@@ -19,6 +19,7 @@ import {WorldBar} from './WorldBar';
 import {newerChallenge} from '@/lib/game/challenge-state';
 import type {ChallengeChoice} from '@/lib/game/challenge-content';
 import {MYSTERY_ENABLED} from '@/lib/game/features';
+import {LAST_WORLD} from '@/lib/game/progress-catalogue';
 
 type Preview={title?:string;code:string;themeId:string;nickname:string;ready:boolean};
 export function Challenges({authenticated,onLogin,onHome,progress,onProgress,inviteCode='',onPlaying,onClose}:{onHome?:()=>void;onClose?:()=>void;authenticated:boolean;onLogin:()=>void;progress:Progress;onProgress:Dispatch<SetStateAction<Progress>>;inviteCode?:string;onPlaying?:(playing:boolean)=>void}){
@@ -26,7 +27,7 @@ export function Challenges({authenticated,onLogin,onHome,progress,onProgress,inv
  const [clueGroup,setClueGroup]=useState<number|null>(null),[turnedFor,setTurnedFor]=useState('');
  const result=useResultPresentation(view?.finished!==null&&!!view,view?.id??'none');
  const claimLock=useRef(false),startLock=useRef(false);
- useEffect(()=>{const c=new AbortController();getSocial<{chapters:ChallengeChoice[]}>('?action=catalogue&frame=1',c.signal).then(data=>{if(!c.signal.aborted){if(!Array.isArray(data.chapters))throw new Error('Invalid catalogue');setCatalogue(MYSTERY_ENABLED?data.chapters:data.chapters.filter(c=>!c.id.startsWith('mystery:')));}}).catch(e=>{if(e.name!=='AbortError')setCatalogueError('Bölümler alınamadı. Bağlantını kontrol edip yeniden dene.');});return ()=>c.abort();},[catalogueAttempt]);
+ useEffect(()=>{const c=new AbortController();getSocial<{chapters:ChallengeChoice[]}>('?action=catalogue&frame=1&lastWorld='+LAST_WORLD,c.signal).then(data=>{if(!c.signal.aborted){if(!Array.isArray(data.chapters))throw new Error('Invalid catalogue');setCatalogue(MYSTERY_ENABLED?data.chapters:data.chapters.filter(c=>!c.id.startsWith('mystery:')));}}).catch(e=>{if(e.name!=='AbortError')setCatalogueError('Bölümler alınamadı. Bağlantını kontrol edip yeniden dene.');});return ()=>c.abort();},[catalogueAttempt]);
  const selected=catalogue.find(c=>c.id===chapterId)??catalogue[0];
  const offset=useRef(0),chime=useChime(progress.sound,progress.haptics),mounted=useRef(true);
  const currentView=useRef(view);currentView.current=view;

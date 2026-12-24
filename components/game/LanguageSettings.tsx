@@ -2,7 +2,7 @@
 import {useState} from 'react';
 import {Check} from '@/components/ui/icons';
 import {LANGUAGE,LANGUAGES,type Language} from '@/lib/i18n/language';
-import {chooseLanguage} from '@/lib/platform/language-storage';
+import {chooseLanguage,rememberLanguageAsked} from '@/lib/platform/language-storage';
 import {progressBackup} from '@/lib/platform/progress-backup';
 import {Button,Group,Row} from '../ui/GameUI';
 
@@ -15,6 +15,7 @@ export function LanguageSettings(){
  const start=async()=>{
   setState('busy');
   try{await progressBackup().flush();}catch{/* The first copy is already on this phone. */}
+  rememberLanguageAsked();
   if(chooseLanguage(chosen))location.reload();else setState('failed');
  };
  return <>

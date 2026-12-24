@@ -64,7 +64,7 @@
 11 | Die Hirsche von Nara | GEWEIH KITZ KEKS RUDEL SANFT GRAS SCHEU FELL NASE STUPSEN HUNGRIG TUPFEN FÜTTERN LICHTUNG
 12 | Im Schnellzug | BAHNHOF GLEIS SITZ TEMPO GEPÄCK ANKUNFT PFIFF WAGGON ABTEIL STRECKE FAHRPLAN SCHAFFNER FENSTER LOK FAHRKARTE
 13 | Burg der Samurai | RÜSTUNG GRABEN MAUER WACHE KATANA TREUE FESTUNG FÜRST EHRE SPEER NINJA TURM MUT ZINNE DIENER
-14 | Rätsel aus Papier | ORIGAMI=Ein Vogel aus einem Blatt, ganz ohne Schere; HAIKU=Gedicht aus siebzehn Silben; KLECKS=Der Fleck, den die Tinte nicht geplant hat; COMIC=Geschichte in Kästchen und Sprechblasen; UMSCHLAG=Er trägt ein Geheimnis und wird am Ende aufgerissen; TAGEBUCH=Nur du darfst darin lesen; STEMPEL=Er hat ein Kissen und schläft doch nie; LOCHER=Er macht zwei Löcher auf einmal; ZEITUNG=Morgens neu, abends von gestern
+14 | Rätsel aus Papier | ORIGAMI=Ein Vogel aus einem Blatt, ganz ohne Schere; HAIKU=Gedicht aus siebzehn Silben; KLECKS=Der Fleck, den die Tinte nicht geplant hat; COMIC=Geschichte in Kästchen und Sprechblasen; UMSCHLAG=Er trägt ein Geheimnis und wird am Ende aufgerissen; TAGEBUCH=Nur du darfst darin lesen; STEMPEL=Er hat ein Kissen und schläft doch nie; LOCHER=Er stanzt das Papier für den Ordner; ZEITUNG=Morgens neu, abends von gestern
 15 | Mondschau | HASE GEDICHT SILBER GRILLE RUND VERANDA SICHEL UMLAUF VOLLMOND KLOSS SCHWEBEN PLANET MONDLICHT SEHNSUCHT
 16 | Neblige Berge | ZEDER AFFE BACH ECHO FARN TAU PAGODE QUELLE ADLER HÜTTE KLETTERN SEILBAHN NEBEL SCHNECKE AUFSTIEG
 17 | In der Markthalle | RETTICH ALGE MESSER STAND HÄNDLER GEWÜRZ AAL KRAKE KAKI BOHNE MAKRELE TÜTE PROBE THUNFISCH AUBERGINE
@@ -201,7 +201,7 @@
 04 | Die stumme Sphinx | SPHINX TATZEN RÄTSEL NASE WÄCHTER STEIN LÄCHELN SAND KOPF GEHEIMNIS BLICK LÖWE TRAUM DENKMAL SCHWEIGEN KÖRPER
 05 | Kamelritt | HÖCKER SATTEL ZÜGEL DÜNE KARAWANE DURST TURBAN NOMADE OASE SCHAUKELN KNIEN DECKE GLÖCKCHEN BEDUINE TROTT QUASTE SCHAL
 06 | Basar in Kairo | LATERNE TEPPICH GEWÜRZ MESSING FEILSCHEN SKARABÄUS SILBER GASSE KÜMMEL MOSAIK DATTELN TABLETT HÄNDLER MINZE LAMPEN KUPFER GEDRÄNGE
-07 | Wüstenrätsel | KAKTUS=Er trinkt selten und trägt Nadeln; SKORPION=Je kleiner der Schwanz, desto größer die Überraschung; KOMPASS=Er zeigt immer in dieselbe Richtung; SANDSTURM=Die Wüste steht auf und zieht um; ZELT=Ein Haus zum Zusammenrollen und Mitnehmen; EIDECHSE=Sie lässt den Schwanz da und zieht sich einen neuen; TRUGBILD=Ein See, der wegläuft, wenn du näher kommst; HITZE=Gegen Mittag flimmert sie über der Straße; KAMELHAAR=Ein warmer Mantel, der einmal durch die Wüste lief
+07 | Wüstenrätsel | KAKTUS=Er trinkt selten und trägt Nadeln; SKORPION=Sein Stachel sitzt am Ende eines gebogenen Schwanzes; KOMPASS=Er zeigt immer in dieselbe Richtung; SANDSTURM=Die Wüste steht auf und zieht um; ZELT=Ein Haus zum Zusammenrollen und Mitnehmen; EIDECHSE=Sie lässt den Schwanz da und zieht sich einen neuen; TRUGBILD=Ein See, der wegläuft, wenn du näher kommst; HITZE=Gegen Mittag flimmert sie über der Straße; KAMELHAAR=Ein warmer Mantel, der einmal durch die Wüste lief
 08 | Hieroglyphen | ZEICHEN ADLER SCHRIFT ALPHABET KARTUSCHE FEDER AUGE LESEN MEISSELN BASALT SCHLANGE WELLE FORSCHER SPRACHE SYMBOL WAND BILDER BEIN LAUT SCHREIBEN KÖNIGE
 09 | Königin Kleopatra | THRON PERLE KRONE BARKE RÖMER MILCH CÄSAR SCHMUCK SCHÖNHEIT PALAST DIENERIN KLUG PARFÜM ARMREIF TEPPICH MACHT GOLD LIDSTRICH DYNASTIE BÜNDNIS
 10 | Der Tempel von Karnak | SÄULE OBELISK PRIESTER WIDDER OPFER SEE TOR STATUEN HALLE WEIHRAUCH ALLEE RELIEF PYLON DECKE RUINE SCHATTEN FACKEL ZEREMONIE SONNE

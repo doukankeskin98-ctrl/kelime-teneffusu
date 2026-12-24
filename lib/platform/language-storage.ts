@@ -3,7 +3,7 @@ import {LANGUAGE,LANGUAGE_KEY,TRIAL,type Language} from '../i18n/language.ts';
 
 /** Every trial language keeps its own saves: the same chapter has other words there, and the Turkish
  * journey must never see them. These few keys belong to the phone, not to a journey. */
-export const SHARED_KEYS:ReadonlySet<string>=new Set([LANGUAGE_KEY,'kt-sound-level-v1','kt-comfort-v1']);
+export const SHARED_KEYS:ReadonlySet<string>=new Set([LANGUAGE_KEY,'kt-sound-level-v1','kt-comfort-v1','kt-language-asked-v1']);
 export const languagePrefix=(language:Language)=>language==='tr'?'':`dil-${language}:`;
 export type PlainStorage=Pick<Storage,'getItem'|'setItem'|'removeItem'|'key'|'clear'>&{readonly length:number};
 export function languageStorage(real:PlainStorage,language:Language):PlainStorage{
@@ -35,3 +35,7 @@ export function separateSaves(target:Window&typeof globalThis=window):boolean{
 export function chooseLanguage(language:Language,storage:Pick<Storage,'setItem'|'removeItem'|'getItem'>=localStorage):boolean{
  try{if(language==='tr')storage.removeItem(LANGUAGE_KEY);else storage.setItem(LANGUAGE_KEY,language);return (storage.getItem(LANGUAGE_KEY)??'tr')===language;}catch{return false;}
 }
+/** The first-launch question is asked once, and never to someone who has already chosen a language in Settings. */
+const ASKED='kt-language-asked-v1';
+export function languageAsked(storage:Pick<Storage,'getItem'>=localStorage):boolean{try{return storage.getItem(ASKED)!==null;}catch{return true;}}
+export function rememberLanguageAsked(storage:Pick<Storage,'setItem'>=localStorage):void{try{storage.setItem(ASKED,'1');}catch{/* Asked again next time at worst. */}}
