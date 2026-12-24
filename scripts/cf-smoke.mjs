@@ -24,6 +24,13 @@ check(cat.status===200&&['paris-aksamustu-1','yorunge-safak-20','rize-yagmur-son
 // 0.15.1 does not say how far it reaches: it knows 73 worlds and must not be offered later ones.
 const older=await shelf('&frame=1');
 check(older.status===200&&older.ids.has('yorunge-safak-20')&&!older.ids.has('rize-yagmur-sonrasi-1')&&!older.ids.has('antarktika-beyaz-yaz-20')&&older.ids.size<cat.ids.size,'eski sürüme bilmediği dünya sunulmuyor',`${older.status} · ${older.ids.size}`);
+// Every other language has its own list, in its own words, and its own backup door (closed to strangers).
+const first={en:'Hello, Amsterdam',de:null,es:null,fr:null},seen=new Set();
+for(const language of Object.keys(first)){
+ const r=await fetch(base+'/api/social?action=catalogue&frame=1&lastWorld=80&language='+language),list=(await r.json().catch(()=>({}))).chapters??[],title=list[0]?.title;seen.add(title);
+ check(r.status===200&&list.length>=200&&title&&(first[language]===null||title===first[language]),language+' listesi kendi dilinde',`${r.status} · ${list.length} · ${title}`);
+ const door=await fetch(base+'/api/progress/language?language='+language);check(door.status===401,language+' yedeği yabancıya kapalı',String(door.status));}
+check(seen.size===4,'dört dil dört ayrı liste',[...seen].join(' | '));
 const gc=await fetch(base+'/api/game-center',{method:'POST',headers:{'content-type':'application/json',origin:base},body:'{}'});
 check(gc.status===400,'Game Center bozuk kanıtı reddediyor',String(gc.status));
 console.log(bad?`${bad} kontrol başarısız.`:'Bütün kontroller geçti.');
