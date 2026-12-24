@@ -98,7 +98,8 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
  const board=useMemo(()=>keepCanonical?canonicalBoard:presentationBoard(canonicalBoard as Puzzle,presentationKey),[canonicalBoard,presentationKey,keepCanonical]);
  const world=worldChapter(journey?.id,journey?.revision),staged=external?.stage,framed=!!main||!!staged,clues=journey?.clues??staged?.clues,stagedVeils=staged?.veils,veils=useMemo(()=>stagedVeils??chapterVeils(journey?.id,board.targets,journey?.revision),[stagedVeils,journey?.id,board.targets,journey?.revision]),veilNote=veilInstruction(veils);
  const key=journey?'route:'+journey.id:`${config.themeId}.${config.level}`;
- const previousBest=useRef(external?.save??progress.saves[key]);
+ // Only the same board can be beaten: an old five-word result says nothing about today's ten words.
+ const previousBest=useRef(external?.save??(journey?revisionSave(progress,key,journey.revision??1):progress.saves[key]));
  const [save,setSave]=useState<SavedLevel>(()=>{const initial=external?cleanSave(config.practice?undefined:external.save,canonicalBoard):daily?{strokes:daily.strokes,elapsed:0,hints:daily.hints,complete:daily.finished!==null,stars:3-Math.min(2,daily.hints)}:config.tutorial||config.practice?cleanSave(undefined,canonicalBoard):config.classic?cleanSave({strokes:legacyState!.strokes[config.level]!,elapsed:legacyState!.elapsed[config.level]!,hints:legacyState!.hints[config.level]!,complete:false,stars:0},canonicalBoard):cleanSave(revisionSave(progress,key,journey?.revision??1),canonicalBoard);return journey?.revision?{...initial,revision:journey.revision}:initial;});
  const [guideAtStart]=useState(()=>!!config.tutorial||(config.campaign===true&&config.journey===FIRST_CHAPTER&&needsFirstPlayGuide(progress)));
  const [guideSkipped,setGuideSkipped]=useState(false);

@@ -17,7 +17,7 @@ it('opens all twelve frozen 0.57.7 local/cloud saves on their original rev2 grid
  const db=fixture();try{const cloud=new CloudProgress(db.db,db.clock,256000,true);
  for(const [index,f] of fixtures.entries()){
   const p=f.progress as Progress,owner='frozen-'+index,key='route:'+f.id;
-  assert.deepEqual(progressBoard(key,2),f.board);assert.equal(playableJourney(f.id,p,true)?.revision,2);
+  assert.deepEqual(progressBoard(key,2),f.board);assert.equal(playableJourney(f.id,p,true)?.revision,p.saves[key]!.complete?3:2);
   const map=new Map<string,string>(),store={getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>{map.set(k,v);},removeItem:(k:string)=>{map.delete(k);}};
   writeStoredProgress(store,owner,p);assert.deepEqual(readStoredProgress(store,owner),p);
   await cloud.save(owner,JSON.parse(encodeProgress(p)),3);assert.deepEqual((await cloud.read(owner,3)).progress,p);

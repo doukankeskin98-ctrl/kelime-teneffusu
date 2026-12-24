@@ -6,7 +6,7 @@ import type {CSSProperties} from 'react';
 /* Small, already sized WebP art that ships inside the app: next/image has nothing to add. */
 /* eslint-disable @next/next/no-img-element */
 export type BirdPose='fly'|'cheer'|'wave'|'sleep'|'spyglass'|'sad';
-export type ItemKind='suitcase'|'suitcase-open'|'album'|'trophy'|'blocks'|'lantern'|'buz'|'balon'|'fener'|'mektup'|'defter'|'zil'|'kilit'|'durbun'|'takvim'|'bahar-pencere';
+export type ItemKind='suitcase'|'suitcase-open'|'album'|'trophy'|'blocks'|'lantern'|'buz'|'balon'|'fener'|'ruzgar'|'mektup'|'defter'|'zil'|'kilit'|'durbun'|'takvim'|'bahar-pencere';
 const RECUT:Partial<Record<BirdPose,number>>={fly:2,cheer:2};
 export const birdImage=(pose:BirdPose)=>`/art/bird/${pose}-v${RECUT[pose]??1}.webp`;
 export const itemImage=(item:ItemKind)=>`/art/items/${item}-v1.webp`;

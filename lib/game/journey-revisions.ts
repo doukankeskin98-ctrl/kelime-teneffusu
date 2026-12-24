@@ -24,11 +24,15 @@ export const savedRevision=(save:SavedLevel|undefined)=>save?.revision??1;
 export function revisionSave(progress:Pick<Progress,'saves'|'revisionSaves'>,key:string,revision:number){
  const primary=progress.saves[key];return primary&&savedRevision(primary)===revision?primary:progress.revisionSaves?.[key]?.[revision];
 }
-/** A run captures this once. A later cloud response cannot replace its board. */
+/** A run captures this once. A later cloud response cannot replace its board.
+ * A started chapter keeps the board it was started on. A finished one opens on today's board: playing it
+ * again would otherwise show the four-word board of an earlier release for ever, and the earlier result
+ * stays where it is (the saves of two boards are kept side by side and the better one counts). */
 export function playableJourney(id:string,progress:Pick<Progress,'saves'>,enableRevisionTwo?:boolean){
- const saved=progress.saves['route:'+id];
- if(saved)return journeyRevision(id,savedRevision(saved));
+ const saved=progress.saves['route:'+id],kept=savedRevision(saved);
+ if(saved&&!saved.complete)return journeyRevision(id,kept);
  const eligible=isAuthoredOnly(id)||(enableRevisionTwo??(AUTHORED_JOURNEY[id]?authoredJourneyEnabled():CONTENT_REVISION_TWO));
- return journeyRevision(id,eligible?(AUTHORED_JOURNEY[id]?authoredRevision(id):JOURNEY_REVISION_TWO[id]?2:1):1);
+ const today=eligible?(AUTHORED_JOURNEY[id]?authoredRevision(id):JOURNEY_REVISION_TWO[id]?2:1):1;
+ return journeyRevision(id,Math.max(kept,today));
 }
 export const journeyPresentationKey=(journey:Journey)=>'route:'+journey.id+(journey.revision?'@'+journey.revision:'');

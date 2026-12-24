@@ -39,8 +39,9 @@ it('keeps published, started and completed boards pinned while opting only fresh
     p.saves[key]=cleanSave({...(revision>1?{revision:revision as 2|3}:{}),strokes,complete,hints:1,stars:complete?2:0,elapsed:35},b);
     const restored=readProgress(encodeProgress(p));
     assert.deepEqual(restored.saves[key],p.saves[key]);
-    assert.equal(playableJourney(id,restored,true)?.revision??1,revision);
-    assert.equal(playableJourney(id,restored,false)?.revision??1,revision);
+    // A started board stays the one it was started on; a finished chapter is played again on today's board.
+    assert.equal(playableJourney(id,restored,true)?.revision??1,complete?rev:revision);
+    assert.equal(playableJourney(id,restored,false)?.revision??1,complete&&isAuthoredOnly(id)?rev:revision);
    }
   }
   const older=emptyProgress(),old=progressBoard(key,1)!;
@@ -51,4 +52,18 @@ it('keeps published, started and completed boards pinned while opting only fresh
  }
  assert.equal(count,9025);
 
+});
+
+it('a finished chapter of an earlier release keeps its stars when it is played again on the longer board',()=>{
+ for(const id of ['uzay-1','okul-2',MAIN_JOURNEY[100]!.chapter.id,MAIN_JOURNEY[250]!.chapter.id].filter(id=>AUTHORED_JOURNEY[id]&&!isAuthoredOnly(id))){
+  const key='route:'+id,rev=authoredRevision(id),old=progressBoard(key,1)!,today=progressBoard(key,rev)!,p=emptyProgress();
+  p.saves[key]=cleanSave({strokes:old.placements,elapsed:20,hints:0,stars:3,complete:true},old);
+  assert.equal(playableJourney(id,p,true)?.revision,rev);
+  assert.equal(revisionSave(p,key,rev),undefined,'the run starts empty');
+  assert.ok(today.targets.length>old.targets.length,id);
+  // Finished again with two hints: the three stars stay, both boards are remembered and the next run is today's again.
+  const again=emptyProgress();again.saves[key]=cleanSave({revision:rev as 2|3,strokes:today.placements,elapsed:90,hints:2,stars:1,complete:true},today);
+  const merged=readProgress(encodeProgress(mergeProgress(p,again)));
+  assert.equal(merged.saves[key]!.stars,3);assert.equal(revisionSave(merged,key,rev)!.elapsed,90);assert.equal(playableJourney(id,merged,true)?.revision,rev);
+ }
 });

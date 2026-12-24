@@ -6,7 +6,7 @@ import {discoveryState,expeditionForChapter,expeditionBonusId} from './discovery
 import {chapterVeils,worldChapter} from './world-presentation.ts';
 import {journeyBoard} from './content.ts';
 
-export const MECHANIC_GUIDES=['riddle','concealed','mystery','daily','fener','buz','balon'] as const;
+export const MECHANIC_GUIDES=['riddle','concealed','mystery','daily','fener','buz','balon','ruzgar'] as const;
 export type MechanicGuideId=typeof MECHANIC_GUIDES[number];
 export function worldNeedsWelcome(progress:Progress,chapterId:string){
  const item=mainJourneyChapters(progress).find(c=>c.chapter.id===chapterId);if(!item?.unlocked)return false;

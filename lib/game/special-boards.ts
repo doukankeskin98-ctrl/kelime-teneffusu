@@ -3,64 +3,172 @@ import {READING_BLOCKED} from './board-quality.ts';
 import {PILOT} from '../i18n/pilot.ts';
 import {isAuthoredRevision} from './authored-journey.ts';
 
-/** Three boards that play differently. Only what the player sees changes: the answers, their
+/** Four boards that play differently. Only what the player sees changes: the answers, their
  * coordinates, the save and the stars are those of an ordinary chapter, so a chapter finished before
  * this existed stays finished and an older copy of the game reads the same save.
  * - fener: the board is dark; light follows the finger and stays on every found word.
  * - buz: some words are under ice; finding a word next to them breaks it. They can be drawn while frozen.
- * - balon: a found word flies off and the letters above it come down. */
-export type SpecialBoard='fener'|'buz'|'balon';
+ * - balon: a found word flies off and the letters above it come down.
+ * - ruzgar: after every word the wind turns the page over, first sideways, then upside down. */
+export type SpecialBoard='fener'|'buz'|'balon'|'ruzgar';
 /** What a play screen needs to know: the kind, where the answers lie, and the words it may not freeze. */
 export interface SpecialPlay {kind:SpecialBoard;placements:Puzzle['placements'];keepOpen:ReadonlySet<string>}
-/** One about every thirty chapters, each where its own story calls for it: the light goes out
- * in a haunted house, the ice comes with the winter storm, the balloons with a fair.
- * The first one waits in the third world, so a new player meets the surprise in the first days. */
+/** Nearly every world of the journey has at least one, each where its own chapter calls for it: the light goes
+ * out in the forest at night, the wind blows over the olive road, the balloons go up at a fair. A new player
+ * meets the first in the second world; after that there is one about every eight chapters, and the same
+ * kind never comes twice in a row. A riddle chapter is never special: it has a twist of its own. */
 const SPECIAL_CHAPTERS:Readonly<Record<string,SpecialBoard>>={
- 'ozgun-okul-5':'balon',          // 17 school fair
- 'ozgun-sokak-oyunlari-6':'fener', // 60 hide and seek
- 'ozgun-film-atolyesi-6':'balon', // 78 opening night
- 'kiyi-fener-4':'fener',          // 118 night by the lighthouse
- 'doga-kamp-5':'buz',             // 137 the weather turns
- 'kesif-yolculuk-4':'balon',      // 184 things that fly
- 'ufuk-kamp-5':'fener',           // 221 by the camp fire
- 'ufuk-fotograf-6':'fener',       // 270 the dark room
- 'ufuk-gok-5':'balon',            // 299 lift-off
- 'ufuk-kis-5':'buz',              // 311 shapes of ice
- 'serengeti-goc-17':'balon',      // 349 balloon over the savannah
- 'izlanda-ates-buz-19':'buz',     // 391
- 'sahra-bin-yildiz-19':'fener',   // 411
- 'bali-sabah-sisi-17':'balon',    // 449 kites
- 'londra-bes-cayi-17':'fener',    // 469 the haunted house
- 'rio-karnaval-19':'balon',       // 491 carnival night
- 'alpler-ilk-kar-19':'buz',       // 511 the last metres to the top
- 'nil-gun-batimi-18':'fener',     // 570 the light show
- 'newyork-yilbasi-19':'balon',    // 591 the countdown
- 'kapadokya-balon-19':'balon',    // 631
- 'mercan-denizi-8':'fener',       // 640 the night dive
- 'jaipur-renk-bayrami-12':'balon', // 664 kites on the roofs
- 'yorunge-safak-16':'fener',      // 728 the emergency drill
- 'norvec-uzun-gece-12':'buz',     // 764 from the steam into the ice
- 'madagaskar-lemur-13':'fener',   // 805 eyes in the dark
- 'meksika-kelebek-19':'balon',    // 851 thousands of butterflies take off
- 'antarktika-beyaz-yaz-12':'buz', // 864 three thousand metres of ice
+ 'turkiye-kartpostal':'ruzgar', // 12 Doğudan batıya
+ 'ozgun-okul-5':'balon', // 17 Okul şenliği
+ 'hayvanlar-atlas-5':'fener', // 23 Vahşi doğa
+ 'lezzetler-atlas-5':'balon', // 29 Tatlı sofrası
+ 'muzik-atlas-5':'fener', // 35 Şarkının içinden
+ 'dunya-atlas-5':'ruzgar', // 41 Yeryüzünün izleri
+ 'bilim-atlas-4':'buz', // 46 Maddenin içinde
+ 'teknoloji-atlas-5':'balon', // 53 Dijital izler
+ 'ozgun-sokak-oyunlari-6':'fener', // 60 Saklambaç
+ 'futbol-atlas-5':'ruzgar', // 65 Golün yolları
+ 'basketbol-atlas-4':'fener', // 70 Olimpiyat yolu
+ 'ozgun-film-atolyesi-6':'balon', // 78 Gösterim zamanı
+ 'ozgun-tiyatro-5':'fener', // 83 Sahne düzeni
+ 'ozgun-oyku-5':'ruzgar', // 89 Hikâyenin akışı
+ 'mitoloji-atlas-4':'fener', // 94 Mitolojinin yerleri
+ 'kiyi-liman-5':'ruzgar', // 101 Yelken açılıyor
+ 'kiyi-carsi-5':'balon', // 107 Ekmek yapımı
+ 'kiyi-patika-5':'ruzgar', // 113 Küçük komşular
+ 'kiyi-fener-4':'fener', // 118 Herkes uyurken
+ 'doga-bahce-5':'ruzgar', // 125 Kokulu bitkiler
+ 'doga-dere-5':'balon', // 131 Dere canlıları
+ 'doga-kamp-5':'buz', // 137 Hava olayları
+ 'doga-gozlem-4':'fener', // 142 Gece sesleri
+ 'renkler-bahce-5':'ruzgar', // 149 Kırmızı ve mor meyveler
+ 'renkler-mutfak-6':'balon', // 156 Çorbalar
+ 'renkler-atolye-6':'fener', // 162 Takılar
+ 'renkler-muzik-6':'balon', // 168 Birlikte çalanlar
+ 'kesif-zanaat-4':'buz', // 172 Cam eşyalar
+ 'kesif-kitap-4':'fener', // 178 Okuma köşesi
+ 'kesif-yolculuk-4':'balon', // 184 Gökyüzünde yolculuk
+ 'kesif-zaman-4':'ruzgar', // 190 Mevsimlerin izleri
+ 'ufuk-ciftlik-6':'fener', // 198 Kiler kapları
+ 'ufuk-orman-6':'balon', // 204 Ağaç tepelerinde
+ 'ufuk-yagmur-2':'ruzgar', // 212 Rüzgârlar
+ 'ufuk-kamp-5':'fener', // 221 Kamp ateşi yanında
+ 'ufuk-ada-5':'ruzgar', // 227 Rüzgârla yol almak
+ 'ufuk-kent-4':'balon', // 232 Meydanda buluşma
+ 'ufuk-pazar-6':'buz', // 240 Kışlık alışveriş
+ 'ufuk-firin-5':'ruzgar', // 245 Üstüne serpilir
+ 'ufuk-sofra-6':'buz', // 252 Sofranın içecekleri
+ 'ufuk-ev-6':'fener', // 258 Çekmecede saklı
+ 'ufuk-bahcivan-6':'balon', // 264 Filizlenirken
+ 'ufuk-fotograf-6':'fener', // 270 Karanlık odada
+ 'ufuk-desen-2':'buz', // 278 Soğuk renkler
+ 'ufuk-dokuma-5':'ruzgar', // 287 Kumaş yüzeyleri
+ 'ufuk-deney-4':'fener', // 292 Işığı yakmak
+ 'ufuk-gok-5':'balon', // 299 Göklere yolculuk
+ 'ufuk-yol-6':'ruzgar', // 306 Gezginin notları
+ 'ufuk-kis-5':'buz', // 311 Buzun biçimleri
+ 'amsterdam-bahar-7':'ruzgar', // 319 Eski yel değirmeni
+ 'amsterdam-bahar-20':'balon', // 332 Kral Günü
+ 'serengeti-goc-6':'ruzgar', // 338 Otların arasında
+ 'serengeti-goc-17':'balon', // 349 Balonla savanın üstünde
+ 'toskana-hasat-3':'ruzgar', // 355 Servili yolda
+ 'toskana-hasat-12':'fener', // 364 Trüf mantarı peşinde
+ 'toskana-hasat-20':'balon', // 372 Hasat şenliği
+ 'izlanda-ates-buz-11':'buz', // 383 Buz mağarasında
+ 'izlanda-ates-buz-16':'fener', // 388 Uzun kış gecesi
+ 'sahra-bin-yildiz-7':'ruzgar', // 399 Kum fırtınası
+ 'sahra-bin-yildiz-19':'fener', // 411 Bin yıldızın altında
+ 'amazon-kalbi-5':'balon', // 417 Ormanın çatısında
+ 'amazon-kalbi-16':'fener', // 428 Gece yürüyüşünde
+ 'bali-sabah-sisi-6':'ruzgar', // 438 Sörf dersi
+ 'bali-sabah-sisi-17':'balon', // 449 Uçurtma yarışında
+ 'londra-bes-cayi-1':'ruzgar', // 453 Yağmura çıkarken
+ 'londra-bes-cayi-11':'balon', // 463 Oyuncakçı dükkânında
+ 'londra-bes-cayi-17':'fener', // 469 Perili köşkte tur
+ 'rio-karnaval-5':'ruzgar', // 477 Teleferikten bakınca
+ 'rio-karnaval-19':'balon', // 491 Karnaval gecesi
+ 'alpler-ilk-kar-10':'buz', // 502 Buz pistinde
+ 'alpler-ilk-kar-17':'ruzgar', // 509 Tipiye yakalanınca
+ 'istanbul-vapur-6':'fener', // 518 Kedilerin sokağı
+ 'istanbul-vapur-11':'balon', // 523 Hamam sefası
+ 'istanbul-vapur-16':'ruzgar', // 528 Lodos çıkınca
+ 'kyoto-sonbahar-5':'balon', // 537 Kâğıt katlarken
+ 'kyoto-sonbahar-15':'ruzgar', // 547 Hızlı trende
+ 'kyoto-sonbahar-20':'fener', // 552 Fenerler yakılınca
+ 'nil-gun-batimi-5':'ruzgar', // 557 Nehirde yelkenliyle
+ 'nil-gun-batimi-18':'fener', // 570 Piramitte ışık gösterisi
+ 'newyork-yilbasi-3':'buz', // 575 Parkta kış günü
+ 'newyork-yilbasi-10':'ruzgar', // 582 Asma köprüde yürüyüş
+ 'newyork-yilbasi-19':'balon', // 591 On, dokuz, sekiz...
+ 'paris-aksamustu-7':'ruzgar', // 599 Eyfel'e tırmanırken
+ 'paris-aksamustu-19':'fener', // 611 Işıklar yanarken
+ 'kapadokya-balon-3':'balon', // 615 Yavaşça yükselirken
+ 'kapadokya-balon-7':'fener', // 619 Yerin yedi kat altı
+ 'kapadokya-balon-13':'ruzgar', // 625 Güvercinlik Vadisi
+ 'kapadokya-balon-19':'balon', // 631 Gökyüzü balon dolunca
+ 'mercan-denizi-8':'fener', // 640 Gece dalışı
+ 'mercan-denizi-15':'balon', // 647 Balinaların şarkısı
+ 'jaipur-renk-bayrami-5':'ruzgar', // 657 Rüzgâr Sarayı
+ 'jaipur-renk-bayrami-12':'balon', // 664 Damda uçurtma günü
+ 'jaipur-renk-bayrami-20':'fener', // 672 Işık bayramı
+ 'endulus-yaz-gecesi-12':'ruzgar', // 684 Yelpaze dükkânında
+ 'endulus-yaz-gecesi-17':'buz', // 689 Soğuk çorba tarifi
+ 'peru-gunes-senligi-7':'ruzgar', // 699 İnka yolunda yürüyüş
+ 'yorunge-safak-2':'balon', // 714 Ağırlıksız ilk dakika
+ 'yorunge-safak-16':'fener', // 728 Acil durum tatbikatı
+ 'rize-yagmur-sonrasi-7':'ruzgar', // 739 Derede bot heyecanı
+ 'rize-yagmur-sonrasi-17':'balon', // 749 Bulut denizinin üstü
+ 'norvec-uzun-gece-1':'fener', // 753 Güneşin doğmadığı gün
+ 'norvec-uzun-gece-12':'buz', // 764 Buhardan buza
+ 'norvec-uzun-gece-19':'fener', // 771 Gökyüzü yeşile dönünce
+ 'santorini-mavi-saat-8':'ruzgar', // 780 Adanın yel değirmeni
+ 'santorini-mavi-saat-13':'balon', // 785 Atlantis'in izinde
+ 'santorini-mavi-saat-18':'fener', // 790 Açık hava sineması
+ 'madagaskar-lemur-6':'ruzgar', // 798 Sivri kayaların arası
+ 'madagaskar-lemur-13':'fener', // 805 Karanlıkta parlayan göz
+ 'madagaskar-lemur-20':'balon', // 812 Adada şenlik var!
+ 'mogolistan-dortnala-12':'ruzgar', // 824 Şarkı söyleyen kumlar
+ 'mogolistan-dortnala-16':'fener', // 828 Şimşekli bozkır gecesi
+ 'meksika-kelebek-2':'ruzgar', // 834 Uzun göç yolu
+ 'meksika-kelebek-12':'fener', // 844 Yer altı göllerinde
+ 'meksika-kelebek-19':'balon', // 851 Binlerce kelebek uçunca
+ 'antarktika-beyaz-yaz-12':'buz', // 864 Üç bin metre buz
+ 'antarktika-beyaz-yaz-16':'fener', // 868 Çadırda buz gecesi
 };
 /** The trial languages keep the ids of the Turkish worlds, but every chapter tells its own story there. */
 const TRIAL_CHAPTERS:Readonly<Record<string,SpecialBoard>>={
- 'amsterdam-bahar-15':'balon',  // 15 King's Day
- 'izlanda-ates-buz-10':'buz',   // 30 on the glacier
- 'kyoto-sonbahar-18':'fener',   // 58 lanterns at dusk
- 'serengeti-goc-11':'balon',    // 91 balloon at sunrise
- 'mercan-denizi-18':'fener',    // 138 night dive
- 'newyork-yilbasi-11':'buz',    // 151 ice skating
- 'newyork-yilbasi-19':'balon',  // 159 Times Square at midnight
- 'nil-gun-batimi-18':'fener',   // 178 under desert stars
+ 'amsterdam-bahar-12':'balon', // 12 A day in the park
+ 'amsterdam-bahar-18':'fener', // 18 Night on the canal
+ 'izlanda-ates-buz-2':'ruzgar', // 22 Black sand beach
+ 'izlanda-ates-buz-10':'buz', // 30 On the glacier
+ 'izlanda-ates-buz-20':'balon', // 40 New Year’s fireworks
+ 'kyoto-sonbahar-12':'ruzgar', // 52 Bullet train
+ 'kyoto-sonbahar-18':'fener', // 58 Lanterns at dusk
+ 'toskana-hasat-5':'ruzgar', // 65 The cypress road
+ 'toskana-hasat-18':'fener', // 78 Night of the fireflies
+ 'serengeti-goc-11':'balon', // 91 Balloon at sunrise
+ 'serengeti-goc-18':'fener', // 98 Night safari
+ 'paris-aksamustu-4':'ruzgar', // 104 Book by the river
+ 'paris-aksamustu-12':'balon', // 112 Gardens in the sun
+ 'paris-aksamustu-18':'ruzgar', // 118 Rainy rooftops
+ 'mercan-denizi-5':'fener', // 125 Sunken ship
+ 'mercan-denizi-9':'ruzgar', // 129 Surf lesson
+ 'mercan-denizi-18':'fener', // 138 Night dive
+ 'newyork-yilbasi-4':'ruzgar', // 144 Winter in Central Park
+ 'newyork-yilbasi-11':'buz', // 151 Ice skating
+ 'newyork-yilbasi-19':'balon', // 159 Times Square at midnight
+ 'nil-gun-batimi-5':'ruzgar', // 165 Camel ride
+ 'nil-gun-batimi-18':'fener', // 178 Under desert stars
+ 'yorunge-safak-2':'balon', // 182 Weightless
+ 'yorunge-safak-10':'ruzgar', // 190 The red planet
+ 'yorunge-safak-15':'fener', // 195 The secret of black holes
 };
 const CHAPTERS=PILOT?TRIAL_CHAPTERS:SPECIAL_CHAPTERS;
 export const specialBoard=(chapterId?:string):SpecialBoard|undefined=>chapterId?CHAPTERS[chapterId]:undefined;
 /** Only the board of today's journey: a half played older board keeps the plain look it started with. */
 export const chapterSpecial=(chapter?:{id:string;revision?:number|undefined}|null):SpecialBoard|undefined=>chapter&&isAuthoredRevision(chapter.id,chapter.revision)?specialBoard(chapter.id):undefined;
 /** Said before the chapter is opened, so the player can look forward to it. */
-export const SPECIAL_NAMES:Readonly<Record<SpecialBoard,string>>={fener:'Fener',buz:'Buz',balon:'Balon'};
+export const SPECIAL_NAMES:Readonly<Record<SpecialBoard,string>>={fener:'Fener',buz:'Buz',balon:'Balon',ruzgar:'Rüzgâr'};
 export const specialChapterIds=Object.keys(CHAPTERS);
 
 type Placed=Pick<Puzzle,'grid'|'size'|'placements'>;
@@ -176,3 +284,15 @@ export function risingBoard(board:Placed,found:readonly string[],turned=false):R
  const place=new Map<string,Cell>();for(let r=0;r<rows;r++)for(let c=0;c<columns;c++){const cell=at[r]![c];if(cell)place.set(key(...cell),[r,c]);}
  return {grid:at.map(row=>row.map(cell=>cell?board.grid[cell[0]]![cell[1]]!:'')),toView:([r,c])=>place.get(key(r,c))??null,fromView:([r,c])=>at[r]?.[c]??null,fell};
 }
+
+/* ---------- Rüzgâr ---------- */
+/** Where a cell lies after that many gusts. The page turns over sideways, then upside down, and so on:
+ * the board keeps its shape, a word stays one straight line, and the fourth gust brings it back.
+ * Every position is its own way back, so the same call reads a drawn line as the original one. */
+export function windCell([r,c]:Cell,rows:number,columns:number,gusts:number):Cell{
+ const turn=gusts%4;
+ return [turn>1?rows-1-r:r,turn===1||turn===2?columns-1-c:c];
+}
+export const windGrid=(grid:readonly (readonly string[])[],gusts:number):string[][]=>grid.map((row,r)=>row.map((_,c)=>{const [y,x]=windCell([r,c],grid.length,row.length,gusts);return grid[y]![x]!;}));
+/** The edge the page turns around for this gust. */
+export const windAxis=(gust:number):'x'|'y'=>gust%2?'x':'y';

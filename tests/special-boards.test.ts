@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {iceCells,iceLeft,risingBoard,specialBoard,specialChapterIds} from '../lib/game/special-boards.ts';
+import {iceCells,iceLeft,risingBoard,specialBoard,specialChapterIds,windAxis,windCell,windGrid} from '../lib/game/special-boards.ts';
 import {authoredBoard} from '../lib/game/authored-journey.ts';
 import {MAIN_JOURNEY,mainChapter} from '../lib/game/main-journey.ts';
 import {READING_BLOCKED} from '../lib/game/board-quality.ts';
@@ -21,12 +21,13 @@ const straight=(cells:Cell[])=>{const dr=Math.sign(cells.at(-1)![0]-cells[0]![0]
 test('special boards are chapters of the journey, each kind comes back and has its own first explanation',()=>{
  const met=specialChapterIds.map(id=>({id,kind:specialBoard(id)!,number:mainChapter(id)?.number??0}));
  for(const {id,kind,number} of met){assert.ok(number,id);assert.ok(MECHANIC_GUIDES.includes(kind),id);assert.ok(authoredBoard(id),id);assert.equal(mainChapter(id)!.chapter.clues,undefined,id+' is a riddle');}
- for(const kind of ['fener','buz','balon'])assert.ok(met.filter(m=>m.kind===kind).length>=(TRIAL?2:6),kind);
- // In journey order, the first within the first worlds, never two of them close together and never a long wait.
+ for(const kind of ['fener','buz','balon','ruzgar'])assert.ok(met.filter(m=>m.kind===kind).length>=(TRIAL?2:12),kind);
+ // In journey order, the first within the first worlds, never two of them close together, never a long wait and never the same one twice in a row.
  assert.deepEqual(met.map(m=>m.number),[...met.map(m=>m.number)].sort((a,b)=>a-b));
  assert.ok(met[0]!.number<=20);
- for(let i=1;i<met.length;i++){const gap=met[i]!.number-met[i-1]!.number;assert.ok(gap>=8&&gap<=65,`${met[i-1]!.id} → ${met[i]!.id}: ${gap}`);}
- assert.ok(MAIN_JOURNEY.at(-1)!.number-met.at(-1)!.number<=40);
+ for(let i=1;i<met.length;i++){const gap=met[i]!.number-met[i-1]!.number;assert.ok(gap>=4&&gap<=15,`${met[i-1]!.id} → ${met[i]!.id}: ${gap}`);assert.notEqual(met[i]!.kind,met[i-1]!.kind,met[i]!.id);}
+ assert.ok(met.length>=MAIN_JOURNEY.length/10,'about one in nine');
+ assert.ok(MAIN_JOURNEY.at(-1)!.number-met.at(-1)!.number<=15);
 });
 test('a rising board keeps every remaining word in one straight line, in any order and on a turned board',()=>{
  for(const {id,board} of allOf('balon'))for(const turned of [false,true])for(let seed=0;seed<40;seed++){
@@ -52,6 +53,21 @@ test('letters on a rising board can be traced back and only ever come down',()=>
  }
  assert.ok([...view.fell.values()].every(n=>n>0));
  assert.deepEqual(risingBoard(board,[]).grid,board.grid.map(r=>[...r]));}
+});
+test('the wind only turns the page: every word stays one straight line, is read the same and the fourth gust brings the board back',()=>{
+ for(const {id,board} of allOf('ruzgar')){
+  const rows=board.grid.length,columns=board.grid[0]!.length,plain=board.grid.map(r=>[...r]);
+  for(let gusts=0;gusts<=board.placements.length;gusts++){
+   const grid=windGrid(board.grid,gusts);assert.equal(grid.length,rows);assert.equal(grid[0]!.length,columns);
+   for(const p of board.placements){
+    const cells=exactLine(p.a,p.b,board.size)!.map(c=>windCell(c,rows,columns,gusts));
+    assert.ok(straight(cells),id+' '+p.text);assert.equal(cells.map(([r,c])=>grid[r]![c]).join(''),p.text);
+    for(const [i,cell] of cells.entries())assert.deepEqual(windCell(cell,rows,columns,gusts),exactLine(p.a,p.b,board.size)![i],'a drawn line is saved where it belongs');
+   }
+   if(gusts%4===0)assert.deepEqual(grid,plain);else assert.notDeepEqual(grid,plain);
+  }
+ }
+ assert.deepEqual([1,2,3,4].map(windAxis),['x','y','x','y']);
 });
 test('ice never hides a word whose letters are already kept back, can always be reached and is gone at the end',()=>{
  for(const {id,board} of allOf('buz')){const kept=keptIn(id,board),ice=iceCells(board,kept);

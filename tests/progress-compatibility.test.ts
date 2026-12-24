@@ -96,8 +96,9 @@ describe('immutable content revisions and logical rewards',()=>{
   const baseline=JSON.parse(readFileSync(new URL('./fixtures/journey-0500-quality.json',import.meta.url),'utf8'));
   const rows=catalogueQuality().rows;for(const expected of baseline.rows){const row=rows[expected.number-1]!;for(const key of ['id','number','contentHash','boardHash','displayHash'])assert.equal(row[key as keyof typeof row],expected[key]);}
  });
- it('pins even empty, elapsed-only, hint-only and completed legacy runs; fresh pilot selection is explicitly gated',()=>{
-  for(const save of [cleanSave(undefined,progressBoard(key)!),{...cleanSave(undefined,progressBoard(key)!),elapsed:5},{...cleanSave(undefined,progressBoard(key)!),hints:1},progress(1,30).saves[key]!]){
+ it('pins even empty, elapsed-only and hint-only legacy runs; a finished one is played again on today’s board',()=>{
+  assert.equal(playableJourney('ufuk-gok-1',progress(1,30),true)?.revision,3);assert.equal(playableJourney('ufuk-gok-1',progress(1,30),false)?.revision,undefined);
+  for(const save of [cleanSave(undefined,progressBoard(key)!),{...cleanSave(undefined,progressBoard(key)!),elapsed:5},{...cleanSave(undefined,progressBoard(key)!),hints:1}]){
    const p=emptyProgress();p.saves[key]=save;assert.equal(playableJourney('ufuk-gok-1',p,true)?.revision,undefined);
   }
   assert.equal(playableJourney('ufuk-gok-1',emptyProgress())?.revision,undefined);assert.equal(playableJourney('ufuk-gok-1',emptyProgress(),true)?.revision,3);
