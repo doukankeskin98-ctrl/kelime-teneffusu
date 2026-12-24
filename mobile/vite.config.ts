@@ -15,7 +15,7 @@ export default defineConfig(({mode})=>{
   plugins:[translations(),react(),keepFaultMaps(root),...(pilot?[{
    name:'journey-pilot-version',
    transformIndexHtml:(html:string)=>html.replace(/<title>.*?<\/title>/,'<title>Kelime Teneffüsü · Yerel pilot</title>'),
-   generateBundle(){this.emitFile({type:'asset',fileName:'pilot.json',source:JSON.stringify({version:pilotVersion,chapters:732})});}
+   generateBundle(){this.emitFile({type:'asset',fileName:'pilot.json',source:JSON.stringify({version:pilotVersion,chapters:872})});}
   } satisfies import('vite').Plugin]:[])],
   build:{outDir:root+(pilot?'dist-pilot':'dist-mobile'),emptyOutDir:true,target:'safari15',cssTarget:'safari15',sourcemap:pilot?false:'hidden'},
   server:{host:'127.0.0.1',port:5174}

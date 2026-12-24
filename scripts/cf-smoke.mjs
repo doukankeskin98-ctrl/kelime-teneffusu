@@ -19,7 +19,7 @@ const gameBody=await game.text();
 check(!/"nativeSession":true/.test(gameBody)&&!/"kind":"native"/.test(gameBody),'sahte başlıkla ChatGPT oyuncusu sayılmıyor',`${game.status} ${gameBody.slice(0,80)}`);
 for(const p of ['/gizlilik','/destek']){const r=await fetch(base+p);const body=await r.text();check(r.status===200&&body.includes('Kelime Teneffüsü'),p+' sayfası açılıyor',String(r.status));}
 const cat=await fetch(base+'/api/social?action=catalogue&frame=1');const catBody=await cat.json().catch(()=>({}));
-check(cat.status===200&&Array.isArray(catBody.chapters)&&['paris-aksamustu-1','yorunge-safak-20'].every(id=>catBody.chapters.some(c=>c.id===id)),'meydan okuma listesi son dünyaya kadar geliyor',`${cat.status} · ${Array.isArray(catBody.chapters)?catBody.chapters.length:'liste yok'}`);
+check(cat.status===200&&Array.isArray(catBody.chapters)&&['paris-aksamustu-1','yorunge-safak-20','antarktika-beyaz-yaz-20'].every(id=>catBody.chapters.some(c=>c.id===id)),'meydan okuma listesi son dünyaya kadar geliyor',`${cat.status} · ${Array.isArray(catBody.chapters)?catBody.chapters.length:'liste yok'}`);
 const gc=await fetch(base+'/api/game-center',{method:'POST',headers:{'content-type':'application/json',origin:base},body:'{}'});
 check(gc.status===400,'Game Center bozuk kanıtı reddediyor',String(gc.status));
 console.log(bad?`${bad} kontrol başarısız.`:'Bütün kontroller geçti.');

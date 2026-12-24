@@ -28,5 +28,12 @@ export const WORLD_PLACES:Readonly<Record<string,WorldPlace>>={
  'endulus-yaz-gecesi':{name:'Endülüs',region:'avrupa',x:15,y:66},
  'peru-gunes-senligi':{name:'Peru',region:'amerika',x:53,y:69},
  'yorunge-safak':{name:'Yörünge',region:'amerika',x:80,y:9},
+ 'rize-yagmur-sonrasi':{name:'Rize',region:'asya',x:19,y:35},
+ 'norvec-uzun-gece':{name:'Norveç',region:'avrupa',x:58,y:18},
+ 'santorini-mavi-saat':{name:'Santorini',region:'avrupa',x:69,y:71},
+ 'madagaskar-lemur':{name:'Madagaskar',region:'asya',x:18,y:75},
+ 'mogolistan-dortnala':{name:'Moğolistan',region:'asya',x:55,y:29},
+ 'meksika-kelebek':{name:'Meksika',region:'amerika',x:28,y:47},
+ 'antarktika-beyaz-yaz':{name:'Antarktika',region:'amerika',x:65,y:93},
 };
 export const worldPlace=(worldId:string):WorldPlace|undefined=>WORLD_PLACES[worldId];

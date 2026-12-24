@@ -17,7 +17,7 @@ Tür: App Launch. Platform: iPhone ve iPad. Ülke: önce Türkiye. Tarih: çık�
 **Açıklama** (en çok 1.000 karakter)
 
 ```text
-[GAME NAME] is a word search built like a traveller's notebook. A courier swallow carries you through 73 illustrated places, from the first ferry in Istanbul to autumn in Kyoto. Every place has its own words, its own air and six stickers to earn, across 732 levels.
+[GAME NAME] is a word search built like a traveller's notebook. A courier swallow carries you through 80 illustrated places, from the first ferry in Istanbul to autumn in Kyoto. Every place has its own words, its own air and six stickers to earn, across 872 levels.
 
 The boards change with the place. In the Sahara you search by lantern light. In Iceland letters are frozen until you find a word beside them. In Cappadocia found words float away by balloon and the letters above slide down. The last word of every level shatters all the others.
 
@@ -26,7 +26,7 @@ Journey levels have no timer and play offline. For company there is a live Arena
 It is made in Turkey and written in Turkish first. A notebook of 343 word cards explains the less common words you meet along the way.
 ```
 
-> Oyun, bir gezginin defteri gibi kurulmuş bir kelime avı. Kurye bir kırlangıç oyuncuyu resimli 73 yere götürüyor: İstanbul'da ilk vapurdan Kyoto'da sonbahara. Her yerin kendi kelimeleri, kendi havası ve kazanılacak altı çıkartması var; toplam 732 bölüm.
+> Oyun, bir gezginin defteri gibi kurulmuş bir kelime avı. Kurye bir kırlangıç oyuncuyu resimli 80 yere götürüyor: İstanbul'da ilk vapurdan Kyoto'da sonbahara. Her yerin kendi kelimeleri, kendi havası ve kazanılacak altı çıkartması var; toplam 872 bölüm.
 >
 > Tahta da yere göre değişiyor. Sahra'da fener ışığıyla aranıyor. İzlanda'da harfler donmuş, yanında bir kelime bulunca çözülüyor. Kapadokya'da bulunan kelime balonla havalanıyor, üstteki harfler aşağı kayıyor. Bölümün son kelimesi ötekilerin hepsini patlatıyor.
 >
@@ -80,7 +80,7 @@ Başvuruda yazan her şeyi editör telefonunda arayacak. Şu maddeler tamamlanma
 2. VoiceOver'la bir bölümün gerçek iPhone'da baştan sona oynanması. Kodu yazıldı, telefonda denenmedi.
 3. Widget ve kilit ekranı etkinliğinin gerçek iPhone'da görülmesi.
 4. Game Center madalya ve sıralamalarının App Store Connect'te açılması.
-5. Bölüm sayısı. Yeni dünyalar eklenirse 73 ve 732 güncellenir, afişteki yazı da değişir.
+5. Bölüm sayısı. Yeni dünyalar eklenirse 80 ve 872 güncellenir, afişteki yazı da değişir.
 6. Sahne ve çıkartma resimleri yapay zekâ aracıyla üretilip elden geçirildi. Metinde "elle çizildi" gibi bir söz yok; editör sorarsa böyle söylenir.
 7. İngilizce ve Almanca sürüm bugün deneme; başvuruda anılmıyor. Tamamlanınca o ülkeler için ayrıca başvurulur.
 

@@ -17,7 +17,7 @@ describe('Küçük Keşifler authored expansion',()=>{
   assert.deepEqual(MAIN_JOURNEY_IDS.slice(0,168),baseline.ids);assert.deepEqual(MAIN_JOURNEY_ORDER.slice(0,168),baseline.order);
   assert.deepEqual(JSON.parse(JSON.stringify(EXPEDITIONS.slice(0,28))),baseline.worlds);
   for(const [id,hash] of Object.entries(baseline.boards))assert.equal(createHash('sha256').update(JSON.stringify(journeyBoard(journeyById(id)!))).digest('hex'),hash,id);
-  assert.equal(MAIN_JOURNEY_IDS.length,732);assert.deepEqual(MAIN_JOURNEY_ORDER.slice(168,192),DISCOVERIES_CHAPTERS.map(c=>c.id));
+  assert.equal(MAIN_JOURNEY_IDS.length,872);assert.deepEqual(MAIN_JOURNEY_ORDER.slice(168,192),DISCOVERIES_CHAPTERS.map(c=>c.id));
  });
  it('adds24 distinct actual topics and101 unique targets within the pack',()=>{
   assert.equal(DISCOVERIES_CHAPTERS.length,24);assert.equal(DISCOVERIES_ROUTES.length,4);

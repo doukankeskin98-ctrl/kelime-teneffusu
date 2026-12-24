@@ -51,7 +51,10 @@ const SCENE_AIR:Record<SceneKind,WorldAir>={
  paris:air('petal','fall','#ffb0a8','#ffe3dd','#ff8c98'),cappadocia:air('balloon','rise','#ff8a5c','#ffd166','#ff6f8e','#8fc8ff'),
  coral:air('bubble','rise','#ffffff','#c9f7ff','#9ee9ff'),jaipur:air('spark','fall','#ff4f9a','#ffd23b','#36c9c0','#a06bff'),
  andalusia:air('petal','fall','#ff7a3d','#ffb35c','#ffe3b0'),peru:air('feather','fall','#ff6f5e','#ffd23b','#3fc7b5','#b07bff'),
- orbit:air('star','float','#ffffff','#a9d0ff','#ffe9a8'),edirne:air('petal','fall','#ff7fa6','#ffc2d4','#ffe08a'),
+ orbit:air('star','float','#ffffff','#a9d0ff','#ffe9a8'),rize:air('drop','fall','#dff6e6','#bfe8f2','#ffffff'),
+ norway:air('snow','fall','#ffffff','#c8f7df','#cfe0ff'),santorini:air('petal','fall','#ff8fc0','#ffd3e6','#b9c4ff'),
+ madagascar:air('leaf','fall','#8fc46a','#e2a55a','#c9e08a'),mongolia:air('feather','fall','#ffffff','#e6f0c8','#d9ecff'),
+ mexico:air('petal','rise','#ff9a2e','#ffb84a','#ff7a1f'),antarctica:air('snow','fall','#ffffff','#dff4ff','#ffffff'),edirne:air('petal','fall','#ff7fa6','#ffc2d4','#ffe08a'),
 };
 export const worldAir=(scene:SceneKind):WorldAir=>SCENE_AIR[scene]??SCENE_AIR.garden;
 

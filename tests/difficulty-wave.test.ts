@@ -23,7 +23,7 @@ test('the wave only names words of its own chapter, never of a riddle, and leave
  }
 });
 test('the measured worlds are the whole journey',()=>{
- assert.equal(travel.length,21);assert.equal(worlds.length-travel.length,52);assert.ok(worlds.every(w=>w.chapterIds.length===20||w.chapterIds.length===6));
+ assert.equal(travel.length,28);assert.equal(worlds.length-travel.length,52);assert.ok(worlds.every(w=>w.chapterIds.length===20||w.chapterIds.length===6));
 });
 test('every twenty-chapter world opens easily, breathes after its hard chapters and peaks at the finale',()=>{
  for(const world of travel){

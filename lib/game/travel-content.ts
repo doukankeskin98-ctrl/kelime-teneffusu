@@ -31,6 +31,13 @@ const DETAILS:Record<string,TravelDetail>={
  'endulus-yaz-gecesi':{themeId:'muzik',accent:'#7f93c9',bonus:'GİTAR',pieces:'Portakal reçeli|Çini fırçası|Boyalı tabak|Bronz usturlap|Ahşap kastanyet|Tombala fıçısı'},
  'peru-gunes-senligi':{themeId:'dunya',accent:'#86ab6c',bonus:'GÜNEŞ',pieces:'Lama|And dokuması|Saz kayık|Kamış flüt|Can yeleği|Gelin duvağı'},
  'yorunge-safak':{themeId:'uzay',accent:'#7fa3d6',bonus:'ROKET',pieces:'İstasyon modülü|Uyku tulumu|Astronot eldiveni|Robot kol|Kapsül düğmesi|Paraşütlü kapsül'},
+ 'rize-yagmur-sonrasi':{themeId:'turkiye',accent:'#6fa87c',bonus:'HORON',pieces:'Çay makası|Taş kemer köprü|Tulum|Hamsi kasası|Serender|Yayla çanı'},
+ 'norvec-uzun-gece':{themeId:'dunya',accent:'#6f9fc0',bonus:'FİYORT',pieces:'Kar desenli kazak|Kar kızağı|Orka|Işık avcısı kamerası|Balık askısı|Güneş çöreği'},
+ 'santorini-mavi-saat':{themeId:'dunya',accent:'#8a92d0',bonus:'KUBBE',pieces:'Begonvil saksısı|Lav taşı|Antik sahne maskesi|Dalgıç başlığı|Antik vazo|Buzuki'},
+ 'madagaskar-lemur':{themeId:'hayvanlar',accent:'#c98a5e',bonus:'LEMUR',pieces:'Vanilya çiçeği|Tırmanış halatı|Timsah|Fare lemuru|Baobap fidanı|Rafya şapka'},
+ 'mogolistan-dortnala':{themeId:'dunya',accent:'#8fb56a',bonus:'BOZKIR',pieces:'Süslü eyer|Çift hörgüçlü deve|Altın kartal|Dinozor yumurtası|At başlı saz|Sivri burunlu çizme'},
+ 'meksika-kelebek':{themeId:'hayvanlar',accent:'#dc9250',bonus:'KELEBEK',pieces:'Boyalı kapı|Serenat gitarı|Yıldız pinyata|Duvar resmi fırçası|Dumanlı yanardağ|Kral kelebeği'},
+ 'antarktika-beyaz-yaz':{themeId:'dunya',accent:'#7fbccb',bonus:'PENGUEN',pieces:'Buz dağı|Gururlu penguen|Kambur balina|Kayak takımı|Kutup çadırı|Yedi kıta pusulası'},
 };
 /** The painted sticker belongs to the Turkish name of the piece, whatever the album calls it. */
 export const paintedPiece=(worldId:string,index:number)=>PILOT?DETAILS[worldId]?.pieces.split('|')[index]:undefined;

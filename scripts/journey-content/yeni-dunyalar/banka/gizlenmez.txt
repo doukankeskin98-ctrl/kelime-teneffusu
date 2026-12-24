@@ -3,3 +3,34 @@
 659 | KENAR RİTİM | Kalıp basarken geçer ama kumaş baskısını çağrıştırmaz
 680 | KULAK CEVİZ | Akort kulakla, gövde ceviz ağacından; gizliyken dolaylı
 705 | HALK GRUP | Halk ezgisi / çalgı grubu; tek başına genel kelimeler
+742 | DERİ TİTREME | Tulumun derisi, horonun titremesi; gizliyken dolaylı
+748 | DİREK | Ambarın direkleri; başlık çağrıştırmaz
+749 | KAYA HAYAL | Bulut denizinde akla gelmez
+751 | ÇOCUK YEDİ | Yedi renk; gizliyken dolaylı
+764 | BANK DELİK | Sauna bankı, buzdaki delik; dolaylı
+768 | NİSAN PROTEİN NAKLİYE | Kurutma ayı ve ticaret ayrıntısı
+778 | TARİH | Genel kelime
+783 | PUPA | Denizci terimi; az bilinir
+794 | YAĞMUR NADİR BİSİKLET FOTOĞRAF | Baobapla bağı dolaylı
+795 | SANDIK | Vanilyanın saklandığı kutu; dolaylı
+804 | KASABA ODUN | Genel kelimeler
+811 | MASAL DÖNÜŞ ÇOBAN | Manzaraya eşlik eder, tahmin edilemez
+815 | İNAT | Dolaylı
+820 | CEKET BOYUN | Güreş giysisi, ayrıntı
+824 | ALTIN | Kumun rengi; dolaylı
+827 | SIRA | Genel kelime
+828 | SABAH SAYMA | Dolaylı
+830 | MİRAS | Dolaylı
+834 | TAKİP | Genel kelime
+838 | DÜĞME KOMŞU | Mariachi ceketi ayrıntısı
+842 | YILDIZ | Yıldız biçimli pinyata; dolaylı
+835 | KEDİ LAMBA | Sokağın ayrıntısı; renklerden akla gelmez
+845 | KIRMIZI GENÇ HALK | Genel kelimeler
+848 | EŞEK | Dolaylı
+851 | IŞIK | Genel kelime
+857 | KURAL TEMİZLİK | Kıtaya tohum taşımama kuralı; dolaylı
+864 | KUTU MOTOR | Genel kelimeler
+865 | BURUN | Dolaylı
+868 | BLOK | Kar bloğu; dolaylı
+870 | KEMER ARKADAŞ | Dolaylı
+871 | RÜYA | Genel kelime

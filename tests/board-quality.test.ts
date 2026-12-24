@@ -1,6 +1,8 @@
 import {isAuthoredOnly} from '../lib/game/authored-journey.ts';
 import {fixture} from './fixtures.ts';
 import {dailyBoard,SAFE_DAILY_FROM} from '../lib/game/daily-board.ts';
+import {encodeProgress,progressBytes} from '../lib/game/progress-codec.ts';
+import {PROGRESS_MAX_BYTES} from '../lib/game/progress-limits.ts';
 import {BONUS_WORDS,bonusBoard,cleanBonusSave,selectBonus,freshBonus} from '../lib/game/journey-bonus.ts';
 import {RELEASE_BATCHES} from '../lib/studio/releases.ts';
 import {RETIRED_RELEASE_IDS} from '../lib/game/original-content.ts';
@@ -45,7 +47,9 @@ describe('safe layouts preserve historical player credit',()=>{
    assert.equal(JSON.stringify(saved),before,'presentation must not mutate old coordinates');
   }
   assert.equal(alternate,21);
-  const loaded=loadProgress(JSON.stringify(progress));assert.deepEqual(loaded.saves,progress.saves);
+  // The whole journey is stored in the compact form; the plain text of it is already over the limit.
+  const stored=encodeProgress(progress);assert(progressBytes(stored)<PROGRESS_MAX_BYTES/2,'a full journey leaves half of the room free');
+  const loaded=loadProgress(stored);assert.deepEqual(loaded.saves,progress.saves);
   assert.deepEqual(mergeProgress(loaded,progress).saves,progress.saves);
   assert.deepEqual(collectionStats(loaded),collectionStats(progress));
  });

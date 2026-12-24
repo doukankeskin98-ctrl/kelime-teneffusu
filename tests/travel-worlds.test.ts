@@ -55,7 +55,7 @@ describe('twenty-chapter worlds after chapter 312',()=>{
  it('never changes a published board: saves point at its words and cells',()=>{
   // Add a line for each new batch. If an old line fails, the board needs a new revision, not a new hash.
   const print=(from:number,to:number)=>createHash('sha256').update(JSON.stringify(TRAVEL_ROUTES.filter(r=>r.number>=from&&r.number<=to).flatMap(r=>r.chapters.map(c=>[c.id,AUTHORED_JOURNEY[c.id]!.grid,AUTHORED_JOURNEY[c.id]!.placements])))).digest('hex').slice(0,24);
-  assert.deepEqual([print(53,59),print(60,66),print(67,73)],['5219326139bcdb21f198bb19','b6c964b247262ac791eaada9','b9e396fe683badb738fbc11f']);
+  assert.deepEqual([print(53,59),print(60,66),print(67,73),print(74,80)],['5219326139bcdb21f198bb19','b6c964b247262ac791eaada9','b9e396fe683badb738fbc11f','e21badfd362e41c20258f9cd']);
  });
  it('gives six pieces over twenty chapters, opens the next world at twelve and the celebration at nineteen',()=>{
   const p=veteran(),ids=first.chapters.map(c=>c.id),last=mainJourneyState(p);
