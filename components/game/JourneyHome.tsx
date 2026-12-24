@@ -3,6 +3,7 @@ import {GAME_TERMS} from '@/lib/game/glossary';
 import {LIVING_STORIES} from '@/lib/game/story-content';
 import {DAILY_PUZZLE_ENABLED,TRIAL_LANGUAGE} from '@/lib/game/features';
 import {CALENDAR_CHESTS,rewardStatus} from '@/lib/game/reward-calendar';
+import {daysAway} from '@/lib/game/welcome-back';
 import {sceneFocus,sceneForRoute} from '@/lib/game/scene';
 import {isAuthoredRevision} from '@/lib/game/authored-journey';
 import {chapterTier} from '@/lib/game/difficulty-wave';
@@ -44,6 +45,8 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
  ];
  // A first-time player meets the journey first; the calendar joins once the opening chapters are done.
  const season=onSeason&&!TRIAL_LANGUAGE&&!story&&chapters.filter(c=>c.complete).length>=3?homeSeason(progress.seasons,today):undefined;
+ // After a few days away the swallow remembers where the player stopped.
+ const back=!story&&!season&&current&&daysAway(progress.calendar,today)?worldChapter(current.chapter.id,current.chapter.revision)?.topic??current.chapter.title:null;
  // What the next chapter brings: the album piece on its way and how far along it is.
  const steps=world.pieceSteps,from=goal&&steps?steps[goal.pieceIndex-1]??0:0,to=goal&&steps?steps[goal.pieceIndex]!:6;
  const near=goal&&!goal.earned?steps?{text:`${goal.piece} ${goal.untilPiece} bölüm uzakta`,fill:(completed-from)/(to-from)}:{text:`Bu bölümde: ${goal.piece}`,fill:goal.state.pieces/6}:null;
@@ -62,7 +65,7 @@ export function JourneyHome({progress,onPlay,onExplore,onDetails,onDaily,onRewar
     <span><ItemArt item={item}/>{badge&&<em className="kt-day-count" data-ready={ready||undefined} aria-hidden="true">{badge}</em>}</span><b>{label}</b>
    </button>)}
   </div>
-  <div className="home-bird" aria-hidden="true"><Bird pose="fly"/></div>
+  {back?<div className="home-bird" data-note><Bird pose="fly"/><p><b>Tekrar hoş geldin!</b><span>Kaldığın yer: {back}</span></p></div>:<div className="home-bird" aria-hidden="true"><Bird pose="fly"/></div>}
   {season&&<SeasonEntry state={season} onOpen={()=>onSeason?.(season.event)}/>}
   <div className="berrak-enter">
    {story?<><button className="stage-play" onClick={playStory}>{storySave?'Devam et':'Oyna'}</button><button className="berrak-story-return" onClick={()=>onViewChange?.('journey')}>Bölüm yolculuğuna dön</button></>

@@ -1,4 +1,5 @@
 'use client';
+import {fillJar,jarWord} from '@/lib/game/word-jar';
 import {nudgeKey} from '@/lib/game/nudge';
 import {Button} from '../ui/GameUI';
 import {chapterPraise} from '@/lib/game/play-praise';
@@ -231,6 +232,12 @@ export function Solo({dailyNamed=true,onDailyNamed,config,progress,onProgress,on
   if(!target){
    const visible=story||clues||daily||external&&!staged?[]:board.targets.filter(t=>
     (veils[t.group]??'open')==='open'&&!foundRef.current.some(s=>s.id===t.id));
+   // A real word that merely is not on the list is a find, not a mistake.
+   const extra=story||daily||config.tutorial?null:jarWord(board as Puzzle,a,b);
+   if(extra){
+    const jar=fillJar(extra);chime('select');document.querySelector('.letter-board .rejected-selection')?.setAttribute('data-jar','');
+    setMessage(!jar.fresh?`${extra} kavanozunda var.`:jar.count===1?`${extra} gerçek bir kelime! Kavanozuna girdi.`:`${extra} kavanozuna girdi!`);return;
+   }
    if(clues)setClueMiss(n=>n+1);
    // On the dark board a stroke is also how the player looks around: only a near miss speaks.
    const note=nearMissMessage(board,a,b,visible);

@@ -49,7 +49,7 @@ html[data-reduce-motion=true] .draw-guide-path line{stroke-dashoffset:0;stroke-d
 @keyframes guide-touch{0%,8%{opacity:0}18%,74%{opacity:1}88%,100%{opacity:0}}
 
 .rejected-selection{pointer-events:none;animation:selection-reject 240ms ease-out both}
-.rejected-selection line{stroke:var(--k-clay)}.rejected-selection .active-stroke-outline{stroke:var(--k-cream)}
+.rejected-selection line{stroke:var(--k-clay)}.rejected-selection .active-stroke-outline{stroke:var(--k-cream)}.rejected-selection[data-jar] line{stroke:var(--k-gold)}
 .letter-board .hint-ring{animation:hint-focus .6s ease-out 2;transform-box:fill-box;transform-origin:center}
 .letter-board .hint-guide{animation:hint-path .3s ease-out both}
 @keyframes selection-reject{0%{opacity:.8}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}100%{opacity:0;transform:translateX(0)}}

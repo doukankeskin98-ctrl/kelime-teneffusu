@@ -5,6 +5,7 @@ import {useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {foundWordCount,type Progress} from '@/lib/game/progress';
 import {EXPEDITIONS,expeditionTheme} from '@/lib/game/discovery';
 import {WORD_CARD_TOTAL,notebookPages,wordsOfWorld,writeSeenCards,type WordCard} from '@/lib/game/word-notebook';
+import {jarWords} from '@/lib/game/word-jar';
 import {Button,Window} from '../ui/GameUI';
 import {Bird,ItemArt} from './GameArt';
 import {SceneArt} from './SceneArt';
@@ -29,6 +30,13 @@ export function WordCardLine({card,saves}:{card:WordCard;saves:Progress['saves']
   {open&&<WordNotebook saves={saves} card={card} onClose={()=>setOpen(false)}/>}</>;
 }
 
+/** Real words the player drew although no list asked for them. */
+function WordJar(){
+ const [words]=useState(jarWords),[all,setAll]=useState(false),shown=words.slice().reverse();
+ return <section className="travel-paper notebook-words notebook-jar"><header><ItemArt item="kavanoz"/><h3>Kelime kavanozu</h3>{words.length>0&&<span>{words.length} kelime</span>}</header>
+  <p>{words.length?(all?shown:shown.slice(0,24)).map(w=>w.toLocaleLowerCase(LOCALE)).join(', '):'Tahtada listede olmayan gerçek bir kelime yakalarsan buraya girer.'}</p>
+  {words.length>24&&<Button kind="text" onClick={()=>setAll(!all)}>{all?'Son yakaladıklarım':'Bütün kelimeler'}</Button>}</section>;
+}
 export function WordNotebook({saves,card,onClose}:{saves:Progress['saves'];/** The card to open at. Default: the newest one. */card?:WordCard;onClose:()=>void}){
  const pages=useMemo(()=>notebookPages(saves),[saves]),total=useMemo(()=>foundWordCount(saves),[saves]);
  const count=pages.reduce((sum,page)=>sum+page.found,0);
@@ -57,6 +65,7 @@ export function WordNotebook({saves,card,onClose}:{saves:Progress['saves'];/** T
    {words.length>0&&<section className="travel-paper notebook-words"><header><h3>Bu dünyada bulduklarım</h3><span>{words.length} kelime</span></header>
     <p>{(allWords?words:words.slice(-24)).map(w=>w.toLocaleLowerCase(LOCALE)).join(', ')}</p>
     {words.length>24&&<Button kind="text" onClick={()=>setAllWords(!allWords)}>{allWords?'Son bulduklarım':'Bütün kelimeler'}</Button>}</section>}
+   <WordJar/>
   </>}
  </Window>;
 }

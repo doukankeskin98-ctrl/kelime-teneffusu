@@ -1057,7 +1057,6 @@
 "Ekibine birini çağır":["Invite someone","Lade jemanden ein","Invita a alguien","Invite quelqu’un"],
 "ARKADAŞ DAVET KODUN":["YOUR FRIEND CODE","DEIN FREUNDESCODE","TU CÓDIGO DE AMIGO","TON CODE D’AMI"],
 "7 gün geçerli · Kabul edilince arkadaş olursunuz.":["Valid for 7 days · You become friends once it’s accepted.","7 Tage gültig · Nach der Annahme seid ihr befreundet.","Vale 7 días · Seréis amigos cuando se acepte.","Valable 7 jours · Vous serez amis dès qu’il est accepté."],
-"Davet bağlantısını paylaş":["Share the link","Link teilen","Compartir enlace","Partager le lien"],
 "Kelime Teneffüsü’nde arkadaş olalım!":["Let’s be friends in Kelime Teneffüsü!","Lass uns in Kelime Teneffüsü Freunde sein!","¡Seamos amigos en Kelime Teneffüsü!","Soyons amis dans Kelime Teneffüsü !"],
 "Arkadaşın bu kodu Arkadaşlar ekranına da yazabilir.":["Friends can also type this code on their Friends page.","Freunde können den Code auch auf ihrer Freunde-Seite eingeben.","Tus amigos también pueden escribir este código en su página de amigos.","Tes amis peuvent aussi saisir ce code sur leur page Amis."],
 "Düello odan hazır":["Your duel room is ready","Dein Duellraum ist bereit","Tu sala de duelo está lista","Ton salon de duel est prêt"],
@@ -1444,5 +1443,13 @@
 "7 saniye içinde yeni kelime bulursan çarpanın ×3’e çıkar. Biten her tahta +100 puan.":["Find the next word within 7 seconds and your multiplier climbs to ×3. Each board is worth +100.","Findest du das nächste Wort in 7 Sekunden, steigt dein Multiplikator bis ×3. Jedes Brett bringt +100.","Si encuentras otra palabra en 7 segundos, tu multiplicador sube hasta ×3. Cada tablero da +100.","Trouve le mot suivant en 7 secondes et ton multiplicateur monte jusqu’à ×3. Chaque grille rapporte +100."],
 "Hızlı turu başlat":["Start","Los geht’s","Empezar","C’est parti"],
 "İpucu yok, süre durmaz":["No hints, the clock never stops","Keine Tipps, die Zeit läuft durch","Sin pistas y el tiempo no para","Pas d’indice, le temps ne s’arrête pas"],
-"Yanlış seçim seriyi sıfırlar. Rekorun bu cihazda kalır, Arena puanını etkilemez.":["A wrong pick ends the streak. Your best stays on this device and doesn’t affect your Arena rating.","Eine falsche Auswahl beendet die Serie. Dein Rekord bleibt auf diesem Gerät und ändert deine Arena-Punkte nicht.","Una selección incorrecta corta la racha. Tu récord se queda en este dispositivo y no cambia tus puntos de Arena.","Une mauvaise sélection coupe la série. Ton record reste sur cet appareil et ne change pas tes points d’Arène."]
+"Yanlış seçim seriyi sıfırlar. Rekorun bu cihazda kalır, Arena puanını etkilemez.":["A wrong pick ends the streak. Your best stays on this device and doesn’t affect your Arena rating.","Eine falsche Auswahl beendet die Serie. Dein Rekord bleibt auf diesem Gerät und ändert deine Arena-Punkte nicht.","Una selección incorrecta corta la racha. Tu récord se queda en este dispositivo y no cambia tus puntos de Arena.","Une mauvaise sélection coupe la série. Ton record reste sur cet appareil et ne change pas tes points d’Arène."],
+"{0} kavanozunda var.":["{0} is in your jar already.","{0} hast du schon im Glas.","{0} ya está en tu tarro.","{0} est déjà dans ton bocal."],
+"{0} gerçek bir kelime! Kavanozuna girdi.":["{0} is a real word! It’s in your jar.","{0} ist ein echtes Wort! Ab ins Glas.","¡{0} es una palabra real! Al tarro.","{0} est un vrai mot ! Dans le bocal."],
+"{0} kavanozuna girdi!":["{0} is in your jar!","{0} ist im Glas!","¡{0} va al tarro!","{0} va au bocal !"],
+"Kelime kavanozu":["Word jar","Wörterglas","Tarro de palabras","Bocal à mots"],
+"Tahtada listede olmayan gerçek bir kelime yakalarsan buraya girer.":["Catch a real word that isn’t on the list, and it lands here.","Findest du ein echtes Wort, das nicht auf der Liste steht, landet es hier.","Si encuentras una palabra real que no está en la lista, vendrá aquí.","Attrape un vrai mot absent de la liste et il arrive ici."],
+"Son yakaladıklarım":["Latest finds","Neueste Funde","Últimos hallazgos","Dernières trouvailles"],
+"Tekrar hoş geldin!":["Welcome back!","Schön, dass du da bist!","¡Qué bien que vuelvas!","Te revoilà !"],
+"Kaldığın yer: {0}":["You left off at {0}","Weiter geht’s mit {0}","Te quedaste en {0}","Tu en étais à {0}"]
 }

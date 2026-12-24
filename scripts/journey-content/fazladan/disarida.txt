@@ -1,0 +1,9 @@
+# Kavanoza girmeyecek sözlük kelimeleri. Her satırda büyük harfle kelimeler; açıklama satırları küçük harfle.
+# kişi adı gibi okunanlar
+ADİL ARİF EDİP ELİF EMİN EMİR ENGİN ERDEM EREN ERGİN MERAL MERT ÖNDER UĞUR ÜMİT VELİ ZİYA RIZA
+# din, siyaset, suç ve can sıkıcı anlamlılar
+ORUÇ GAZİ TOTO VARAN KARI SEKS ÇETE DARP İMHA RANT ŞİKE İCRA SANIK DELİ HAİN ÖRGÜT NATO İMAM NAMAZ İMAN CAMİ DİNİ DİNE PAPA LAİK AFET BELA ESİR
+# ek almış ya da tek başına söylenmeyenler
+ADAMI BAŞLI BİNİ EDER ELDE GELEN GÖZE DEVRİ NAKLİ KANI İNDİ EVİN TARİHİ ONCA NEVİ FİLAN ÇEKER AYIN DEME AÇAR ÜSTE ÖYLE NİCE DAİM TABİ KALA TERK İNAN SALT KIRK ONLARCA
+# yabancı söyleyiş
+KAMİL MAİL LİNK REEL STAR BİDE

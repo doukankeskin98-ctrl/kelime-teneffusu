@@ -73,7 +73,7 @@ async function run(lang){
   const shot=async(name,edge=w<340?4:6)=>{await sleep(260);await page.screenshot(`${out}/${lang}-${width}-${name}.png`);if(name==='31-geri-sayim')return;// The board under the countdown is not on show yet.
    const rows=[...await page.evaluate(`(${textAudit})(${edge},${lang==='tr'})`),...(await page.evaluate(`(${ratioAudit})(${JSON.stringify(insets)})`)).map(x=>x.kind+': '+x.text+' '+(x.detail??''))];
    for(const row of rows){if(/^düzensiz boy: I |^yazı düğmeye değiyor: (K|.*2\/4) /.test(row)&&/oda|mac/.test(name)||/^kartından taşıyor: \d+ |^(kenar kayması|asimetrik kenar): /.test(row)&&name==='32-mac')continue;/* The seat's breathing ring and its small flag button. */bad++;console.log(`${lang} ${width} ${name} · ${row}`);}};
-  const step=async(name,work)=>{if(process.env['YALNIZ']&&!new RegExp(process.env['YALNIZ']).test(name))return false;try{await work();await shot(name);return true;}catch(error){bad++;console.log(`${lang} ${width} ${name} · HATA ${String(error.message??error).slice(0,160)}`);}};
+  const step=async(name,work)=>{if(process.env['YALNIZ']&&!new RegExp(process.env['YALNIZ']).test(name))return false;try{await work();await shot(name);return true;}catch(error){bad++;await page.screenshot(`${out}/${lang}-${width}-${name}-HATA.png`).catch(()=>{});console.log(`${lang} ${width} ${name} · HATA ${String(error.message??error).slice(0,160)}`);}};
   if(process.env['DUNYA']){
    const [from,to]=process.env['DUNYA'].split('-').map(Number),size=w=>w<53?6:20,first=w=>w<53?(w-1)*6:312+(w-53)*20;
    for(let w=from;w<=(to??from);w++){const before=first(w),last=size(w)-1;
@@ -96,6 +96,16 @@ async function run(lang){
   await step('12-bilmece',async()=>{await open(upto(13));await click('.stage-play');});
   await step('13-buz',async()=>{await open(upto(150));await click('.stage-play');});
   await step('14-balon',async()=>{await open(upto(lang==='tr'?316:158));await click('.stage-play');});
+  // A real word that is not on the list goes to the jar; the notebook keeps it.
+  const jar=JSON.parse(execFileSync(process.execPath,['--experimental-strip-types','--experimental-transform-types','--no-warnings','--import','./scripts/i18n/dil-kancasi.mjs','scripts/visual/kavanoz-fixture.ts'],{encoding:'utf8',env:{...process.env,KT_DIL:lang}}))[0];
+  await step('15-kavanoz',async()=>{await open(upto(jar.number-1));await click('.stage-play');await sleep(900);
+   const line=await page.evaluate(`(([a,b])=>{const at=c=>{const r=document.querySelector('[data-cell="'+c.join()+'"]').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];};return [at(a),at(b)];})(${JSON.stringify([jar.a,jar.b])})`);
+   await page.touch(Array.from({length:14},(_,i)=>[0,1].map(k=>line[0][k]+(line[1][k]-line[0][k])*i/13)));await sleep(60);
+   if(!await page.evaluate(`document.querySelector('.board-action-notice')?.textContent.includes(${JSON.stringify(jar.word)})`))throw new Error('kavanoz kelimesi tanınmadı: '+jar.word);});
+  await step('16-kavanoz-defter',async()=>{const kept=await page.evaluate(`localStorage.getItem('kt-kavanoz-v1')`);if(!kept?.includes(jar.word))throw new Error('kavanozda yok: '+kept);
+   await open(upto(57),{'kt-kavanoz-v1':kept});await click('.berrak-profile');await sleep(500);if(!await page.evaluate(`(()=>{const b=document.querySelector('img[src*="/defter-"]')?.closest('button');b?.click();return !!b;})()`))throw new Error('defter satırı yok');await sleep(300);await page.evaluate(`document.querySelector('.notebook-jar').scrollIntoView({block:'end'})`);});
+  // Back after a break: the swallow greets the player and names the chapter that waits.
+  await step('17-donus',()=>open({...upto(57),calendar:{days:['2026-11-30'],opened:[],spent:[]}}));
   if(api){
    const T=s=>{if(lang==='tr')return s;const row=table[s];if(!row)throw new Error('katalogda yok: '+s);return row[ORDER.indexOf(lang)];};
    const wait=async(test,what)=>{for(let i=0;i<120;i++){if(await page.evaluate(test))return;await sleep(100);}throw new Error(what+' gelmedi');};
