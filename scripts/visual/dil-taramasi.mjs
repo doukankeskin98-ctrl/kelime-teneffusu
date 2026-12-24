@@ -156,6 +156,9 @@ async function run(lang){
    await step('42-defter',async()=>{await click('.profile-window .kt-row',T('Kelime defteri'));await sleep(900);});
    await step('44-gizlilik',async()=>{await crew();await click('.settings-trigger');await sleep(400);await click('dialog[open] button',T('Gizlilik ve veriler'));await sleep(500);});
    await step('45-hesap-sil',()=>page.evaluate(`[...document.querySelectorAll('dialog[open]')].pop().querySelector('[data-window-body],.kt-window-body,.kt-body')?.scrollTo(0,99999)`));
+   // A guest who signs out loses every language's journey: it must ask first, and "Vazgeç" must keep it.
+   await step('46-cikis',async()=>{await crew();await click('.berrak-profile');await sleep(700);await click('[role=tab]:nth-of-type(3)');await sleep(500);await click('.account-settings button',T('Bu profilden çıkış yap'));await sleep(500);
+    if(!await page.evaluate(`!!document.querySelector('.kt-erasure-copy')`))throw new Error('çıkış sorulmadan yapıldı');});
   }
   // Every chapter title in the real band: one line, inside its own space (the board above has a word counter and a special badge).
   if(!process.env['YALNIZ']){await open(upto(3));await click('.stage-play');}// The titles are measured on a chapter's own band.

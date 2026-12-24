@@ -29,8 +29,9 @@ private final class LaunchCover: UIView, WKScriptMessageHandler {
         messages.add(self, name: "ktBootPainted")
         let notifyReady = "window.addEventListener('kt-game-ready',()=>window.webkit?.messageHandlers?.ktBootPainted?.postMessage('ready'),{once:true})"
         messages.addUserScript(WKUserScript(source: notifyReady, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        // Leave the HTML retry UI accessible if boot is interrupted.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.removeFromSuperview() }
+        // The page says when it has painted, and also when it shows its retry button. This is only for a
+        // page that says nothing: an earlier limit left a slow phone looking at an empty purple screen.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 9) { [weak self] in self?.removeFromSuperview() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 16) { [weak self] in self?.finish() }
     }
     required init?(coder: NSCoder) { nil }
