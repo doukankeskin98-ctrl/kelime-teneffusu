@@ -18,8 +18,12 @@ const game=await fetch(base+'/api/game',{headers:spoof});
 const gameBody=await game.text();
 check(!/"nativeSession":true/.test(gameBody)&&!/"kind":"native"/.test(gameBody),'sahte başlıkla ChatGPT oyuncusu sayılmıyor',`${game.status} ${gameBody.slice(0,80)}`);
 for(const p of ['/gizlilik','/destek']){const r=await fetch(base+p);const body=await r.text();check(r.status===200&&body.includes('Kelime Teneffüsü'),p+' sayfası açılıyor',String(r.status));}
-const cat=await fetch(base+'/api/social?action=catalogue&frame=1');const catBody=await cat.json().catch(()=>({}));
-check(cat.status===200&&Array.isArray(catBody.chapters)&&['paris-aksamustu-1','yorunge-safak-20','antarktika-beyaz-yaz-20'].every(id=>catBody.chapters.some(c=>c.id===id)),'meydan okuma listesi son dünyaya kadar geliyor',`${cat.status} · ${Array.isArray(catBody.chapters)?catBody.chapters.length:'liste yok'}`);
+const shelf=async query=>{const r=await fetch(base+'/api/social?action=catalogue'+query),body=await r.json().catch(()=>({}));return {status:r.status,ids:new Set(Array.isArray(body.chapters)?body.chapters.map(c=>c.id):[])};};
+const cat=await shelf('&frame=1&lastWorld=80');
+check(cat.status===200&&['paris-aksamustu-1','yorunge-safak-20','rize-yagmur-sonrasi-1','antarktika-beyaz-yaz-20'].every(id=>cat.ids.has(id)),'meydan okuma listesi son dünyaya kadar geliyor',`${cat.status} · ${cat.ids.size}`);
+// 0.15.1 does not say how far it reaches: it knows 73 worlds and must not be offered later ones.
+const older=await shelf('&frame=1');
+check(older.status===200&&older.ids.has('yorunge-safak-20')&&!older.ids.has('rize-yagmur-sonrasi-1')&&!older.ids.has('antarktika-beyaz-yaz-20')&&older.ids.size<cat.ids.size,'eski sürüme bilmediği dünya sunulmuyor',`${older.status} · ${older.ids.size}`);
 const gc=await fetch(base+'/api/game-center',{method:'POST',headers:{'content-type':'application/json',origin:base},body:'{}'});
 check(gc.status===400,'Game Center bozuk kanıtı reddediyor',String(gc.status));
 console.log(bad?`${bad} kontrol başarısız.`:'Bütün kontroller geçti.');
