@@ -375,10 +375,23 @@ try{
  await request('/api/progress',{cookie:safetyCookies[0],method:'PUT',body:{expectedOwnerId:reporter,format:3,catalogue:2,worlds:1,lastWorld:80,progress:JSON.parse(encodeProgress(revisionProgress))}});
  await db.prepare('UPDATE campaign_save_migrations SET backup_data=source_data,backup_revision=source_revision WHERE user_id=?').bind(reporter).run();
  const otherShadow=await db.prepare('SELECT compact_data FROM campaign_save_migrations WHERE user_id=?').bind(a.profile.id).first();
+ // The journeys in the other languages: one row per player and language, never overwritten by a device that is behind.
+ const languagePath=(owner,language)=>'/api/progress/language?language='+language+'&expectedOwnerId='+encodeURIComponent(owner);
+ const spanish={v:1,mark:'es-1'},languageBody=(progress,revision,language='es')=>({expectedOwnerId:reporter,language,progress,revision});
+ await request('/api/progress/language?language=es',{expected:401});
+ await request('/api/progress/language',{cookie:safetyCookies[0],method:'PUT',originHeader:'https://foreign.test',body:languageBody(spanish,0),expected:403});
+ check((await json(languagePath(reporter,'es'),{cookie:safetyCookies[0]})).revision===0,'a language starts without a backup');
+ check((await json('/api/progress/language',{cookie:safetyCookies[0],method:'PUT',body:languageBody(spanish,0)})).revision===1,'a language backup is stored through the real Worker');
+ const behind=await json('/api/progress/language',{cookie:safetyCookies[0],method:'PUT',body:languageBody({v:1,mark:'behind'},0),expected:409});
+ check(behind.code==='PROGRESS_STALE'&&behind.data.mark==='es-1'&&behind.revision===1,'a device that is behind gets the newer save instead of overwriting it');
+ check((await json(languagePath(reporter,'es'),{cookie:safetyCookies[0]})).data.mark==='es-1'&&(await json(languagePath(reporter,'fr'),{cookie:safetyCookies[0]})).data===null,'every language keeps its own save');
+ await request(languagePath(target,'es'),{cookie:safetyCookies[0],expected:409});
+ await request(languagePath(reporter,'xx'),{cookie:safetyCookies[0],expected:400});
  const receipt='7'.repeat(64),eraseBody={receipt,expectedOwner:reporter,confirm:'DELETE'};
  await request('/api/account/delete',{cookie:safetyCookies[0],method:'POST',originHeader:'https://foreign.test',body:eraseBody,expected:403});
  await request('/api/account/delete',{cookie:safetyCookies[0],method:'POST',body:{...eraseBody,expectedOwner:target},expected:409});
  const erased=await json('/api/account/delete',{cookie:safetyCookies[0],method:'POST',body:eraseBody});check(erased.complete&&erased.erased,'confirmed guest erasure completes through the production route');
+ check(!(await db.prepare('SELECT 1 FROM language_saves WHERE user_id=?').bind(reporter).first()),'account erasure removes the saves of every language');
  check(!(await db.prepare('SELECT 1 FROM campaign_save_migrations WHERE user_id=?').bind(reporter).first()),'account erasure removes compact shadow and migration backup');
  check((await db.prepare('SELECT compact_data FROM campaign_save_migrations WHERE user_id=?').bind(a.profile.id).first()).compact_data===otherShadow.compact_data,'erasure preserves another owner compact shadow');
  check((await json('/api/account/delete',{method:'POST',body:{receipt}})).complete,'erasure retries succeed without the revoked login and do not repeat destructive work');

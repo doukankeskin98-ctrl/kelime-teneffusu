@@ -31,7 +31,13 @@ if(/<key>KTGameCenterEnabled<\/key>\s*<true\s*\/>/.test(plist)){
  const project=await read('ios/App/App.xcodeproj/project.pbxproj');
  const paths=[...project.matchAll(/CODE_SIGN_ENTITLEMENTS\s*=\s*"?([^;"\n]+)"?;/g)].map(m=>m[1].trim());
  assert(paths.length>=2,'Game Center requires explicit entitlements in every build configuration');
- for(const path of new Set(paths))assert.match(await read('ios/App/'+path),/<key>com\.apple\.developer\.game-center<\/key>\s*<true\s*\/>/,'Enable Game Center in Apple Developer and refresh the provisioning profile before release');
+ // Only the game itself signs players in; the home screen widget must not ask for Game Center, but both need the shared folder.
+ assert.equal(paths.filter(path=>path==='App/App.entitlements').length,2,'The game needs its entitlements in Debug and Release');
+ for(const path of new Set(paths)){
+  const rights=await read('ios/App/'+path),gameCenter=/<key>com\.apple\.developer\.game-center<\/key>\s*<true\s*\/>/.test(rights);
+  assert.equal(gameCenter,path==='App/App.entitlements',path+': Game Center belongs to the game target and to nothing else');
+  assert.match(rights,/<string>group\.com\.kelimeteneffusu\.game<\/string>/,path+': the game and its widget share one App Group');
+ }
 }
 const count=await verifyNativeCopy('dist-mobile','ios/App/App/public');
 const version=JSON.parse(await read('package.json')).version;
