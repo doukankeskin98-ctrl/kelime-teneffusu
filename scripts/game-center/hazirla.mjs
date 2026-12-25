@@ -29,7 +29,8 @@ const ABOUT={
  'kt.board.yildiz':{tr:'Yolculukta topladığın bütün yıldızlar.','en-US':'Every star you have collected on your journey.','de-DE':'Alle Sterne, die du auf deiner Reise gesammelt hast.','es-ES':'Todas las estrellas que has reunido en tu viaje.','fr-FR':'Toutes les étoiles récoltées pendant ton voyage.'},
  'kt.board.kelime':{tr:'Bölümlerde bulduğun farklı kelimelerin sayısı.','en-US':'How many different words you have found in the levels.','de-DE':'So viele verschiedene Wörter hast du in den Leveln gefunden.','es-ES':'Cuántas palabras distintas has encontrado en los niveles.','fr-FR':'Le nombre de mots différents trouvés dans les niveaux.'},
 };
-const CHALLENGE={id:'kt.challenge.tur',board:'kt.board.tur',repeatable:true,text:{
+// Apple refuses a challenge without a cover: 3840 × 2160, no transparency. The boards get a square each.
+const CHALLENGE={id:'kt.challenge.tur',board:'kt.board.tur',repeatable:true,image:'gorseller/kapak-tur.jpg',text:{
  tr:{title:'Hızlı tur kapışması',line:'60 saniyede en çok puanı kim toplayacak?'},
  'en-US':{title:'Quick round showdown',line:'Who scores the most in 60 seconds?'},
  'de-DE':{title:'Duell der schnellen Runde',line:'Wer holt in 60 Sekunden die meisten Punkte?'},
@@ -38,27 +39,28 @@ const CHALLENGE={id:'kt.challenge.tur',board:'kt.board.tur',repeatable:true,text
 const entries={
  achievements:MEDALS.flatMap(m=>m.at.map((need,i)=>({id:medalRecordId(m.id,i+1),points:MEDAL_POINTS[i],hidden:false,repeatable:false,image:`gorseller/${m.id}-${i+1}.png`,
   text:Object.fromEntries([['tr',m.title,m.unit(need)],...LANGS.map(l=>[REGION[l],say(m.title,l),say(m.unit(need),l)])].map(([lang,title,line])=>[lang,{title:`${title} ${NUMERAL[i]}`,before:line,after:done(line,lang)}]))}))),
- leaderboards:SCOREBOARDS.map(b=>({id:b.id,format:'Integer',submission:'Best score',sort:'High to low',range:[1,999999],challenge:b.challenge,
+ leaderboards:SCOREBOARDS.map(b=>({id:b.id,format:'Integer',submission:'Best score',sort:'High to low',range:[1,999999],challenge:b.challenge,image:`gorseller/siralama-${b.id.split('.').at(-1)}.jpg`,
   text:Object.fromEntries([['tr',b.title,b.unit],...LANGS.map(l=>[REGION[l],BOARD[b.id][l],say(b.unit,l)])].map(([lang,title,unit])=>[lang,{title,unit,one:ONE[unit]??unit,about:ABOUT[b.id][lang]}]))})),
  challenges:[CHALLENGE],
 };
 const value=JSON.stringify(entries,null,1)+'\n',file=path.join(root,'kayitlar.json');
 // The same entries in the package Xcode opens (File ▸ Open) and sends with "Push to App Store Connect".
 const pack=path.join(root,'KelimeTeneffusu.gamekit'),byRecord=(list,make)=>Object.fromEntries(list.map(e=>[e.id,Object.entries(e.text).map(([locale,t])=>({localID:`${e.id}-${locale}`,locale,...make(t)}))]));
+const pictures=list=>Object.fromEntries(list.flatMap(e=>Object.keys(e.text).map(locale=>[`${e.id}-${locale}`,[{localID:`${e.id}-${locale}`,url:'images/'+path.basename(e.image)}]])));
 const xcode=JSON.stringify({meta:{version:'2024-11-15'},resources:{
  achievements:entries.achievements.map(a=>({activityProperties:{},archived:false,points:a.points,referenceName:a.text.tr.title,repeatable:a.repeatable,showBeforeEarned:!a.hidden,vendorIdentifier:a.id})),
  achievementLocalizations:byRecord(entries.achievements,t=>({name:t.title,beforeEarnedDescription:t.before,afterEarnedDescription:t.after})),
- achievementImages:Object.fromEntries(entries.achievements.flatMap(a=>Object.keys(a.text).map(locale=>[`${a.id}-${locale}`,[{localID:`${a.id}-${locale}`,url:'images/'+path.basename(a.image)}]]))),
+ achievementImages:pictures(entries.achievements),
  leaderboards:entries.leaderboards.map(b=>({activityProperties:{},archived:false,defaultFormatter:'INTEGER',referenceName:b.text.tr.title,scoreRangeStart:String(b.range[0]),scoreRangeEnd:String(b.range[1]),scoreSortType:'DESC',submissionType:'BEST_SCORE',vendorIdentifier:b.id,visibility:'SHOW_FOR_ALL'})),
- leaderboardLocalizations:byRecord(entries.leaderboards,t=>({name:t.title,description:t.about,formatterSuffix:' '+t.unit,formatterSuffixSingular:' '+t.one})),leaderboardImages:{},
+ leaderboardLocalizations:byRecord(entries.leaderboards,t=>({name:t.title,description:t.about,formatterSuffix:' '+t.unit,formatterSuffixSingular:' '+t.one})),leaderboardImages:pictures(entries.leaderboards),
  leaderboardSets:[],leaderboardSetLocalizations:{},leaderboardSetImages:{},leaderboardSetMemberships:{},
  challenges:entries.challenges.map(c=>({archived:false,challengeType:'LEADERBOARD',referenceName:c.text.tr.title,repeatable:c.repeatable,vendorIdentifier:c.id})),
- challengeLocalizations:byRecord(entries.challenges,t=>({name:t.title,description:t.line})),challengeImages:{},challengeDefaultImages:{},
+ challengeLocalizations:byRecord(entries.challenges,t=>({name:t.title,description:t.line})),challengeImages:{},challengeDefaultImages:Object.fromEntries(entries.challenges.map(c=>[c.id,{localID:c.id,url:'images/'+path.basename(c.image)}])),
  challengeLeaderboardRelationships:Object.fromEntries(entries.challenges.map(c=>[c.id,[{localID:c.id,leaderboardLocalID:c.board}]])),
  gameActivities:[],gameActivityLocalizations:{},gameActivityImages:{},gameActivityDefaultImages:{},gameActivityAssociatedResources:{},gameActivityFallbackURLs:{},
 }},null,1)+'\n';
 if(check){if(readFileSync(file,'utf8')!==value){console.error('store/game-center/kayitlar.json oyundaki madalya listesiyle aynı değil. Betiği --check olmadan çalıştır.');process.exit(1);}console.log(entries.achievements.length+' madalya, '+entries.leaderboards.length+' sıralama: oyunla aynı');process.exit(0);}
-mkdirSync(path.join(root,'gorseller'),{recursive:true});writeFileSync(file,value);mkdirSync(path.join(pack,'images'),{recursive:true});writeFileSync(path.join(pack,'gameCenterResources.json'),xcode);for(const a of entries.achievements)copyFileSync(path.join(root,a.image),path.join(pack,'images',path.basename(a.image)));if(process.argv.includes('--metin')){console.log('Metinler yazıldı');process.exit(0);}
+mkdirSync(path.join(root,'gorseller'),{recursive:true});writeFileSync(file,value);mkdirSync(path.join(pack,'images'),{recursive:true});writeFileSync(path.join(pack,'gameCenterResources.json'),xcode);for(const {image} of Object.values(entries).flat())copyFileSync(path.join(root,image),path.join(pack,'images',path.basename(image)));if(process.argv.includes('--metin')){console.log('Metinler yazıldı');process.exit(0);}
 const {launch}=await import('../visual/chrome.mjs'),page=await launch({port:0});await page.viewport(1024,1024,1);
 const GROUND=['#8f62ff,#4b22c4','#ff9d5c,#c2410c','#ffd35c,#b77900'];// each strike has its own ground, as in the passport
 for(const m of MEDALS)for(let i=0;i<3;i++){

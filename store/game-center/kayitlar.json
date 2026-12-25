@@ -624,6 +624,7 @@
     999999
    ],
    "challenge": true,
+   "image": "gorseller/siralama-tur.jpg",
    "text": {
     "tr": {
      "title": "Hızlı tur rekoru",
@@ -667,6 +668,7 @@
     999999
    ],
    "challenge": false,
+   "image": "gorseller/siralama-yildiz.jpg",
    "text": {
     "tr": {
      "title": "En çok yıldız",
@@ -710,6 +712,7 @@
     999999
    ],
    "challenge": false,
+   "image": "gorseller/siralama-kelime.jpg",
    "text": {
     "tr": {
      "title": "En çok kelime",
@@ -749,6 +752,7 @@
    "id": "kt.challenge.tur",
    "board": "kt.board.tur",
    "repeatable": true,
+   "image": "gorseller/kapak-tur.jpg",
    "text": {
     "tr": {
      "title": "Hızlı tur kapışması",
