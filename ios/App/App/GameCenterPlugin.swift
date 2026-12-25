@@ -19,6 +19,8 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
     private var timeout: DispatchWorkItem?
     private var attempted = false
     private var operation = UUID()
+    private var asked = false
+    private var signInSheet: UIViewController?
     private var configured: Bool { Bundle.main.object(forInfoDictionaryKey: "KTGameCenterEnabled") as? Bool == true }
     private func result(_ status: String) -> [String: Any] {
         ["configured": configured, "authenticated": configured && GKLocalPlayer.local.isAuthenticated, "status": status]
@@ -37,32 +39,51 @@ public class GameCenterPlugin: CAPPlugin, CAPBridgedPlugin {
             guard let self = self else { call.resolve(["configured": false, "authenticated": false, "status": "unavailable"]); return }
             guard self.configured else { call.resolve(self.result("notConfigured")); return }
             guard !GKLocalPlayer.local.isAuthenticated else { call.resolve(self.result("authenticated")); return }
-            guard self.pending == nil else { call.resolve(self.result("busy")); return }
             let interactive = call.getBool("interactive") == true
             guard !self.attempted || interactive else { call.resolve(self.result("signedOut")); return }
-            guard UIApplication.shared.applicationState == .active, let presenter = self.bridge?.viewController,
-                  presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { call.resolve(self.result("busy")); return }
-            self.attempted = true
-            self.pending = call
-            let token = UUID(); self.operation = token
-            let deadline = DispatchWorkItem { [weak self] in self?.finish("timedOut", token: token) }
-            self.timeout = deadline
-            DispatchQueue.main.asyncAfter(deadline: .now() + 60, execute: deadline)
+            guard UIApplication.shared.applicationState == .active, self.presenter != nil else { call.resolve(self.result("busy")); return }
+            if self.pending != nil {
+                // The player's own tap does not wait for the silent launch attempt to give up.
+                guard interactive else { call.resolve(self.result("busy")); return }
+                self.finish("signedOut", token: self.operation)
+            }
+            self.attempted = true; self.asked = interactive
+            self.pending = call; self.operation = UUID()
+            if interactive, let sheet = self.signInSheet { self.signInSheet = nil; self.open(sheet); return }
+            // Apple may stay silent when the player turned Game Center down before: a tap gets its answer in seconds.
+            self.giveUp(after: interactive ? 8 : 60, as: "signedOut")
             GKLocalPlayer.local.authenticateHandler = { [weak self] controller, error in
-                DispatchQueue.main.async {
-                    guard let self = self, self.pending != nil, self.operation == token else { return }
-                    if GKLocalPlayer.local.isAuthenticated { self.finish("authenticated", token: token); return }
-                    if let error = error as NSError? {
-                        self.finish(error.domain == GKErrorDomain && error.code == GKError.Code.cancelled.rawValue ? "cancelled" : "unavailable", token: token); return
-                    }
-                    // Launch-time sign-in stays silent: Apple's sheet only opens when the player taps Game Center.
-                    guard let controller = controller, interactive else { self.finish("signedOut", token: token); return }
-                    guard UIApplication.shared.applicationState == .active, let presenter = self.bridge?.viewController,
-                          presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { self.finish("busy", token: token); return }
-                    presenter.present(controller, animated: true)
-                }
+                DispatchQueue.main.async { self?.heard(controller, error) }
             }
         }
+    }
+    private var presenter: UIViewController? {
+        guard let presenter = bridge?.viewController, presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { return nil }
+        return presenter
+    }
+    private func giveUp(after seconds: Double, as status: String) {
+        timeout?.cancel()
+        let token = operation
+        let deadline = DispatchWorkItem { [weak self] in self?.finish(status, token: token) }
+        timeout = deadline
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: deadline)
+    }
+    /// Apple answers here whenever it likes: at launch, after its sheet closes, or when the player signs in from Settings.
+    private func heard(_ controller: UIViewController?, _ error: Error?) {
+        if GKLocalPlayer.local.isAuthenticated { signInSheet = nil; finish("authenticated", token: operation); return }
+        if let controller = controller {
+            // Launch-time sign-in stays silent: Apple's sheet only opens when the player taps Game Center.
+            // Apple hands the sheet over once, so it is kept for that tap.
+            guard pending != nil, asked else { signInSheet = controller; finish("signedOut", token: operation); return }
+            open(controller); return
+        }
+        let failure = error as NSError?
+        finish(failure == nil ? "signedOut" : failure?.domain == GKErrorDomain && failure?.code == GKError.Code.cancelled.rawValue ? "cancelled" : "unavailable", token: operation)
+    }
+    private func open(_ sheet: UIViewController) {
+        guard UIApplication.shared.applicationState == .active, let presenter = presenter else { signInSheet = sheet; finish("busy", token: operation); return }
+        giveUp(after: 180, as: "cancelled")
+        presenter.present(sheet, animated: true)
     }
     @objc func openDashboard(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in

@@ -46,6 +46,10 @@ describe('reporting to Game Center',()=>{
   let refuse=true,count=0;await linkedAs('ben',async()=>{count++;if(refuse)throw Error('offline');});
   assert.equal(await reportToGameCenter('ben',records(100)),false);refuse=false;assert.equal(await reportToGameCenter('ben',records(100)),true);assert.equal(count,2);setGameCenterAdapter(null);
  });
+ it('answers a tap in seconds and keeps the sign-in sheet Apple hands over once',()=>{
+  const swift=readFileSync(new URL('../ios/App/App/GameCenterPlugin.swift',import.meta.url),'utf8');
+  assert(swift.includes('interactive ? 8 : 60'));assert(swift.includes('guard pending != nil, asked else { signInSheet = controller;'));assert(swift.includes('if interactive, let sheet = self.signInSheet'));
+ });
  it('uses the prefixes the phone accepts',()=>{
   const swift=readFileSync(new URL('../ios/App/App/GameCenterPlugin.swift',import.meta.url),'utf8');
   assert(swift.includes('hasPrefix("kt.medal.")')&&medalRecordId('kasif',1).startsWith('kt.medal.'));assert(swift.includes('hasPrefix("kt.board.")')&&SCOREBOARDS.every(b=>b.id.startsWith('kt.board.')));
