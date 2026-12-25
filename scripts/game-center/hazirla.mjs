@@ -1,6 +1,6 @@
 // Game Center entries for App Store Connect, written from the game's own medal list so the two never disagree.
 //   node --experimental-strip-types --experimental-transform-types --no-warnings scripts/game-center/hazirla.mjs [--check | --metin]
-import {copyFileSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {copyFileSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {OFFICIAL_MEDALS as MEDALS} from '../../lib/game/medals.ts';
@@ -46,21 +46,23 @@ const entries={
 const value=JSON.stringify(entries,null,1)+'\n',file=path.join(root,'kayitlar.json');
 // The same entries in the package Xcode opens (File ▸ Open) and sends with "Push to App Store Connect".
 const pack=path.join(root,'KelimeTeneffusu.gamekit'),byRecord=(list,make)=>Object.fromEntries(list.map(e=>[e.id,Object.entries(e.text).map(([locale,t])=>({localID:`${e.id}-${locale}`,locale,...make(t)}))]));
-const pictures=list=>Object.fromEntries(list.flatMap(e=>Object.keys(e.text).map(locale=>[`${e.id}-${locale}`,[{localID:`${e.id}-${locale}`,url:'images/'+path.basename(e.image)}]])));
+// Xcode moves a picture into its own place when it saves. One file shared by five languages would be left to the first of them, so each language carries its own copy under the name Xcode gives it.
+const copies=[],place=(image,url)=>(copies.push([image,url]),url),ending=image=>image.endsWith('.jpg')?'.jpeg':path.extname(image);
+const pictures=(list,kind)=>Object.fromEntries(list.flatMap(e=>Object.keys(e.text).map(locale=>[`${e.id}-${locale}`,[{localID:`${e.id}-${locale}`,url:place(e.image,`${locale}/${kind}Image-${e.id}-${locale}${ending(e.image)}`)}]])));
 const xcode=JSON.stringify({meta:{version:'2024-11-15'},resources:{
  achievements:entries.achievements.map(a=>({activityProperties:{},archived:false,points:a.points,referenceName:a.text.tr.title,repeatable:a.repeatable,showBeforeEarned:!a.hidden,vendorIdentifier:a.id})),
  achievementLocalizations:byRecord(entries.achievements,t=>({name:t.title,beforeEarnedDescription:t.before,afterEarnedDescription:t.after})),
- achievementImages:pictures(entries.achievements),
+ achievementImages:pictures(entries.achievements,'Achievement'),
  leaderboards:entries.leaderboards.map(b=>({activityProperties:{},archived:false,defaultFormatter:'INTEGER',referenceName:b.text.tr.title,scoreRangeStart:String(b.range[0]),scoreRangeEnd:String(b.range[1]),scoreSortType:'DESC',submissionType:'BEST_SCORE',vendorIdentifier:b.id,visibility:'SHOW_FOR_ALL'})),
- leaderboardLocalizations:byRecord(entries.leaderboards,t=>({name:t.title,description:t.about,formatterSuffix:' '+t.unit,formatterSuffixSingular:' '+t.one})),leaderboardImages:pictures(entries.leaderboards),
+ leaderboardLocalizations:byRecord(entries.leaderboards,t=>({name:t.title,description:t.about,formatterSuffix:' '+t.unit,formatterSuffixSingular:' '+t.one})),leaderboardImages:pictures(entries.leaderboards,'Leaderboard'),
  leaderboardSets:[],leaderboardSetLocalizations:{},leaderboardSetImages:{},leaderboardSetMemberships:{},
  challenges:entries.challenges.map(c=>({archived:false,challengeType:'LEADERBOARD',referenceName:c.text.tr.title,repeatable:c.repeatable,vendorIdentifier:c.id})),
- challengeLocalizations:byRecord(entries.challenges,t=>({name:t.title,description:t.line})),challengeImages:{},challengeDefaultImages:Object.fromEntries(entries.challenges.map(c=>[c.id,{localID:c.id,url:'images/'+path.basename(c.image)}])),
+ challengeLocalizations:byRecord(entries.challenges,t=>({name:t.title,description:t.line})),challengeImages:{},challengeDefaultImages:Object.fromEntries(entries.challenges.map(c=>[c.id,{localID:c.id,url:place(c.image,`ChallengeImage-${c.id}${ending(c.image)}`)}])),
  challengeLeaderboardRelationships:Object.fromEntries(entries.challenges.map(c=>[c.id,[{localID:c.id,leaderboardLocalID:c.board}]])),
  gameActivities:[],gameActivityLocalizations:{},gameActivityImages:{},gameActivityDefaultImages:{},gameActivityAssociatedResources:{},gameActivityFallbackURLs:{},
 }},null,1)+'\n';
 if(check){if(readFileSync(file,'utf8')!==value){console.error('store/game-center/kayitlar.json oyundaki madalya listesiyle aynı değil. Betiği --check olmadan çalıştır.');process.exit(1);}console.log(entries.achievements.length+' madalya, '+entries.leaderboards.length+' sıralama: oyunla aynı');process.exit(0);}
-mkdirSync(path.join(root,'gorseller'),{recursive:true});writeFileSync(file,value);mkdirSync(path.join(pack,'images'),{recursive:true});writeFileSync(path.join(pack,'gameCenterResources.json'),xcode);for(const {image} of Object.values(entries).flat())copyFileSync(path.join(root,image),path.join(pack,'images',path.basename(image)));if(process.argv.includes('--metin')){console.log('Metinler yazıldı');process.exit(0);}
+mkdirSync(path.join(root,'gorseller'),{recursive:true});writeFileSync(file,value);rmSync(pack,{recursive:true,force:true});for(const [image,url] of copies){mkdirSync(path.dirname(path.join(pack,url)),{recursive:true});copyFileSync(path.join(root,image),path.join(pack,url));}writeFileSync(path.join(pack,'gameCenterResources.json'),xcode);if(process.argv.includes('--metin')){console.log('Metinler yazıldı');process.exit(0);}
 const {launch}=await import('../visual/chrome.mjs'),page=await launch({port:0});await page.viewport(1024,1024,1);
 const GROUND=['#8f62ff,#4b22c4','#ff9d5c,#c2410c','#ffd35c,#b77900'];// each strike has its own ground, as in the passport
 for(const m of MEDALS)for(let i=0;i<3;i++){
@@ -68,4 +70,4 @@ for(const m of MEDALS)for(let i=0;i<3;i++){
  const html=`<!doctype html><style>body{margin:0;width:1024px;height:1024px;overflow:hidden;background:radial-gradient(circle at 50% 38%,${GROUND[i]});display:grid;place-items:center}img{width:780px;height:780px;margin-top:-70px;filter:drop-shadow(0 26px 26px #0006)}p{position:absolute;bottom:92px;left:0;right:0;margin:0;display:flex;justify-content:center;gap:26px}i{width:50px;height:50px;border-radius:50%;background:#0004;box-shadow:inset 0 4px 6px #0004}i.on{background:#fff}</style><img src="${art}"><p>${[0,1,2].map(n=>`<i class="${n<=i?'on':''}"></i>`).join('')}</p>`;
  const temporary=path.join(root,'gorseller','.sayfa.html');writeFileSync(temporary,html);await page.goto(pathToFileURL(temporary).href,220);await page.screenshot(path.join(root,'gorseller',`${m.id}-${i+1}.png`));
 }
-(await import('node:fs')).rmSync(path.join(root,'gorseller','.sayfa.html'),{force:true});await page.close();console.log('Hazır:',root);process.exit(0);
+rmSync(path.join(root,'gorseller','.sayfa.html'),{force:true});await page.close();console.log('Hazır:',root);process.exit(0);
